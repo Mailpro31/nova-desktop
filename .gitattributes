@@ -1,0 +1,5 @@
+# Index en LF, copie de travail en LF (supprime l'avertissement « LF will be replaced by CRLF »)
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

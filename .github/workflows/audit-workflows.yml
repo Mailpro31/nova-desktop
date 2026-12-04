@@ -1,0 +1,26 @@
+name: "Audit des workflows"
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      # shellcheck désactivé (-shellcheck=) : dette existante dans build.yml, à réactiver plus tard.
+      - name: actionlint
+        run: pipx run actionlint-py -shellcheck=
+
+      # Non bloquant au début (continue-on-error) : à durcir quand les alertes existantes sont traitées.
+      - name: zizmor
+        continue-on-error: true
+        run: pipx run zizmor --min-severity high --no-progress .github/workflows/
