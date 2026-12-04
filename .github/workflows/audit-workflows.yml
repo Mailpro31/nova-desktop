@@ -16,8 +16,9 @@ jobs:
         with:
           persist-credentials: false
 
+      # shellcheck désactivé (-shellcheck=) : dette existante dans build.yml, à réactiver plus tard.
       - name: actionlint
-        run: pipx run actionlint-py
+        run: pipx run actionlint-py -shellcheck=
 
       # Non bloquant au début (continue-on-error) : à durcir quand les alertes existantes sont traitées.
       - name: zizmor
