@@ -32,6 +32,9 @@ name: "Nova Organization — Release Windows (mise à jour auto)"
 
 on: workflow_dispatch
 
+permissions:
+  contents: read
+
 jobs:
   # Le jeton avant la compilation.
   #
@@ -111,7 +114,9 @@ jobs:
       # et jamais « latest » tant que latest-json ne l'a pas publiee. Si un build
       # echoue, la version precedente reste servie par le lien de mise a jour.
       # Un seul createur : les deux builds en parallele creaient sinon deux brouillons.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Creer la release en brouillon
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
@@ -179,7 +184,9 @@ jobs:
     needs: [publish-windows-organization, publish-windows-organization-arm64]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Ecrire latest.json avec windows-x86_64 et windows-aarch64
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
