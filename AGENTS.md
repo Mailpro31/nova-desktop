@@ -215,3 +215,12 @@ See the [Troubleshooting](README.md#troubleshooting) section in README.md.
 - **Full contributor workflow:** [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Commits:** Use conventional commit prefixes (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`). Focus the message on _why_, not _what_.
+
+## Prompt and persuasion doctrine
+
+Global rules live in `config-agents/AGENTS.md`, section « Doctrine de persuasion (Sash, 21/12/2026) ».
+
+- **4E (default)** for Nova, schools, prices, contracts, legal, RGPD and technical content: every claim is backed by evidence; an unsourced number is marked « estimé »; no artificial pressure.
+- **4I** for B2C marketing only: up to 2 discreet, reversible micro-deviations, annotated `[4I: ...]` with a legal fallback; never on schools, contracts, quotes, legal or RGPD.
+- **4J** for B2C A/B tests only, 7 days max: annotated `[4J: ...]`, legal fallback, mention « test 7 jours, jamais en contrat ».
+- Absolute bans: guaranteed promise, strong unauthorised health claim, fake crossed-out price presented as real; for Nova, never write that a student is dys.
