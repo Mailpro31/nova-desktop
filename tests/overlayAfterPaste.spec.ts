@@ -36,6 +36,9 @@ async function show(
     .toBe(1);
 }
 
+/** La CI n'a pas Segoe UI : sa police, plus large, fausse une mesure en pixels. */
+const WINDOWS_FONT = process.platform === "win32";
+
 /** Aucun texte coupé : ni la carte, ni ses enfants ne débordent. */
 const overflow = (page: Page, selector: string) =>
   page
@@ -97,7 +100,9 @@ test("une dictée collée sans mise au propre est annoncée", async ({ page }) =
     ".safter .smissed",
   );
   await expect(page.locator(".safter")).toContainText("sans mise au propre");
-  expect(await overflow(page, ".safter")).toBe(false);
+  if (WINDOWS_FONT) {
+    expect(await overflow(page, ".safter")).toBe(false);
+  }
   await expect(page.getByRole("button", { name: "Annuler" })).toHaveCount(0);
 });
 
@@ -121,24 +126,35 @@ test("la carte s'efface seule, sauf sous la souris", async ({ page }) => {
 });
 
 test("une transcription en échec se voit dans la bulle", async ({ page }) => {
-  await page.setViewportSize({ width: 280, height: 72 });
+  await page.setViewportSize({ width: 280, height: 88 });
   await show(page, "transcription-failed", true, ".scapture-error");
   await expect(page.locator(".scapture-error")).toContainText("historique");
+  if (!WINDOWS_FONT) return;
   expect(
     await page.evaluate(
       () => document.querySelector(".scapture-error")!.scrollHeight,
     ),
-  ).toBeLessThanOrEqual(72);
+  ).toBeLessThanOrEqual(88);
 });
 
-test("le message « pas bien entendu » tient dans sa fenêtre", async ({
-  page,
-}) => {
-  await show(page, "transcription-unclear", null, ".scapture-error");
-  const box = await page.locator(".scapture-error").boundingBox();
-  // La hauteur native vit dans `overlay.rs` (OVERLAY_ERROR_HEIGHT).
-  expect(box!.height).toBeLessThanOrEqual(72);
-});
+// L'anglais est le plus long des 22 langues : quatre lignes.
+for (const language of ["fr", "en"]) {
+  test(`le message « pas bien entendu » tient dans sa fenêtre (${language})`, async ({
+    page,
+  }) => {
+    test.skip(!WINDOWS_FONT, "mesure propre à Segoe UI");
+    await mockTauri(page, { language });
+    await page.goto("/src/overlay/index.html");
+    await show(page, "transcription-unclear", null, ".scapture-error");
+    await expect(page.locator(".scapture-error")).toContainText(
+      language === "en" ? "nothing" : "rien",
+      { ignoreCase: true },
+    );
+    const box = await page.locator(".scapture-error").boundingBox();
+    // La hauteur native vit dans `overlay.rs` (OVERLAY_ERROR_HEIGHT).
+    expect(box!.height).toBeLessThanOrEqual(88);
+  });
+}
 
 test("la bulle nomme le Style qui s'applique", async ({ page }) => {
   await page.setViewportSize({ width: 218, height: 42 });

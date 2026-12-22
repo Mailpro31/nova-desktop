@@ -70,8 +70,9 @@ const OVERLAY_RECORDING_HEIGHT: f64 = 62.0;
 const OVERLAY_STREAM_WIDTH: f64 = 400.0;
 const OVERLAY_STREAM_HEIGHT: f64 = 120.0;
 const OVERLAY_ERROR_WIDTH: f64 = 280.0;
-// Trois lignes : « Nova n’a pas bien entendu… » fait 69 px en français.
-const OVERLAY_ERROR_HEIGHT: f64 = 72.0;
+// Quatre lignes : « Nova n'a pas bien entendu… » fait 86 px en anglais, 69 en
+// français (mesuré dans les 22 langues).
+const OVERLAY_ERROR_HEIGHT: f64 = 88.0;
 // La carte « après collage » : le Style, « Texte dicté » et « Annuler ».
 const OVERLAY_AFTER_PASTE_WIDTH: f64 = 340.0;
 
