@@ -49,6 +49,7 @@ pub fn copy_transcription(app: AppHandle, text: String) -> Result<(), String> {
 #[tauri::command]
 #[specta::specta]
 pub fn dismiss_recording_overlay(app: AppHandle) {
+    crate::after_paste::forget();
     crate::overlay::hide_recording_overlay(&app);
 }
 

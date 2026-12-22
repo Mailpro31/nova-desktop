@@ -26,7 +26,14 @@ type OverlayState =
   | "transcribing"
   | "processing"
   | "capture-error"
+  | "after-paste"
   | "paste-fallback";
+
+/** Le contenu de la carte « après collage » (`after_paste.rs`). */
+type AfterPaste = { style: string | null; can_undo: boolean };
+// Durée de la carte. Sans mise au propre, il y a une phrase à lire.
+const AFTER_PASTE_MS = 6000;
+const AFTER_PASTE_MISSED_MS = 9000;
 
 type StyleItem = { id: string; name: string };
 
@@ -88,6 +95,10 @@ const RecordingOverlay: React.FC = () => {
   const [thinkingProgress, setThinkingProgress] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [fallbackText, setFallbackText] = useState("");
+  // Le Style qui va s'appliquer à la dictée en cours, annoncé au relâchement.
+  const [styleName, setStyleName] = useState<string | null>(null);
+  const [afterPaste, setAfterPaste] = useState<AfterPaste | null>(null);
+  const [afterPasteHovered, setAfterPasteHovered] = useState(false);
   const [captureErrorMessage, setCaptureErrorMessage] = useState("");
   const [hasUnreadNotification, setHasUnreadNotification] = useState(false);
   // Bumped on each new streaming session so the Live card remounts fresh (replays
@@ -342,6 +353,7 @@ const RecordingOverlay: React.FC = () => {
         if (overlayState === "recording" || overlayState === "streaming") {
           setStreamText({ committed: "", tentative: "" });
           setThinkingProgress(0);
+          setStyleName(null);
         } else {
           setLimitWarning(null);
         }
@@ -441,6 +453,36 @@ const RecordingOverlay: React.FC = () => {
         setIsVisible(true);
       });
 
+      const unlistenFailed = await listen<boolean>(
+        "transcription-failed",
+        (event) => {
+          setCaptureErrorMessage(
+            t(
+              event.payload
+                ? "overlay.transcriptionFailedSaved"
+                : "overlay.transcriptionFailed",
+            ),
+          );
+          setState("capture-error");
+          setIsVisible(true);
+        },
+      );
+
+      const unlistenStyle = await listen<string | null>(
+        "dictation-style",
+        (event) => setStyleName(event.payload),
+      );
+
+      const unlistenAfterPaste = await listen<AfterPaste>(
+        "after-paste",
+        (event) => {
+          setAfterPaste(event.payload);
+          setAfterPasteHovered(false);
+          setState("after-paste");
+          setIsVisible(true);
+        },
+      );
+
       const unlistenLimitWarning = await listen<number>(
         "dictation-limit-warning",
         (event) => setLimitWarning(event.payload),
@@ -490,14 +532,32 @@ const RecordingOverlay: React.FC = () => {
         unlistenPasteFallback();
         unlistenRecordingError();
         unlistenUnclear();
+        unlistenFailed();
+        unlistenStyle();
+        unlistenAfterPaste();
         unlistenLimitWarning();
         unlistenAttention();
         unlistenContext();
       };
     };
 
-    setupEventListeners();
+    const ready = setupEventListeners();
+    return () => {
+      void ready.then((stop) => stop());
+    };
   }, []);
+
+  // La carte « après collage » s'efface seule, sauf sous la souris.
+  useEffect(() => {
+    if (state !== "after-paste" || !afterPaste || afterPasteHovered) return;
+    const id = setTimeout(
+      () => void commands.dismissRecordingOverlay(),
+      afterPaste.style || afterPaste.can_undo
+        ? AFTER_PASTE_MS
+        : AFTER_PASTE_MISSED_MS,
+    );
+    return () => clearTimeout(id);
+  }, [state, afterPaste, afterPasteHovered]);
 
   // Elapsed timer while the Live overlay is visible.
   useEffect(() => {
@@ -789,6 +849,10 @@ const RecordingOverlay: React.FC = () => {
     );
   }
 
+  const workingLabel = styleName
+    ? t("overlay.applyingStyle", { style: styleName })
+    : t("overlay.processing");
+
   // ---- Live overlay: a pill that sculpts open into a panel ----
   if (state === "streaming") {
     const hasText =
@@ -828,9 +892,7 @@ const RecordingOverlay: React.FC = () => {
               </div>
             </div>
           </div>
-          {working
-            ? workingRow(t("overlay.processing"), true)
-            : listeningRow(open)}
+          {working ? workingRow(workingLabel, true) : listeningRow(open)}
         </div>
       </div>
     );
@@ -842,9 +904,64 @@ const RecordingOverlay: React.FC = () => {
   const preparing = state === "preparing";
   const working =
     preparing || state === "transcribing" || state === "processing";
-  const workLabel = preparing
-    ? t("overlay.preparing")
-    : t("overlay.processing");
+  const workLabel = preparing ? t("overlay.preparing") : workingLabel;
+
+  if (state === "after-paste" && afterPaste) {
+    const missed = !afterPaste.can_undo;
+    return (
+      <div
+        dir={direction}
+        className={`ov-stage ${position} ov-fade ${isVisible ? "show" : ""}`}
+        onMouseEnter={() => setAfterPasteHovered(true)}
+        onMouseLeave={() => setAfterPasteHovered(false)}
+      >
+        <div className="scard safter" role="status">
+          <svg
+            className={missed ? "smissed" : ""}
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              d={
+                missed ? "M8 3.5v5.5M8 12.2h.01" : "M3.2 8.2 6.5 11.4 12.9 4.8"
+              }
+            />
+          </svg>
+          <strong>
+            {missed ? t("overlay.pastedAsDictated") : afterPaste.style}
+          </strong>
+          {!missed && (
+            <>
+              <button
+                type="button"
+                onClick={() => void commands.undoLastDictation(true)}
+              >
+                {t("overlay.dictatedText")}
+              </button>
+              <button
+                type="button"
+                onClick={() => void commands.undoLastDictation(false)}
+              >
+                {t("overlay.undo")}
+              </button>
+            </>
+          )}
+          {missed && (
+            <button
+              type="button"
+              className="sx"
+              aria-label={t("common.close")}
+              onClick={() => void commands.dismissRecordingOverlay()}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4l8 8m0-8-8 8" />
+              </svg>
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   if (state === "capture-error") {
     return (
@@ -935,7 +1052,7 @@ const RecordingOverlay: React.FC = () => {
           aria-live="polite"
         >
           {limitWarning !== null
-            ? t("overlay.dictationLimitWarning", { seconds: limitWarning })
+            ? t("overlay.dictationLimitShort", { seconds: limitWarning })
             : micHint === "low"
               ? t("overlay.micTooLow")
               : micHint === "ok"

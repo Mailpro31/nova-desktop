@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Не показвай отново",
     "dictationLimitWarning": "Спиране след {{seconds}} с (лимит на организацията)",
-    "unclear": "Не чух ясно, затова нищо не е поставено. Говорете малко по-силно или по-близо до микрофона."
+    "unclear": "Не чух ясно, затова нищо не е поставено. Говорете малко по-силно или по-близо до микрофона.",
+    "applyingStyle": "Стил {{style}}…",
+    "pastedAsDictated": "Поставено както е продиктувано",
+    "dictatedText": "Продиктуван текст",
+    "undo": "Отмяна",
+    "transcriptionFailed": "Транскрипцията не успя: нищо не е поставено.",
+    "transcriptionFailedSaved": "Транскрипцията не успя. Опитайте отново от историята.",
+    "dictationLimitShort": "Спира след {{seconds}} с"
   },
   "whatsNew": {
     "updatedNotice": "Nova беше актуализирана",

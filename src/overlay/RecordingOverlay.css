@@ -10,10 +10,9 @@
   --s-accent-soft: color-mix(in srgb, var(--s-accent) 16%, transparent);
   --s-danger: var(--color-danger);
   /* Neutrals. Hairlines reuse the app's mid-gray at low opacity — same vocabulary
-     as the app's border-mid-gray/* utilities. muted/faint are overlay-specific
-     secondary/tertiary text grays (no theme equivalent). */
+     as the app's border-mid-gray/* utilities. muted is the overlay-specific
+     secondary text gray (no theme equivalent), readable at 11 px (WCAG AA). */
   --s-muted: #6e6e6e;
-  --s-faint: #9a9a9a;
   --s-border: color-mix(in srgb, var(--color-mid-gray) 22%, transparent);
   --s-hair: color-mix(in srgb, var(--color-mid-gray) 12%, transparent);
 
@@ -50,7 +49,6 @@
   /* Keep the same action blue in both themes; only its soft surface changes. */
   --s-accent-soft: color-mix(in srgb, var(--s-accent) 20%, transparent);
   --s-muted: #a3a09a;
-  --s-faint: #6f6c66;
   /* Hairlines flip to the near-white text token for contrast on dark. */
   --s-border: color-mix(in srgb, var(--color-text) 12%, transparent);
   --s-hair: color-mix(in srgb, var(--color-text) 8%, transparent);
@@ -317,7 +315,7 @@
 }
 .stimer {
   font-size: 12px;
-  color: var(--s-faint);
+  color: var(--s-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   opacity: 0;
@@ -354,18 +352,23 @@
   display: flex;
   flex-direction: column-reverse; /* bas : indice au-dessus de la pilule */
   align-items: center;
-  gap: 6px;
+  gap: 3px;
 }
 .ov-stage.top .slisten-wrap {
   flex-direction: column; /* haut : indice en dessous de la pilule */
 }
 .smic-hint {
-  height: 13px;
-  line-height: 13px;
+  /* Drawn outside the card, over whatever application is behind: it needs its
+     own surface to stay readable. */
+  height: 16px;
+  line-height: 16px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: var(--s-surface);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: var(--s-faint);
+  color: var(--s-muted);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -377,7 +380,7 @@
     color var(--nova-motion-standard) ease;
 }
 .smic-hint.show {
-  opacity: 0.9;
+  opacity: 1;
   transform: translateY(0);
 }
 /* « Parlez un peu plus fort » : à peine plus présent que la confirmation, sans
@@ -480,6 +483,61 @@
 
 /* Paste fallback: compact, actionable, and kept inside the non-activating
    overlay so clicking Copy never steals the original insertion target. */
+/* Après le collage : le Style appliqué, le texte dicté, annuler. */
+.scard.safter,
+.ov-stage.top .scard.safter {
+  box-sizing: border-box;
+  width: 338px;
+  height: 40px;
+  padding: 0 6px 0 14px;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+}
+.safter > svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: var(--s-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.safter > svg.smissed {
+  stroke: var(--s-danger);
+}
+.safter strong {
+  min-width: 0;
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.safter button:not(.sx) {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--s-hair);
+  color: var(--color-text);
+  font: 600 12px var(--s-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.safter button:not(.sx):hover {
+  background: var(--s-accent-soft);
+}
+.safter .sx path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
 .scard.sfallback {
   width: var(--ov-open-w);
   min-height: 104px;
@@ -513,7 +571,7 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--s-faint);
+  color: var(--s-muted);
   font-size: 21px;
   line-height: 1;
   cursor: pointer;
@@ -783,7 +841,7 @@
   height: 12px;
   border-radius: 999px;
   flex: none;
-  background: var(--s-faint);
+  background: var(--s-muted);
   opacity: 0.55;
 }
 .smenu-item.active .smenu-dot {
@@ -835,7 +893,7 @@
 .ssuggest-dismiss {
   border: none;
   background: transparent;
-  color: var(--s-faint);
+  color: var(--s-muted);
   font-size: 12px;
   padding: 5px 10px;
   border-radius: 999px;
@@ -867,6 +925,7 @@
 .scapture-error button:focus-visible,
 .sfallback-close:focus-visible,
 .sfallback-copy:focus-visible,
+.safter button:focus-visible,
 .sgear:focus-visible,
 .smenu-item:focus-visible,
 .ssuggest-dismiss:focus-visible,

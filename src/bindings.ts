@@ -570,6 +570,12 @@ async copyTranscription(text: string) : Promise<Result<null, string>> {
 async dismissRecordingOverlay() : Promise<void> {
     await TAURI_INVOKE("dismiss_recording_overlay");
 },
+/**
+ * Annule le dernier collage. `restore_raw` : colle à sa place le texte dicté.
+ */
+async undoLastDictation(restoreRaw: boolean) : Promise<void> {
+    await TAURI_INVOKE("undo_last_dictation", { restoreRaw });
+},
 async isPortable() : Promise<boolean> {
     return await TAURI_INVOKE("is_portable");
 },

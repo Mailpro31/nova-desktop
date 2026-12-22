@@ -260,6 +260,7 @@ mod platform {
         for signal in rx {
             match signal {
                 Signal::Press(x, y) => {
+                    crate::after_paste::on_user_input(&app, Some((x, y)));
                     if VISIBLE.load(Ordering::Relaxed) && !inside(&app, x, y) {
                         if PINNED.load(Ordering::Relaxed) {
                             hide_if_app_changed(&app);
@@ -339,6 +340,7 @@ mod platform {
                     }
                 }
                 Signal::Key { escape } => {
+                    crate::after_paste::on_user_input(&app, None);
                     if !VISIBLE.load(Ordering::Relaxed) {
                         continue;
                     }

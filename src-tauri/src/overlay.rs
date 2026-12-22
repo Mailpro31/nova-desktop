@@ -70,12 +70,17 @@ const OVERLAY_RECORDING_HEIGHT: f64 = 62.0;
 const OVERLAY_STREAM_WIDTH: f64 = 400.0;
 const OVERLAY_STREAM_HEIGHT: f64 = 120.0;
 const OVERLAY_ERROR_WIDTH: f64 = 280.0;
-const OVERLAY_ERROR_HEIGHT: f64 = 54.0;
+// Trois lignes : « Nova n’a pas bien entendu… » fait 69 px en français.
+const OVERLAY_ERROR_HEIGHT: f64 = 72.0;
+// La carte « après collage » : le Style, « Texte dicté » et « Annuler ».
+const OVERLAY_AFTER_PASTE_WIDTH: f64 = 340.0;
 
 /// Overlay window size (logical) for a given UI state.
 fn overlay_dimensions(state: &str) -> (f64, f64) {
     if state == "capture-error" {
         (OVERLAY_ERROR_WIDTH, OVERLAY_ERROR_HEIGHT)
+    } else if state == "after-paste" {
+        (OVERLAY_AFTER_PASTE_WIDTH, OVERLAY_HEIGHT)
     } else if state == "streaming" || state == "paste-fallback" {
         (OVERLAY_STREAM_WIDTH, OVERLAY_STREAM_HEIGHT)
     } else if state == "recording" {
@@ -405,6 +410,8 @@ fn show_overlay_state(app_handle: &AppHandle, state: &str) {
     // parvenir à la fenêtre principale même lorsque l'overlay est désactivé,
     // sans quoi l'accueil resterait muet pour ces utilisateurs.
     crate::dictation_state::set_from_overlay(app_handle, state);
+    // Un nouvel état remplace la carte « après collage » : plus rien à annuler.
+    crate::after_paste::forget();
 
     // Whether the overlay shows at all is governed by overlay_style; position
     // only chooses Top vs Bottom placement.
@@ -475,6 +482,34 @@ pub fn show_unclear_overlay(app_handle: &AppHandle) {
     show_overlay_state(app_handle, "capture-error");
     if let Some(window) = app_handle.get_webview_window("recording_overlay") {
         let _ = window.emit("transcription-unclear", ());
+    }
+}
+
+/// La transcription a échoué : la bulle le dit, au lieu de disparaître. `saved` :
+/// l'enregistrement est dans l'historique, d'où la dictée peut être relancée.
+pub fn show_transcription_failed_overlay(app_handle: &AppHandle, saved: bool) {
+    show_overlay_state(app_handle, "capture-error");
+    if let Some(window) = app_handle.get_webview_window("recording_overlay") {
+        let _ = window.emit("transcription-failed", saved);
+    }
+}
+
+/// La carte « après collage » (`after_paste`).
+pub fn show_after_paste_overlay(app_handle: &AppHandle) {
+    show_overlay_state(app_handle, "after-paste");
+}
+
+/// Ce point de l'écran (pixels physiques) est-il dans la bulle ?
+#[cfg(target_os = "windows")]
+pub fn contains(app: &AppHandle, x: i32, y: i32) -> bool {
+    let Some(window) = app.get_webview_window("recording_overlay") else {
+        return false;
+    };
+    match (window.outer_position(), window.outer_size()) {
+        (Ok(at), Ok(size)) => {
+            x >= at.x && y >= at.y && x < at.x + size.width as i32 && y < at.y + size.height as i32
+        }
+        _ => false,
     }
 }
 
@@ -716,6 +751,7 @@ mod tests {
         assert_eq!(overlay_dimensions("preparing"), (218.0, 42.0));
         assert_eq!(overlay_dimensions("transcribing"), (218.0, 42.0));
         assert_eq!(overlay_dimensions("processing"), (218.0, 42.0));
+        assert_eq!(overlay_dimensions("after-paste"), (340.0, 42.0));
     }
 
     #[test]

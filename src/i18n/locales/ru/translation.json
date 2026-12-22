@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Больше не показывать",
     "dictationLimitWarning": "Остановка через {{seconds}} с (лимит организации)",
-    "unclear": "Я плохо расслышал, поэтому ничего не вставлено. Говорите чуть громче или ближе к микрофону."
+    "unclear": "Я плохо расслышал, поэтому ничего не вставлено. Говорите чуть громче или ближе к микрофону.",
+    "applyingStyle": "Стиль {{style}}…",
+    "pastedAsDictated": "Вставлено как продиктовано, без правки",
+    "dictatedText": "Продиктованный текст",
+    "undo": "Отменить",
+    "transcriptionFailed": "Не удалось расшифровать: ничего не вставлено.",
+    "transcriptionFailedSaved": "Не удалось расшифровать. Повторите из истории.",
+    "dictationLimitShort": "Остановка через {{seconds}} с"
   },
   "whatsNew": {
     "updatedNotice": "Nova обновлена",

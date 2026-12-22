@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Більше не показувати",
     "dictationLimitWarning": "Зупинка через {{seconds}} с (ліміт організації)",
-    "unclear": "Я погано почув, тому нічого не вставлено. Говоріть трохи голосніше або ближче до мікрофона."
+    "unclear": "Я погано почув, тому нічого не вставлено. Говоріть трохи голосніше або ближче до мікрофона.",
+    "applyingStyle": "Стиль {{style}}…",
+    "pastedAsDictated": "Вставлено як продиктовано, без правок",
+    "dictatedText": "Продиктований текст",
+    "undo": "Скасувати",
+    "transcriptionFailed": "Не вдалося розшифрувати: нічого не вставлено.",
+    "transcriptionFailedSaved": "Не вдалося розшифрувати. Повторіть з історії.",
+    "dictationLimitShort": "Зупинка через {{seconds}} с"
   },
   "whatsNew": {
     "updatedNotice": "Nova оновлено",

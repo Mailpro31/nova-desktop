@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Znovu nezobrazovat",
     "dictationLimitWarning": "Zastavení za {{seconds}} s (limit organizace)",
-    "unclear": "Neslyšel jsem to zřetelně, nic se nevložilo. Mluvte trochu hlasitěji nebo blíž k mikrofonu."
+    "unclear": "Neslyšel jsem to zřetelně, nic se nevložilo. Mluvte trochu hlasitěji nebo blíž k mikrofonu.",
+    "applyingStyle": "Styl {{style}}…",
+    "pastedAsDictated": "Vloženo tak, jak nadiktováno, bez úprav",
+    "dictatedText": "Nadiktovaný text",
+    "undo": "Zpět",
+    "transcriptionFailed": "Přepis se nezdařil: nic nebylo vloženo.",
+    "transcriptionFailedSaved": "Přepis se nezdařil. Zkuste to znovu z historie.",
+    "dictationLimitShort": "Zastavení za {{seconds}} s"
   },
   "whatsNew": {
     "updatedNotice": "Nova byla aktualizována",

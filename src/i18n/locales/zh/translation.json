@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "不再显示",
     "dictationLimitWarning": "{{seconds}} 秒后停止（组织限制）",
-    "unclear": "没有听清，因此没有粘贴任何内容。请稍微大声一点，或靠近麦克风说话。"
+    "unclear": "没有听清，因此没有粘贴任何内容。请稍微大声一点，或靠近麦克风说话。",
+    "applyingStyle": "{{style}} 风格…",
+    "pastedAsDictated": "已按口述原样粘贴，未润色",
+    "dictatedText": "口述原文",
+    "undo": "撤销",
+    "transcriptionFailed": "转写失败，未粘贴任何内容。",
+    "transcriptionFailedSaved": "转写失败，请从历史记录中重试。",
+    "dictationLimitShort": "{{seconds}} 秒后停止"
   },
   "whatsNew": {
     "updatedNotice": "Nova 已更新",

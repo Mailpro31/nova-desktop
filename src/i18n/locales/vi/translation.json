@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Không hiện lại",
     "dictationLimitWarning": "Dừng sau {{seconds}} giây (giới hạn của tổ chức)",
-    "unclear": "Tôi nghe không rõ nên chưa dán gì cả. Hãy nói to hơn một chút hoặc gần micrô hơn."
+    "unclear": "Tôi nghe không rõ nên chưa dán gì cả. Hãy nói to hơn một chút hoặc gần micrô hơn.",
+    "applyingStyle": "Phong cách {{style}}…",
+    "pastedAsDictated": "Đã dán đúng như đọc, chưa chỉnh sửa",
+    "dictatedText": "Văn bản đã đọc",
+    "undo": "Hoàn tác",
+    "transcriptionFailed": "Chép lời thất bại: chưa dán gì cả.",
+    "transcriptionFailedSaved": "Chép lời thất bại. Hãy thử lại từ lịch sử.",
+    "dictationLimitShort": "Dừng sau {{seconds}} giây"
   },
   "whatsNew": {
     "updatedNotice": "Nova đã được cập nhật",

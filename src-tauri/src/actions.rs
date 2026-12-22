@@ -1254,6 +1254,20 @@ pub(crate) fn resolve_effective_style(
     effective_style(&settings, &selected_prompt_id, license_key)
 }
 
+/// Le nom du Style, tel que la bulle l'affiche.
+fn style_name(app: &AppHandle, style_id: &str) -> Option<String> {
+    let published = crate::organization_packages::current_catalog()
+        .and_then(|catalog| catalog.styles.into_iter().find(|s| s.id == style_id))
+        .map(|style| style.name);
+    published.or_else(|| {
+        get_settings(app)
+            .post_process_prompts
+            .into_iter()
+            .find(|prompt| prompt.id == style_id)
+            .map(|prompt| prompt.name)
+    })
+}
+
 /// La décision seule, sans `AppHandle` : c'est elle qui doit rester vraie.
 fn effective_style(
     settings: &AppSettings,
@@ -1853,6 +1867,8 @@ pub(crate) struct ProcessedTranscription {
     pub final_text: String,
     pub post_processed_text: Option<String>,
     pub post_process_prompt: Option<String>,
+    /// Le Style était demandé, mais c'est le texte dicté qui est rendu.
+    pub rewrite_missed: bool,
 }
 
 /// Resolve the persisted language *intent* into the language the currently-loaded
@@ -1903,6 +1919,7 @@ pub(crate) async fn process_transcription_output(
     let mut final_text = transcription.to_string();
     let mut post_processed_text: Option<String> = None;
     let mut post_process_prompt: Option<String> = None;
+    let mut rewrite_missed = false;
 
     // Apprentissage progressif du lexique : on observe (sans jamais rien ajouter
     // ni exécuter) les noms propres/acronymes récurrents de la dictée pour, le
@@ -1997,9 +2014,11 @@ pub(crate) async fn process_transcription_output(
                 }
             }
             Ok(None) => {
+                rewrite_missed = true;
                 let _ = app.emit("post-process-fallback", ());
             }
             Err(_) => {
+                rewrite_missed = true;
                 log::warn!(
                     "Reformulation abandonnée après {:?} — texte brut collé",
                     timeout
@@ -2066,6 +2085,7 @@ pub(crate) async fn process_transcription_output(
         final_text,
         post_processed_text,
         post_process_prompt,
+        rewrite_missed,
     }
 }
 
@@ -2348,6 +2368,14 @@ impl ShortcutAction for TranscribeAction {
             .as_ref()
             .and_then(crate::auto_style::resolve_override);
 
+        // La bulle nomme le Style qui va s'appliquer : en « Automatique », l'élève
+        // ne savait pas lequel Nova avait choisi.
+        let style_label = post_process
+            .then(|| resolve_effective_style(app, auto_style_override.as_deref()))
+            .flatten()
+            .and_then(|style| style_name(app, &style.id));
+        let _ = app.emit("dictation-style", &style_label);
+
         // Suggestion de Style contextuelle (point 5) : uniquement quand un Style
         // FIXE est sélectionné (en « Automatique », Nova choisit déjà le meilleur
         // Style, aucune suggestion utile). On lit la fenêtre au premier plan une
@@ -2466,6 +2494,8 @@ impl ShortcutAction for TranscribeAction {
                     // Vrai seulement si la reformulation du serveur a été
                     // acceptée : refusée, c'est la dictée brute qui repart.
                     let mut organization_rewritten = false;
+                    // Ce que l'élève a dit, quand le serveur l'a réécrit.
+                    let mut organization_raw: Option<String> = None;
                     let mut organization_error: Option<OrganizationError> = None;
                     // Le serveur n'a pas compris la dictée : rien n'est collé,
                     // et la bulle demande de parler plus fort.
@@ -2540,6 +2570,7 @@ impl ShortcutAction for TranscribeAction {
                                                     ) {
                                                         Ok(checked) => {
                                                             organization_rewritten = true;
+                                                            organization_raw = Some(text);
                                                             Ok(prepared.finish(&checked))
                                                         }
                                                         Err(reason) => {
@@ -2687,6 +2718,8 @@ impl ShortcutAction for TranscribeAction {
                                 organization_used,
                                 post_process,
                             );
+                            let raw_text =
+                                organization_raw.unwrap_or_else(|| transcription.clone());
                             let Some(processed) = complete_unless_cancelled(
                                 process_transcription_output(
                                     &ah,
@@ -2719,6 +2752,16 @@ impl ShortcutAction for TranscribeAction {
                                 change_tray_icon(&ah, TrayIconState::Idle);
                                 return;
                             }
+
+                            // En édition Organization, seul le serveur réécrit :
+                            // hors ligne ou refusé, c'est la dictée brute.
+                            let said = crate::rewrite::spoken_marks::prepare(&raw_text);
+                            let rewrite_missed = processed.rewrite_missed
+                                || (style_label.is_some()
+                                    && organization::is_organization_enabled(&ah)
+                                    && !organization_rewritten
+                                    && !said.is_formula()
+                                    && !said.body.trim().is_empty());
 
                             // Save to history if WAV was saved
                             if wav_saved {
@@ -2787,7 +2830,13 @@ impl ShortcutAction for TranscribeAction {
                                         }
                                     }
                                     if paste_result.is_ok() {
-                                        utils::hide_recording_overlay(&ah_clone);
+                                        crate::after_paste::show(
+                                            &ah_clone,
+                                            &raw_text,
+                                            &paste_fallback_text,
+                                            style_label,
+                                            rewrite_missed,
+                                        );
                                     }
                                     change_tray_icon(
                                         &ah_clone,
@@ -2832,7 +2881,7 @@ impl ShortcutAction for TranscribeAction {
                                     error!("Failed to save failed history entry: {}", save_err);
                                 }
                             }
-                            utils::hide_recording_overlay(&ah);
+                            crate::overlay::show_transcription_failed_overlay(&ah, wav_saved);
                             change_tray_icon(&ah, TrayIconState::Error);
                         }
                     }

@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "לא להציג שוב",
     "dictationLimitWarning": "נעצר בעוד {{seconds}} שנ׳ (מגבלת הארגון)",
-    "unclear": "לא שמעתי בבירור, ולכן שום דבר לא הודבק. דברו מעט חזק יותר או קרוב יותר למיקרופון."
+    "unclear": "לא שמעתי בבירור, ולכן שום דבר לא הודבק. דברו מעט חזק יותר או קרוב יותר למיקרופון.",
+    "applyingStyle": "סגנון {{style}}…",
+    "pastedAsDictated": "הודבק כפי שהוכתב, ללא שכתוב",
+    "dictatedText": "הטקסט שהוכתב",
+    "undo": "ביטול",
+    "transcriptionFailed": "התמלול נכשל: דבר לא הודבק.",
+    "transcriptionFailedSaved": "התמלול נכשל. נסו שוב מההיסטוריה.",
+    "dictationLimitShort": "עצירה בעוד {{seconds}} שנ׳"
   },
   "whatsNew": {
     "updatedNotice": "Nova עודכנה",

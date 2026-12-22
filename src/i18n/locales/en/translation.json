@@ -856,7 +856,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Don't show again",
     "dictationLimitWarning": "Stops in {{seconds}} s (organization limit)",
-    "unclear": "Nova didn’t hear that clearly, so nothing was pasted. Move the microphone closer, then try again."
+    "unclear": "Nova didn’t hear that clearly, so nothing was pasted. Move the microphone closer, then try again.",
+    "applyingStyle": "{{style}} Style…",
+    "pastedAsDictated": "Pasted as dictated, no rewrite",
+    "dictatedText": "Dictated text",
+    "undo": "Undo",
+    "transcriptionFailed": "Transcription failed, so nothing was pasted.",
+    "transcriptionFailedSaved": "Transcription failed. Try again from Nova’s history.",
+    "dictationLimitShort": "Stops in {{seconds}} s"
   },
   "voiceCommands": {
     "title": "Voice commands",

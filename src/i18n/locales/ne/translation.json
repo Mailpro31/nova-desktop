@@ -856,7 +856,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "फेरि नदेखाउनुहोस्",
     "dictationLimitWarning": "{{seconds}} सेकेन्डमा रोकिन्छ (संस्थाको सीमा)",
-    "unclear": "स्पष्ट सुनिएन, त्यसैले केही टाँसिएन। अलि ठूलो स्वरमा वा माइक्रोफोन नजिकबाट बोल्नुहोस्।"
+    "unclear": "स्पष्ट सुनिएन, त्यसैले केही टाँसिएन। अलि ठूलो स्वरमा वा माइक्रोफोन नजिकबाट बोल्नुहोस्।",
+    "applyingStyle": "{{style}} शैली…",
+    "pastedAsDictated": "बोलेजस्तै टाँसियो, सुधार गरिएन",
+    "dictatedText": "बोलेको पाठ",
+    "undo": "पूर्ववत्",
+    "transcriptionFailed": "ट्रान्सक्रिप्सन असफल भयो: केही टाँसिएन।",
+    "transcriptionFailedSaved": "ट्रान्सक्रिप्सन असफल भयो। इतिहासबाट फेरि प्रयास गर्नुहोस्।",
+    "dictationLimitShort": "{{seconds}} सेकेन्डमा रोकिन्छ"
   },
   "voiceCommands": {
     "title": "आवाज आदेश",
