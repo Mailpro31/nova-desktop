@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Não mostrar novamente",
     "dictationLimitWarning": "Para em {{seconds}} s (limite da organização)",
-    "unclear": "Não ouvi bem, por isso nada foi colado. Fale um pouco mais alto ou mais perto do microfone."
+    "unclear": "Não ouvi bem, por isso nada foi colado. Fale um pouco mais alto ou mais perto do microfone.",
+    "applyingStyle": "Estilo {{style}}…",
+    "pastedAsDictated": "Colado como ditado, sem reescrita",
+    "dictatedText": "Texto ditado",
+    "undo": "Desfazer",
+    "transcriptionFailed": "A transcrição falhou: nada foi colado.",
+    "transcriptionFailedSaved": "A transcrição falhou. Tente novamente no histórico.",
+    "dictationLimitShort": "Para em {{seconds}} s"
   },
   "whatsNew": {
     "updatedNotice": "Nova foi atualizado",
@@ -1758,6 +1765,7 @@
     "replace": "Substituir",
     "close": "Fechar",
     "continueIn": "Continuar no {{app}}",
+    "saveTo": "Enviar para {{app}}",
     "askIn": "Perguntar ao {{app}}",
     "pasted": "Texto copiado: cole-o no {{app}} com Ctrl+V",
     "group": {

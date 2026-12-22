@@ -170,17 +170,23 @@ export const SelectionBubble: React.FC = () => {
   const openApp = async (
     connection: Connection,
     action: NovaActionId = "explain",
+    content = text,
   ) => {
     countHabit(`open:${connection.id}`);
     const launch = launchFor(
       connection,
-      text,
+      content,
       t(`bubble.ask.${action}`),
-      translationTarget(ui, text),
+      translationTarget(ui, content),
       preferences.connected.includes(connection.id),
     );
     if (launch.clipboard) {
-      await writeText(launch.clipboard);
+      // Vers les notes, les titres et les listes gardent leur forme.
+      if (connection.group === "notes") {
+        await commands.copyFormattedText(launch.clipboard);
+      } else {
+        await writeText(launch.clipboard);
+      }
       setView({ name: "pasted", app: connection.name });
     } else {
       void commands.selectionBubbleHide();
@@ -214,6 +220,8 @@ export const SelectionBubble: React.FC = () => {
   const preferences = loadBubblePreferences();
   const preferredAi =
     connectionById(preferences.apps.ai) ?? connectionById("copilot")!;
+  const preferredNotes =
+    connectionById(preferences.apps.notes) ?? connectionById("onenote")!;
 
   // « Ne plus afficher dans cette application » : la liste vit dans les
   // réglages, où l'élève peut la défaire (page Connexions).
@@ -415,14 +423,16 @@ export const SelectionBubble: React.FC = () => {
                 {t("novaCommands.generatedNote")}
               </p>
             </div>
-            <footer className="flex items-center gap-1 border-t border-hairline px-2 py-1.5">
+            <footer className="flex flex-wrap items-center gap-1 border-t border-hairline px-2 py-1.5">
               <FooterButton onClick={() => toggleSpeech(view.result)}>
                 {speaking ? <Square size={14} /> : <Volume2 size={15} />}
                 {speaking ? t("bubble.stop") : t("bubble.read")}
               </FooterButton>
               <FooterButton
                 onClick={() => {
-                  void writeText(view.result).then(() => setCopied(true));
+                  void commands
+                    .copyFormattedText(view.result)
+                    .then(({ status }) => setCopied(status === "ok"));
                 }}
               >
                 {copied ? <Check size={15} /> : <Copy size={15} />}
@@ -454,11 +464,21 @@ export const SelectionBubble: React.FC = () => {
               )}
               <span className="flex-1" />
               <FooterButton
+                label={t("bubble.saveTo", { app: preferredNotes.name })}
+                onClick={() =>
+                  void openApp(preferredNotes, view.action, view.result)
+                }
+              >
+                <AppLogo connection={preferredNotes} size={15} />
+                {/* Avec « Remplacer », la place manque : les logos, et leur nom au survol. */}
+                {!selection.editable && preferredNotes.name}
+              </FooterButton>
+              <FooterButton
                 label={t("bubble.continueIn", { app: preferredAi.name })}
                 onClick={() => void openApp(preferredAi, view.action)}
               >
                 <AppLogo connection={preferredAi} size={15} />
-                {preferredAi.name}
+                {!selection.editable && preferredAi.name}
                 <ArrowUpRight size={13} className="text-text-secondary" />
               </FooterButton>
             </footer>

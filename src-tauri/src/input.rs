@@ -130,6 +130,29 @@ pub fn send_paste_ctrl_v(enigo: &mut Enigo) -> Result<(), String> {
     Ok(())
 }
 
+/// Sends Ctrl+Z / Cmd+Z, to take back the dictation Nova just pasted.
+/// `VK_Z` names the letter, not the position: AZERTY needs no special case.
+pub fn send_undo(enigo: &mut Enigo) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    let (modifier_key, z_key) = (Key::Meta, Key::Unicode('z'));
+    #[cfg(target_os = "windows")]
+    let (modifier_key, z_key) = (Key::Control, Key::Other(0x5A)); // VK_Z
+    #[cfg(target_os = "linux")]
+    let (modifier_key, z_key) = (Key::Control, Key::Unicode('z'));
+
+    enigo
+        .key(modifier_key, enigo::Direction::Press)
+        .map_err(|e| format!("Failed to press modifier key: {}", e))?;
+    let clicked = enigo
+        .key(z_key, enigo::Direction::Click)
+        .map_err(|e| format!("Failed to click Z key: {}", e));
+    std::thread::sleep(std::time::Duration::from_millis(100));
+    enigo
+        .key(modifier_key, enigo::Direction::Release)
+        .map_err(|e| format!("Failed to release modifier key: {}", e))?;
+    clicked
+}
+
 /// Sends a Ctrl+C or Cmd+C copy command using platform-specific virtual key codes.
 ///
 /// Mirrors [`send_paste_ctrl_v`] exactly — same key-code strategy (layout

@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "No volver a mostrar",
     "dictationLimitWarning": "Se detiene en {{seconds}} s (límite de la organización)",
-    "unclear": "No te he oído bien, así que no se ha pegado nada. Habla un poco más alto o más cerca del micrófono."
+    "unclear": "No te he oído bien, así que no se ha pegado nada. Habla un poco más alto o más cerca del micrófono.",
+    "applyingStyle": "Estilo {{style}}…",
+    "pastedAsDictated": "Pegado tal como se dictó, sin reescribir",
+    "dictatedText": "Texto dictado",
+    "undo": "Deshacer",
+    "transcriptionFailed": "La transcripción ha fallado: no se ha pegado nada.",
+    "transcriptionFailedSaved": "La transcripción ha fallado. Reinténtalo desde el historial.",
+    "dictationLimitShort": "Se detiene en {{seconds}} s"
   },
   "whatsNew": {
     "updatedNotice": "Nova se ha actualizado",
@@ -1758,6 +1765,7 @@
     "replace": "Reemplazar",
     "close": "Cerrar",
     "continueIn": "Continuar en {{app}}",
+    "saveTo": "Enviar a {{app}}",
     "askIn": "Preguntar a {{app}}",
     "pasted": "Texto copiado: pégalo en {{app}} con Ctrl+V",
     "group": {

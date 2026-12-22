@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "عدم الإظهار مرة أخرى",
     "dictationLimitWarning": "يتوقف بعد {{seconds}} ث (حد المؤسسة)",
-    "unclear": "لم أسمع بوضوح، لذلك لم يُلصق شيء. تحدّث بصوت أعلى قليلًا أو أقرب إلى الميكروفون."
+    "unclear": "لم أسمع بوضوح، لذلك لم يُلصق شيء. تحدّث بصوت أعلى قليلًا أو أقرب إلى الميكروفون.",
+    "applyingStyle": "نمط {{style}}…",
+    "pastedAsDictated": "أُلصق النص كما أُملي دون إعادة صياغة",
+    "dictatedText": "النص المُملى",
+    "undo": "تراجع",
+    "transcriptionFailed": "فشل النسخ: لم يُلصق أي شيء.",
+    "transcriptionFailedSaved": "فشل النسخ. أعد المحاولة من السجل.",
+    "dictationLimitShort": "يتوقف خلال {{seconds}} ث"
   },
   "whatsNew": {
     "updatedNotice": "تم تحديث Nova",
@@ -1758,6 +1765,7 @@
     "replace": "استبدال",
     "close": "إغلاق",
     "continueIn": "المتابعة في {{app}}",
+    "saveTo": "إرسال إلى {{app}}",
     "askIn": "اسأل {{app}}",
     "pasted": "تم نسخ النص: الصقه في {{app}} باستخدام Ctrl+V",
     "group": {

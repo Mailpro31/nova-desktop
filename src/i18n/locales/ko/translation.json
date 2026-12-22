@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "다시 보지 않기",
     "dictationLimitWarning": "{{seconds}}초 후 중지 (조직 제한)",
-    "unclear": "잘 들리지 않아 아무것도 붙여 넣지 않았습니다. 조금 더 크게, 또는 마이크에 더 가까이에서 말하세요."
+    "unclear": "잘 들리지 않아 아무것도 붙여 넣지 않았습니다. 조금 더 크게, 또는 마이크에 더 가까이에서 말하세요.",
+    "applyingStyle": "{{style}} 스타일…",
+    "pastedAsDictated": "다듬지 않고 말한 그대로 붙여넣음",
+    "dictatedText": "말한 그대로",
+    "undo": "실행 취소",
+    "transcriptionFailed": "받아쓰기에 실패해 아무것도 붙여넣지 않았습니다.",
+    "transcriptionFailedSaved": "받아쓰기에 실패했습니다. 기록에서 다시 시도하세요.",
+    "dictationLimitShort": "{{seconds}}초 후 중지"
   },
   "whatsNew": {
     "updatedNotice": "Nova가 업데이트되었습니다",
@@ -1758,6 +1765,7 @@
     "replace": "바꾸기",
     "close": "닫기",
     "continueIn": "{{app}}에서 계속",
+    "saveTo": "{{app}}(으)로 보내기",
     "askIn": "{{app}}에 묻기",
     "pasted": "텍스트가 복사되었습니다: Ctrl+V로 {{app}}에 붙여 넣으세요",
     "group": {

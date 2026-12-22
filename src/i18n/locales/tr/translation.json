@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Bir daha gösterme",
     "dictationLimitWarning": "{{seconds}} sn içinde duracak (kuruluş sınırı)",
-    "unclear": "Net duyamadım, bu yüzden hiçbir şey yapıştırılmadı. Biraz daha yüksek sesle ya da mikrofona daha yakın konuşun."
+    "unclear": "Net duyamadım, bu yüzden hiçbir şey yapıştırılmadı. Biraz daha yüksek sesle ya da mikrofona daha yakın konuşun.",
+    "applyingStyle": "{{style}} Stili…",
+    "pastedAsDictated": "Dikte edildiği gibi yapıştırıldı",
+    "dictatedText": "Dikte metni",
+    "undo": "Geri al",
+    "transcriptionFailed": "Yazıya dökme başarısız: hiçbir şey yapıştırılmadı.",
+    "transcriptionFailedSaved": "Yazıya dökme başarısız. Geçmişten yeniden deneyin.",
+    "dictationLimitShort": "{{seconds}} sn içinde durur"
   },
   "whatsNew": {
     "updatedNotice": "Nova güncellendi",
@@ -1758,6 +1765,7 @@
     "replace": "Değiştir",
     "close": "Kapat",
     "continueIn": "{{app}} içinde devam et",
+    "saveTo": "{{app}} uygulamasına gönder",
     "askIn": "{{app}} uygulamasına sor",
     "pasted": "Metin kopyalandı: Ctrl+V ile {{app}} içine yapıştırın",
     "group": {

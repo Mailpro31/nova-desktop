@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Non mostrare più",
     "dictationLimitWarning": "Si ferma tra {{seconds}} s (limite dell'organizzazione)",
-    "unclear": "Non ho sentito bene, quindi non è stato incollato nulla. Parla un po' più forte o più vicino al microfono."
+    "unclear": "Non ho sentito bene, quindi non è stato incollato nulla. Parla un po' più forte o più vicino al microfono.",
+    "applyingStyle": "Stile {{style}}…",
+    "pastedAsDictated": "Incollato come dettato, senza riscrittura",
+    "dictatedText": "Testo dettato",
+    "undo": "Annulla",
+    "transcriptionFailed": "Trascrizione non riuscita: nulla è stato incollato.",
+    "transcriptionFailedSaved": "Trascrizione non riuscita. Riprova dalla cronologia.",
+    "dictationLimitShort": "Si ferma tra {{seconds}} s"
   },
   "whatsNew": {
     "updatedNotice": "Nova è stato aggiornato",
@@ -1758,6 +1765,7 @@
     "replace": "Sostituisci",
     "close": "Chiudi",
     "continueIn": "Continua in {{app}}",
+    "saveTo": "Invia a {{app}}",
     "askIn": "Chiedi a {{app}}",
     "pasted": "Testo copiato: incollalo in {{app}} con Ctrl+V",
     "group": {

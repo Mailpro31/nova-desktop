@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Visa inte igen",
     "dictationLimitWarning": "Stoppar om {{seconds}} s (organisationens gräns)",
-    "unclear": "Jag hörde inte tydligt, så inget klistrades in. Tala lite högre eller närmare mikrofonen."
+    "unclear": "Jag hörde inte tydligt, så inget klistrades in. Tala lite högre eller närmare mikrofonen.",
+    "applyingStyle": "Stil {{style}}…",
+    "pastedAsDictated": "Inklistrat som dikterat, utan omskrivning",
+    "dictatedText": "Dikterad text",
+    "undo": "Ångra",
+    "transcriptionFailed": "Transkriberingen misslyckades: inget klistrades in.",
+    "transcriptionFailedSaved": "Transkriberingen misslyckades. Försök igen från historiken.",
+    "dictationLimitShort": "Stoppar om {{seconds}} s"
   },
   "whatsNew": {
     "updatedNotice": "Nova har uppdaterats",
@@ -1758,6 +1765,7 @@
     "replace": "Ersätt",
     "close": "Stäng",
     "continueIn": "Fortsätt i {{app}}",
+    "saveTo": "Skicka till {{app}}",
     "askIn": "Fråga {{app}}",
     "pasted": "Texten kopierad: klistra in den i {{app}} med Ctrl+V",
     "group": {

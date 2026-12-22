@@ -624,7 +624,28 @@ fn should_send_auto_submit(auto_submit: bool, paste_method: PasteMethod) -> bool
 /// La dernière dictée collée : quand, et si elle s'arrêtait au milieu d'une
 /// ligne. Au-delà d'une demi-heure, ce n'est plus la même prise de notes.
 static LAST_PASTE: Lazy<Mutex<Option<(Instant, bool)>>> = Lazy::new(|| Mutex::new(None));
+/// `LAST_PASTE` avant la dernière dictée : ce qui redevient vrai si on l'annule.
+static PREVIOUS_PASTE: Lazy<Mutex<Option<(Instant, bool)>>> = Lazy::new(|| Mutex::new(None));
 const SAME_NOTE_TAKING: Duration = Duration::from_secs(30 * 60);
+
+/// Annule le dernier collage dans la fenêtre où il a été fait (Ctrl + Z).
+pub fn undo_last_paste(app_handle: &AppHandle) -> Result<(), String> {
+    if !input::restore_text_target() {
+        return Err("The original text insertion target is no longer available".to_string());
+    }
+    let enigo_state = app_handle
+        .try_state::<EnigoState>()
+        .ok_or("Enigo state not initialized")?;
+    let mut enigo = enigo_state
+        .0
+        .lock()
+        .map_err(|e| format!("Failed to lock Enigo: {}", e))?;
+    input::send_undo(&mut enigo)?;
+    if let (Ok(mut last), Ok(mut previous)) = (LAST_PASTE.lock(), PREVIOUS_PASTE.lock()) {
+        *last = previous.take();
+    }
+    Ok(())
+}
 
 pub fn paste(text: String, app_handle: AppHandle) -> Result<(), String> {
     let settings = get_settings(&app_handle);
@@ -642,7 +663,10 @@ pub fn paste(text: String, app_handle: AppHandle) -> Result<(), String> {
     let (text, ends_mid_line) =
         crate::rich_paste::separate(&text, previous_mid_line, settings.append_trailing_space);
     if let Ok(mut last) = LAST_PASTE.lock() {
-        *last = Some((Instant::now(), ends_mid_line));
+        let replaced = last.replace((Instant::now(), ends_mid_line));
+        if let Ok(mut previous) = PREVIOUS_PASTE.lock() {
+            *previous = replaced;
+        }
     }
 
     info!(

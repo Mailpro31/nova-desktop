@@ -856,7 +856,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Niet meer tonen",
     "dictationLimitWarning": "Stopt over {{seconds}} s (limiet van de organisatie)",
-    "unclear": "Ik heb het niet goed gehoord, dus er is niets geplakt. Spreek iets luider of dichter bij de microfoon."
+    "unclear": "Ik heb het niet goed gehoord, dus er is niets geplakt. Spreek iets luider of dichter bij de microfoon.",
+    "applyingStyle": "Stijl {{style}}…",
+    "pastedAsDictated": "Geplakt zoals gedicteerd, niet herschreven",
+    "dictatedText": "Gedicteerde tekst",
+    "undo": "Ongedaan maken",
+    "transcriptionFailed": "Transcriptie mislukt: er is niets geplakt.",
+    "transcriptionFailedSaved": "Transcriptie mislukt. Probeer opnieuw via de geschiedenis.",
+    "dictationLimitShort": "Stopt over {{seconds}} s"
   },
   "voiceCommands": {
     "title": "Spraakopdrachten",
@@ -1758,6 +1765,7 @@
     "replace": "Vervangen",
     "close": "Sluiten",
     "continueIn": "Verder in {{app}}",
+    "saveTo": "Naar {{app}} sturen",
     "askIn": "Vraag het {{app}}",
     "pasted": "Tekst gekopieerd: plak hem in {{app}} met Ctrl+V",
     "group": {

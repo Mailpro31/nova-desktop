@@ -153,6 +153,7 @@ mod tests {
     #[test]
     fn unknown_phase_never_claims_work_in_progress() {
         assert_eq!(project("idle").0, DictationState::Idle);
+        assert_eq!(project("after-paste").0, DictationState::Idle);
         assert_eq!(project("something-new").0, DictationState::Idle);
     }
 

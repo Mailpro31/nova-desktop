@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "不再顯示",
     "dictationLimitWarning": "{{seconds}} 秒後停止（組織限制）",
-    "unclear": "沒有聽清楚，因此沒有貼上任何內容。請稍微大聲一點，或靠近麥克風說話。"
+    "unclear": "沒有聽清楚，因此沒有貼上任何內容。請稍微大聲一點，或靠近麥克風說話。",
+    "applyingStyle": "{{style}} 風格…",
+    "pastedAsDictated": "已按口述原樣貼上，未潤飾",
+    "dictatedText": "口述原文",
+    "undo": "復原",
+    "transcriptionFailed": "轉寫失敗，未貼上任何內容。",
+    "transcriptionFailedSaved": "轉寫失敗，請從歷史記錄重試。",
+    "dictationLimitShort": "{{seconds}} 秒後停止"
   },
   "whatsNew": {
     "updatedNotice": "Nova 已更新",
@@ -1758,6 +1765,7 @@
     "replace": "取代",
     "close": "關閉",
     "continueIn": "在 {{app}} 中繼續",
+    "saveTo": "傳送到 {{app}}",
     "askIn": "詢問 {{app}}",
     "pasted": "文字已複製：按 Ctrl+V 貼到 {{app}}",
     "group": {

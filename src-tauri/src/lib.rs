@@ -1,4 +1,5 @@
 mod actions;
+mod after_paste;
 mod anki;
 #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
 mod apple_intelligence;
@@ -682,6 +683,7 @@ fn build_specta_builder() -> Builder<tauri::Wry> {
                 commands::finish_recording,
                 commands::copy_transcription,
                 commands::dismiss_recording_overlay,
+                after_paste::undo_last_dictation,
                 commands::is_portable,
                 commands::get_app_dir_path,
                 commands::get_app_settings,

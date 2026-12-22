@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Essayer",
     "styleSuggestionDismiss": "Ne plus afficher",
     "dictationLimitWarning": "Arrêt dans {{seconds}} s (limite de l’organisation)",
-    "unclear": "Nova n’a pas bien entendu : rien n’a été collé. Rapprochez le micro, puis réessayez."
+    "unclear": "Nova n’a pas bien entendu : rien n’a été collé. Rapprochez le micro, puis réessayez.",
+    "applyingStyle": "Style {{style}}…",
+    "pastedAsDictated": "Collé tel que dicté, sans mise au propre",
+    "dictatedText": "Texte dicté",
+    "undo": "Annuler",
+    "transcriptionFailed": "La transcription a échoué : rien n’a été collé.",
+    "transcriptionFailedSaved": "La transcription a échoué. Réessayez depuis l’historique.",
+    "dictationLimitShort": "Arrêt dans {{seconds}} s"
   },
   "whatsNew": {
     "updatedNotice": "Nova a été mis à jour",
@@ -1758,6 +1765,7 @@
     "replace": "Remplacer",
     "close": "Fermer",
     "continueIn": "Continuer dans {{app}}",
+    "saveTo": "Envoyer vers {{app}}",
     "askIn": "Demander à {{app}}",
     "pasted": "Texte copié : collez-le dans {{app}} avec Ctrl+V",
     "group": {

@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "Nicht mehr anzeigen",
     "dictationLimitWarning": "Stopp in {{seconds}} s (Limit der Organisation)",
-    "unclear": "Ich habe das nicht deutlich gehört, daher wurde nichts eingefügt. Sprechen Sie etwas lauter oder näher am Mikrofon."
+    "unclear": "Ich habe das nicht deutlich gehört, daher wurde nichts eingefügt. Sprechen Sie etwas lauter oder näher am Mikrofon.",
+    "applyingStyle": "Stil {{style}}…",
+    "pastedAsDictated": "Wie diktiert eingefügt, nicht überarbeitet",
+    "dictatedText": "Diktierter Text",
+    "undo": "Rückgängig",
+    "transcriptionFailed": "Transkription fehlgeschlagen: nichts eingefügt.",
+    "transcriptionFailedSaved": "Transkription fehlgeschlagen. Im Verlauf erneut versuchen.",
+    "dictationLimitShort": "Stopp in {{seconds}} s"
   },
   "whatsNew": {
     "updatedNotice": "Nova wurde aktualisiert",
@@ -1758,6 +1765,7 @@
     "replace": "Ersetzen",
     "close": "Schließen",
     "continueIn": "In {{app}} fortsetzen",
+    "saveTo": "An {{app}} senden",
     "askIn": "{{app}} fragen",
     "pasted": "Text kopiert: Mit Strg+V in {{app}} einfügen",
     "group": {

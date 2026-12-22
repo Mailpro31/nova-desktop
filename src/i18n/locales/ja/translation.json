@@ -850,7 +850,14 @@
     "styleSuggestionApply": "Try it",
     "styleSuggestionDismiss": "今後表示しない",
     "dictationLimitWarning": "{{seconds}} 秒後に停止（組織の上限）",
-    "unclear": "よく聞き取れなかったため、何も貼り付けていません。もう少し大きな声で、またはマイクに近づいて話してください。"
+    "unclear": "よく聞き取れなかったため、何も貼り付けていません。もう少し大きな声で、またはマイクに近づいて話してください。",
+    "applyingStyle": "スタイル：{{style}}…",
+    "pastedAsDictated": "整形せず、話したまま貼り付けました",
+    "dictatedText": "話したままの文",
+    "undo": "元に戻す",
+    "transcriptionFailed": "文字起こしに失敗しました。何も貼り付けていません。",
+    "transcriptionFailedSaved": "文字起こしに失敗しました。履歴から再試行してください。",
+    "dictationLimitShort": "{{seconds}} 秒後に停止"
   },
   "whatsNew": {
     "updatedNotice": "Nova が更新されました",
@@ -1758,6 +1765,7 @@
     "replace": "置き換え",
     "close": "閉じる",
     "continueIn": "{{app}}で続ける",
+    "saveTo": "{{app}} に送る",
     "askIn": "{{app}}に聞く",
     "pasted": "テキストをコピーしました：Ctrl+Vで{{app}}に貼り付けてください",
     "group": {
