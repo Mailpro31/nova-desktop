@@ -20,7 +20,5 @@ jobs:
       - name: actionlint
         run: pipx run actionlint-py -shellcheck=
 
-      # Non bloquant au début (continue-on-error) : à durcir quand les alertes existantes sont traitées.
       - name: zizmor
-        continue-on-error: true
         run: pipx run zizmor --min-severity high --no-progress .github/workflows/

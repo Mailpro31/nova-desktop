@@ -93,11 +93,14 @@ jobs:
   supply-chain-guard:
     runs-on: ubuntu-latest
     permissions: {}
+    env:
+      IN_REF: ${{ inputs.ref }}
+      IN_SIGN: ${{ inputs.sign-binaries }}
     steps:
       - name: Refuser la signature d'une référence non fiable
         if: ${{ startsWith(inputs.ref, 'refs/pull/') && inputs.sign-binaries }}
         run: |
-          echo "::error::Signature refusée : '${{ inputs.ref }}' désigne une pull request." \
+          echo "::error::Signature refusée : '$IN_REF' désigne une pull request." \
                "Le code d'une PR n'est pas revu, et le signer reviendrait à confier la clé" \
                "privée à son auteur. Construire une PR est légitime — la signer ne l'est pas."
           exit 1
@@ -105,19 +108,26 @@ jobs:
       - name: Refuser la publication depuis une référence non fiable
         if: ${{ startsWith(inputs.ref, 'refs/pull/') && (inputs.release-id != '' || inputs.releases-repo != '') }}
         run: |
-          echo "::error::Publication refusée : '${{ inputs.ref }}' désigne une pull request." \
+          echo "::error::Publication refusée : '$IN_REF' désigne une pull request." \
                "Une release se construit depuis une référence intégrée, jamais depuis du code" \
                "en cours de revue."
           exit 1
 
       - name: Référence acceptée
-        run: echo "ref='${{ inputs.ref }}' sign-binaries='${{ inputs.sign-binaries }}' — contrôles passés."
+        run: echo "ref='$IN_REF' sign-binaries='$IN_SIGN' — contrôles passés."
 
   build:
     needs: supply-chain-guard
     permissions:
       contents: write
     runs-on: ${{ inputs.platform }}
+    # Les scripts lisent ces variables : une entrée collée dans un script pourrait y exécuter du code.
+    env:
+      IN_PLATFORM: ${{ inputs.platform }}
+      IN_TARGET: ${{ inputs.target }}
+      IN_ASSET_PREFIX: ${{ inputs.asset-prefix }}
+      IN_ASSET_PATTERN: ${{ inputs.asset-name-pattern }}
+      IN_WINDOWS_EXE: ${{ inputs.windows-executable }}
     steps:
       # Kept for git checkout and general tooling headroom. The native
       # transcribe-cpp-sys build no longer needs path help: since 0.1.3 its
@@ -134,8 +144,9 @@ jobs:
           git config --system core.longpaths true
 
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          persist-credentials: false
           repository: ${{ inputs.repository }}
           ref: ${{ inputs.ref }}
           fetch-depth: 0
@@ -161,11 +172,12 @@ jobs:
           fi
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
 
       - name: install Rust stable
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
+          toolchain: stable
           # Those targets are only used on macos runners so it's in an `if` to slightly speed up windows and linux builds.
           targets: ${{ contains(inputs.platform, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
@@ -174,7 +186,7 @@ jobs:
         # always compiled clean — no risk of a stale cached native lib being
         # linked. PR/test builds keep caching for speed.
         if: ${{ !inputs.no-cache }}
-        uses: swatinem/rust-cache@v2
+        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: "./src-tauri -> target"
           # `vulkan2` : le cache garde la configuration CMake de
@@ -232,7 +244,7 @@ jobs:
         # cached CMake configuration of transcribe-cpp-sys stores the absolute
         # Vulkan include path, so installing to the default C:\VulkanSDK would
         # make every cached build fail on a path that no longer exists.
-        uses: jakoch/install-vulkan-sdk-action@v1.6.0
+        uses: jakoch/install-vulkan-sdk-action@37effcfa045411f8bfbbda26df2fd1b3bf3436fa # v1.6.0
         with:
           vulkan_version: 1.4.309.0
           destination: ${{ github.workspace }}/VULKAN_SDK
@@ -241,7 +253,7 @@ jobs:
       - name: Cache trusted-signing-cli
         if: contains(inputs.platform, 'windows') && inputs.sign-binaries
         id: cache-tsc
-        uses: actions/cache@v5
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ~/.cargo/bin/trusted-signing-cli*
           key: trusted-signing-cli-${{ env.TSC_VERSION }}-${{ runner.os }}-${{ runner.arch }}
@@ -261,7 +273,7 @@ jobs:
 
       - name: Prepare Vulkan SDK for Ubuntu ARM64
         if: contains(inputs.platform, 'ubuntu') && contains(inputs.platform, 'arm')
-        uses: jakoch/install-vulkan-sdk-action@v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: 1.4.335.0
           cache: true
@@ -291,7 +303,8 @@ jobs:
 
       - name: rustup install target
         if: ${{ inputs.target != '' && !contains(inputs.target, 'x86_64-unknown-linux-gnu') && !contains(inputs.target, 'aarch64-unknown-linux-gnu') && !contains(inputs.target, 'x86_64-pc-windows-msvc') }}
-        run: rustup target add ${{ inputs.target }}
+        shell: bash
+        run: rustup target add "$IN_TARGET"
 
       - name: import Apple Developer Certificate
         if: contains(inputs.platform, 'macos') && inputs.sign-binaries
@@ -322,11 +335,11 @@ jobs:
         shell: bash
         if: ${{ inputs.release-id != '' && inputs.asset-name-pattern != '' }}
         run: |
-          platform="${{ inputs.platform }}"
+          platform="$IN_PLATFORM"
           replacement="$(echo ${platform} | sed -E 's/-latest//')"
-          patched_platform=$(echo '${{ inputs.asset-name-pattern }}' | sed -E "s/\[platform\]/${replacement}/")
-          if [[ -n "${{ inputs.asset-prefix }}" ]]; then
-            patched_platform="${{ inputs.asset-prefix }}_${patched_platform}"
+          patched_platform=$(echo "$IN_ASSET_PATTERN" | sed -E "s/\[platform\]/${replacement}/")
+          if [[ -n "$IN_ASSET_PREFIX" ]]; then
+            patched_platform="${IN_ASSET_PREFIX}_${patched_platform}"
           fi
           echo "platform=${patched_platform}" >> $GITHUB_OUTPUT
 
@@ -388,7 +401,7 @@ jobs:
           if (-not $vsRoot) { throw "vswhere found no Visual Studio installation" }
           $versionFile = Join-Path $vsRoot "VC\Auxiliary\Build\Microsoft.VCRedistVersion.default.txt"
           $redistVersion = (Get-Content $versionFile).Trim()
-          $arch = if ("${{ inputs.target }}" -like "aarch64*") { "arm64" } else { "x64" }
+          $arch = if ("$env:IN_TARGET" -like "aarch64*") { "arm64" } else { "x64" }
           $archDir = Join-Path $vsRoot "VC\Redist\MSVC\$redistVersion\$arch"
           if (-not (Test-Path $archDir)) { throw "VC++ redist arch dir not found: $archDir" }
           # Glob the VC generation folder; the runtime DLL names stay ABI-stable.
@@ -490,7 +503,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $ORT_VERSION = "1.24.2"
-          $arch = if ("${{ inputs.target }}" -like "aarch64*") { "arm64" } else { "x64" }
+          $arch = if ("$env:IN_TARGET" -like "aarch64*") { "arm64" } else { "x64" }
           $url = "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/$ORT_VERSION/microsoft.ml.onnxruntime.$ORT_VERSION.nupkg"
           Invoke-WebRequest -Uri $url -OutFile ort.zip
           if ((Get-FileHash ort.zip -Algorithm SHA256).Hash -ne "782564D3D68E87269EA1812CC94710AD06FE014FAF093F01A6F89D0BD58719D3") { throw "ONNX Runtime : empreinte SHA256 inattendue" }
@@ -598,7 +611,7 @@ jobs:
           echo "NOVA_UPDATER_PW=$PW_TRIMMED" >> "$GITHUB_ENV"
 
       - name: Build with Tauri
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           APPLE_ID: ${{ inputs.sign-binaries && secrets.APPLE_ID || '' }}
@@ -654,13 +667,13 @@ jobs:
 
       - name: Upload artifacts (macOS)
         if: inputs.upload-artifacts && contains(inputs.platform, 'macos')
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ inputs.asset-prefix }}-${{ inputs.target }}
           path: |
             src-tauri/target/${{ inputs.target }}/${{ steps.build-profile.outputs.profile }}/bundle/dmg/*.dmg
             src-tauri/target/${{ inputs.target }}/${{ steps.build-profile.outputs.profile }}/bundle/macos/*.app
-          retention-days: 30
+          retention-days: 3
 
       - name: Install FUSE for AppImage processing
         if: contains(inputs.platform, 'ubuntu')
@@ -791,7 +804,7 @@ jobs:
               require_pattern "$listing" 'usr/bin/handy$' "handy binary"
               require_pattern "$listing" 'usr/lib/libtranscribe\.so' "transcribe runtime library"
               require_pattern "$listing" 'usr/lib/libggml-cpu.*\.so' "ggml CPU backend module"
-              if [[ "${{ inputs.platform }}" == *"ubuntu-22.04"* && "${{ inputs.target }}" == "x86_64-unknown-linux-gnu" ]]; then
+              if [[ "$IN_PLATFORM" == *"ubuntu-22.04"* && "$IN_TARGET" == "x86_64-unknown-linux-gnu" ]]; then
                 require_pattern "$listing" 'usr/lib/libonnxruntime\.so' "ONNX Runtime library"
               fi
               root="$(mktemp -d)"
@@ -841,14 +854,14 @@ jobs:
 
       - name: Upload artifacts (Linux)
         if: inputs.upload-artifacts && contains(inputs.platform, 'ubuntu')
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ inputs.asset-prefix }}-${{ inputs.platform }}-${{ inputs.target }}
           path: |
             src-tauri/target/${{ steps.build-profile.outputs.profile }}/bundle/deb/*.deb
             src-tauri/target/${{ steps.build-profile.outputs.profile }}/bundle/appimage/*.AppImage
             src-tauri/target/${{ steps.build-profile.outputs.profile }}/bundle/rpm/*.rpm
-          retention-days: 30
+          retention-days: 3
 
       # Run on Windows releases too; upload-artifacts only controls retention.
       - name: Audit Windows package runtime contents
@@ -856,7 +869,7 @@ jobs:
         shell: pwsh
         run: |
           $profile = "${{ steps.build-profile.outputs.profile }}"
-          $target = "${{ inputs.target }}"
+          $target = "$env:IN_TARGET"
           $base = "src-tauri/target"
           if ($target -and $target -ne "x86_64-pc-windows-msvc") {
             $bundleBase = Join-Path $base (Join-Path $target (Join-Path $profile "bundle"))
@@ -872,7 +885,7 @@ jobs:
 
           # x64 also ships dynamic transcribe/ggml/ORT DLLs; ARM64 is otherwise static.
           $requiredStaged = @("msvcp140.dll", "vcruntime140.dll")
-          if ("${{ inputs.target }}" -notlike "aarch64*") {
+          if ("$env:IN_TARGET" -notlike "aarch64*") {
             $requiredStaged += @("vcomp140.dll", "onnxruntime.dll")
             if (-not ($stagedDlls | Where-Object { $_.Name -like "*transcribe*" })) {
               throw "Staging is missing transcribe runtime DLLs"
@@ -891,9 +904,9 @@ jobs:
           function Assert-PackageContents {
             param([string]$Root, [string]$Label)
 
-            $appExe = Get-ChildItem $Root -Filter "${{ inputs.windows-executable }}" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            $appExe = Get-ChildItem $Root -Filter "$env:IN_WINDOWS_EXE" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
             if (-not $appExe) {
-              throw "$Label package is missing ${{ inputs.windows-executable }}"
+              throw "$Label package is missing $env:IN_WINDOWS_EXE"
             }
             foreach ($dll in $stagedDlls) {
               if (-not (Get-ChildItem $Root -Filter $dll.Name -Recurse -ErrorAction SilentlyContinue)) {
@@ -948,13 +961,13 @@ jobs:
 
       - name: Upload artifacts (Windows)
         if: inputs.upload-artifacts && contains(inputs.platform, 'windows')
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ inputs.asset-prefix }}-${{ inputs.target }}
           path: |
             src-tauri/target/${{ inputs.target != '' && inputs.target != 'x86_64-pc-windows-msvc' && format('{0}/{1}', inputs.target, steps.build-profile.outputs.profile) || steps.build-profile.outputs.profile }}/bundle/msi/*.msi
             src-tauri/target/${{ inputs.target != '' && inputs.target != 'x86_64-pc-windows-msvc' && format('{0}/{1}', inputs.target, steps.build-profile.outputs.profile) || steps.build-profile.outputs.profile }}/bundle/nsis/*.exe
-          retention-days: 30
+          retention-days: 3
 
       # Publie l'installeur signé + latest.json dans le dépôt PUBLIC des
       # téléchargements (RELEASES_REPO), via RELEASES_TOKEN. Le code peut ainsi
@@ -983,7 +996,7 @@ jobs:
           # x64 garde son nom historique ; ARM64 a le sien. latest.json n'est PAS
           # écrit ici : un seul job (voir nova-release-organization.yml) le
           # produit, avec les deux plateformes, à partir des .sig publiés.
-          case "${{ inputs.target }}" in
+          case "$IN_TARGET" in
             aarch64*) NAME="Nova-Setup-arm64.exe" ;;
             *) NAME="Nova-Setup.exe" ;;
           esac
