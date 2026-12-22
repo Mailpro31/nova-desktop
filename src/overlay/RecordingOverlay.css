@@ -984,3 +984,19 @@
   top: -4px;
   right: -6px;
 }
+
+/* Contraste élevé de Windows : il efface les fonds colorés, et avec eux la
+   poignée, l'orbe et le niveau du micro. Ils prennent la couleur système. */
+@media (forced-colors: active) {
+  .shandle,
+  .sdot,
+  .swave i,
+  .sthinking-track i,
+  .sunread {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .shandle {
+    opacity: 1;
+  }
+}

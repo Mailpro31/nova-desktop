@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Ban } from "lucide-react";
+import { Ban } from "@/components/icons/iconsax";
 
 import { Button } from "@/components/ui";
 import { organizationLabel } from "@/lib/organizationConfig";

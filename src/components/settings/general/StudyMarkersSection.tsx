@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Lightbulb } from "lucide-react";
+import { Lightbulb } from "@/components/icons/iconsax";
 
 /**
  * Ce que l'élève peut dire, et ce que Nova écrit. Les déclencheurs sont ceux

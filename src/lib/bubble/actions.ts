@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconType } from "@/components/icons/iconsax";
 import {
   BookA,
   Feather,
@@ -7,7 +7,7 @@ import {
   ListCollapse,
   MessageCircleQuestion,
   SpellCheck,
-} from "lucide-react";
+} from "@/components/icons/iconsax";
 
 import {
   looksFrench,
@@ -26,7 +26,7 @@ export function translationTarget(uiLanguage: string, text: string): string {
 }
 
 export interface NovaAction {
-  icon: LucideIcon;
+  icon: IconType;
   labelKey: string;
   /** Le résultat réécrit la sélection : « Remplacer » a un sens. */
   rewrites: boolean;

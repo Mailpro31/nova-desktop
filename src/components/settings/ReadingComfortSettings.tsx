@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Volume2 } from "lucide-react";
+import { Volume2 } from "@/components/icons/iconsax";
 
 import { Button } from "../ui/Button";
 import { SettingsGroup } from "../ui/SettingsGroup";

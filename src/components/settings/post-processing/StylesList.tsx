@@ -1,6 +1,13 @@
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Ban, Check, MoreVertical, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  Ban,
+  Check,
+  MoreVertical,
+  Pencil,
+  Plus,
+  Trash2,
+} from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
 import { AutoStyleSettings } from "./AutoStyleSettings";

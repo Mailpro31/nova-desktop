@@ -49,3 +49,33 @@ test("au repos, une poignée qui se déplie au survol et se replie ensuite", asy
   await expect(page.locator(".shandle")).toHaveCount(1, { timeout: 3000 });
   await expect(page.locator(".scard.sidle")).toHaveCount(0);
 });
+
+test("en contraste élevé, la poignée et le niveau du micro restent visibles", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await mockTauri(page, {});
+  await page.goto("/src/overlay/index.html");
+  await showIdle(page);
+  const hidden = (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el) => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        probe.style.backgroundColor = "Canvas";
+        const canvas = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return getComputedStyle(el).backgroundColor === canvas;
+      });
+  expect(await hidden(".shandle")).toBe(false);
+  await page.evaluate(() =>
+    (
+      window as typeof window & {
+        __NOVA_TEST_EMIT__?: (event: string, payload: unknown) => boolean;
+      }
+    ).__NOVA_TEST_EMIT__?.("show-overlay", "recording"),
+  );
+  await expect(page.locator(".swave i").first()).toBeAttached();
+  expect(await hidden(".swave i")).toBe(false);
+});

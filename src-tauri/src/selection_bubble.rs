@@ -65,6 +65,78 @@ impl KeyTracker {
     }
 }
 
+/// Ce que la bulle ne doit pas couvrir : une ligne de la sélection, ou à
+/// défaut le pointeur. En pixels physiques.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+struct Anchor {
+    x: i32,
+    top: i32,
+    bottom: i32,
+    /// La sélection continue plus bas : la bulle va au-dessus.
+    above: bool,
+}
+
+/// Au-delà, le rectangle annoncé par l'application n'est pas là où l'élève a
+/// lâché la souris (échelle d'écran mal gérée) : on se fie au pointeur.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+const MAX_LINE_DISTANCE: f64 = 80.0;
+
+/// Où ancrer la bulle : à la souris, la ligne où le geste s'est terminé ; au
+/// clavier, la dernière ligne sélectionnée, où que soit le pointeur.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn anchor_for(lines: &[[f64; 4]], x: i32, y: i32, keyboard: bool) -> Anchor {
+    let pointer = Anchor {
+        x,
+        top: y - 12,
+        bottom: y + 12,
+        above: false,
+    };
+    let distance = |l: &[f64; 4]| (l[1] - y as f64).max(y as f64 - (l[1] + l[3])).max(0.0);
+    let lines = || {
+        lines
+            .iter()
+            .filter(|l| l.iter().all(|v| v.is_finite()) && l[2] > 0.0 && l[3] > 0.0)
+    };
+    let bottom = |l: &[f64; 4]| l[1] + l[3];
+    let line = if keyboard {
+        lines().max_by(|a, b| bottom(a).total_cmp(&bottom(b)))
+    } else {
+        lines()
+            .min_by(|a, b| distance(a).total_cmp(&distance(b)))
+            .filter(|l| distance(l) <= MAX_LINE_DISTANCE)
+    };
+    let Some(line) = line else {
+        return pointer;
+    };
+    Anchor {
+        x: if keyboard { line[0] as i32 } else { x },
+        top: line[1] as i32,
+        bottom: bottom(line) as i32,
+        above: lines().any(|l| l[1] >= bottom(line) - 1.0),
+    }
+}
+
+/// Le coin haut gauche de la bulle : contre l'ancre, du côté libre, toujours
+/// dans `area` (gauche, haut, droite, bas : l'écran sans la barre des tâches).
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn place(
+    anchor: Anchor,
+    (w, h): (i32, i32),
+    (left, top, right, bottom): (i32, i32, i32, i32),
+    scale: f64,
+) -> (i32, i32) {
+    let x = (anchor.x - (16.0 * scale) as i32).min(right - w).max(left);
+    let below = anchor.bottom;
+    let above = anchor.top - h;
+    let y = if (anchor.above && above >= top) || below + h > bottom {
+        above
+    } else {
+        below
+    };
+    (x, y.min(bottom - h).max(top))
+}
+
 #[cfg(target_os = "windows")]
 mod platform {
     use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
@@ -74,10 +146,10 @@ mod platform {
     use log::{debug, warn};
     use rdev::{Button, EventType, Key};
     use serde::Serialize;
-    use tauri::{
-        AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize, WebviewWindowBuilder,
-    };
+    use tauri::{AppHandle, Emitter, Manager, WebviewWindow, WebviewWindowBuilder};
 
+    use super::{anchor_for, place, Anchor};
+    use crate::auto_style::ReadSelection;
     use crate::nova_commands::TargetWindow;
 
     const LABEL: &str = "selection_bubble";
@@ -93,8 +165,13 @@ mod platform {
         target: TargetWindow,
     }
 
-    /// Le point où la sélection s'est terminée, en pixels physiques.
-    static ANCHOR: Mutex<(i32, i32)> = Mutex::new((0, 0));
+    /// La ligne sélectionnée contre laquelle la bulle se place.
+    static ANCHOR: Mutex<Anchor> = Mutex::new(Anchor {
+        x: 0,
+        top: 0,
+        bottom: 0,
+        above: false,
+    });
     /// Une réponse est affichée : la bulle reste jusqu'à Échap ou sa croix.
     static PINNED: AtomicBool = AtomicBool::new(false);
     static VISIBLE: AtomicBool = AtomicBool::new(false);
@@ -111,8 +188,7 @@ mod platform {
             x: i32,
             y: i32,
             deliberate: bool,
-            /// Ctrl + A ou Maj + flèches. shortcut: la bulle se place sous la
-            /// souris, pas près du champ actif ; à revoir si les élèves la cherchent.
+            /// Ctrl + A ou Maj + flèches : la souris peut être loin du texte.
             keyboard: bool,
         },
         Key {
@@ -303,10 +379,15 @@ mod platform {
                         )
                     };
                     std::thread::sleep(Duration::from_millis(if keyboard { 100 } else { 60 }));
-                    let Some((text, editable)) = read().or_else(|| {
+                    let Some(ReadSelection {
+                        text,
+                        editable,
+                        lines,
+                    }) = read().or_else(|| {
                         std::thread::sleep(Duration::from_millis(150));
                         read()
-                    }) else {
+                    })
+                    else {
                         debug!(
                             "Bulle : aucune sélection lue dans {process} (clavier : {keyboard})"
                         );
@@ -323,7 +404,7 @@ mod platform {
                         last.clone_from(&text);
                     }
                     if let Ok(mut anchor) = ANCHOR.lock() {
-                        *anchor = (x, y);
+                        *anchor = anchor_for(&lines, x, y, keyboard);
                     }
                     PINNED.store(false, Ordering::Relaxed);
                     TARGET_PID.store(pid, Ordering::Relaxed);
@@ -400,10 +481,13 @@ mod platform {
     /// Le texte d'origine est-il toujours sélectionné ? Sinon « Remplacer »
     /// collerait au nouvel endroit du curseur.
     pub fn still_selected(app: &AppHandle, original: &str) -> bool {
-        let (x, y) = ANCHOR.lock().map(|a| *a).unwrap_or((0, 0));
+        let (x, y) = ANCHOR
+            .lock()
+            .map(|a| (a.x, (a.top + a.bottom) / 2))
+            .unwrap_or((0, 0));
         let settings = crate::settings::get_settings(app);
         crate::auto_style::read_selection(&settings.auto_style_blocklist, MAX_CHARS, x, y)
-            .is_some_and(|(text, _)| text == original.trim())
+            .is_some_and(|selection| selection.text == original.trim())
     }
 
     fn inside(app: &AppHandle, x: i32, y: i32) -> bool {
@@ -433,51 +517,70 @@ mod platform {
         }
     }
 
-    /// Place la bulle sous le point de fin de sélection, ou au-dessus quand
-    /// l'écran manque de place, sans jamais déborder de l'écran.
+    /// Place la bulle contre la ligne sélectionnée, dans la zone de travail de
+    /// son écran : jamais sous la barre des tâches.
     pub fn layout(app: &AppHandle, width: f64, height: f64, pinned: bool) -> Result<(), String> {
         let window = app
             .get_webview_window(LABEL)
             .ok_or_else(|| "bubble window missing".to_string())?;
-        let (ax, ay) = ANCHOR.lock().map(|a| *a).unwrap_or((0, 0));
+        let anchor = *ANCHOR.lock().map_err(|e| e.to_string())?;
+        let y = (anchor.top + anchor.bottom) / 2;
         let monitor = app
             .available_monitors()
             .map_err(|e| e.to_string())?
             .into_iter()
             .find(|m| {
                 let (p, s) = (m.position(), m.size());
-                ax >= p.x && ay >= p.y && ax < p.x + s.width as i32 && ay < p.y + s.height as i32
+                anchor.x >= p.x
+                    && y >= p.y
+                    && anchor.x < p.x + s.width as i32
+                    && y < p.y + s.height as i32
             })
             .or_else(|| window.primary_monitor().ok().flatten())
             .ok_or_else(|| "no monitor".to_string())?;
         let scale = monitor.scale_factor();
-        let (w, h) = (
+        let size = (
             (width * scale).round() as i32,
             (height * scale).round() as i32,
         );
-        let gap = (16.0 * scale) as i32;
-        let (mx, my) = (monitor.position().x, monitor.position().y);
-        let (mw, mh) = (monitor.size().width as i32, monitor.size().height as i32);
-        let x = (ax - gap).clamp(mx, (mx + mw - w).max(mx));
-        let below = ay + gap;
-        let y = if below + h <= my + mh {
-            below
-        } else {
-            (ay - gap - h).max(my)
-        };
+        let area = monitor.work_area();
+        let (left, top) = (area.position.x, area.position.y);
+        let area = (
+            left,
+            top,
+            left + area.size.width as i32,
+            top + area.size.height as i32,
+        );
+        let at = place(anchor, size, area, scale);
 
-        window
-            .set_size(PhysicalSize::new(w as u32, h as u32))
-            .map_err(|e| e.to_string())?;
-        window
-            .set_position(PhysicalPosition::new(x, y))
-            .map_err(|e| e.to_string())?;
+        set_bounds(&window, at, size)?;
+        // Changer d'écran peut changer l'échelle : Windows redimensionne alors
+        // la fenêtre pendant le déplacement. Un second appel la remet juste.
+        if window
+            .outer_size()
+            .is_ok_and(|now| (now.width as i32, now.height as i32) != size)
+        {
+            set_bounds(&window, at, size)?;
+        }
         PINNED.store(pinned, Ordering::Relaxed);
         if !VISIBLE.swap(true, Ordering::Relaxed) {
             window.show().map_err(|e| e.to_string())?;
-            let _ = window.set_always_on_top(true);
         }
         Ok(())
+    }
+
+    /// Place, taille et premier plan en un seul geste : la bulle ne passe plus
+    /// par une position intermédiaire, et ne prend pas le focus.
+    fn set_bounds(
+        window: &WebviewWindow,
+        (x, y): (i32, i32),
+        (w, h): (i32, i32),
+    ) -> Result<(), String> {
+        use windows::Win32::UI::WindowsAndMessaging::{SetWindowPos, HWND_TOPMOST, SWP_NOACTIVATE};
+        let hwnd = window.hwnd().map_err(|e| e.to_string())?;
+        // SAFETY: la fenêtre est la nôtre, et `window` la garde en vie pendant l'appel.
+        unsafe { SetWindowPos(hwnd, Some(HWND_TOPMOST), x, y, w, h, SWP_NOACTIVATE) }
+            .map_err(|e| e.to_string())
     }
 }
 
@@ -578,7 +681,55 @@ pub fn change_selection_bubble_enabled_setting(
 
 #[cfg(test)]
 mod tests {
-    use super::KeyTracker;
+    use super::{anchor_for, place, Anchor, KeyTracker};
+
+    /// Trois lignes de 20 px, de y = 100 à y = 160.
+    const LINES: [[f64; 4]; 3] = [
+        [50.0, 100.0, 300.0, 20.0],
+        [50.0, 120.0, 300.0, 20.0],
+        [50.0, 140.0, 80.0, 20.0],
+    ];
+    /// Un écran de 1920 × 1080 dont la barre des tâches prend 48 px.
+    const AREA: (i32, i32, i32, i32) = (0, 0, 1920, 1032);
+
+    #[test]
+    fn the_bubble_leaves_the_selected_lines_visible() {
+        // Glissé vers le bas : sous la dernière ligne. Vers le haut : au-dessus de la première.
+        let down = anchor_for(&LINES, 120, 155, false);
+        assert_eq!((down.bottom, down.above), (160, false));
+        assert_eq!(place(down, (300, 50), AREA, 1.0), (104, 160));
+        let up = anchor_for(&LINES, 60, 104, false);
+        assert_eq!((up.top, up.above), (100, true));
+        assert_eq!(place(up, (300, 50), AREA, 1.0), (44, 50));
+    }
+
+    #[test]
+    fn a_keyboard_selection_ignores_the_mouse() {
+        let anchor = anchor_for(&LINES, 1800, 900, true);
+        assert_eq!((anchor.x, anchor.bottom, anchor.above), (50, 160, false));
+    }
+
+    #[test]
+    fn a_missing_or_wrong_rectangle_falls_back_to_the_pointer() {
+        let pointer = Anchor {
+            x: 700,
+            top: 588,
+            bottom: 612,
+            above: false,
+        };
+        assert_eq!(anchor_for(&[], 700, 600, false), pointer);
+        assert_eq!(anchor_for(&LINES, 700, 600, false), pointer);
+        assert_eq!(anchor_for(&[[0.0; 4]], 700, 600, true), pointer);
+    }
+
+    #[test]
+    fn the_bubble_stays_out_of_the_taskbar_and_on_screen() {
+        let low = anchor_for(&[[1850.0, 990.0, 60.0, 20.0]], 1900, 1000, false);
+        // Sans place dessous : au-dessus de la ligne, et rentrée à droite.
+        assert_eq!(place(low, (300, 50), AREA, 1.0), (1620, 940));
+        // Une carte plus haute que l'écran libre commence en haut.
+        assert_eq!(place(low, (300, 1200), AREA, 1.0).1, 0);
+    }
 
     #[test]
     fn ctrl_a_is_detected_while_ctrl_is_held() {

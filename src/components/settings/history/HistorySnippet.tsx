@@ -1,6 +1,6 @@
 import React, { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { MessageSquarePlus } from "lucide-react";
+import { MessageSquarePlus } from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
 import { Button } from "../../ui/Button";

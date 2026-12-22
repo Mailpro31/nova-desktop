@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/icons/iconsax";
 
 import { PageHeader } from "../../shell/PageHeader";
 import LessonView from "./LessonView";

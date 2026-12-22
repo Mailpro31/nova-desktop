@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, Check } from "lucide-react";
+import { AlertTriangle, Check } from "@/components/icons/iconsax";
 
 import OnboardingStepShell from "./OnboardingStepShell";
 import { formatKeyCombination } from "../../lib/utils/keyboard";

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Play, Building2 } from "lucide-react";
+import { Play, Building2 } from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
 import { Button, PageHeader, Textarea } from "@/components/ui";

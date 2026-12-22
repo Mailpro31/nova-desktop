@@ -5,7 +5,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { arch, platform, version as osVersion } from "@tauri-apps/plugin-os";
 import { save } from "@tauri-apps/plugin-dialog";
 import { writeTextFile } from "@tauri-apps/plugin-fs";
-import { FileText } from "lucide-react";
+import { FileText } from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
 import { commands, type ShortcutBinding } from "@/bindings";

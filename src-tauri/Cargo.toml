@@ -184,6 +184,10 @@ windows = { version = "0.61.3", features = [
   "Win32_System_DataExchange",
   "Win32_Graphics_Gdi",
   "Win32_Storage_Xps",
+  # Barre de titre teintée (contraste élevé respecté) et identité de l'application.
+  "Win32_Graphics_Dwm",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Shell",
 ] }
 winreg = "0.55"
 # Capture du son des autres participants d'une réunion (voir meeting_capture.rs).

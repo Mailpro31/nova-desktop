@@ -1,6 +1,11 @@
 import React, { useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { UploadCloud, RefreshCw, Copy, Check } from "lucide-react";
+import {
+  UploadCloud,
+  RefreshCw,
+  Copy,
+  Check,
+} from "@/components/icons/iconsax";
 import { toast } from "sonner";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { Button } from "../../ui/Button";
