@@ -1765,6 +1765,7 @@
     "replace": "Nahradit",
     "close": "Zavřít",
     "continueIn": "Pokračovat v {{app}}",
+    "saveTo": "Odeslat do {{app}}",
     "askIn": "Zeptat se {{app}}",
     "pasted": "Text zkopírován: vložte ho do {{app}} pomocí Ctrl+V",
     "group": {

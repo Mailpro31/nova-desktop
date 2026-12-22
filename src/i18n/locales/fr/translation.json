@@ -1765,6 +1765,7 @@
     "replace": "Remplacer",
     "close": "Fermer",
     "continueIn": "Continuer dans {{app}}",
+    "saveTo": "Envoyer vers {{app}}",
     "askIn": "Demander à {{app}}",
     "pasted": "Texte copié : collez-le dans {{app}} avec Ctrl+V",
     "group": {

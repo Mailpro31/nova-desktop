@@ -13,6 +13,8 @@ import wiktionary from "@/assets/connections/wiktionnaire.png";
 import word from "@/assets/connections/word.png";
 import youtube from "@/assets/connections/youtube.png";
 
+import { agendaParams } from "./agenda";
+
 /**
  * Les applications que la bulle sait atteindre (conception du 20/10).
  *
@@ -400,6 +402,7 @@ export function launchFor(
   lang: string,
   /** L'élève s'y est connecté : la question de l'adresse arrivera, rien à copier. */
   connected = false,
+  now = new Date(),
 ): Launch {
   const full =
     connection.group === "ai" && prompt
@@ -416,8 +419,10 @@ export function launchFor(
       : url.split("?")[0];
     return { url: home, clipboard: full };
   }
+  const extra =
+    connection.group === "agenda" ? agendaParams(connection.id, full, now) : "";
   return {
-    url: url.replace("{q}", encodeURIComponent(value)),
+    url: url.replace("{q}", encodeURIComponent(value)) + extra,
     // Une IA demande souvent de se connecter d'abord, et la question de
     // l'adresse se perd alors : elle reste à coller (test de Sash, 24/10).
     clipboard: connection.group === "ai" && !connected ? full : undefined,

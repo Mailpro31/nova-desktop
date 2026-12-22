@@ -1765,6 +1765,7 @@
     "replace": "استبدال",
     "close": "إغلاق",
     "continueIn": "المتابعة في {{app}}",
+    "saveTo": "إرسال إلى {{app}}",
     "askIn": "اسأل {{app}}",
     "pasted": "تم نسخ النص: الصقه في {{app}} باستخدام Ctrl+V",
     "group": {

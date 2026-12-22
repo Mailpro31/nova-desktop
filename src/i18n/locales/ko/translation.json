@@ -1765,6 +1765,7 @@
     "replace": "바꾸기",
     "close": "닫기",
     "continueIn": "{{app}}에서 계속",
+    "saveTo": "{{app}}(으)로 보내기",
     "askIn": "{{app}}에 묻기",
     "pasted": "텍스트가 복사되었습니다: Ctrl+V로 {{app}}에 붙여 넣으세요",
     "group": {

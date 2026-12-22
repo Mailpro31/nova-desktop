@@ -1765,6 +1765,7 @@
     "replace": "Thay thế",
     "close": "Đóng",
     "continueIn": "Tiếp tục trong {{app}}",
+    "saveTo": "Gửi tới {{app}}",
     "askIn": "Hỏi {{app}}",
     "pasted": "Đã sao chép văn bản: dán vào {{app}} bằng Ctrl+V",
     "group": {

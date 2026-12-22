@@ -1765,6 +1765,7 @@
     "replace": "Değiştir",
     "close": "Kapat",
     "continueIn": "{{app}} içinde devam et",
+    "saveTo": "{{app}} uygulamasına gönder",
     "askIn": "{{app}} uygulamasına sor",
     "pasted": "Metin kopyalandı: Ctrl+V ile {{app}} içine yapıştırın",
     "group": {

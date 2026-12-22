@@ -1765,6 +1765,7 @@
     "replace": "取代",
     "close": "關閉",
     "continueIn": "在 {{app}} 中繼續",
+    "saveTo": "傳送到 {{app}}",
     "askIn": "詢問 {{app}}",
     "pasted": "文字已複製：按 Ctrl+V 貼到 {{app}}",
     "group": {

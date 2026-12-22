@@ -1,0 +1,82 @@
+import { expect, test, type Page } from "@playwright/test";
+import { mockTauri } from "./tauriMock";
+
+/**
+ * Une réponse de Nova part dans les notes avec sa mise en forme.
+ *
+ * La bulle copiait le Markdown tel quel : « ** » et « - » arrivaient dans
+ * OneNote. Et l'application de notes choisie par l'élève ne servait nulle part.
+ */
+type Calls = typeof window & {
+  __TAURI_INTERNALS__: {
+    invoke: (cmd: string, args?: unknown, options?: unknown) => unknown;
+  };
+  __CALLS__: [string, unknown][];
+  __NOVA_TEST_EMIT__?: (event: string, payload: unknown) => boolean;
+};
+const RESULT = "**Bernoulli** :\n\n- pression\n- vitesse";
+
+test.beforeEach(async ({ page }) => {
+  await mockTauri(page, { language: "fr" });
+  await page.addInitScript((result) => {
+    const w = window as Calls;
+    const original = w.__TAURI_INTERNALS__.invoke;
+    w.__CALLS__ = [];
+    w.__TAURI_INTERNALS__.invoke = (cmd, args, options) => {
+      if (cmd === "execute_organization_command") {
+        return Promise.resolve({ text: result });
+      }
+      if (/copy_formatted|write_text|open_url|selection_bubble/.test(cmd)) {
+        if (!cmd.includes("selection_bubble")) w.__CALLS__.push([cmd, args]);
+        return Promise.resolve(null);
+      }
+      return original(cmd, args, options);
+    };
+  }, RESULT);
+  await page.goto("/src/bubble/index.html");
+});
+
+async function select(page: Page, text: string, editable: boolean) {
+  await expect
+    .poll(async () => {
+      await page.evaluate(
+        (payload) =>
+          (window as Calls).__NOVA_TEST_EMIT__?.(
+            "selection-bubble-show",
+            payload,
+          ),
+        { text, editable, target: { process: "winword.exe" } },
+      );
+      return page.getByRole("button").count();
+    })
+    .toBeGreaterThan(0);
+}
+
+test("la réponse part vers OneNote, mise en forme comprise", async ({
+  page,
+}) => {
+  await select(page, "La pression baisse quand la vitesse monte ici.", false);
+  await page.getByRole("button", { name: "Expliquer" }).click();
+  await page.getByRole("button", { name: "Envoyer vers OneNote" }).click();
+  await expect(page.getByText("collez-le dans OneNote")).toBeVisible();
+  const calls = await page.evaluate(() => (window as Calls).__CALLS__);
+  expect(calls[0]).toEqual(["copy_formatted_text", { text: RESULT }]);
+  expect(JSON.stringify(calls[1])).toContain("onenote.com");
+});
+
+for (const editable of [true, false]) {
+  test(`les boutons de la réponse tiennent sur une ligne (éditable : ${editable})`, async ({
+    page,
+  }) => {
+    await select(page, "je pence que sa marche pas du tout", editable);
+    await page
+      .getByRole("button", { name: editable ? "Corriger" : "Expliquer" })
+      .click();
+    const footer = page.locator("footer");
+    await expect(footer).toBeVisible();
+    expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(50);
+    expect(
+      await footer.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
+  });
+}

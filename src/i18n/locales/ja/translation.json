@@ -1765,6 +1765,7 @@
     "replace": "置き換え",
     "close": "閉じる",
     "continueIn": "{{app}}で続ける",
+    "saveTo": "{{app}} に送る",
     "askIn": "{{app}}に聞く",
     "pasted": "テキストをコピーしました：Ctrl+Vで{{app}}に貼り付けてください",
     "group": {
