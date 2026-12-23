@@ -30,12 +30,16 @@ export function speechLanguage(text: string, uiLanguage: string): string {
   const words = (text.toLowerCase().match(/[\p{L}']+/gu) ?? []).map(
     (word) => word.split("'").pop() ?? word,
   );
-  if (words.length >= 4) {
-    const french = words.filter((word) => FRENCH.has(word)).length;
-    const english = words.filter((word) => ENGLISH.has(word)).length;
-    if (french >= 2 && french > 2 * english) return "fr";
-    if (english >= 2 && english > 2 * french) return "en";
-  }
+  const french = words.filter((word) => FRENCH.has(word)).length;
+  const english = words.filter((word) => ENGLISH.has(word)).length;
+  // Quelques mots suffisent en français : l'élision et les accents le disent
+  // (« quelle était l'heure »). Pas les lettres d'une autre langue.
+  const marks = /[ñ¿¡ãõßäöáíóúìò]/i.test(text)
+    ? 0
+    : (text.match(/(?<!\p{L})(?:[ldjnmtsc]|qu)['’](?=\p{L})/giu) ?? []).length +
+      words.filter((word) => /[éèêëàùçœîïôûâ]/.test(word)).length;
+  if (french + marks >= 2 && french + marks > 2 * english) return "fr";
+  if (words.length >= 4 && english >= 2 && english > 2 * french) return "en";
   return uiLanguage.split("-")[0];
 }
 

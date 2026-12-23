@@ -21,6 +21,7 @@ import {
   serverFailure,
   type CommandMessage,
 } from "@/lib/commands/errors";
+import AnswerText from "@/components/shared/AnswerText";
 import { markMilestone } from "@/lib/milestones";
 
 interface NovaCommandPaletteProps {
@@ -275,9 +276,7 @@ export const NovaCommandPalette: React.FC<NovaCommandPaletteProps> = ({
             {phase.skill.showsOriginal && (
               <SectionLabel>{t("novaCommands.result")}</SectionLabel>
             )}
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-text">
-              {phase.result}
-            </p>
+            <AnswerText text={phase.result} />
             {/* Transparence (AI Act, art. 50) : un texte produit par un modèle
                 peut se tromper, même quand le serveur ne l'a pas écarté. */}
             <p className="mt-3 text-xs text-text-secondary">

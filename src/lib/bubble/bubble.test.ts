@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
+import { translationTarget } from "./actions";
 import { CONNECTIONS, connectionById, fits, launchFor } from "./connections";
 import { applies, suggest, traits } from "./suggest";
 
@@ -194,4 +195,11 @@ test("une application coupée laisse sa place à une action de Nova", () => {
   ]);
   expect(shown).not.toContain("open:larousse");
   expect(shown).toHaveLength(3);
+});
+
+test("traduire ne propose jamais la langue du texte", () => {
+  const cours = "La pression dépend de la vitesse du fluide.";
+  expect(translationTarget("fr", cours)).toBe("en");
+  expect(translationTarget("en", cours)).toBe("en");
+  expect(translationTarget("en", "The lift depends on the angle.")).toBe("fr");
 });

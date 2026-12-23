@@ -1703,6 +1703,8 @@
     "copy": "복사",
     "copied": "복사됨",
     "replace": "바꾸기",
+    "replaceFailed": "글이 바뀌지 않았습니다. 결과를 복사한 다음 붙여 넣으세요.",
+    "unchanged": "Nova가 이 글에서 바꾼 내용이 없습니다.",
     "enlarge": "크게 보기",
     "shrink": "작게 보기",
     "close": "닫기",

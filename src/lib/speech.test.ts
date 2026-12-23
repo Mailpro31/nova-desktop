@@ -101,3 +101,18 @@ describe("la voix choisie", () => {
     expect(pickVoice([voice("en-US")], "fr")).toBeNull();
   });
 });
+
+test("un court passage français est reconnu, pas un passage étranger", () => {
+  for (const text of [
+    "quelle était l'heure d",
+    "débit massique éjecté",
+    "La poussée d'une tuyère",
+  ])
+    expect(speechLanguage(text, "en")).toBe("fr");
+  for (const text of [
+    "la presión está aquí",
+    "It's the teacher's idea",
+    "thrust",
+  ])
+    expect(speechLanguage(text, "en")).toBe("en");
+});

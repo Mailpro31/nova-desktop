@@ -1703,6 +1703,8 @@
     "copy": "コピー",
     "copied": "コピーしました",
     "replace": "置き換え",
+    "replaceFailed": "文章は置き換えられませんでした。結果をコピーして貼り付けてください。",
+    "unchanged": "Nova はこの文章を何も変更しませんでした。",
     "enlarge": "拡大",
     "shrink": "縮小",
     "close": "閉じる",

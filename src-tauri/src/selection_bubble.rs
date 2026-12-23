@@ -405,6 +405,7 @@ mod platform {
                         text,
                         editable,
                         lines,
+                        ..
                     }) = selection
                     else {
                         debug!(
@@ -556,15 +557,16 @@ mod platform {
     }
 
     /// Le texte d'origine est-il toujours sélectionné ? Sinon « Remplacer »
-    /// collerait au nouvel endroit du curseur.
-    pub fn still_selected(app: &AppHandle, original: &str) -> bool {
+    /// collerait au nouvel endroit du curseur. Rend les blancs qui l'entourent.
+    pub fn still_selected(app: &AppHandle, original: &str) -> Option<(String, String)> {
         let (x, y) = ANCHOR
             .lock()
             .map(|a| (a.x, (a.top + a.bottom) / 2))
             .unwrap_or((0, 0));
         let settings = crate::settings::get_settings(app);
         crate::auto_style::read_selection(&settings.auto_style_blocklist, MAX_CHARS, x, y)
-            .is_some_and(|selection| selection.text == original.trim())
+            .filter(|selection| selection.text == original.trim())
+            .map(|selection| selection.edges)
     }
 
     fn inside(app: &AppHandle, x: i32, y: i32) -> bool {
@@ -700,8 +702,8 @@ mod platform {
 
     pub fn restore_target() {}
 
-    pub fn still_selected(_app: &AppHandle, _original: &str) -> bool {
-        true
+    pub fn still_selected(_app: &AppHandle, _original: &str) -> Option<(String, String)> {
+        Some(Default::default())
     }
 
     pub fn layout(
@@ -760,11 +762,18 @@ pub fn selection_bubble_replace(
     // Avant de relire la sélection : ramener la fenêtre de l'élève si la bulle a pris le
     // focus au clic (sinon on lisait la bulle et on affichait « Fenêtre changée »).
     platform::restore_target();
-    if !platform::still_selected(&app, &original) {
+    let Some((before, after)) = platform::still_selected(&app, &original) else {
+        log::info!("Remplacer dans {} : sélection perdue", target.process);
         return Err(CommandError::TargetChanged);
-    }
-    selection_bubble_hide(app.clone());
-    crate::nova_commands::paste_preserving_clipboard(&app, &result, &target)
+    };
+    let text = format!("{before}{}{after}", result.trim());
+    // La bulle reste jusqu'à la preuve du collage : si l'application n'a rien
+    // pris, le résultat est encore là, à copier.
+    crate::nova_commands::paste_preserving_clipboard(&app, &text, &target, || {
+        platform::still_selected(&app, &original).is_some()
+    })?;
+    selection_bubble_hide(app);
+    Ok(())
 }
 
 /// Les applications sans bulle (« Ne plus afficher dans cette application »).

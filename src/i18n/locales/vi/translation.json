@@ -1703,6 +1703,8 @@
     "copy": "Sao chép",
     "copied": "Đã sao chép",
     "replace": "Thay thế",
+    "replaceFailed": "Văn bản chưa được thay thế. Hãy sao chép kết quả rồi dán vào.",
+    "unchanged": "Nova không thay đổi gì trong văn bản này.",
     "enlarge": "Phóng to",
     "shrink": "Thu nhỏ",
     "close": "Đóng",

@@ -111,7 +111,7 @@ export const NOVA_COMMAND_SKILLS: NovaCommandSkill[] = [
     // qu'une explication contient — l'idée, puis les termes techniques — et
     // qu'une paraphrase n'en est pas une le fait vraiment expliquer.
     instruction: () =>
-      "Explain what the following text means to someone who is not a specialist: give its main idea in plain words, then define each technical term it uses. Do not simply rephrase it. Answer in the same language as the text. Return only the explanation.",
+      "Explain what the following text means to someone who is not a specialist: give its main idea in plain words, in one or two short sentences, then define each technical term it uses, one per line, written exactly like this: - **term** : meaning. Do not simply rephrase it. Answer in the same language as the text. Return only the explanation.",
   },
   {
     ...COMMON,
@@ -123,7 +123,7 @@ export const NOVA_COMMAND_SKILLS: NovaCommandSkill[] = [
     // Sans longueur visée, le « résumé » d'un cours de 831 caractères en
     // faisait 752 : une paraphrase. Au plus un tiers, et il en fait 338.
     instruction: () =>
-      "Summarize the following text in a few short sentences, at most a third of its length, keeping only the essential points. Answer in the same language as the text. Return only the summary.",
+      "Summarize the following text in a few short bullet points, one idea per line, at most a third of its length, keeping only the essential points. Put the key words in **bold**. Answer in the same language as the text. Return only the summary.",
   },
   {
     ...COMMON,

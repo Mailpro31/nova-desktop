@@ -1703,6 +1703,8 @@
     "copy": "复制",
     "copied": "已复制",
     "replace": "替换",
+    "replaceFailed": "文字未被替换。请复制结果，然后粘贴。",
+    "unchanged": "Nova 没有改动这段文字。",
     "enlarge": "放大",
     "shrink": "缩小",
     "close": "关闭",

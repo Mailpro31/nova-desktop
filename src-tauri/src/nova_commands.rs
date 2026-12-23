@@ -44,15 +44,13 @@ const POLL_INTERVAL: Duration = Duration::from_millis(15);
 /// n'a été copiée (champ vide, application lente, ou Ctrl+C intercepté).
 const CAPTURE_DEADLINE: Duration = Duration::from_millis(900);
 
-/// Délai laissé à l'application cible pour consommer le presse-papiers après
-/// la frappe de collage, avant restauration.
-///
-/// **Heuristique.** Aucune API ne signale qu'une application a fini de lire le
-/// presse-papiers. Certaines le lisent de façon différée. Une valeur trop
-/// courte restaurerait avant lecture et collerait l'ancien contenu ; trop
-/// longue, elle laisserait le résultat exposé. 250 ms est un compromis à
-/// valider sur applications réelles.
-const PASTE_SETTLE: Duration = Duration::from_millis(250);
+/// Délai minimal laissé à l'application cible pour lire le presse-papiers après
+/// la frappe de collage, avant restauration. Restaurer trop tôt colle l'ancien
+/// contenu à la place du résultat.
+const PASTE_SETTLE: Duration = Duration::from_millis(400);
+
+/// Au-delà, le texte de l'élève n'a pas bougé : le collage n'a pas pris.
+const PASTE_DEADLINE: Duration = Duration::from_secs(4);
 
 /// Garde de concurrence : une seule commande à la fois.
 ///
@@ -98,13 +96,15 @@ pub struct SelectionCapture {
 }
 
 /// État du presse-papiers avant capture, tel qu'on est capable de le rendre.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub enum ClipboardSnapshot {
     /// Vide : rien à restaurer, la capture est sans risque.
     Empty,
     /// Texte : restaurable intégralement.
     Text(String),
-    /// Autre chose (image, fichiers, format riche) : **non restaurable**.
+    /// Image, une capture d'écran le plus souvent : restaurable.
+    Image(tauri::image::Image<'static>),
+    /// Autre chose (fichiers, format riche) : **non restaurable**.
     NonText,
 }
 
@@ -184,7 +184,11 @@ fn snapshot_clipboard(app: &AppHandle) -> ClipboardSnapshot {
             Err(_) => ClipboardSnapshot::NonText,
         };
     }
-    ClipboardSnapshot::NonText
+    app.clipboard()
+        .read_image()
+        .map_or(ClipboardSnapshot::NonText, |image| {
+            ClipboardSnapshot::Image(image.to_owned())
+        })
 }
 
 #[cfg(not(target_os = "windows"))]
@@ -199,6 +203,9 @@ fn restore_clipboard(app: &AppHandle, snapshot: &ClipboardSnapshot) {
     match snapshot {
         ClipboardSnapshot::Text(text) => {
             let _ = app.clipboard().write_text(text.clone());
+        }
+        ClipboardSnapshot::Image(image) => {
+            let _ = app.clipboard().write_image(image);
         }
         ClipboardSnapshot::Empty => {
             let _ = app.clipboard().clear();
@@ -290,10 +297,15 @@ fn current_target_window() -> TargetWindow {
 /// Le collage est refusé si la fenêtre au premier plan n'est plus celle d'où
 /// venait la sélection : coller aveuglément dans une autre application serait
 /// pire que ne rien faire.
+///
+/// `pending` : l'ancien texte est-il encore sélectionné ? C'est le seul signe
+/// qu'une application lente n'a pas encore collé (essai de Sash, 23/12 : trois
+/// « Remplacer » sans effet, le presse-papiers était rendu trop tôt).
 pub fn paste_preserving_clipboard(
     app: &AppHandle,
     result: &str,
     expected: &TargetWindow,
+    pending: impl Fn() -> bool,
 ) -> Result<(), CommandError> {
     let _guard = CommandGuard::acquire().ok_or(CommandError::Busy)?;
 
@@ -312,9 +324,7 @@ pub fn paste_preserving_clipboard(
         return Err(CommandError::NonTextClipboard);
     }
 
-    app.clipboard()
-        .write_text(result.to_string())
-        .map_err(|e| CommandError::Clipboard(e.to_string()))?;
+    crate::clipboard::write_dictation(app, result).map_err(CommandError::Clipboard)?;
 
     {
         let state = app
@@ -327,10 +337,28 @@ pub fn paste_preserving_clipboard(
         input::send_paste_ctrl_v(&mut enigo).map_err(CommandError::Input)?;
     }
 
-    std::thread::sleep(PASTE_SETTLE);
+    let pasted = wait_for_paste(PASTE_SETTLE, PASTE_DEADLINE, pending);
     restore_clipboard(app, &snapshot);
+    log::info!("Remplacer dans {} : collé = {pasted}", expected.process);
 
-    Ok(())
+    if pasted {
+        Ok(())
+    } else {
+        Err(CommandError::Input("the application did not paste".into()))
+    }
+}
+
+/// Attend que l'application ait collé. Faux si rien n'a bougé à l'échéance.
+fn wait_for_paste(settle: Duration, deadline: Duration, pending: impl Fn() -> bool) -> bool {
+    let started = Instant::now();
+    std::thread::sleep(settle);
+    while pending() {
+        if started.elapsed() >= deadline {
+            return false;
+        }
+        std::thread::sleep(POLL_INTERVAL);
+    }
+    true
 }
 
 /// Deux relevés désignent-ils la même fenêtre ?
@@ -355,6 +383,19 @@ mod tests {
         assert!(!ClipboardSnapshot::NonText.is_safe_to_overwrite());
         assert!(ClipboardSnapshot::Empty.is_safe_to_overwrite());
         assert!(ClipboardSnapshot::Text("x".into()).is_safe_to_overwrite());
+    }
+
+    #[test]
+    fn the_clipboard_waits_for_a_slow_application() {
+        use std::cell::Cell;
+        let left = Cell::new(3);
+        let slow = || {
+            left.set(left.get() - 1);
+            left.get() > 0
+        };
+        assert!(wait_for_paste(Duration::ZERO, Duration::from_secs(5), slow));
+        assert_eq!(left.get(), 0);
+        assert!(!wait_for_paste(Duration::ZERO, Duration::ZERO, || true));
     }
 
     #[test]
@@ -453,7 +494,7 @@ pub fn nova_command_replace(
     if !commands_enabled(&app) {
         return Err(CommandError::Unsupported);
     }
-    paste_preserving_clipboard(&app, &result, &target)
+    paste_preserving_clipboard(&app, &result, &target, || false)
 }
 
 /// Résultat d'une capture déclenchée par le raccourci, poussé vers l'interface.
@@ -514,6 +555,7 @@ pub fn nova_command_diagnostics(app: AppHandle) -> CommandsDiagnostics {
         clipboard_kind: match snapshot {
             ClipboardSnapshot::Empty => "empty",
             ClipboardSnapshot::Text(_) => "text",
+            ClipboardSnapshot::Image(_) => "image",
             ClipboardSnapshot::NonText => "non-text",
         }
         .to_string(),
