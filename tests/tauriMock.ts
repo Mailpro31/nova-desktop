@@ -64,6 +64,14 @@ interface MockOptions {
 
 export async function mockTauri(page: Page, options: MockOptions = {}) {
   await page.addInitScript((settings) => {
+    // Comme les WebView2 récentes : `scrollTo` rend une promesse. Un effet qui
+    // la renvoie à React fait tomber toute la fenêtre.
+    const scrollTo = Element.prototype.scrollTo;
+    Element.prototype.scrollTo = function (this: Element, ...args: unknown[]) {
+      (scrollTo as (...a: unknown[]) => void).apply(this, args);
+      return Promise.resolve() as never;
+    } as typeof scrollTo;
+
     const callbacks = new Map<number, (...args: unknown[]) => void>();
     const eventCallbacks = new Map<string, number>();
     let nextCallbackId = 1;

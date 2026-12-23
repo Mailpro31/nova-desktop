@@ -20,7 +20,7 @@ export const TOUR_CARDS: TourCard[] = [
   { id: "dictation", section: "home" },
   { id: "voiceCommands" },
   { id: "styles", section: "postprocessing" },
-  { id: "commands", section: "aiskills" },
+  { id: "commands", section: "connections" },
   { id: "aiSkills", section: "aiskilltools" },
   { id: "reader", section: "reader" },
   { id: "dictionary", section: "words" },

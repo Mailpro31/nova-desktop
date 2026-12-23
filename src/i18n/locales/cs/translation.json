@@ -1777,7 +1777,7 @@
         "text": "Nova rewrites what you say: email, message, clear text. Pick the Style that suits you."
       },
       "commands": {
-        "title": "Nova Commands",
+        "title": "Bublina Nova",
         "text": "Select some text: Nova explains it, summarizes it, fixes it or translates it."
       },
       "aiSkills": {
@@ -1789,7 +1789,7 @@
         "text": "Open a PDF or paste a text. Nova reads it aloud and highlights the word being read."
       },
       "dictionary": {
-        "title": "Dictionary and shortcuts",
+        "title": "Moje slova",
         "text": "Add your hard words. Link a short phrase to a long text."
       },
       "courseNotes": {
@@ -1817,7 +1817,7 @@
         "text": "Find everything you dictated, to copy or reread."
       },
       "connections": {
-        "title": "Connections",
+        "title": "Aplikace",
         "text": "Link Nova to your other apps, like your timetable."
       }
     }

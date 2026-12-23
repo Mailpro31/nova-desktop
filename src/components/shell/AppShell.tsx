@@ -37,7 +37,11 @@ export const AppShell: React.FC<AppShellProps> = ({
 }) => {
   // Une page nouvelle commence en haut.
   const main = useRef<HTMLElement>(null);
-  useEffect(() => main.current?.scrollTo(0, 0), [activeSection]);
+  // Accolades obligatoires : `scrollTo` rend une promesse dans les WebView2
+  // récentes, et React l'appellerait comme un nettoyage.
+  useEffect(() => {
+    main.current?.scrollTo(0, 0);
+  }, [activeSection]);
   return (
     <div
       dir={dir}

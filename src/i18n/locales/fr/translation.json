@@ -1777,7 +1777,7 @@
         "text": "Nova reformule ce que vous dites : mail, message, texte clair. Choisissez le Style qui vous convient."
       },
       "commands": {
-        "title": "Nova Commands",
+        "title": "Bulle de Nova",
         "text": "Sélectionnez un texte : Nova l’explique, le résume, le corrige ou le traduit."
       },
       "aiSkills": {
@@ -1789,7 +1789,7 @@
         "text": "Ouvrez un PDF ou collez un texte. Nova le lit à voix haute et surligne le mot lu."
       },
       "dictionary": {
-        "title": "Dictionnaire et raccourcis",
+        "title": "Mes mots",
         "text": "Ajoutez vos mots difficiles. Associez une phrase courte à un long texte."
       },
       "courseNotes": {
@@ -1817,7 +1817,7 @@
         "text": "Retrouvez tout ce que vous avez dicté, pour le copier ou le relire."
       },
       "connections": {
-        "title": "Connexions",
+        "title": "Applications",
         "text": "Reliez Nova à vos autres applications, comme l’emploi du temps."
       }
     }

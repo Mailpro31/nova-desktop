@@ -97,6 +97,8 @@ test.describe("app categories follow the organization", () => {
       await expect(
         nav(page).getByRole("button", { name, exact: true }),
       ).toBeVisible();
+      await nav(page).getByRole("button", { name, exact: true }).click();
+      await expect(page.locator("main")).toBeVisible();
     }
     for (const name of ["Nova Commands", "AI Skills", "Prompts", "Learn"]) {
       await expect(

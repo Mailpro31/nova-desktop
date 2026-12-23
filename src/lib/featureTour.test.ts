@@ -98,6 +98,7 @@ describe("visite filtrée par les sections visibles", () => {
       "dictation",
       "voiceCommands",
       "styles",
+      "commands",
       "dictionary",
       "courseNotes",
       "history",
@@ -120,14 +121,7 @@ describe("visite filtrée par les sections visibles", () => {
       ...new Set(TOUR_CARDS.map((c) => c.section!).filter(Boolean)),
     ];
     const cartes = ids((s) => sectionOpen(s as never, fermees));
-    for (const absent of [
-      "meeting",
-      "learn",
-      "notes",
-      "prompts",
-      "commands",
-      "aiSkills",
-    ])
+    for (const absent of ["meeting", "learn", "notes", "prompts", "aiSkills"])
       expect(cartes).not.toContain(absent);
     expect(toutes.length).toBeGreaterThan(0);
   });
