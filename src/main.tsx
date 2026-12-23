@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { platform } from "@tauri-apps/plugin-os";
 import App from "./App";
 import { AppErrorBoundary } from "./components/startup/AppErrorBoundary";
@@ -9,7 +10,12 @@ import {
   syncThemeFromSettings,
 } from "./lib/utils/theme";
 import { initOrbTheme, syncOrbIcon } from "./lib/orbTheme";
-import { initReadingComfort } from "./lib/readingComfort";
+import {
+  initReadingComfort,
+  loadReadingComfort,
+  READING_COMFORT_EVENT,
+  textZoom,
+} from "./lib/readingComfort";
 import { reportUiError } from "./lib/reportUiError";
 
 // Set platform before render so CSS can scope per-platform (e.g. scrollbar styles)
@@ -28,6 +34,12 @@ syncOrbIcon();
 // Réglages de lecture (taille, espacement, police) avant le premier rendu : un
 // élève qui a choisi un texte espacé ne doit pas voir l'interface sauter.
 initReadingComfort();
+const zoomWindow = () =>
+  getCurrentWebview()
+    .setZoom(textZoom(loadReadingComfort()))
+    .catch((error) => console.error("Failed to set the text size:", error));
+void zoomWindow();
+window.addEventListener(READING_COMFORT_EVENT, () => void zoomWindow());
 
 // Les exceptions que rien n'a rattrapées partent comme les plantages Rust (5.2).
 window.addEventListener("error", (event) => reportUiError(event.error));

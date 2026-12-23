@@ -36,7 +36,7 @@
           animation: nova-fade 180ms ease-out;
         }
         .bubble-sharpen {
-          animation: bubble-sharpen 420ms ease-out;
+          animation: bubble-sharpen 260ms ease-out;
         }
       }
       @keyframes bubble-in {
@@ -47,8 +47,9 @@
       }
       @keyframes bubble-sharpen {
         from {
+          /* Pas de flou : la première réponse tombait à 20 images par seconde. */
           opacity: 0;
-          filter: blur(6px);
+          transform: translateY(6px);
         }
       }
     </style>

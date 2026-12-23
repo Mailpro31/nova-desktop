@@ -40,14 +40,14 @@ export const PilotSurvey: React.FC = () => {
           <p id="pilot-survey-question" className="text-[15px] text-text">
             {t("home.survey.question")}
           </p>
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             {SCORES.map((score) => (
               <button
                 key={score}
                 type="button"
                 onClick={() => void answer(score)}
                 aria-label={t("home.survey.score", { score })}
-                className="nova-press h-9 w-9 cursor-pointer rounded-full bg-inset text-sm font-[610] text-text shadow-[inset_0_0_0_1px_var(--color-edge)] hover:bg-hover"
+                className="nova-press h-9 w-9 shrink-0 cursor-pointer rounded-full bg-inset text-sm font-[610] text-text shadow-[inset_0_0_0_1px_var(--color-edge)] hover:bg-hover"
               >
                 {score}
               </button>

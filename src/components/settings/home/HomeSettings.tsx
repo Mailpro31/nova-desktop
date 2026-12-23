@@ -161,7 +161,7 @@ const LastDictation: React.FC<{
           {text && (
             <IconButton
               icon={Copy}
-              label={t("settings.history.copyToClipboard")}
+              label={t("common.copy")}
               onClick={() => void copy()}
             />
           )}

@@ -23,8 +23,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   description,
   actions,
 }) => (
-  <header className="flex items-start justify-between gap-4 mb-[24px]">
-    <div className="min-w-0">
+  <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 mb-[24px]">
+    <div className="min-w-0 flex-[1_1_220px]">
       <h1 className="text-[32px] font-[640] leading-[1.15] tracking-[-0.03em] text-text">
         {title}
       </h1>

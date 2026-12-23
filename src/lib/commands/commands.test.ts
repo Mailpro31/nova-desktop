@@ -42,6 +42,7 @@ const ALL_CLIENT_ERRORS: ClientCommandError[] = [
   "emptyResult",
   "refused",
   "refusedFormula",
+  "notUnderstood",
 ];
 
 function lookup(key: string): unknown {
@@ -253,7 +254,19 @@ describe("une formule déformée a son propre message (RTX, 06/10)", () => {
         ),
       ),
     ).toBe("refused");
-    expect(refusalMessage(undefined)).toBe("refused");
+  });
+
+  test("un texte sans sens : Nova dit qu'il n'a pas compris (23/12)", () => {
+    for (const reason of ["chatbot-answer", "language-changed", "truncated"]) {
+      expect(
+        refusalMessage(
+          new Error(
+            `HTTP 422: {"detail":{"code":"COMMAND_REFUSED","reason":"${reason}"}}`,
+          ),
+        ),
+      ).toBe("notUnderstood");
+    }
+    expect(refusalMessage(undefined)).toBe("notUnderstood");
   });
 });
 

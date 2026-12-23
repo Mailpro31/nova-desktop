@@ -128,3 +128,101 @@ test("une consigne libre et une langue choisie partent vers l'IA", async ({
   await expect(page.getByText("Bernoulli")).toBeVisible();
   expect((await sent()).toLowerCase()).toContain("english");
 });
+
+test("réglages de lecture au maximum : rien n'est écrasé ni coupé", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "nova.readingComfort",
+      JSON.stringify({
+        textSize: "larger",
+        spacing: "wider",
+        font: "readable",
+      }),
+    );
+    const w = window as Calls & { __SIZE__?: number[] };
+    const original = w.__TAURI_INTERNALS__.invoke;
+    w.__TAURI_INTERNALS__.invoke = (cmd, args, options) => {
+      if (cmd === "selection_bubble_layout") {
+        const { width, height } = args as { width: number; height: number };
+        w.__SIZE__ = [width, height];
+      }
+      return original(cmd, args, options);
+    };
+  });
+  await page.goto("/src/bubble/index.html");
+  await select(page, "La portance dépend de la vitesse.", true);
+  await page.getByRole("button", { name: "Corriger" }).click();
+
+  const logo = page.getByRole("button", { name: /OneNote/ });
+  await expect(logo).toBeVisible();
+  const box = (await logo.boundingBox())!;
+  expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+
+  // La fenêtre Windows prend la taille annoncée : trop petite, elle coupe la bulle.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const [width, height] = (window as { __SIZE__?: number[] }).__SIZE__!;
+        const rect = document
+          .querySelector("#root > div")!
+          .getBoundingClientRect();
+        return Math.max(
+          Math.abs(width - rect.width),
+          Math.abs(height - rect.height),
+        );
+      }),
+    )
+    .toBeLessThanOrEqual(1);
+});
+
+test("texte que l'IA n'a pas compris : la bulle le dit simplement", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const w = window as Calls;
+    const original = w.__TAURI_INTERNALS__.invoke;
+    w.__TAURI_INTERNALS__.invoke = (cmd, args, options) =>
+      cmd === "execute_organization_command"
+        ? Promise.reject(
+            'HTTP 422: {"detail":{"code":"COMMAND_REFUSED","reason":"chatbot-answer"}}',
+          )
+        : original(cmd, args, options);
+  });
+  await page.goto("/src/bubble/index.html");
+  await select(page, "euh", true);
+  await page.getByRole("button", { name: "Corriger" }).click();
+  await expect(page.getByText("Je n’ai pas compris")).toBeVisible();
+});
+
+test("« Agrandir » montre toute la réponse, et tient dans l'écran", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const internals = (window as Calls).__TAURI_INTERNALS__;
+    const original = internals.invoke;
+    internals.invoke = (cmd, args, options) =>
+      cmd === "execute_organization_command"
+        ? Promise.resolve({
+            text: "La portance dépend de la vitesse. ".repeat(24),
+          })
+        : original(cmd, args, options);
+  });
+  await select(page, "La portance dépend de la vitesse.", true);
+  await page.getByRole("button", { name: "Corriger" }).click();
+  const text = page.locator(".overflow-y-auto");
+  const hidden = () => text.evaluate((el) => el.scrollHeight - el.clientHeight);
+  await expect(text).toBeVisible();
+  expect(await hidden()).toBeGreaterThan(0);
+
+  await page.getByRole("button", { name: "Agrandir" }).click();
+  await expect(page.getByRole("button", { name: "Réduire" })).toBeVisible();
+  expect(await hidden()).toBeLessThanOrEqual(0);
+  const box = (await page.locator("#root > div").boundingBox())!;
+  const screenHeight = await page.evaluate(() => screen.availHeight);
+  expect(box.height).toBeLessThanOrEqual(screenHeight);
+
+  await page.getByRole("button", { name: "Réduire" }).click();
+  expect(await hidden()).toBeGreaterThan(0);
+});

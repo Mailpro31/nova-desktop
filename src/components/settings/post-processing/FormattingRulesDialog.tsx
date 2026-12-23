@@ -65,7 +65,7 @@ export const FormattingRulesDialog: React.FC<{ onClose: () => void }> = ({
       footer={<Button onClick={onClose}>{t("common.close")}</Button>}
     >
       <form
-        className="flex gap-2"
+        className="flex flex-wrap justify-end gap-2"
         onSubmit={(event) => {
           event.preventDefault();
           if (!text.trim() || busy) return;
@@ -79,7 +79,7 @@ export const FormattingRulesDialog: React.FC<{ onClose: () => void }> = ({
           placeholder={t("organization.formatting.rulePlaceholder")}
           value={text}
           onChange={(event) => setText(event.target.value)}
-          className="min-w-0 flex-1"
+          className="min-w-[240px] flex-1"
         />
         <Button type="submit" disabled={!text.trim() || busy}>
           {t("organization.formatting.addRule")}
