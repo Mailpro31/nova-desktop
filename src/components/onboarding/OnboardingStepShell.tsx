@@ -80,7 +80,7 @@ const OnboardingStepShell: React.FC<OnboardingStepShellProps> = ({
       </div>
 
       {children && (
-        <div className="max-w-[520px] w-full flex-1 min-h-0 flex flex-col">
+        <div className="max-w-[520px] w-full flex-1 flex flex-col">
           {children}
         </div>
       )}

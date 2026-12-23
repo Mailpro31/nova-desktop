@@ -80,3 +80,22 @@ for (const editable of [true, false]) {
     ).toBe(true);
   });
 }
+
+test("« Remplacer » refusé : le résultat reste là, et se copie", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const internals = (window as Calls).__TAURI_INTERNALS__;
+    const original = internals.invoke;
+    internals.invoke = (cmd, args, options) =>
+      cmd === "selection_bubble_replace"
+        ? Promise.reject({ kind: "TargetChanged" })
+        : original(cmd, args, options);
+  });
+  await select(page, "je pence que sa marche pas du tout", true);
+  await page.getByRole("button", { name: "Corriger" }).click();
+  await page.getByRole("button", { name: "Remplacer" }).click();
+  await expect(page.getByRole("alert")).toContainText("Copiez le résultat");
+  await expect(page.getByText("Bernoulli")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Copier" })).toBeVisible();
+});

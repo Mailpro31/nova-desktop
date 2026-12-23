@@ -660,7 +660,10 @@ pub fn selection_bubble_hide(app: AppHandle) {
 ///
 /// La bulle n'a jamais pris le focus : la sélection est toujours active dans
 /// l'application, et le collage la remplace. Refusé si la fenêtre a changé.
-#[tauri::command]
+///
+/// `async` : sur le fil principal, COM est déjà en mode STA et relire la
+/// sélection échoue toujours ; « Remplacer » répondait « Fenêtre changée ».
+#[tauri::command(async)]
 #[specta::specta]
 pub fn selection_bubble_replace(
     app: AppHandle,
