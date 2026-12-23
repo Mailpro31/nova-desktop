@@ -34,6 +34,6 @@ describe("parseCommandError", () => {
     const error = parseCommandError(
       "network error: error sending request for url (http://localhost:8790/api)",
     );
-    expect(campusErrorText(error, "")).not.toContain("localhost");
+    expect(String(campusErrorText(error, ""))).not.toContain("localhost");
   });
 });

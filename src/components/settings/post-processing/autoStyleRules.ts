@@ -8,16 +8,6 @@ export interface AutoStyleRule {
   style: string;
 }
 
-/** Une liste écrite à la main : « banque, keepass ». */
-export const splitApplications = (text: string): string[] => [
-  ...new Set(
-    text
-      .split(/[,\n]/)
-      .map((name) => name.trim())
-      .filter(Boolean),
-  ),
-];
-
 /** La forme du poste : un Style, et ses applications. */
 export function groupRules(rules: AutoStyleRule[]): Record<string, string[]> {
   const grouped: Record<string, string[]> = {};

@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automatycznie",
         "description": "Nova wybiera Styl za Ciebie na podstawie aplikacji na pierwszym planie (np. Styl e-mail w aplikacji pocztowej, Styl promptu w ChatGPT). Aktywne okno jest odczytywane w chwili dyktowania, a potem zapominane — nic nie jest zapisywane.",
-        "keywordPlaceholder": "Słowo kluczowe (nazwa aplikacji lub karty)",
         "save": "Zapisz"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Moje reguły dla aplikacji",
       "count": "Reguły: {{count}}",
       "menu": "W tej aplikacji użyj…",
-      "add": "Dodaj aplikację",
-      "application": "Aplikacja"
+      "add": "Dodaj aplikację"
     },
     "ignored": {
       "title": "Aplikacje, których Nova nigdy nie sprawdza",
-      "description": "Nova nigdy nie odczytuje ich nazwy. Popularne menedżery haseł są już chronione.",
-      "label": "Aplikacje, oddzielone przecinkami",
-      "placeholder": "mojbank, podatki"
+      "description": "Nova nigdy nie odczytuje ich nazwy. Popularne menedżery haseł są już chronione."
     },
     "said": "Mówisz",
     "written": "Nova pisze",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Sprawozdanie z laboratorium",
       "how": "Jak Nova ma pisać",
       "howPlaceholder": "Krótkie zdania. Jeden nagłówek na część. Pomiary na liście.",
-      "where": "Użyj w (opcjonalnie)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Użyj w (opcjonalnie)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "czyli widzimy się we wtorek dobrze",
         "written": "Czyli widzimy się we wtorek, dobrze?"
       }
+    },
+    "apps": {
+      "search": "Szukaj lub wklej adres",
+      "none": "Nic nie znaleziono. Aby dodać stronę, wklej jej adres.",
+      "open": "Teraz otwarte",
+      "installed": "Na tym komputerze",
+      "sites": "Strony internetowe"
     }
   },
   "history": {

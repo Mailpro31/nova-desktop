@@ -191,6 +191,11 @@ windows = { version = "0.61.3", features = [
   "Win32_Graphics_Dwm",
   "Win32_UI_Accessibility",
   "Win32_UI_Shell",
+  # Choisir une application sans l'écrire (voir src/app_catalog.rs).
+  "Win32_UI_Shell_PropertiesSystem",
+  "Win32_System_Com",
+  "Win32_Storage_EnhancedStorage",
+  "Win32_Storage_Packaging_Appx",
 ] }
 winreg = "0.55"
 # Capture du son des autres participants d'une réunion (voir meeting_capture.rs).

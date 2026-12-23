@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automatisch",
         "description": "Nova kiest de Stijl voor u op basis van de app op de voorgrond (bijvoorbeeld een e-mailstijl in een mailapp, een promptstijl in ChatGPT). Het actieve venster wordt gelezen op het moment dat u dicteert en daarna vergeten — er wordt niets opgeslagen.",
-        "keywordPlaceholder": "Trefwoord (app- of tabbladnaam)",
         "save": "Opslaan"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Mijn regels per app",
       "count": "Regels: {{count}}",
       "menu": "Gebruik in deze app…",
-      "add": "App toevoegen",
-      "application": "App"
+      "add": "App toevoegen"
     },
     "ignored": {
       "title": "Apps waar Nova nooit naar kijkt",
-      "description": "Nova leest hun naam nooit. Gangbare wachtwoordmanagers zijn al beschermd.",
-      "label": "Apps, gescheiden door komma's",
-      "placeholder": "mijnbank, belastingen"
+      "description": "Nova leest hun naam nooit. Gangbare wachtwoordmanagers zijn al beschermd."
     },
     "said": "Jij zegt",
     "written": "Nova schrijft",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Practicumverslag",
       "how": "Hoe Nova moet schrijven",
       "howPlaceholder": "Korte zinnen. Eén kop per onderdeel. Metingen in een lijst.",
-      "where": "Gebruiken in (optioneel)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Gebruiken in (optioneel)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "dus we spreken dinsdag af oké",
         "written": "Dus we spreken dinsdag af, oké?"
       }
+    },
+    "apps": {
+      "search": "Zoek of plak een adres",
+      "none": "Niets gevonden. Plak het adres van een website.",
+      "open": "Nu geopend",
+      "installed": "Op deze computer",
+      "sites": "Sites"
     }
   },
   "history": {

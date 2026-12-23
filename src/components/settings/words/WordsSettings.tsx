@@ -63,9 +63,7 @@ export const WordsSettings: React.FC = () => {
   const { t } = useTranslation();
   const word = useOrganizationWording();
   const [vocabulary, setVocabulary] = useState(NO_WORDS);
-  const [state, setState] = useState<"loading" | "ready" | "failed">(
-    "loading",
-  );
+  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [filter, setFilter] = useState<Filter>("all");
   const [edited, setEdited] = useState<Word | "new" | null>(null);
   const [importing, setImporting] = useState(false);

@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "自動",
         "description": "前面のアプリに応じて、Nova がスタイルを選びます（メールアプリならメール向け、ChatGPT ならプロンプト向けなど）。アクティブなウィンドウは口述の瞬間に読み取られ、その後は保存されずに破棄されます。",
-        "keywordPlaceholder": "キーワード（アプリ名またはタブ名）",
         "save": "保存"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "アプリごとのルール",
       "count": "ルール：{{count}}件",
       "menu": "このアプリで使用…",
-      "add": "アプリを追加",
-      "application": "アプリ"
+      "add": "アプリを追加"
     },
     "ignored": {
       "title": "Novaが読み取らないアプリ",
-      "description": "Novaはこれらのアプリ名を読み取りません。主要なパスワード管理アプリはすでに保護されています。",
-      "label": "アプリ名（カンマ区切り）",
-      "placeholder": "銀行, 税金"
+      "description": "Novaはこれらのアプリ名を読み取りません。主要なパスワード管理アプリはすでに保護されています。"
     },
     "said": "話す言葉",
     "written": "Novaが書く文章",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "実験レポート",
       "how": "Novaの書き方",
       "howPlaceholder": "短い文で。セクションごとに見出しを付ける。測定値はリストにする。",
-      "where": "使用するアプリ（任意）",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "使用するアプリ（任意）"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "じゃあ火曜日に会おうねいいよね",
         "written": "じゃあ、火曜日に会おうね。いいよね？"
       }
+    },
+    "apps": {
+      "search": "検索またはアドレスを貼り付け",
+      "none": "見つかりません。サイトはアドレスを貼り付けてください。",
+      "open": "現在開いているもの",
+      "installed": "このコンピューター",
+      "sites": "ウェブサイト"
     }
   },
   "history": {

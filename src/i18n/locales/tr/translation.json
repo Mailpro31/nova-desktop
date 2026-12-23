@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Otomatik",
         "description": "Nova, ön plandaki uygulamaya göre Stili sizin için seçer (örneğin bir e-posta uygulamasında e-posta Stili, ChatGPT'de istem Stili). Etkin pencere dikte ettiğiniz anda okunur, sonra unutulur; hiçbir şey saklanmaz.",
-        "keywordPlaceholder": "Anahtar sözcük (uygulama veya sekme adı)",
         "save": "Kaydet"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Uygulamaya göre kurallarım",
       "count": "Kurallar: {{count}}",
       "menu": "Bu uygulamada şunu kullan…",
-      "add": "Uygulama ekle",
-      "application": "Uygulama"
+      "add": "Uygulama ekle"
     },
     "ignored": {
       "title": "Nova'nın hiç bakmadığı uygulamalar",
-      "description": "Nova bunların adını asla okumaz. Yaygın parola yöneticileri zaten korunur.",
-      "label": "Virgülle ayrılmış uygulamalar",
-      "placeholder": "bankam, vergi"
+      "description": "Nova bunların adını asla okumaz. Yaygın parola yöneticileri zaten korunur."
     },
     "said": "Siz söylersiniz",
     "written": "Nova yazar",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Laboratuvar raporu",
       "how": "Nova nasıl yazmalı",
       "howPlaceholder": "Kısa cümleler. Her bölüm için bir başlık. Ölçümler liste halinde.",
-      "where": "Şurada kullan (isteğe bağlı)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Şurada kullan (isteğe bağlı)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "yani salı günü buluşuyoruz tamam mı",
         "written": "Yani salı günü buluşuyoruz, tamam mı?"
       }
+    },
+    "apps": {
+      "search": "Ara veya adres yapıştır",
+      "none": "Hiçbir şey bulunamadı. Site için adresini yapıştırın.",
+      "open": "Şu anda açık",
+      "installed": "Bu bilgisayarda",
+      "sites": "Web siteleri"
     }
   },
   "history": {

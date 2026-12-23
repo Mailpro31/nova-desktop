@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "자동",
         "description": "Nova가 앞에 있는 앱에 맞춰 스타일을 골라 줍니다(예: 메일 앱에서는 이메일 스타일, ChatGPT에서는 프롬프트 스타일). 활성 창은 받아쓰는 순간에만 읽고 잊어버리며, 아무것도 저장되지 않습니다.",
-        "keywordPlaceholder": "키워드(앱 또는 탭 이름)",
         "save": "저장"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "앱별 내 규칙",
       "count": "규칙: {{count}}개",
       "menu": "이 앱에서 사용…",
-      "add": "앱 추가",
-      "application": "앱"
+      "add": "앱 추가"
     },
     "ignored": {
       "title": "Nova가 확인하지 않는 앱",
-      "description": "Nova가 앱 이름을 읽지 않습니다. 주요 비밀번호 관리자는 이미 보호됩니다.",
-      "label": "앱 이름(쉼표로 구분)",
-      "placeholder": "내은행, 세금"
+      "description": "Nova가 앱 이름을 읽지 않습니다. 주요 비밀번호 관리자는 이미 보호됩니다."
     },
     "said": "말한 내용",
     "written": "Nova가 쓴 내용",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "실험 보고서",
       "how": "Nova의 작성 방식",
       "howPlaceholder": "짧은 문장으로 작성. 항목마다 제목 추가. 측정값은 목록으로 정리.",
-      "where": "사용할 앱(선택 사항)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "사용할 앱(선택 사항)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "그럼 화요일에 만나자 괜찮지",
         "written": "그럼, 화요일에 만나자, 괜찮지?"
       }
+    },
+    "apps": {
+      "search": "검색하거나 주소 붙여넣기",
+      "none": "결과가 없습니다. 사이트는 주소를 붙여넣으세요.",
+      "open": "지금 열려 있음",
+      "installed": "이 컴퓨터",
+      "sites": "웹사이트"
     }
   },
   "history": {

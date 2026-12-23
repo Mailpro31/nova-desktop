@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automatique",
         "description": "Nova choisit le Style tout seul selon l’application au premier plan (messagerie → E-mail, ChatGPT → Prompt, etc.). La fenêtre est lue au moment où vous dictez, puis oubliée — rien n’est enregistré.",
-        "keywordPlaceholder": "Mot-clé (nom d’app ou d’onglet)",
         "save": "Enregistrer"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Mes règles par application",
       "count": "Règles : {{count}}",
       "menu": "Dans cette application, utiliser…",
-      "add": "Ajouter une application",
-      "application": "Application"
+      "add": "Ajouter une application"
     },
     "ignored": {
       "title": "Applications jamais regardées",
-      "description": "Nova ne lit jamais leur nom. Les gestionnaires de mots de passe courants sont déjà protégés.",
-      "label": "Applications, séparées par une virgule",
-      "placeholder": "mabanque, impots"
+      "description": "Nova ne lit jamais leur nom. Les gestionnaires de mots de passe courants sont déjà protégés."
     },
     "said": "Vous dites",
     "written": "Nova écrit",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Compte rendu de TP",
       "how": "Comment Nova doit écrire",
       "howPlaceholder": "Des phrases courtes. Un titre par partie. Les mesures dans une liste.",
-      "where": "L’utiliser dans (facultatif)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "L’utiliser dans (facultatif)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "donc on se retrouve mardi d’accord",
         "written": "Donc, on se retrouve mardi, d’accord ?"
       }
+    },
+    "apps": {
+      "search": "Chercher, ou coller une adresse",
+      "none": "Rien trouvé. Pour un site, collez son adresse.",
+      "open": "Ouvertes en ce moment",
+      "installed": "Sur cet ordinateur",
+      "sites": "Sites"
     }
   },
   "history": {

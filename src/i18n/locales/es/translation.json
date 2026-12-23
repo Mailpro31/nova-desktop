@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automático",
         "description": "Nova elige el Estilo por ti según la aplicación en primer plano (por ejemplo, un Estilo de correo en una aplicación de correo o un Estilo de prompt en ChatGPT). La ventana activa se lee en el momento del dictado y luego se olvida: no se guarda nada.",
-        "keywordPlaceholder": "Palabra clave (nombre de la aplicación o pestaña)",
         "save": "Guardar"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Mis reglas por aplicación",
       "count": "Reglas: {{count}}",
       "menu": "En esta aplicación, usar…",
-      "add": "Agregar una aplicación",
-      "application": "Aplicación"
+      "add": "Agregar una aplicación"
     },
     "ignored": {
       "title": "Aplicaciones que Nova nunca mira",
-      "description": "Nova nunca lee su nombre. Los gestores de contraseñas habituales ya están protegidos.",
-      "label": "Aplicaciones, separadas por comas",
-      "placeholder": "mibanco, impuestos"
+      "description": "Nova nunca lee su nombre. Los gestores de contraseñas habituales ya están protegidos."
     },
     "said": "Tú dices",
     "written": "Nova escribe",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Informe de laboratorio",
       "how": "Cómo debe escribir Nova",
       "howPlaceholder": "Frases cortas. Un título por parte. Las medidas en una lista.",
-      "where": "Usarlo en (opcional)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Usarlo en (opcional)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "entonces nos vemos el martes de acuerdo",
         "written": "Entonces, nos vemos el martes, ¿de acuerdo?"
       }
+    },
+    "apps": {
+      "search": "Buscar o pegar una dirección",
+      "none": "No se encontró nada. Para un sitio, pega su dirección.",
+      "open": "Abiertas ahora",
+      "installed": "En este ordenador",
+      "sites": "Sitios web"
     }
   },
   "history": {

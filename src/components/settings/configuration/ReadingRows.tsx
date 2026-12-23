@@ -7,8 +7,8 @@ import {
   Palette,
   TextSelect,
   Volume2,
-  X,
 } from "@/components/icons/iconsax";
+import { AppChip } from "@/components/ui/AppPicker";
 import {
   MenuField,
   MenuItem,
@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/Menu";
 import { Switch } from "@/components/ui/Switch";
 import { useSettings } from "@/hooks/useSettings";
+import { nameOfApp, useAppChoices } from "@/lib/appChoices";
 import { getOrbThemeId, ORB_THEMES, setOrbThemeId } from "@/lib/orbTheme";
 import {
   loadReadingComfort,
@@ -180,6 +181,7 @@ export const BubbleRow: React.FC = () => {
     true;
   const onSelection = getSetting("selection_bubble_enabled") ?? true;
   const blocklist = getSetting("selection_bubble_blocklist") ?? [];
+  const choices = useAppChoices(blocklist.length > 0);
 
   const setPersistent = async (enabled: boolean) => {
     await invoke("change_persistent_overlay_setting", { enabled }).catch(
@@ -286,22 +288,20 @@ export const BubbleRow: React.FC = () => {
               <MenuLabel>{t("bubble.settings.blocked")}</MenuLabel>
               <div className="flex flex-wrap gap-1.5 px-2.5 pb-1.5">
                 {blocklist.map((process) => (
-                  <button
+                  <AppChip
                     key={process}
-                    type="button"
-                    aria-label={t("bubble.settings.unblock", { app: process })}
-                    title={t("bubble.settings.unblock", { app: process })}
-                    onClick={() =>
+                    id={process}
+                    choices={choices}
+                    label={t("bubble.settings.unblock", {
+                      app: nameOfApp(process, choices),
+                    })}
+                    onRemove={() =>
                       void updateSetting(
                         "selection_bubble_blocklist",
                         blocklist.filter((name) => name !== process),
                       )
                     }
-                    className="nova-press flex cursor-pointer items-center gap-1.5 rounded-full bg-inset py-1 pe-2 ps-3 text-[13px] text-text hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent"
-                  >
-                    {process}
-                    <X size={14} aria-hidden="true" />
-                  </button>
+                  />
                 ))}
               </div>
             </>

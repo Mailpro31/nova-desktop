@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "自動",
         "description": "Nova 會依前景應用程式為你選擇風格（例如郵件應用程式使用郵件風格，ChatGPT 使用提示詞風格）。作用中視窗只在你聽寫時讀取，隨後即被遺忘——不會儲存任何內容。",
-        "keywordPlaceholder": "關鍵字（應用程式或分頁名稱）",
         "save": "儲存"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "依應用程式設定規則",
       "count": "規則：{{count}}",
       "menu": "在此應用程式中使用…",
-      "add": "新增應用程式",
-      "application": "應用程式"
+      "add": "新增應用程式"
     },
     "ignored": {
       "title": "Nova 永不讀取的應用程式",
-      "description": "Nova 絕不會讀取其名稱。常見的密碼管理工具已受到保護。",
-      "label": "應用程式（以逗號分隔）",
-      "placeholder": "我的銀行, 報稅"
+      "description": "Nova 絕不會讀取其名稱。常見的密碼管理工具已受到保護。"
     },
     "said": "你說",
     "written": "Nova 寫下",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "實驗報告",
       "how": "Nova 的寫作方式",
       "howPlaceholder": "使用短句。每個部分一個標題。測量數據用條列呈現。",
-      "where": "使用於（選填）",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "使用於（選填）"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "那我們星期二見面好嗎",
         "written": "那我們星期二見面，好嗎？"
       }
+    },
+    "apps": {
+      "search": "搜尋或貼上網址",
+      "none": "找不到。若要新增網站，請貼上其網址。",
+      "open": "目前開啟",
+      "installed": "這部電腦上",
+      "sites": "網站"
     }
   },
   "history": {

@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automatisch",
         "description": "Nova wählt den Stil passend zur App im Vordergrund (etwa einen E-Mail-Stil in einer Mail-App, einen Prompt-Stil in ChatGPT). Das aktive Fenster wird im Moment des Diktierens gelesen und danach vergessen — nichts wird gespeichert.",
-        "keywordPlaceholder": "Stichwort (App- oder Tabname)",
         "save": "Speichern"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Meine Regeln nach App",
       "count": "Regeln: {{count}}",
       "menu": "In dieser App verwenden…",
-      "add": "App hinzufügen",
-      "application": "App"
+      "add": "App hinzufügen"
     },
     "ignored": {
       "title": "Apps, die Nova nie ansieht",
-      "description": "Nova liest niemals ihren Namen. Gängige Passwortmanager sind bereits geschützt.",
-      "label": "Apps, durch Kommas getrennt",
-      "placeholder": "meinebank, steuern"
+      "description": "Nova liest niemals ihren Namen. Gängige Passwortmanager sind bereits geschützt."
     },
     "said": "Sie sagen",
     "written": "Nova schreibt",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Laborbericht",
       "how": "Wie Nova schreiben soll",
       "howPlaceholder": "Kurze Sätze. Eine Überschrift pro Abschnitt. Messwerte in einer Liste.",
-      "where": "Verwenden in (optional)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Verwenden in (optional)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "also wir treffen uns am Dienstag okay",
         "written": "Also, wir treffen uns am Dienstag, okay?"
       }
+    },
+    "apps": {
+      "search": "Suchen oder Adresse einfügen",
+      "none": "Nichts gefunden. Für eine Website die Adresse einfügen.",
+      "open": "Gerade geöffnet",
+      "installed": "Auf diesem Computer",
+      "sites": "Webseiten"
     }
   },
   "history": {
