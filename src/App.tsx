@@ -533,9 +533,11 @@ function App() {
           description: "text-mid-gray",
           // Sans style (`unstyled`), la croix de fermeture restait un carré
           // noir par défaut (capture de Sash, 20/10).
+          // `!` : les règles de sonner, hors couche, passent avant Tailwind.
           closeButton:
-            "order-last ml-auto shrink-0 rounded-full border-0 bg-transparent p-1 text-mid-gray hover:text-text hover:bg-mid-gray/10 [&>svg]:size-3.5",
+            "order-last ml-auto flex! size-7! shrink-0 items-center! justify-center! rounded-full border-0! bg-transparent! p-0! text-text-secondary! hover:text-text! hover:bg-mid-gray/10! [&>svg]:size-3.5",
         },
+        closeButtonAriaLabel: t("common.close"),
       }}
     />
   );

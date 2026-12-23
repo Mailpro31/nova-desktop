@@ -96,7 +96,7 @@ export const AppsSetup: React.FC = () => {
           return (
             <Row
               key={group}
-              media={<AppLogo connection={chosen} size={30} />}
+              media={<AppLogo connection={chosen} size={26} />}
               title={chosen.name}
               hint={t(`connections.use.${group}`)}
             >

@@ -43,7 +43,7 @@ const FamilyRow: React.FC<{
   hint: (number: number) => string;
   intro: string;
   groups: ConnectionGroup[];
-}> = ({ icon, title, hint, intro, groups }) => {
+}> = ({ icon: Icon, title, hint, intro, groups }) => {
   const { t } = useTranslation();
   const [hidden, setHidden] = useState(() => loadBubblePreferences().hidden);
   const apps = groups.flatMap((group) =>
@@ -63,7 +63,10 @@ const FamilyRow: React.FC<{
 
   return (
     <MenuRow
-      icon={icon}
+      // 26 px au total, comme les logos : les noms partent du même bord.
+      media={
+        <Icon size={20} aria-hidden="true" className="mx-[3px] shrink-0" />
+      }
       title={title}
       hint={shown.length > 1 ? hint(shown.length) : intro}
       width={520}

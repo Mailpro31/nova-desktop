@@ -107,7 +107,13 @@ export const TimetableRow: React.FC = () => {
   return (
     <>
       <Row
-        icon={CalendarDays}
+        media={
+          <CalendarDays
+            size={20}
+            aria-hidden="true"
+            className="mx-[3px] shrink-0"
+          />
+        }
         title={t("organization.timetable.title")}
         hint={
           source && upcoming

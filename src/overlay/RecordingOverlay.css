@@ -533,12 +533,12 @@
 .safter button:not(.sx) {
   flex: none;
   height: 28px;
-  padding: 0 10px;
+  padding: 0 8px;
   border: 0;
   border-radius: 999px;
   background: var(--s-hair);
   color: var(--color-text);
-  font: 600 13px var(--s-font);
+  font: 600 12px var(--s-font);
   white-space: nowrap;
   cursor: pointer;
 }

@@ -606,6 +606,41 @@ async fn is_server_up() -> bool {
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
+/// Lie `child` à la vie de Nova : Windows l'arrête quand Nova disparaît, même
+/// tuée ou plantée. Sans cela, `llama-server` gardait sa mémoire et son port,
+/// et la Nova suivante parlait à cet ancien moteur.
+#[cfg(windows)]
+fn stop_with_nova(child: &Child) -> windows::core::Result<()> {
+    use std::os::windows::io::AsRawHandle;
+    use std::sync::OnceLock;
+    use windows::Win32::Foundation::HANDLE;
+    use windows::Win32::System::JobObjects::*;
+
+    // Jamais fermée exprès : c'est la fin de Nova qui la ferme.
+    static JOB: OnceLock<usize> = OnceLock::new();
+    let job = match JOB.get() {
+        Some(job) => HANDLE(*job as *mut _),
+        None => {
+            let mut limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+            limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+            // SAFETY: `limits` vit pendant l'appel et sa taille est la sienne.
+            let job = unsafe {
+                let job = CreateJobObjectW(None, None)?;
+                SetInformationJobObject(
+                    job,
+                    JobObjectExtendedLimitInformation,
+                    &limits as *const _ as *const _,
+                    std::mem::size_of_val(&limits) as u32,
+                )?;
+                job
+            };
+            HANDLE(*JOB.get_or_init(|| job.0 as usize) as *mut _)
+        }
+    };
+    // SAFETY: les deux poignées sont ouvertes ; `child` est emprunté.
+    unsafe { AssignProcessToJobObject(job, HANDLE(child.as_raw_handle())) }
+}
+
 #[cfg(windows)]
 fn spawn_llama_server(
     binary: &Path,
@@ -617,7 +652,7 @@ fn spawn_llama_server(
 
     let context_size = if profile_id == "air" { "3072" } else { "4096" };
 
-    std::process::Command::new(binary)
+    let child = std::process::Command::new(binary)
         .args([
             "--model",
             &model.to_string_lossy(),
@@ -640,7 +675,11 @@ fn spawn_llama_server(
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
         .creation_flags(CREATE_NO_WINDOW)
-        .spawn()
+        .spawn()?;
+    if let Err(e) = stop_with_nova(&child) {
+        log::warn!("Moteur local non lié à la vie de Nova : {e}");
+    }
+    Ok(child)
 }
 
 /// Attend que `child` réponde sur `/health`, jusqu'à `max_iters` × 500 ms.
