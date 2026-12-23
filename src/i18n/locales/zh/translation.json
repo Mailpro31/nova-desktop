@@ -9,22 +9,23 @@
   "sidebar": {
     "models": "性能",
     "postProcessing": "风格",
+    "styles": "风格",
     "meeting": "会议",
+    "personalization": "个性化",
     "history": "历史记录",
     "prompts": "提示词",
     "structuredNotes": "结构化笔记",
-    "personalization": "个性化",
     "home": "首页",
     "configuration": "配置",
     "account": "账户",
-    "styles": "风格",
     "aiSkills": "AI Skills",
     "settings": "设置",
     "organization": "组织",
     "learn": "学习",
     "novaCommands": "Nova Commands",
-    "connections": "连接",
-    "reader": "阅读器"
+    "connections": "应用",
+    "reader": "阅读器",
+    "words": "我的词汇"
   },
   "onboarding": {
     "subtitle": "请选择一个转录模型以开始使用",
@@ -260,24 +261,6 @@
     "modelSettings": {
       "title": "{{model}} 设置"
     },
-    "models": {
-      "title": "转录模型",
-      "description": "选择转录模型或下载其他模型。不同模型提供不同的准确度和速度。",
-      "deleteConfirm": "确定要删除 {{modelName}} 吗？您需要重新下载才能使用。",
-      "deleteActiveConfirm": "{{modelName}} 是您当前使用的模型。删除后将停止转录，直到您选择新的模型。确定要删除吗？",
-      "deleteTitle": "删除模型",
-      "filters": {
-        "allLanguages": "所有语言"
-      },
-      "noModelsMatch": "没有符合此筛选条件的模型。",
-      "yourModels": "已下载的模型",
-      "availableModels": "可供下载",
-      "searchPlaceholder": "按名称搜索模型…",
-      "rescan": {
-        "label": "重新扫描",
-        "tooltip": "重新扫描在 Nova 之外添加到模型文件夹或 Hugging Face 缓存中的模型"
-      }
-    },
     "general": {
       "shortcut": {
         "pressKeys": "请按键...",
@@ -292,6 +275,24 @@
         "noResults": "未找到语言",
         "auto": "自动"
       }
+    },
+    "models": {
+      "title": "转录模型",
+      "description": "选择转录模型或下载其他模型。不同模型提供不同的准确度和速度。",
+      "searchPlaceholder": "按名称搜索模型…",
+      "yourModels": "已下载的模型",
+      "availableModels": "可供下载",
+      "deleteConfirm": "确定要删除 {{modelName}} 吗？您需要重新下载才能使用。",
+      "deleteActiveConfirm": "{{modelName}} 是您当前使用的模型。删除后将停止转录，直到您选择新的模型。确定要删除吗？",
+      "deleteTitle": "删除模型",
+      "filters": {
+        "allLanguages": "所有语言"
+      },
+      "rescan": {
+        "label": "重新扫描",
+        "tooltip": "重新扫描在 Nova 之外添加到模型文件夹或 Hugging Face 缓存中的模型"
+      },
+      "noModelsMatch": "没有符合此筛选条件的模型。"
     },
     "sound": {
       "volume": {
@@ -423,6 +424,9 @@
       }
     },
     "postProcessing": {
+      "enable": {
+        "title": "改写"
+      },
       "hotkey": {
         "title": "快捷键"
       },
@@ -434,6 +438,13 @@
         },
         "appleIntelligence": {
           "unavailable": "Apple Intelligence 在此设备上不可用。需要运行 macOS Tahoe（26.0）或更高版本的 Apple Silicon Mac，并在系统设置中启用 Apple Intelligence。"
+        },
+        "turbo": {
+          "managed": "Turbo 由 Nova 管理：你的许可证即是密钥，无需任何配置。",
+          "confirmTitle": "启用 Turbo？",
+          "confirmDescription": "Turbo 会将您的听写发送到 Nova 进行在线改写——比完全本地化的隐私智能略微降低隐私性。您可以随时切换回隐私智能。",
+          "confirmEnable": "启用 Turbo",
+          "cancel": "取消"
         },
         "baseUrl": {
           "title": "基础 URL",
@@ -452,14 +463,13 @@
           "placeholderWithOptions": "搜索或选择模型",
           "placeholderNoOptions": "输入模型名称",
           "refreshModels": "刷新模型"
-        },
-        "turbo": {
-          "managed": "Turbo 由 Nova 管理：你的许可证即是密钥，无需任何配置。",
-          "confirmTitle": "启用 Turbo？",
-          "confirmDescription": "Turbo 会将您的听写发送到 Nova 进行在线改写——比完全本地化的隐私智能略微降低隐私性。您可以随时切换回隐私智能。",
-          "confirmEnable": "启用 Turbo",
-          "cancel": "取消"
         }
+      },
+      "autoStyle": {
+        "option": "自动",
+        "description": "Nova 会根据前台应用为你选择风格（例如邮件应用中使用邮件风格，ChatGPT 中使用提示词风格）。活动窗口只在你听写时读取，随后即被遗忘——不会保存任何内容。",
+        "keywordPlaceholder": "关键词（应用或标签页名称）",
+        "save": "保存"
       },
       "prompts": {
         "title": "风格",
@@ -482,15 +492,6 @@
         "duplicate": "复制",
         "edit": "编辑",
         "copySuffix": "副本"
-      },
-      "autoStyle": {
-        "description": "Nova 会根据前台应用为你选择风格（例如邮件应用中使用邮件风格，ChatGPT 中使用提示词风格）。活动窗口只在你听写时读取，随后即被遗忘——不会保存任何内容。",
-        "keywordPlaceholder": "关键词（应用或标签页名称）",
-        "option": "自动",
-        "save": "保存"
-      },
-      "enable": {
-        "title": "改写"
       },
       "powerProfile": {
         "label": "性能配置",
@@ -518,26 +519,25 @@
       "openFolder": "打开录音文件夹",
       "loading": "加载历史记录中...",
       "empty": "还没有转录记录。开始录制以建立您的历史记录！",
-      "copyToClipboard": "复制转录到剪贴板",
       "copyError": "复制到剪贴板失败。",
       "save": "保存转录",
       "unsave": "从已保存中移除",
-      "delete": "删除条目",
       "deleteError": "删除条目失败，请重试。",
       "retranscribe": "重新转录",
       "retranscribeError": "重新转录失败。请重试。",
       "transcribing": "转录中...",
       "transcriptionFailed": "转录失败。您可以使用重试图标重新转录。",
       "correction": {
-        "start": "更正文本",
+        "start": "编辑文本",
         "field": "更正后的文本",
-        "save": "保存更正",
+        "save": "保存",
         "error": "无法保存更正。",
         "proposal": "Nova 可能听错了这些术语。勾选后，将在你之后的听写中更准确地识别：",
         "term": "“{{expected}}”（Nova 听成了“{{heard}}”）",
         "learn": "添加到我的词汇",
         "skip": "暂不",
-        "learned": "已添加到你的词汇。"
+        "learned": "已添加到你的词汇。",
+        "learnTitle": "学习这些词吗？"
       },
       "readAloud": "朗读",
       "stopReading": "停止朗读",
@@ -549,7 +549,6 @@
         "saved": "片段已保存：说“{{trigger}}”。",
         "error": "无法保存片段。"
       },
-      "pastedVersion": "Nova 粘贴的版本",
       "doubtfulWords": "需检查的词（复核时更改）：{{words}}",
       "replayVoice": "重听我的声音"
     },
@@ -593,6 +592,10 @@
       "version": {
         "description": "Nova 的当前版本"
       },
+      "whatsNewUpdates": {
+        "label": "显示新功能",
+        "description": "Nova 更新后显示发行说明"
+      },
       "sourceCode": {
         "description": "查看源代码并贡献",
         "button": "在 GitHub 上查看"
@@ -609,10 +612,6 @@
           "description": "OpenAI Whisper 自动语音识别模型的高性能推理",
           "details": "Nova 使用 ggml 进行快速的本地语音转文字处理。感谢 Georgi Gerganov 和贡献者们的出色工作。"
         }
-      },
-      "whatsNewUpdates": {
-        "label": "显示新功能",
-        "description": "Nova 更新后显示发行说明"
       },
       "restart": {
         "title": "重启 Nova"
@@ -674,13 +673,22 @@
     "updateNotificationTitle": "Nova 有可用更新",
     "updateNotificationBody": "版本 {{version}} 已就绪。打开 Nova 并点击“有可用更新”。"
   },
+  "whatsNew": {
+    "updatedNotice": "Nova 已更新",
+    "updatedVersion": "版本 {{version}} 已就绪。",
+    "view": "查看新功能",
+    "title": "Nova v{{version}} 新功能"
+  },
   "common": {
     "loading": "加载中...",
     "delete": "删除",
     "close": "关闭",
     "copy": "复制",
     "cancel": "取消",
-    "back": "返回"
+    "back": "返回",
+    "play": "播放",
+    "pause": "暂停",
+    "audioPosition": "录音位置"
   },
   "accessibility": {
     "permissionsDescription": "Nova 需要辅助功能权限才能输入转录的文字。",
@@ -717,7 +725,7 @@
   },
   "theme": {
     "options": {
-      "system": "跟随系统",
+      "system": "自动",
       "light": "浅色",
       "dark": "深色"
     }
@@ -742,12 +750,6 @@
     "transcriptionFailed": "转写失败，未粘贴任何内容。",
     "transcriptionFailedSaved": "转写失败，请从历史记录中重试。",
     "dictationLimitShort": "{{seconds}} 秒后停止"
-  },
-  "whatsNew": {
-    "updatedNotice": "Nova 已更新",
-    "updatedVersion": "版本 {{version}} 已就绪。",
-    "view": "查看新功能",
-    "title": "Nova v{{version}} 新功能"
   },
   "voiceCommands": {
     "title": "语音命令",
@@ -886,19 +888,19 @@
       "aboutSubtitle": "Nova 的信息和故障排除工具。"
     },
     "styles": {
-      "subtitle": "选择或自定义应用于听写内容的写作风格。",
+      "subtitle": "你来说，Nova 来写。",
       "descriptions": {
         "auto": "让 Nova 自动为你的听写选择最合适的格式。",
         "default_improve_transcriptions": "整理听写文本：标点、错别字与语句通顺。",
-        "nova_style_everyday": "以纯文本整理你日常写的一切：修正拼写和语法，保留你的原话。",
-        "nova_style_course_notes": "按口述顺序整理你的课堂笔记：不添加任何内容，不改动任何数字。",
-        "nova_style_email": "把听写内容整理成清晰、礼貌的邮件。",
-        "nova_style_messages": "把语音变成简洁、可直接发送的消息。",
-        "nova_style_prompt": "把听写内容转为适用于 AI 工具的结构化提示词。",
-        "nova_style_todo": "从听写内容中提取可执行的任务和检查清单。",
-        "nova_style_notes": "把听写内容重组为清晰、有条理的笔记。",
+        "nova_style_everyday": "整洁的文字，保留你的原话。",
+        "nova_style_course_notes": "按你说的顺序整理标题和要点。",
+        "nova_style_email": "一封清晰、礼貌的邮件。",
+        "nova_style_messages": "简短，可直接发送。",
+        "nova_style_prompt": "发给 AI 的清晰指令。",
+        "nova_style_todo": "可勾选的待办事项清单。",
+        "nova_style_notes": "将你的想法整理成要点。",
         "nova_style_meeting": "汇总并整理会议记录和讨论要点。",
-        "nova_style_voice_to_text": "逐字记录你的口述：只修正标点、大小写和拼写。"
+        "nova_style_voice_to_text": "逐字转写，带标点符号。"
       },
       "title": "写作风格"
     },
@@ -921,7 +923,7 @@
       "imageFailed": "无法保存图片。请使用 PNG、JPEG、GIF 或 WebP 图片。"
     },
     "studyMarkers": {
-      "title": "语音标记",
+      "title": "标记词",
       "rule": "在口述的最开头说出标记，然后稍作停顿：“{{example}}” Nova 会把它放在笔记开头，不做改写。",
       "blocksTitle": "课堂区块",
       "numbering": "一节课中的例子和练习会自动编号。说“{{example}}”可指定编号。",
@@ -943,11 +945,15 @@
     },
     "files": {
       "title": "转写文件",
-      "description": "拖入音频文件，使用您所在组织的服务器进行转写。",
-      "dropzone": "将录音拖到这里，或点击选择文件",
-      "supportedFormats": "支持的格式：WAV、MP3、M4A、OGG",
+      "description": "课程录音或语音备忘录。",
+      "dropzone": "将文件拖放到此处",
+      "supportedFormats": "或从电脑中选择：WAV、MP3、M4A、OGG",
       "transcribing": "正在服务器上转写音频文件…",
-      "error": "音频文件转写失败。"
+      "error": "音频文件转写失败。",
+      "choose": "选择文件",
+      "format": "排版为",
+      "formatNone": "口述原文",
+      "formatFailed": "排版失败。以下为口述原文。"
     },
     "sessionExpiredTitle": "会话已过期",
     "sessionExpired": "请重新登录，以继续使用组织提供的功能。",
@@ -1012,15 +1018,14 @@
     "data": {
       "title": "你的数据去了哪里",
       "audio": "语音输入的录音",
-      "text": "发送改写的文字",
+      "text": "待整理的文本",
       "vocabulary": "词库、快捷语和规则",
-      "history": "历史记录",
-      "recordings": "录音文件",
-      "appName": "前台应用的名称",
+      "history": "历史记录与录音",
+      "appName": "当前打开的应用名称",
       "onDevice": "本机",
       "note": "组织服务器会统计你每天进行的转写和改写次数，但不保存其内容。",
       "onServer": "组织服务器",
-      "thenOnlineAi": "，然后是在线 AI 服务"
+      "thenOnlineAi": "，然后是在线 AI"
     },
     "updates": {
       "title": "来自你的组织的新内容",
@@ -1051,18 +1056,17 @@
     },
     "diagnostic": {
       "description": "一份交给管理员的文件。它说明版本、设备、与服务器的连接以及实测耗时。其中不包含任何听写内容、历史记录、个人信息或会话令牌。",
-      "save": "保存报告",
+      "save": "保存诊断报告",
       "saved": "报告已保存。",
       "failed": "无法保存报告。"
     },
     "timetable": {
       "title": "课程表",
-      "description": "把每条听写归到你做这条听写时所上的课下面。",
-      "intro": "连接课程表后，历史记录中的每条听写都会归到做听写时所上的课下面，导出文件也会以课程命名。已经做过的听写同样会被归类。",
+      "description": "每次听写都会归入对应的课程。",
       "linkLabel": "课程表订阅链接",
       "connect": "连接",
       "linkHelp": "这个链接可以在在线课程表（ADE、Hyperplanning、Outlook、Google 日历等）中找到，通常位于“导出”“订阅”或“同步”下。它以 webcal:// 或 https:// 开头。",
-      "importFile": "导入 .ics 文件",
+      "importFile": ".ics 文件",
       "importOther": "导入其他文件",
       "fileFilter": "日历",
       "connected": "课程表已连接。",
@@ -1084,8 +1088,14 @@
         "too_large": "此日历太大（超过 5 MB）。",
         "keyring": "无法将链接保存到系统的安全存储中。",
         "storage": "无法将课程表保存到这台电脑上。"
-      }
-    }
+      },
+      "linked": "已关联",
+      "dialogTitle": "关联我的课程表",
+      "dialogIntro": "粘贴订阅链接（ADE、Hyperplanning…）。"
+    },
+    "connected": "已连接",
+    "pageDescription": "你的账号，以及你的数据去向。",
+    "accountTitle": "我的账号"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1207,7 +1217,9 @@
       "organizationSignedOut": {
         "title": "已从组织注销",
         "detail": "Nova 将继续在此电脑上以 Personal 模式运行。请在设置中重新连接您的组织。"
-      }
+      },
+      "press": "按下 <shortcut/> 说话",
+      "hold": "按住 <shortcut/> 说话"
     },
     "active": {
       "style": "写作风格",
@@ -1233,37 +1245,103 @@
       "later": "稍后",
       "scale": "1 = 完全没有，5 = 很大。匿名：你的机构只能看到平均分。",
       "thanks": "谢谢。"
+    },
+    "key": {
+      "title": "更改按键",
+      "description": "按下你想使用的按键。",
+      "keep": "保留 {{key}}",
+      "hold": "按住说话",
+      "holdHint": "否则：按一下开始，再按一下停止。"
+    },
+    "style": {
+      "next": "下次听写的风格",
+      "automaticHint": "根据当前打开的应用",
+      "create": "创建风格"
     }
   },
   "styles": {
-    "section": {
-      "automatic": "自动",
-      "builtin": "风格",
-      "personal": "你的风格",
-      "organization": "来自您的组织"
-    },
-    "automaticHow": "Nova 会读取前台应用的名称并套用对应风格。你屏蔽的应用永远不会被读取。",
-    "active": "使用中",
-    "emptyPersonal": "你还没有创建风格。",
-    "rowActions": "风格操作",
+    "active": "当前风格",
     "error": {
       "save": "无法保存该风格。",
-      "delete": "无法删除该风格。"
+      "delete": "无法删除该风格。",
+      "rules": "无法保存规则。"
     },
     "organizationManaged": "这些风格由您的组织发布，无法在此编辑。",
     "disabledByOrganization": "已被你的组织停用",
     "disabledByOrganizationHint": "Nova 会为你的听写使用其他风格。",
-    "personalClosed": "你的组织不允许创建风格。"
+    "personalClosed": "你的组织不允许创建风格。",
+    "auto": {
+      "title": "自动选择",
+      "hint": "在 Outlook 中写邮件，在 OneNote 中记笔记，在 Teams 中发消息。"
+    },
+    "rules": {
+      "title": "按应用设置的规则",
+      "count": "规则：{{count}}",
+      "menu": "在此应用中使用…",
+      "add": "添加应用",
+      "application": "应用"
+    },
+    "ignored": {
+      "title": "Nova 永不查看的应用",
+      "description": "Nova 绝不会读取它们的名称。常见的密码管理器已受保护。",
+      "label": "应用名称，用逗号分隔",
+      "placeholder": "网银, 税务"
+    },
+    "said": "你说",
+    "written": "Nova 写",
+    "use": "使用此风格",
+    "copyAndEdit": "复制并编辑",
+    "create": {
+      "description": "告诉 Nova 该怎么写。",
+      "namePlaceholder": "实验报告",
+      "how": "Nova 的写作要求",
+      "howPlaceholder": "句子简短。每部分一个小标题。测量数据用列表列出。",
+      "where": "适用应用（可选）",
+      "wherePlaceholder": "Word, OneNote"
+    },
+    "examples": {
+      "nova_style_everyday": {
+        "said": "嗯 周二在图书馆见面 对",
+        "written": "周二在图书馆见面。"
+      },
+      "nova_style_course_notes": {
+        "said": "那个 伯努利 速度增加的话压强就会降低",
+        "written": "**伯努利**\n• 速度增加时压强降低"
+      },
+      "nova_style_email": {
+        "said": "你好 这是报告 祝你今天愉快",
+        "written": "你好：\n这是报告。\n祝你今天愉快。"
+      },
+      "nova_style_messages": {
+        "said": "嘿 我们周二在图书馆见面怎么样",
+        "written": "周二在图书馆见？"
+      },
+      "nova_style_prompt": {
+        "said": "我想让它用五行解释伯努利原理",
+        "written": "**目标**：解释伯努利原理\n**格式**：5 行"
+      },
+      "nova_style_todo": {
+        "said": "要完成实验还要还书",
+        "written": "• 完成实验\n• 还书"
+      },
+      "nova_style_notes": {
+        "said": "演讲思路先讲问题再讲解决方案",
+        "written": "**演讲**\n• 问题\n• 解决方案"
+      },
+      "nova_style_voice_to_text": {
+        "said": "那我们周二见好吗",
+        "written": "那我们周二见，好吗？"
+      }
+    }
   },
   "history": {
-    "subtitle": "你用 Nova 语音输入的全部内容。",
     "group": {
       "today": "今天",
       "yesterday": "昨天",
       "week": "本周",
       "older": "更早"
     },
-    "searchPlaceholder": "搜索你的语音输入",
+    "searchPlaceholder": "搜索词语、课程或日期",
     "noMatch": "没有与“{{query}}”匹配的内容。",
     "empty": "你的语音输入会显示在这里。",
     "copy": "复制",
@@ -1285,6 +1363,26 @@
       "ankiTooOld": "AnkiConnect 插件版本过旧。请在 Anki 中更新后重试。",
       "ankiNoModel": "Anki 中没有“基础”笔记类型。请在 工具 › 管理笔记类型 中添加后重试。",
       "ankiFailed": "Anki 拒绝了这些卡片。请重试，或使用“复习卡片 (Anki)”导入。"
+    },
+    "filter": {
+      "title": "筛选历史记录",
+      "all": "全部",
+      "saved": "收藏",
+      "courses": "按课程"
+    },
+    "results": "结果：{{count}}",
+    "nothingHere": "这里还没有内容。",
+    "noTimetable": "在“应用”中关联你的课程表，听写记录将按课程分类。",
+    "showMore": "显示更早的听写记录",
+    "said": "你说的内容",
+    "audioGone": "录音会在 7 天后删除。",
+    "restyle": "更改风格",
+    "restyling": "正在整理…",
+    "restyleError": "无法应用该风格。你的文本未更改。",
+    "exportOne": "导出",
+    "delete": {
+      "title": "删除这条听写记录？",
+      "body": "文本和录音将从此电脑中清除。此操作无法撤销。"
     }
   },
   "structuredNotes": {
@@ -1494,7 +1592,9 @@
     "aiSkillsPrivacyOffline": "Nova Commands 运行在你所在机构的服务器上，目前无法连接。",
     "notInOrganization": "此 Microsoft 账户不属于您的机构。",
     "codeForbidden": "Seats or devices exhausted. Contact your institution administrator.",
-    "engineServer": "你所在学校的服务器"
+    "engineServer": "你所在学校的服务器",
+    "mine": "我的学校",
+    "sharedWords": "学校的词汇"
   },
   "revisionSheet": {
     "button": "复习单",
@@ -1525,18 +1625,47 @@
   },
   "connections": {
     "local": {
-      "title": "Antidote 和 Lexibar",
-      "description": "如果学校已安装，Nova 一键打开它们：校对、词典和写作辅助栏。",
       "antidote": "打开 Antidote",
       "lexibar": "打开 Lexibar",
       "missing": "此电脑未安装 {{app}}。"
     },
     "windows": {
       "title": "Windows 字词建议",
-      "description": "在所有应用中键入时，Windows 会建议下一个字词。请在键入设置中打开“显示文本建议”。",
-      "open": "打开键入设置"
+      "description": "在所有应用中键入时，Windows 会建议下一个字词。请在键入设置中打开“显示文本建议”。"
     },
-    "description": "与 Nova 关联的应用：选区气泡把文字发送给它们，课表按课程整理你的听写。"
+    "description": "选中文本，气泡可将其发送到任意位置。",
+    "use": {
+      "ai": "向 AI 提问",
+      "translate": "翻译",
+      "notes": "保存到笔记",
+      "agenda": "添加到日历"
+    },
+    "change": "更改",
+    "changeFor": "更改：{{use}}",
+    "recommended": "推荐",
+    "others": "其他",
+    "schoolAccount": "使用 Microsoft 账户",
+    "linkedTo": "已登录 {{app}}",
+    "link": {
+      "title": "关联 {{app}}",
+      "body": "在浏览器中登录一次即可。",
+      "later": "稍后",
+      "signIn": "登录"
+    },
+    "learn": {
+      "title": "搜索与学习",
+      "hint": "{{number}} 个应用，在需要时显示",
+      "intro": "当文本匹配时，Nova 会显示这些应用"
+    },
+    "shareHint": "{{number}} 个应用",
+    "shareIntro": "选择气泡中显示的应用",
+    "when": {
+      "always": "始终",
+      "foreign": "外语词",
+      "formula": "公式",
+      "word": "一两个词",
+      "topic": "课程主题"
+    }
   },
   "bubble": {
     "action": {
@@ -1575,7 +1704,7 @@
     "pasted": "文字已复制：按 Ctrl+V 粘贴到 {{app}}",
     "group": {
       "ai": "询问 AI",
-      "translate": "翻译",
+      "translate": "翻译、日历",
       "search": "搜索",
       "words": "词典",
       "math": "数学",
@@ -1587,20 +1716,29 @@
       "blocked": "不显示气泡的应用",
       "unblock": "在 {{app}} 中重新显示气泡"
     },
-    "apps": {
-      "title": "关联的应用",
-      "description": "点击应用即可打开并登录一次。之后，气泡一键就能把选中的文字发送过去。"
-    },
-    "blockApp": "不在此应用中显示气泡",
+    "blockApp": "不再在此处显示气泡",
     "setup": {
       "title": "你的应用",
       "description": "为每种用途选一个应用并登录一次。之后，气泡一键就能把文字发送过去。",
       "signIn": "登录 {{app}}",
-      "connected": "完成",
       "demoText": "机翼的升力取决于迎角。",
       "demoCaption": "在任何地方选中文字：旁边会出现这个气泡。",
-      "later": "之后可以在“连接”中更改。"
-    }
+      "later": "你随时可以在“应用”中修改这些设置。"
+    },
+    "askNova": "让 Nova 做其他事…",
+    "send": "发送",
+    "dictate": "口述指令",
+    "ideas": "对此文本的建议",
+    "idea": {
+      "polite": "改得更礼貌",
+      "points": "整理成三点",
+      "answer": "撰写回复"
+    },
+    "sendTo": "发送到",
+    "moreApps": "更多",
+    "allApps": "所有应用",
+    "translateTo": "翻译为",
+    "otherLanguage": "其他语言"
   },
   "reader": {
     "description": "打开课程 PDF 或粘贴文本：Nova 用 Windows 语音朗读，并高亮正在朗读的词。任何内容都不会离开这台电脑。",
@@ -1682,6 +1820,118 @@
         "title": "Connections",
         "text": "Link Nova to your other apps, like your timetable."
       }
+    }
+  },
+  "words": {
+    "shared": "组织的词汇",
+    "title": "我的词汇",
+    "subtitle": "你说的，以及 Nova 写的。",
+    "add": "添加",
+    "empty": "暂无词汇。",
+    "learned": "已学习",
+    "sharedCount": "词汇：{{count}}",
+    "filter": {
+      "label": "类型",
+      "all": "全部",
+      "word": "词汇",
+      "snippet": "快捷短语"
+    },
+    "dialog": {
+      "title": "添加词汇",
+      "description": "名称、缩写或常用文本。",
+      "word": "一个词",
+      "snippet": "一段重复文本",
+      "said": "你说",
+      "saidWord": "纳维斯托克斯",
+      "saidSnippet": "我的视频链接",
+      "written": "Nova 写入",
+      "writtenWord": "纳维-斯托克斯",
+      "writtenSnippet": "要插入的文本",
+      "ways": "其他说法",
+      "wayPlaceholder": "添加一种说法",
+      "removeWay": "移除“{{way}}”",
+      "date": "今日日期",
+      "file": "图片或文件",
+      "say": "说出这个词",
+      "add": "添加词语",
+      "save": "保存"
+    },
+    "import": {
+      "open": "导入",
+      "title": "导入词语",
+      "description": "Nova 会找出你文档中的难词。",
+      "document": "PDF 或 Word 课程文档",
+      "documentHint": "Nova 会建议保留的缩写和专有名词。文档不会被保存。",
+      "csv": "CSV 列表",
+      "csvHint": "两列：你说，Nova 写入。",
+      "export": "导出我的词语"
+    }
+  },
+  "microphone": {
+    "automatic": "自动",
+    "automaticHint": "Nova 会使用已连接的麦克风",
+    "choose": "选择麦克风",
+    "level": "音量",
+    "test": "测试麦克风"
+  },
+  "settingsPage": {
+    "groups": {
+      "dictate": "听写",
+      "read": "朗读与显示",
+      "nova": "Nova"
+    },
+    "key": {
+      "title": "听写键",
+      "cancel": "取消键",
+      "hint": "按其他键即可更改",
+      "reset": "恢复为 {{key}}"
+    },
+    "sound": {
+      "title": "声音",
+      "on": "开启",
+      "off": "关闭",
+      "signal": "开始和结束提示音",
+      "mute": "听写时将电脑静音",
+      "output": "提示音输出设备",
+      "outputHint": "Windows 中选择的输出设备"
+    },
+    "voice": {
+      "title": "我的声音",
+      "set": "已设置",
+      "menu": "Nova 会适应你的声音",
+      "calibrate": "设置我的声音",
+      "calibrateHint": "像在课堂上一样读几句话",
+      "markers": "标记词",
+      "markersHint": "“重点”、“待复习”、“定义”……",
+      "moreMarkers": "查看区块与公式"
+    },
+    "reading": {
+      "title": "朗读",
+      "example": "示例",
+      "sample": "光合作用将光转化为能量。这一过程发生在叶片中。",
+      "listen": "试听示例"
+    },
+    "theme": "主题",
+    "bubble": {
+      "title": "Nova 气泡",
+      "hidden": "隐藏",
+      "dictation": "听写气泡",
+      "shown": "听写时显示",
+      "persistent": "始终显示",
+      "live": "实时文本",
+      "position": "位置",
+      "color": "颜色",
+      "selection": "选中气泡",
+      "onSelection": "选中文本时"
+    },
+    "language": {
+      "title": "语言"
+    },
+    "about": {
+      "title": "帮助与版本",
+      "version": "版本 {{version}}",
+      "data": "数据文件夹",
+      "logs": "日志文件夹"
     }
   }
 }

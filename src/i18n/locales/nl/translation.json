@@ -9,22 +9,23 @@
   "sidebar": {
     "models": "Prestaties",
     "postProcessing": "Stijlen",
+    "styles": "Stijlen",
     "meeting": "Vergadering",
+    "personalization": "Personalisatie",
     "history": "Geschiedenis",
     "prompts": "Prompts",
     "structuredNotes": "Gestructureerde notities",
-    "personalization": "Personalisatie",
     "home": "Start",
     "configuration": "Configuratie",
     "account": "Account",
-    "styles": "Stijlen",
     "aiSkills": "AI Skills",
     "settings": "Instellingen",
     "organization": "Organisatie",
     "learn": "Leren",
     "novaCommands": "Nova Commands",
-    "connections": "Koppelingen",
-    "reader": "Voorlezer"
+    "connections": "Apps",
+    "reader": "Voorlezer",
+    "words": "Mijn woorden"
   },
   "onboarding": {
     "subtitle": "Kies een transcriptiemodel om aan de slag te gaan",
@@ -423,6 +424,9 @@
       }
     },
     "postProcessing": {
+      "enable": {
+        "title": "Herformulering"
+      },
       "hotkey": {
         "title": "Sneltoets"
       },
@@ -434,6 +438,13 @@
         },
         "appleIntelligence": {
           "unavailable": "Apple Intelligence is niet beschikbaar op dit apparaat. Vereist een Apple Silicon Mac met macOS Tahoe (26.0) of nieuwer waarop Apple Intelligence is ingeschakeld via de Systeeminstellingen."
+        },
+        "turbo": {
+          "managed": "Turbo wordt beheerd door Nova: uw licentie dient als sleutel, configuratie is niet nodig.",
+          "confirmTitle": "Turbo activeren?",
+          "confirmDescription": "Turbo stuurt uw dictaat naar Nova om het online te herformuleren — iets minder privé dan Intelligence privée, dat volledig lokaal blijft. U kunt op elk moment terugschakelen naar Intelligence privée.",
+          "confirmEnable": "Turbo activeren",
+          "cancel": "Annuleren"
         },
         "baseUrl": {
           "title": "Basis-URL",
@@ -452,14 +463,13 @@
           "placeholderWithOptions": "Zoek of selecteer een model",
           "placeholderNoOptions": "Typ een modelnaam",
           "refreshModels": "Modellen verversen"
-        },
-        "turbo": {
-          "managed": "Turbo wordt beheerd door Nova: uw licentie dient als sleutel, configuratie is niet nodig.",
-          "confirmTitle": "Turbo activeren?",
-          "confirmDescription": "Turbo stuurt uw dictaat naar Nova om het online te herformuleren — iets minder privé dan Intelligence privée, dat volledig lokaal blijft. U kunt op elk moment terugschakelen naar Intelligence privée.",
-          "confirmEnable": "Turbo activeren",
-          "cancel": "Annuleren"
         }
+      },
+      "autoStyle": {
+        "option": "Automatisch",
+        "description": "Nova kiest de Stijl voor u op basis van de app op de voorgrond (bijvoorbeeld een e-mailstijl in een mailapp, een promptstijl in ChatGPT). Het actieve venster wordt gelezen op het moment dat u dicteert en daarna vergeten — er wordt niets opgeslagen.",
+        "keywordPlaceholder": "Trefwoord (app- of tabbladnaam)",
+        "save": "Opslaan"
       },
       "prompts": {
         "title": "Stijlen",
@@ -482,15 +492,6 @@
         "duplicate": "Dupliceren",
         "edit": "Bewerken",
         "copySuffix": "kopie"
-      },
-      "autoStyle": {
-        "description": "Nova kiest de Stijl voor u op basis van de app op de voorgrond (bijvoorbeeld een e-mailstijl in een mailapp, een promptstijl in ChatGPT). Het actieve venster wordt gelezen op het moment dat u dicteert en daarna vergeten — er wordt niets opgeslagen.",
-        "keywordPlaceholder": "Trefwoord (app- of tabbladnaam)",
-        "option": "Automatisch",
-        "save": "Opslaan"
-      },
-      "enable": {
-        "title": "Herformulering"
       },
       "powerProfile": {
         "label": "Vermogensprofiel",
@@ -518,26 +519,25 @@
       "openFolder": "Opnamemap openen",
       "loading": "Geschiedenis laden...",
       "empty": "Nog geen transcripties. Start met opnemen om je geschiedenis op te bouwen!",
-      "copyToClipboard": "Transcriptie naar klembord kopiëren",
       "copyError": "Kopiëren naar het klembord mislukt.",
       "save": "Transcriptie opslaan",
       "unsave": "Verwijderen uit opgeslagen",
-      "delete": "Item verwijderen",
       "deleteError": "Item verwijderen mislukt. Probeer het opnieuw.",
       "retranscribe": "Opnieuw transcriberen",
       "retranscribeError": "Opnieuw transcriberen mislukt. Probeer het opnieuw.",
       "transcribing": "Transcriberen...",
       "transcriptionFailed": "Transcriptie mislukt. Je kunt het opnieuw proberen via het herlaad-pictogram.",
       "correction": {
-        "start": "Tekst corrigeren",
+        "start": "Tekst bewerken",
         "field": "Gecorrigeerde tekst",
-        "save": "Correctie opslaan",
+        "save": "Opslaan",
         "error": "De correctie kon niet worden opgeslagen.",
         "proposal": "Nova heeft deze termen misschien verkeerd verstaan. Aangevinkt worden ze beter herkend in je volgende dictaten:",
         "term": "‘{{expected}}’ (Nova hoorde ‘{{heard}}’)",
         "learn": "Aan mijn woordenlijst toevoegen",
         "skip": "Niet nu",
-        "learned": "Aan je woordenlijst toegevoegd."
+        "learned": "Aan je woordenlijst toegevoegd.",
+        "learnTitle": "Deze woorden leren?"
       },
       "readAloud": "Voorlezen",
       "stopReading": "Voorlezen stoppen",
@@ -549,7 +549,6 @@
         "saved": "Snippet opgeslagen: zeg “{{trigger}}”.",
         "error": "Het snippet kon niet worden opgeslagen."
       },
-      "pastedVersion": "Door Nova geplakte versie",
       "doubtfulWords": "Te controleren woorden (gewijzigd door de controle): {{words}}",
       "replayVoice": "Mijn stem opnieuw beluisteren"
     },
@@ -686,7 +685,10 @@
     "close": "Sluiten",
     "copy": "Kopiëren",
     "cancel": "Annuleren",
-    "back": "Terug"
+    "back": "Terug",
+    "play": "Afspelen",
+    "pause": "Pauzeren",
+    "audioPosition": "Positie in de opname"
   },
   "accessibility": {
     "permissionsDescription": "Nova heeft toegankelijkheidsmachtigingen nodig om getranscribeerde tekst te kunnen typen.",
@@ -723,7 +725,7 @@
   },
   "theme": {
     "options": {
-      "system": "Systeem",
+      "system": "Automatisch",
       "light": "Licht",
       "dark": "Donker"
     }
@@ -886,19 +888,19 @@
       "aboutSubtitle": "Informatie en diagnosehulpmiddelen voor Nova."
     },
     "styles": {
-      "subtitle": "Kies of pas de schrijfstijl aan die op je dictaten wordt toegepast.",
+      "subtitle": "Jij spreekt. Nova schrijft.",
       "descriptions": {
         "auto": "Laat Nova automatisch de beste opmaak voor je dictaat kiezen.",
         "default_improve_transcriptions": "Maak je gedicteerde tekst op: interpunctie, typefouten en vlotte zinnen.",
-        "nova_style_everyday": "Maak alles wat je dagelijks schrijft netjes, als platte tekst: spelling en grammatica verbeterd, je eigen woorden behouden.",
-        "nova_style_course_notes": "Zet je collegeaantekeningen op in de gedicteerde volgorde: niets toegevoegd, geen getal veranderd.",
-        "nova_style_email": "Maak van je dictaat een duidelijke, beleefde e-mail.",
-        "nova_style_messages": "Zet je stem om in korte berichten die klaar zijn om te versturen.",
-        "nova_style_prompt": "Zet je dictaat om in een gestructureerde prompt voor AI-tools.",
-        "nova_style_todo": "Haal concrete taken en checklists uit je dictaat.",
-        "nova_style_notes": "Herstructureer je dictaat tot heldere, overzichtelijke aantekeningen.",
+        "nova_style_everyday": "Nette tekst, in je eigen woorden.",
+        "nova_style_course_notes": "Koppen en punten, in de gesproken volgorde.",
+        "nova_style_email": "Een duidelijke, beleefde e-mail.",
+        "nova_style_messages": "Kort, klaar om te versturen.",
+        "nova_style_prompt": "Een duidelijke instructie voor een AI.",
+        "nova_style_todo": "Een lijst met taken om af te vinken.",
+        "nova_style_notes": "Je ideeën, geordend in punten.",
         "nova_style_meeting": "Vat je vergadernotities en gesprekspunten samen en maak ze op.",
-        "nova_style_voice_to_text": "Je dictaat woord voor woord: alleen leestekens, hoofdletters en spelling worden verbeterd."
+        "nova_style_voice_to_text": "Woord voor woord, met leestekens."
       },
       "title": "Schrijfstijlen"
     },
@@ -921,7 +923,7 @@
       "imageFailed": "De afbeelding kon niet worden opgeslagen. Gebruik een PNG-, JPEG-, GIF- of WebP-afbeelding."
     },
     "studyMarkers": {
-      "title": "Spraakmarkeringen",
+      "title": "Markeerwoorden",
       "rule": "Zeg de markering helemaal aan het begin van het dictaat en pauzeer kort: “{{example}}” Nova zet hem bovenaan de notitie, zonder hem te herformuleren.",
       "blocksTitle": "Lesblokken",
       "numbering": "Voorbeelden en oefeningen worden tijdens een les vanzelf genummerd. Zeg “{{example}}” om het nummer te kiezen.",
@@ -943,11 +945,15 @@
     },
     "files": {
       "title": "Een bestand transcriberen",
-      "description": "Sleep een audiobestand hierheen om het met de server van uw organisatie te transcriberen.",
-      "dropzone": "Sleep hier een audio-opname naartoe of klik om te bladeren",
-      "supportedFormats": "Ondersteunde formaten: WAV, MP3, M4A, OGG",
+      "description": "Een opgenomen les of een spraakmemo.",
+      "dropzone": "Sleep het bestand hierheen",
+      "supportedFormats": "of kies een bestand op je pc: WAV, MP3, M4A, OGG",
       "transcribing": "Audiobestand wordt op de server getranscribeerd…",
-      "error": "Het audiobestand kon niet worden getranscribeerd."
+      "error": "Het audiobestand kon niet worden getranscribeerd.",
+      "choose": "Bestand kiezen",
+      "format": "Opmaken als",
+      "formatNone": "Tekst zoals gesproken",
+      "formatFailed": "Opmaken mislukt. Hier is de tekst zoals gesproken."
     },
     "sessionExpiredTitle": "Sessie verlopen",
     "sessionExpired": "Meld je opnieuw aan om te blijven gebruiken wat je organisatie aanbiedt.",
@@ -1012,15 +1018,14 @@
     "data": {
       "title": "Waar uw gegevens heen gaan",
       "audio": "Audio van het dictaat",
-      "text": "Tekst verzonden om te herschrijven",
+      "text": "Tekst om op te schonen",
       "vocabulary": "Woordenlijst, sneltoetsen en regels",
-      "history": "Geschiedenis",
-      "recordings": "Opnamen",
-      "appName": "Naam van de toepassing op de voorgrond",
+      "history": "Geschiedenis en opnames",
+      "appName": "Naam van de geopende app",
       "onDevice": "Dit apparaat",
       "note": "De server van je organisatie telt hoeveel transcripties en herschrijvingen je per dag uitvoert. De inhoud wordt niet bewaard.",
       "onServer": "Server van de organisatie",
-      "thenOnlineAi": ", daarna een online AI-dienst"
+      "thenOnlineAi": ", daarna online AI"
     },
     "updates": {
       "title": "Nieuw van uw organisatie",
@@ -1051,18 +1056,17 @@
     },
     "diagnostic": {
       "description": "Een bestand om aan uw beheerder te geven. Het beschrijft de versie, de machine, de verbinding met de server en de gemeten tijden. Het bevat geen dictaat, geen geschiedenis, geen persoonlijke waarden en geen sessietoken.",
-      "save": "Rapport opslaan",
+      "save": "Diagnoserapport opslaan",
       "saved": "Rapport opgeslagen.",
       "failed": "Het rapport kon niet worden opgeslagen."
     },
     "timetable": {
       "title": "Rooster",
-      "description": "Zet elk dictaat onder de les waarin je het maakte.",
-      "intro": "Koppel je rooster: in de geschiedenis staat elk dictaat onder de les waarin je het maakte, en de export krijgt de naam van de les. Dictaten die je al hebt gemaakt, worden ook ingedeeld.",
+      "description": "Elke dictatie wordt bij het bijbehorende vak opgeslagen.",
       "linkLabel": "Abonnementslink van je rooster",
       "connect": "Koppelen",
       "linkHelp": "Je vindt deze link in je online rooster (ADE, Hyperplanning, Outlook, Google Agenda…), vaak onder ‘Exporteren’, ‘Abonneren’ of ‘Synchroniseren’. Hij begint met webcal:// of https://.",
-      "importFile": "Een .ics-bestand importeren",
+      "importFile": ".ics-bestand",
       "importOther": "Een ander bestand importeren",
       "fileFilter": "Agenda",
       "connected": "Rooster gekoppeld.",
@@ -1084,8 +1088,14 @@
         "too_large": "Deze agenda is te groot (meer dan 5 MB).",
         "keyring": "De link kon niet worden opgeslagen in de beveiligde opslag van het systeem.",
         "storage": "Het rooster kon niet op deze computer worden opgeslagen."
-      }
-    }
+      },
+      "linked": "Gekoppeld",
+      "dialogTitle": "Mijn rooster koppelen",
+      "dialogIntro": "Plak de abonnementslink (ADE, Hyperplanning…)."
+    },
+    "connected": "Verbonden",
+    "pageDescription": "Je account en waar je gegevens naartoe gaan.",
+    "accountTitle": "Mijn account"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1207,7 +1217,9 @@
       "organizationSignedOut": {
         "title": "Afgemeld bij je organisatie",
         "detail": "Nova blijft op deze computer werken in Personal. Verbind je organisatie opnieuw via de instellingen."
-      }
+      },
+      "press": "Druk op <shortcut/> en spreek",
+      "hold": "Houd <shortcut/> ingedrukt en spreek"
     },
     "active": {
       "style": "Schrijfstijl",
@@ -1233,37 +1245,103 @@
       "later": "Straks",
       "scale": "1 = helemaal niet, 5 = veel. Anoniem: je instelling ziet alleen het gemiddelde.",
       "thanks": "Bedankt."
+    },
+    "key": {
+      "title": "Toets wijzigen",
+      "description": "Druk op de gewenste toets.",
+      "keep": "{{key}} behouden",
+      "hold": "Ingedrukt houden om te spreken",
+      "holdHint": "Anders: één keer drukken om te starten, nog een keer om te stoppen."
+    },
+    "style": {
+      "next": "Stijl van de volgende dictatie",
+      "automaticHint": "Op basis van de geopende app",
+      "create": "Stijl maken"
     }
   },
   "styles": {
-    "section": {
-      "automatic": "Automatisch",
-      "builtin": "Stijlen",
-      "personal": "Uw stijlen",
-      "organization": "Van je organisatie"
-    },
-    "automaticHow": "Nova leest de naam van de toepassing op de voorgrond en past de bijbehorende stijl toe. Geblokkeerde toepassingen worden nooit bekeken.",
-    "active": "Actief",
-    "emptyPersonal": "U hebt nog geen stijl gemaakt.",
-    "rowActions": "Stijlacties",
+    "active": "Gebruikte Stijl",
     "error": {
       "save": "De stijl kon niet worden opgeslagen.",
-      "delete": "De stijl kon niet worden verwijderd."
+      "delete": "De stijl kon niet worden verwijderd.",
+      "rules": "De regels konden niet worden opgeslagen."
     },
     "organizationManaged": "Deze stijlen worden gepubliceerd door je organisatie. Ze kunnen hier niet worden bewerkt.",
     "disabledByOrganization": "Uitgeschakeld door je organisatie",
     "disabledByOrganizationHint": "Nova gebruikt een andere stijl voor je dictaten.",
-    "personalClosed": "Uw organisatie staat het maken van stijlen niet toe."
+    "personalClosed": "Uw organisatie staat het maken van stijlen niet toe.",
+    "auto": {
+      "title": "Automatische keuze",
+      "hint": "E-mail in Outlook, notities in OneNote, berichten in Teams."
+    },
+    "rules": {
+      "title": "Mijn regels per app",
+      "count": "Regels: {{count}}",
+      "menu": "Gebruik in deze app…",
+      "add": "App toevoegen",
+      "application": "App"
+    },
+    "ignored": {
+      "title": "Apps waar Nova nooit naar kijkt",
+      "description": "Nova leest hun naam nooit. Gangbare wachtwoordmanagers zijn al beschermd.",
+      "label": "Apps, gescheiden door komma's",
+      "placeholder": "mijnbank, belastingen"
+    },
+    "said": "Jij zegt",
+    "written": "Nova schrijft",
+    "use": "Deze Stijl gebruiken",
+    "copyAndEdit": "Kopiëren en bewerken",
+    "create": {
+      "description": "Vertel Nova hoe het moet schrijven.",
+      "namePlaceholder": "Practicumverslag",
+      "how": "Hoe Nova moet schrijven",
+      "howPlaceholder": "Korte zinnen. Eén kop per onderdeel. Metingen in een lijst.",
+      "where": "Gebruiken in (optioneel)",
+      "wherePlaceholder": "Word, OneNote"
+    },
+    "examples": {
+      "nova_style_everyday": {
+        "said": "eh afspraak dinsdag in de bibliotheek ja",
+        "written": "Afspraak dinsdag in de bibliotheek."
+      },
+      "nova_style_course_notes": {
+        "said": "dus Bernoulli de druk daalt als de snelheid stijgt",
+        "written": "**Bernoulli**\n• De druk daalt als de snelheid stijgt"
+      },
+      "nova_style_email": {
+        "said": "hallo hier is het verslag fijne dag verder",
+        "written": "Hallo,\nHier is het verslag.\nFijne dag verder."
+      },
+      "nova_style_messages": {
+        "said": "hé spreken we dinsdag af in de bieb",
+        "written": "Dinsdag afspreken in de bieb?"
+      },
+      "nova_style_prompt": {
+        "said": "ik wil dat het Bernoulli in vijf regels uitlegt",
+        "written": "**Doel**: Bernoulli uitleggen\n**Formaat**: 5 regels"
+      },
+      "nova_style_todo": {
+        "said": "moet het practicum afmaken en het boek terugbrengen",
+        "written": "• Practicum afmaken\n• Boek terugbrengen"
+      },
+      "nova_style_notes": {
+        "said": "idee voor de presentatie eerst het probleem daarna de oplossing",
+        "written": "**Presentatie**\n• Het probleem\n• De oplossing"
+      },
+      "nova_style_voice_to_text": {
+        "said": "dus we spreken dinsdag af oké",
+        "written": "Dus we spreken dinsdag af, oké?"
+      }
+    }
   },
   "history": {
-    "subtitle": "Alles wat u met Nova hebt gedicteerd.",
     "group": {
       "today": "Vandaag",
       "yesterday": "Gisteren",
       "week": "Deze week",
       "older": "Eerder"
     },
-    "searchPlaceholder": "Zoek in uw dictaten",
+    "searchPlaceholder": "Zoek een woord, een vak, een datum",
     "noMatch": "Niets komt overeen met “{{query}}”.",
     "empty": "Hier verschijnen uw dictaten.",
     "copy": "Kopiëren",
@@ -1285,6 +1363,26 @@
       "ankiTooOld": "De add-on AnkiConnect is te oud. Werk hem bij in Anki en probeer het opnieuw.",
       "ankiNoModel": "Anki heeft geen notitietype ‘Basis’. Voeg het toe via Extra › Notitietypen beheren en probeer het opnieuw.",
       "ankiFailed": "Anki heeft de kaarten geweigerd. Probeer het opnieuw of gebruik ‘Flashcards (Anki)’ om ze te importeren."
+    },
+    "filter": {
+      "title": "Geschiedenis filteren",
+      "all": "Alles",
+      "saved": "Favorieten",
+      "courses": "Per vak"
+    },
+    "results": "Resultaten: {{count}}",
+    "nothingHere": "Nog niets hier.",
+    "noTimetable": "Koppel je rooster in Apps: je dictees worden dan per vak gesorteerd.",
+    "showMore": "Oudere dictees tonen",
+    "said": "Wat je hebt gezegd",
+    "audioGone": "De opname wordt na 7 dagen verwijderd.",
+    "restyle": "Stijl wijzigen",
+    "restyling": "Netjes maken…",
+    "restyleError": "De Stijl kon niet worden toegepast. Je tekst is niet gewijzigd.",
+    "exportOne": "Exporteren",
+    "delete": {
+      "title": "Dit dictee verwijderen?",
+      "body": "De tekst en de opname worden van deze pc gewist. Je kunt dit niet ongedaan maken."
     }
   },
   "structuredNotes": {
@@ -1494,7 +1592,9 @@
     "aiSkillsPrivacyOffline": "Nova Commands draaien op de server van uw instelling, die nu onbereikbaar is.",
     "notInOrganization": "Dit Microsoft-account hoort niet bij uw instelling.",
     "codeForbidden": "Seats or devices exhausted. Contact your institution administrator.",
-    "engineServer": "De server van je onderwijsinstelling"
+    "engineServer": "De server van je onderwijsinstelling",
+    "mine": "Mijn school",
+    "sharedWords": "Woorden van mijn school"
   },
   "revisionSheet": {
     "button": "Samenvattingsblad",
@@ -1525,18 +1625,47 @@
   },
   "connections": {
     "local": {
-      "title": "Antidote en Lexibar",
-      "description": "Als je school ze heeft geïnstalleerd, opent Nova ze met één klik: correctie, woordenboeken en de schrijfhulpbalk.",
       "antidote": "Antidote openen",
       "lexibar": "Lexibar openen",
       "missing": "{{app}} is niet geïnstalleerd op deze computer."
     },
     "windows": {
       "title": "Woordsuggesties van Windows",
-      "description": "Windows stelt tijdens het typen het volgende woord voor, in alle apps. Schakel ‘Tekstsuggesties weergeven’ in bij de type-instellingen.",
-      "open": "Type-instellingen openen"
+      "description": "Windows stelt tijdens het typen het volgende woord voor, in alle apps. Schakel ‘Tekstsuggesties weergeven’ in bij de type-instellingen."
     },
-    "description": "Apps gekoppeld aan Nova: de selectiebel stuurt er tekst naartoe, en het rooster ordent je dictaten per les."
+    "description": "Selecteer tekst: de bubbel stuurt die waarheen je wilt.",
+    "use": {
+      "ai": "Aan een AI vragen",
+      "translate": "Vertalen",
+      "notes": "Bewaren in mijn notities",
+      "agenda": "Toevoegen aan mijn agenda"
+    },
+    "change": "Wijzigen",
+    "changeFor": "Wijzigen: {{use}}",
+    "recommended": "Aanbevolen",
+    "others": "Andere",
+    "schoolAccount": "Met een Microsoft-account",
+    "linkedTo": "Ingelogd bij {{app}}",
+    "link": {
+      "title": "{{app}} koppelen",
+      "body": "Log eenmalig in via je browser.",
+      "later": "Later",
+      "signIn": "Inloggen"
+    },
+    "learn": {
+      "title": "Zoeken en leren",
+      "hint": "{{number}} apps, getoond wanneer ze nuttig zijn",
+      "intro": "Nova toont ze wanneer de tekst erbij past"
+    },
+    "shareHint": "{{number}} apps",
+    "shareIntro": "Kies welke apps de bubbel toont",
+    "when": {
+      "always": "Altijd",
+      "foreign": "Een buitenlands woord",
+      "formula": "Een formule",
+      "word": "Een of twee woorden",
+      "topic": "Een lesonderwerp"
+    }
   },
   "bubble": {
     "action": {
@@ -1575,7 +1704,7 @@
     "pasted": "Tekst gekopieerd: plak hem in {{app}} met Ctrl+V",
     "group": {
       "ai": "Vraag het een AI",
-      "translate": "Vertalen",
+      "translate": "Vertalen, agenda",
       "search": "Zoeken",
       "words": "Woordenboeken",
       "math": "Wiskunde",
@@ -1587,20 +1716,29 @@
       "blocked": "Apps zonder bel",
       "unblock": "De bel weer tonen in {{app}}"
     },
-    "apps": {
-      "title": "Gekoppelde apps",
-      "description": "Klik op een app om hem te openen en één keer in te loggen. Daarna stuurt de bel geselecteerde tekst er met één klik naartoe."
-    },
-    "blockApp": "De bel niet meer tonen in deze app",
+    "blockApp": "De bubbel hier niet meer tonen",
     "setup": {
       "title": "Je apps",
       "description": "Kies voor elk gebruik een app en log er één keer in. Daarna stuurt de bel er met één klik tekst naartoe.",
       "signIn": "Inloggen bij {{app}}",
-      "connected": "Klaar",
       "demoText": "De lift van een vleugel hangt af van de invalshoek.",
       "demoCaption": "Selecteer overal tekst: deze bel verschijnt ernaast.",
-      "later": "Je kunt dit later allemaal wijzigen bij Verbindingen."
-    }
+      "later": "Je kunt dit later allemaal aanpassen in Apps."
+    },
+    "askNova": "Vraag Nova iets anders…",
+    "send": "Versturen",
+    "dictate": "Opdracht dicteren",
+    "ideas": "Ideeën voor deze tekst",
+    "idea": {
+      "polite": "Maak het beleefder",
+      "points": "Maak er drie punten van",
+      "answer": "Schrijf het antwoord"
+    },
+    "sendTo": "Versturen naar",
+    "moreApps": "Meer",
+    "allApps": "Alle apps",
+    "translateTo": "Vertalen naar",
+    "otherLanguage": "Andere taal"
   },
   "reader": {
     "description": "Open een cursus-pdf of plak een tekst: Nova leest hem voor met de Windows-stemmen en markeert het gelezen woord. Niets verlaat deze computer.",
@@ -1682,6 +1820,118 @@
         "title": "Connections",
         "text": "Link Nova to your other apps, like your timetable."
       }
+    }
+  },
+  "words": {
+    "shared": "Woorden van mijn organisatie",
+    "title": "Mijn woorden",
+    "subtitle": "Wat je zegt, en wat Nova schrijft.",
+    "add": "Toevoegen",
+    "empty": "Nog geen woorden.",
+    "learned": "Geleerd",
+    "sharedCount": "Woorden: {{count}}",
+    "filter": {
+      "label": "Type",
+      "all": "Alles",
+      "word": "Woordenschat",
+      "snippet": "Snelteksten"
+    },
+    "dialog": {
+      "title": "Woord toevoegen",
+      "description": "Een naam, een afkorting of een tekst die je herhaalt.",
+      "word": "Een woord",
+      "snippet": "Een terugkerende tekst",
+      "said": "Je zegt",
+      "saidWord": "navier stokes",
+      "saidSnippet": "mijn videolink",
+      "written": "Nova schrijft",
+      "writtenWord": "Navier-Stokes",
+      "writtenSnippet": "Tekst om in te voegen",
+      "ways": "Andere manieren om het te zeggen",
+      "wayPlaceholder": "Manier om het te zeggen toevoegen",
+      "removeWay": "“{{way}}” verwijderen",
+      "date": "Datum van vandaag",
+      "file": "Afbeelding of bestand",
+      "say": "Het woord zeggen",
+      "add": "Woord toevoegen",
+      "save": "Opslaan"
+    },
+    "import": {
+      "open": "Importeren",
+      "title": "Woorden importeren",
+      "description": "Nova vindt de moeilijke woorden in je documenten.",
+      "document": "Een cursus in PDF of Word",
+      "documentHint": "Nova stelt afkortingen en namen voor om te bewaren. Het document wordt niet opgeslagen.",
+      "csv": "Een CSV-lijst",
+      "csvHint": "Twee kolommen: je zegt, Nova schrijft.",
+      "export": "Mijn woorden exporteren"
+    }
+  },
+  "microphone": {
+    "automatic": "Automatisch",
+    "automaticHint": "Nova gebruikt de aangesloten microfoon",
+    "choose": "Microfoon kiezen",
+    "level": "Niveau",
+    "test": "Microfoon testen"
+  },
+  "settingsPage": {
+    "groups": {
+      "dictate": "Dicteren",
+      "read": "Lezen en zien",
+      "nova": "Nova"
+    },
+    "key": {
+      "title": "Dicteertoets",
+      "cancel": "Annuleertoets",
+      "hint": "Druk op een andere toets om te wijzigen",
+      "reset": "Terug naar {{key}}"
+    },
+    "sound": {
+      "title": "Geluiden",
+      "on": "Aan",
+      "off": "Uit",
+      "signal": "Geluid aan het begin en einde",
+      "mute": "Pc-geluid dempen tijdens het dicteren",
+      "output": "Geluid afspelen via",
+      "outputHint": "De uitvoer gekozen in Windows"
+    },
+    "voice": {
+      "title": "Mijn stem",
+      "set": "Ingesteld",
+      "menu": "Nova past zich aan je stem aan",
+      "calibrate": "Mijn stem instellen",
+      "calibrateHint": "Lees een paar zinnen voor, net als in de klas",
+      "markers": "Markeerwoorden",
+      "markersHint": "“Belangrijk”, “Herhalen”, “Definitie”…",
+      "moreMarkers": "Blokken en formules bekijken"
+    },
+    "reading": {
+      "title": "Voorlezen",
+      "example": "Voorbeeld",
+      "sample": "Fotosynthese zet licht om in energie. Dit gebeurt in de bladeren.",
+      "listen": "Voorbeeld beluisteren"
+    },
+    "theme": "Thema",
+    "bubble": {
+      "title": "Nova-bubbel",
+      "hidden": "Verborgen",
+      "dictation": "Dicteerbubbel",
+      "shown": "Tonen tijdens het dicteren",
+      "persistent": "Altijd zichtbaar",
+      "live": "Live tekst",
+      "position": "Positie",
+      "color": "Kleur",
+      "selection": "Selectiebubbel",
+      "onSelection": "Wanneer ik tekst selecteer"
+    },
+    "language": {
+      "title": "Taal"
+    },
+    "about": {
+      "title": "Hulp en versie",
+      "version": "Versie {{version}}",
+      "data": "Gegevensmap",
+      "logs": "Logboekmap"
     }
   }
 }

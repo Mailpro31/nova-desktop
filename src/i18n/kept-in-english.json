@@ -58,7 +58,11 @@
       "settings.advanced.overlay.style.options.live",
       "settings.readingComfort.textSize.normal",
       "settings.readingComfort.spacing.normal",
-      "settings.readingComfort.speechRate.normal"
+      "settings.readingComfort.speechRate.normal",
+      "sidebar.connections",
+      "styles.rules.application",
+      "settingsPage.bubble.position",
+      "settingsPage.about.version"
     ],
     "es": [
       "modelSelector.streaming",
@@ -73,7 +77,9 @@
       "structuredNotes.types.ideas",
       "settings.readingComfort.textSize.normal",
       "settings.readingComfort.spacing.normal",
-      "settings.readingComfort.speechRate.normal"
+      "settings.readingComfort.speechRate.normal",
+      "theme.options.system",
+      "settingsPage.bubble.color"
     ],
     "fr": [
       "modelSelector.streaming",
@@ -121,7 +127,9 @@
       "sidebar.home",
       "sidebar.account",
       "settings.sound.volume.title",
-      "settings.advanced.groups.output"
+      "settings.advanced.groups.output",
+      "theme.options.system",
+      "styles.rules.application"
     ],
     "nl": [
       "modelSelector.streaming",
@@ -139,7 +147,12 @@
       "settings.postProcessing.api.provider.title",
       "learn.exercise.feedback",
       "settings.advanced.overlay.style.options.live",
-      "history.export.anki"
+      "history.export.anki",
+      "sidebar.connections",
+      "styles.rules.application",
+      "connections.link.later",
+      "connections.shareHint",
+      "words.filter.label"
     ],
     "pl": [
       "modelSelector.streaming",
@@ -179,7 +192,10 @@
       "performanceOptimizer.acceleration",
       "performanceOptimizer.median",
       "settings.readingComfort.textSize.normal",
-      "settings.readingComfort.speechRate.normal"
+      "settings.readingComfort.speechRate.normal",
+      "styles.rules.application",
+      "settingsPage.bubble.position",
+      "settingsPage.about.version"
     ],
     "tr": [
       "settings.postProcessing.api.model.title",

@@ -9,22 +9,23 @@
   "sidebar": {
     "models": "パフォーマンス",
     "postProcessing": "スタイル",
+    "styles": "スタイル",
     "meeting": "会議",
+    "personalization": "パーソナライズ",
     "history": "履歴",
     "prompts": "プロンプト",
     "structuredNotes": "構造化ノート",
-    "personalization": "パーソナライズ",
     "home": "ホーム",
     "configuration": "設定",
     "account": "アカウント",
-    "styles": "スタイル",
     "aiSkills": "AI Skills",
     "settings": "設定",
     "organization": "組織",
     "learn": "学ぶ",
     "novaCommands": "Nova Commands",
-    "connections": "連携",
-    "reader": "リーダー"
+    "connections": "アプリ",
+    "reader": "リーダー",
+    "words": "マイ単語"
   },
   "onboarding": {
     "subtitle": "開始するには、文字起こしのモデルを選択してください",
@@ -260,24 +261,6 @@
     "modelSettings": {
       "title": "{{model}} の設定"
     },
-    "models": {
-      "title": "文字起こしのモデル",
-      "description": "文字起こしのモデルを選択するか、追加のモデルをダウンロードします。異なるモデルは精度と速度のレベルが異なります。",
-      "deleteConfirm": "{{modelName}}を削除してもよろしいですか? 再度使用するにはダウンロードが必要です。",
-      "deleteActiveConfirm": "{{modelName}}は現在使用中のモデルです。削除すると、新しいモデルを選択するまで文字起こしが停止します。本当に削除しますか?",
-      "deleteTitle": "モデルを削除",
-      "filters": {
-        "allLanguages": "すべての言語"
-      },
-      "noModelsMatch": "このフィルターに一致するモデルがありません。",
-      "yourModels": "ダウンロード済みモデル",
-      "availableModels": "ダウンロード可能",
-      "searchPlaceholder": "モデルを名前で検索…",
-      "rescan": {
-        "label": "再スキャン",
-        "tooltip": "Nova を使わずに models フォルダーまたは Hugging Face キャッシュに追加されたモデルを再スキャンします"
-      }
-    },
     "general": {
       "shortcut": {
         "pressKeys": "キーを押してください…",
@@ -292,6 +275,24 @@
         "noResults": "言語が見つかりません",
         "auto": "自動"
       }
+    },
+    "models": {
+      "title": "文字起こしのモデル",
+      "description": "文字起こしのモデルを選択するか、追加のモデルをダウンロードします。異なるモデルは精度と速度のレベルが異なります。",
+      "searchPlaceholder": "モデルを名前で検索…",
+      "yourModels": "ダウンロード済みモデル",
+      "availableModels": "ダウンロード可能",
+      "deleteConfirm": "{{modelName}}を削除してもよろしいですか? 再度使用するにはダウンロードが必要です。",
+      "deleteActiveConfirm": "{{modelName}}は現在使用中のモデルです。削除すると、新しいモデルを選択するまで文字起こしが停止します。本当に削除しますか?",
+      "deleteTitle": "モデルを削除",
+      "filters": {
+        "allLanguages": "すべての言語"
+      },
+      "rescan": {
+        "label": "再スキャン",
+        "tooltip": "Nova を使わずに models フォルダーまたは Hugging Face キャッシュに追加されたモデルを再スキャンします"
+      },
+      "noModelsMatch": "このフィルターに一致するモデルがありません。"
     },
     "sound": {
       "volume": {
@@ -423,6 +424,9 @@
       }
     },
     "postProcessing": {
+      "enable": {
+        "title": "リフォーミュレーション"
+      },
       "hotkey": {
         "title": "ショートカット"
       },
@@ -434,6 +438,13 @@
         },
         "appleIntelligence": {
           "unavailable": "このデバイスでは Apple Intelligence を利用できません。macOS Tahoe (26.0) 以降を実行し、システム設定で Apple Intelligence が有効になっている Apple Silicon Mac が必要です。"
+        },
+        "turbo": {
+          "managed": "Turbo は Nova が管理します。ライセンスがキーの役割を果たすため、設定は不要です。",
+          "confirmTitle": "Turboを有効にしますか？",
+          "confirmDescription": "Turboは口述をNovaに送信してオンラインでリライトします — 完全にローカルのIntelligence privéeよりもややプライバシー性が下がります。いつでもIntelligence privéeに戻せます。",
+          "confirmEnable": "Turboを有効にする",
+          "cancel": "キャンセル"
         },
         "baseUrl": {
           "title": "ベース URL",
@@ -452,14 +463,13 @@
           "placeholderWithOptions": "モデルを検索または選択",
           "placeholderNoOptions": "モデル名を入力",
           "refreshModels": "モデルを更新"
-        },
-        "turbo": {
-          "managed": "Turbo は Nova が管理します。ライセンスがキーの役割を果たすため、設定は不要です。",
-          "confirmTitle": "Turboを有効にしますか？",
-          "confirmDescription": "Turboは口述をNovaに送信してオンラインでリライトします — 完全にローカルのIntelligence privéeよりもややプライバシー性が下がります。いつでもIntelligence privéeに戻せます。",
-          "confirmEnable": "Turboを有効にする",
-          "cancel": "キャンセル"
         }
+      },
+      "autoStyle": {
+        "option": "自動",
+        "description": "前面のアプリに応じて、Nova がスタイルを選びます（メールアプリならメール向け、ChatGPT ならプロンプト向けなど）。アクティブなウィンドウは口述の瞬間に読み取られ、その後は保存されずに破棄されます。",
+        "keywordPlaceholder": "キーワード（アプリ名またはタブ名）",
+        "save": "保存"
       },
       "prompts": {
         "title": "スタイル",
@@ -482,15 +492,6 @@
         "duplicate": "複製",
         "edit": "編集",
         "copySuffix": "コピー"
-      },
-      "autoStyle": {
-        "description": "前面のアプリに応じて、Nova がスタイルを選びます（メールアプリならメール向け、ChatGPT ならプロンプト向けなど）。アクティブなウィンドウは口述の瞬間に読み取られ、その後は保存されずに破棄されます。",
-        "keywordPlaceholder": "キーワード（アプリ名またはタブ名）",
-        "option": "自動",
-        "save": "保存"
-      },
-      "enable": {
-        "title": "リフォーミュレーション"
       },
       "powerProfile": {
         "label": "パワープロファイル",
@@ -518,26 +519,25 @@
       "openFolder": "録音フォルダを開く",
       "loading": "履歴を読み込み中…",
       "empty": "まだ文字起こしがありません。録音を開始して履歴を作成しましょう!",
-      "copyToClipboard": "文字起こしをクリップボードにコピー",
       "copyError": "クリップボードにコピーできませんでした。",
       "save": "文字起こしを保存",
       "unsave": "保存から削除",
-      "delete": "エントリーを削除",
       "deleteError": "エントリーの削除に失敗しました。もう一度お試しください。",
       "retranscribe": "再文字起こし",
       "retranscribeError": "再文字起こしに失敗しました。もう一度お試しください。",
       "transcribing": "文字起こし中…",
       "transcriptionFailed": "文字起こしに失敗しました。リトライアイコンを使用して再文字起こしできます。",
       "correction": {
-        "start": "テキストを修正",
+        "start": "テキストを編集",
         "field": "修正後のテキスト",
-        "save": "修正を保存",
+        "save": "保存",
         "error": "修正を保存できませんでした。",
         "proposal": "Nova はこれらの用語を聞き間違えた可能性があります。チェックしたものは次回以降の音声入力でより正確に認識されます：",
         "term": "「{{expected}}」（Nova には「{{heard}}」と聞こえていました）",
         "learn": "自分の語彙に追加",
         "skip": "今はしない",
-        "learned": "語彙に追加しました。"
+        "learned": "語彙に追加しました。",
+        "learnTitle": "これらの単語を学習しますか？"
       },
       "readAloud": "読み上げ",
       "stopReading": "読み上げを停止",
@@ -549,7 +549,6 @@
         "saved": "スニペットを保存しました:「{{trigger}}」と言ってください。",
         "error": "スニペットを保存できませんでした。"
       },
-      "pastedVersion": "Nova が貼り付けたバージョン",
       "doubtfulWords": "確認する語（見直しで変更）：{{words}}",
       "replayVoice": "自分の声を聞き直す"
     },
@@ -593,6 +592,10 @@
       "version": {
         "description": "Nova の現在のバージョン"
       },
+      "whatsNewUpdates": {
+        "label": "新機能を表示",
+        "description": "Nova のアップデート後にリリースノートを表示"
+      },
       "sourceCode": {
         "description": "ソースコードを見て貢献する",
         "button": "GitHub で見る"
@@ -609,10 +612,6 @@
           "description": "オンデバイス機械学習推論のための高性能テンソルライブラリ",
           "details": "Nova のローカルの音声からテキストへの文字起こしは transcribe.cpp と ggml を基盤としています。Georgi Gerganov 氏と貢献者の皆様の素晴らしい仕事に感謝します。"
         }
-      },
-      "whatsNewUpdates": {
-        "label": "新機能を表示",
-        "description": "Nova のアップデート後にリリースノートを表示"
       },
       "restart": {
         "title": "Nova を再起動"
@@ -674,13 +673,22 @@
     "updateNotificationTitle": "Nova のアップデートがあります",
     "updateNotificationBody": "バージョン {{version}} の準備ができました。Nova を開いて「アップデートあり」をクリックしてください。"
   },
+  "whatsNew": {
+    "updatedNotice": "Nova が更新されました",
+    "updatedVersion": "バージョン {{version}} を利用できます。",
+    "view": "新機能を見る",
+    "title": "Nova v{{version}} の新機能"
+  },
   "common": {
     "loading": "読み込み中…",
     "delete": "削除",
     "close": "閉じる",
     "copy": "コピー",
     "cancel": "キャンセル",
-    "back": "戻る"
+    "back": "戻る",
+    "play": "再生",
+    "pause": "一時停止",
+    "audioPosition": "録音の再生位置"
   },
   "accessibility": {
     "permissionsDescription": "Nova が文字起こしテキストを入力するには、アクセシビリティ権限が必要です。",
@@ -717,7 +725,7 @@
   },
   "theme": {
     "options": {
-      "system": "システム",
+      "system": "自動",
       "light": "ライト",
       "dark": "ダーク"
     }
@@ -742,12 +750,6 @@
     "transcriptionFailed": "文字起こしに失敗しました。何も貼り付けていません。",
     "transcriptionFailedSaved": "文字起こしに失敗しました。履歴から再試行してください。",
     "dictationLimitShort": "{{seconds}} 秒後に停止"
-  },
-  "whatsNew": {
-    "updatedNotice": "Nova が更新されました",
-    "updatedVersion": "バージョン {{version}} を利用できます。",
-    "view": "新機能を見る",
-    "title": "Nova v{{version}} の新機能"
   },
   "voiceCommands": {
     "title": "音声コマンド",
@@ -886,19 +888,19 @@
       "aboutSubtitle": "Nova の情報とトラブルシューティング ツール。"
     },
     "styles": {
-      "subtitle": "音声入力に適用する文章スタイルを選ぶか、カスタマイズします。",
+      "subtitle": "話すだけ。Novaが文章に整えます。",
       "descriptions": {
         "auto": "音声入力に最適な書式を Nova が自動で選びます。",
         "default_improve_transcriptions": "音声入力したテキストを整えます：句読点、誤字、自然な言い回し。",
-        "nova_style_everyday": "毎日書くものをすべてプレーンテキストで整えます。綴りと文法を直し、あなたの言葉はそのまま残します。",
-        "nova_style_course_notes": "授業ノートを口述した順に整えます。何も足さず、数字も変えません。",
-        "nova_style_email": "音声入力を、わかりやすく丁寧なメールに整えます。",
-        "nova_style_messages": "声を、すぐに送れる簡潔なメッセージにします。",
-        "nova_style_prompt": "音声入力を、AI ツール向けの構造化されたプロンプトにします。",
-        "nova_style_todo": "音声入力から、実行できるタスクやチェックリストを取り出します。",
-        "nova_style_notes": "音声入力を、すっきり整理されたノートに組み立て直します。",
+        "nova_style_everyday": "あなたの言葉のまま、読みやすい文章。",
+        "nova_style_course_notes": "話した順に、見出しと箇条書きで整理。",
+        "nova_style_email": "分かりやすく丁寧なメール。",
+        "nova_style_messages": "短く、そのまま送れる文章。",
+        "nova_style_prompt": "AI向けの分かりやすい指示。",
+        "nova_style_todo": "チェックできるタスクリスト。",
+        "nova_style_notes": "アイデアを箇条書きで整理。",
         "nova_style_meeting": "会議のメモや論点を要約して整えます。",
-        "nova_style_voice_to_text": "口述をそのまま文字に。句読点・大文字・綴りだけを直します。"
+        "nova_style_voice_to_text": "一言一句そのまま、句読点付きで。"
       },
       "title": "文体"
     },
@@ -921,7 +923,7 @@
       "imageFailed": "画像を保存できませんでした。PNG、JPEG、GIF、WebP の画像を使ってください。"
     },
     "studyMarkers": {
-      "title": "音声マーカー",
+      "title": "目印の言葉",
       "rule": "口述の冒頭でマーカーを言い、少し間を置いてください:「{{example}}」Nova は言い換えずにノートの先頭に置きます。",
       "blocksTitle": "授業ブロック",
       "numbering": "例と演習は授業中に自動で番号が付きます。番号を選ぶには「{{example}}」と言ってください。",
@@ -943,11 +945,15 @@
     },
     "files": {
       "title": "ファイルを文字起こし",
-      "description": "音声ファイルをドロップすると、組織のサーバーで文字起こしします。",
-      "dropzone": "録音ファイルをここにドロップするか、クリックして選択",
-      "supportedFormats": "対応形式：WAV、MP3、M4A、OGG",
+      "description": "授業の録音やボイスメモ。",
+      "dropzone": "ここにファイルをドロップ",
+      "supportedFormats": "またはPCから選択：WAV, MP3, M4A, OGG",
       "transcribing": "サーバーで音声ファイルを文字起こししています…",
-      "error": "音声ファイルを文字起こしできませんでした。"
+      "error": "音声ファイルを文字起こしできませんでした。",
+      "choose": "ファイルを選択",
+      "format": "整形方法",
+      "formatNone": "話したままのテキスト",
+      "formatFailed": "整形に失敗しました。話したままのテキストを表示します。"
     },
     "sessionExpiredTitle": "セッションの有効期限切れ",
     "sessionExpired": "組織が提供する機能を引き続き使うには、もう一度サインインしてください。",
@@ -1012,15 +1018,14 @@
     "data": {
       "title": "データの行き先",
       "audio": "音声入力の録音",
-      "text": "書き直しに送る文章",
+      "text": "整形するテキスト",
       "vocabulary": "語彙・短縮・ルール",
-      "history": "履歴",
-      "recordings": "録音ファイル",
-      "appName": "前面のアプリ名",
+      "history": "履歴と録音",
+      "appName": "開いているアプリの名前",
       "onDevice": "この端末",
       "note": "組織のサーバーは、1 日あたりの文字起こしと書き直しの回数を数えます。内容は保存しません。",
       "onServer": "組織のサーバー",
-      "thenOnlineAi": "、その後オンラインのAIサービス"
+      "thenOnlineAi": "、その後オンラインAI"
     },
     "updates": {
       "title": "組織からの新着",
@@ -1051,18 +1056,17 @@
     },
     "diagnostic": {
       "description": "管理者に渡すファイルです。バージョン、端末、サーバーとの接続、測定された時間を記載します。口述内容、履歴、個人情報、セッショントークンは一切含みません。",
-      "save": "レポートを保存",
+      "save": "診断レポートを保存",
       "saved": "レポートを保存しました。",
       "failed": "レポートを保存できませんでした。"
     },
     "timetable": {
       "title": "時間割",
-      "description": "各ディクテーションを、行った授業の下に整理します。",
-      "intro": "時間割を接続すると、履歴の各ディクテーションが、それを行った授業の下に整理され、エクスポートには授業名が付きます。すでに行ったディクテーションも整理されます。",
+      "description": "各音声入力が授業ごとに整理されます。",
       "linkLabel": "時間割の購読リンク",
       "connect": "接続",
       "linkHelp": "このリンクはオンラインの時間割（ADE、Hyperplanning、Outlook、Google カレンダーなど）の「エクスポート」「購読」「同期」などにあります。webcal:// または https:// で始まります。",
-      "importFile": ".ics ファイルを読み込む",
+      "importFile": ".icsファイル",
       "importOther": "別のファイルを読み込む",
       "fileFilter": "カレンダー",
       "connected": "時間割を接続しました。",
@@ -1084,8 +1088,14 @@
         "too_large": "このカレンダーは大きすぎます（5 MB 超）。",
         "keyring": "リンクをシステムの安全なストレージに保存できませんでした。",
         "storage": "時間割をこのコンピューターに保存できませんでした。"
-      }
-    }
+      },
+      "linked": "連携済み",
+      "dialogTitle": "時間割を連携",
+      "dialogIntro": "購読用リンク（ADE、Hyperplanningなど）を貼り付けてください。"
+    },
+    "connected": "接続済み",
+    "pageDescription": "アカウント情報とデータの送信先。",
+    "accountTitle": "マイアカウント"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1207,7 +1217,9 @@
       "organizationSignedOut": {
         "title": "組織からサインアウトしました",
         "detail": "このコンピューターでは Personal として Nova を引き続き使用できます。設定から組織に再接続してください。"
-      }
+      },
+      "press": "<shortcut/> を押して話す",
+      "hold": "<shortcut/> を押したまま話す"
     },
     "active": {
       "style": "文体",
@@ -1233,37 +1245,103 @@
       "later": "あとで",
       "scale": "1 = まったく、5 = とても。匿名です。所属機関には平均だけが表示されます。",
       "thanks": "ありがとうございます。"
+    },
+    "key": {
+      "title": "キーを変更",
+      "description": "使いたいキーを押してください。",
+      "keep": "{{key}} のままにする",
+      "hold": "押したまま話す",
+      "holdHint": "オフの場合：1回押して開始、もう1回押して停止。"
+    },
+    "style": {
+      "next": "次の音声入力のスタイル",
+      "automaticHint": "開いているアプリに応じて",
+      "create": "スタイルを作成"
     }
   },
   "styles": {
-    "section": {
-      "automatic": "自動",
-      "builtin": "文体",
-      "personal": "あなたの文体",
-      "organization": "組織から提供"
-    },
-    "automaticHow": "Nova は前面のアプリ名を読み取り、対応する文体を適用します。除外したアプリは一切参照しません。",
-    "active": "使用中",
-    "emptyPersonal": "まだ文体を作成していません。",
-    "rowActions": "文体の操作",
+    "active": "使用中のスタイル",
     "error": {
       "save": "文体を保存できませんでした。",
-      "delete": "文体を削除できませんでした。"
+      "delete": "文体を削除できませんでした。",
+      "rules": "ルールを保存できませんでした。"
     },
     "organizationManaged": "これらのスタイルは組織が公開しています。ここでは編集できません。",
     "disabledByOrganization": "組織によって無効化されています",
     "disabledByOrganizationHint": "Nova はディクテーションに別のスタイルを使用します。",
-    "personalClosed": "組織の設定により、文体を作成できません。"
+    "personalClosed": "組織の設定により、文体を作成できません。",
+    "auto": {
+      "title": "自動選択",
+      "hint": "Outlookではメール、OneNoteではノート、Teamsではメッセージ。"
+    },
+    "rules": {
+      "title": "アプリごとのルール",
+      "count": "ルール：{{count}}件",
+      "menu": "このアプリで使用…",
+      "add": "アプリを追加",
+      "application": "アプリ"
+    },
+    "ignored": {
+      "title": "Novaが読み取らないアプリ",
+      "description": "Novaはこれらのアプリ名を読み取りません。主要なパスワード管理アプリはすでに保護されています。",
+      "label": "アプリ名（カンマ区切り）",
+      "placeholder": "銀行, 税金"
+    },
+    "said": "話す言葉",
+    "written": "Novaが書く文章",
+    "use": "このスタイルを使う",
+    "copyAndEdit": "コピーして編集",
+    "create": {
+      "description": "Novaに書き方を指定します。",
+      "namePlaceholder": "実験レポート",
+      "how": "Novaの書き方",
+      "howPlaceholder": "短い文で。セクションごとに見出しを付ける。測定値はリストにする。",
+      "where": "使用するアプリ（任意）",
+      "wherePlaceholder": "Word, OneNote"
+    },
+    "examples": {
+      "nova_style_everyday": {
+        "said": "えーと 火曜日に図書館で待ち合わせ って感じで",
+        "written": "火曜日に図書館で待ち合わせ。"
+      },
+      "nova_style_course_notes": {
+        "said": "えっと ベルヌーイ 速度が上がると圧力が下がる",
+        "written": "**ベルヌーイ**\n• 速度が上がると圧力が下がる"
+      },
+      "nova_style_email": {
+        "said": "こんにちは レポートを送ります よろしくお願いします",
+        "written": "こんにちは。\nレポートをお送りします。\nよろしくお願いいたします。"
+      },
+      "nova_style_messages": {
+        "said": "ねえ 火曜に図書館で会わない",
+        "written": "火曜に図書館で会う？"
+      },
+      "nova_style_prompt": {
+        "said": "ベルヌーイの定理を5行で説明してほしい",
+        "written": "**目的**: ベルヌーイの定理を説明する\n**形式**: 5行"
+      },
+      "nova_style_todo": {
+        "said": "実験を終わらせて本を返さないと",
+        "written": "• 実験を終わらせる\n• 本を返す"
+      },
+      "nova_style_notes": {
+        "said": "発表のアイデア まず問題点それから解決策",
+        "written": "**発表**\n• 問題点\n• 解決策"
+      },
+      "nova_style_voice_to_text": {
+        "said": "じゃあ火曜日に会おうねいいよね",
+        "written": "じゃあ、火曜日に会おうね。いいよね？"
+      }
+    }
   },
   "history": {
-    "subtitle": "Nova で音声入力したすべて。",
     "group": {
       "today": "今日",
       "yesterday": "昨日",
       "week": "今週",
       "older": "それ以前"
     },
-    "searchPlaceholder": "音声入力を検索",
+    "searchPlaceholder": "単語、授業、日付で検索",
     "noMatch": "「{{query}}」に一致するものはありません。",
     "empty": "音声入力した内容がここに表示されます。",
     "copy": "コピー",
@@ -1285,6 +1363,26 @@
       "ankiTooOld": "AnkiConnect アドオンが古すぎます。Anki で更新してから、もう一度お試しください。",
       "ankiNoModel": "Anki に「基本」ノートタイプがありません。ツール › ノートタイプの管理 で追加してから、もう一度お試しください。",
       "ankiFailed": "Anki がカードを受け付けませんでした。もう一度試すか、「復習カード (Anki)」で読み込んでください。"
+    },
+    "filter": {
+      "title": "履歴を絞り込む",
+      "all": "すべて",
+      "saved": "お気に入り",
+      "courses": "授業別"
+    },
+    "results": "結果：{{count}}件",
+    "nothingHere": "まだ何もありません。",
+    "noTimetable": "「アプリ」で時間割を連携すると、音声入力が授業別に整理されます。",
+    "showMore": "以前の音声入力を表示",
+    "said": "話した内容",
+    "audioGone": "録音は7日後に削除されます。",
+    "restyle": "スタイルを変更",
+    "restyling": "整形中…",
+    "restyleError": "スタイルを適用できませんでした。テキストは変更されていません。",
+    "exportOne": "エクスポート",
+    "delete": {
+      "title": "この音声入力を削除しますか？",
+      "body": "テキストと録音がこのPCから削除されます。この操作は取り消せません。"
     }
   },
   "structuredNotes": {
@@ -1494,7 +1592,9 @@
     "aiSkillsPrivacyOffline": "Nova Commands は所属機関のサーバーで動作しますが、現在つながりません。",
     "notInOrganization": "この Microsoft アカウントは所属機関のものではありません。",
     "codeForbidden": "Seats or devices exhausted. Contact your institution administrator.",
-    "engineServer": "学校のサーバー"
+    "engineServer": "学校のサーバー",
+    "mine": "自分の学校",
+    "sharedWords": "学校の単語"
   },
   "revisionSheet": {
     "button": "復習シート",
@@ -1525,18 +1625,47 @@
   },
   "connections": {
     "local": {
-      "title": "Antidote と Lexibar",
-      "description": "学校がインストールしていれば、Nova がワンクリックで開きます：校正、辞書、作文支援バー。",
       "antidote": "Antidote を開く",
       "lexibar": "Lexibar を開く",
       "missing": "{{app}} はこのコンピューターにインストールされていません。"
     },
     "windows": {
       "title": "Windows の単語の候補",
-      "description": "すべてのアプリで、入力中に Windows が次の単語を提案します。入力の設定で「テキストの候補を表示する」をオンにしてください。",
-      "open": "入力の設定を開く"
+      "description": "すべてのアプリで、入力中に Windows が次の単語を提案します。入力の設定で「テキストの候補を表示する」をオンにしてください。"
     },
-    "description": "Novaと連携するアプリ：選択バブルがテキストを送り、時間割が口述を授業ごとに整理します。"
+    "description": "テキストを選択すると、バブルから好きな場所へ送れます。",
+    "use": {
+      "ai": "AIに質問する",
+      "translate": "翻訳する",
+      "notes": "ノートに保存する",
+      "agenda": "カレンダーに追加する"
+    },
+    "change": "変更",
+    "changeFor": "変更：{{use}}",
+    "recommended": "おすすめ",
+    "others": "その他",
+    "schoolAccount": "Microsoftアカウントを使用",
+    "linkedTo": "{{app}}にサインイン済み",
+    "link": {
+      "title": "{{app}}を連携",
+      "body": "ブラウザで一度だけサインインしてください。",
+      "later": "あとで",
+      "signIn": "サインイン"
+    },
+    "learn": {
+      "title": "調べて学ぶ",
+      "hint": "{{number}}個のアプリ（役立つときに表示）",
+      "intro": "テキストに合うときにNovaが表示します"
+    },
+    "shareHint": "{{number}}個のアプリ",
+    "shareIntro": "バブルに表示するアプリを選択",
+    "when": {
+      "always": "常に",
+      "foreign": "外国語の単語",
+      "formula": "数式",
+      "word": "1〜2語",
+      "topic": "授業のテーマ"
+    }
   },
   "bubble": {
     "action": {
@@ -1575,7 +1704,7 @@
     "pasted": "テキストをコピーしました：Ctrl+Vで{{app}}に貼り付けてください",
     "group": {
       "ai": "AIに聞く",
-      "translate": "翻訳",
+      "translate": "翻訳・カレンダー",
       "search": "検索",
       "words": "辞書",
       "math": "数学",
@@ -1587,20 +1716,29 @@
       "blocked": "バブルを表示しないアプリ",
       "unblock": "{{app}}でバブルを再表示"
     },
-    "apps": {
-      "title": "連携アプリ",
-      "description": "アプリをクリックして開き、一度サインインしてください。その後はバブルが選択したテキストをワンクリックで送ります。"
-    },
-    "blockApp": "このアプリではバブルを表示しない",
+    "blockApp": "ここではバブルを表示しない",
     "setup": {
       "title": "あなたのアプリ",
       "description": "用途ごとにアプリを選び、一度サインインしてください。その後はバブルがワンクリックでテキストを送ります。",
       "signIn": "{{app}}にサインイン",
-      "connected": "完了",
       "demoText": "翼の揚力は迎え角によって変わります。",
       "demoCaption": "どこでもテキストを選択すると、横にこのバブルが表示されます。",
-      "later": "あとで「接続」からすべて変更できます。"
-    }
+      "later": "これらはすべて、あとで「アプリ」から変更できます。"
+    },
+    "askNova": "Novaに別のことを頼む…",
+    "send": "送信",
+    "dictate": "指示を音声入力",
+    "ideas": "このテキストのアイデア",
+    "idea": {
+      "polite": "もっと丁寧にする",
+      "points": "3つの要点にまとめる",
+      "answer": "返信を書く"
+    },
+    "sendTo": "送信先",
+    "moreApps": "もっと見る",
+    "allApps": "すべてのアプリ",
+    "translateTo": "翻訳先の言語",
+    "otherLanguage": "その他の言語"
   },
   "reader": {
     "description": "授業のPDFを開くか、テキストを貼り付けてください。NovaがWindowsの音声で読み上げ、読んでいる単語を強調表示します。このパソコンの外には何も送られません。",
@@ -1682,6 +1820,118 @@
         "title": "Connections",
         "text": "Link Nova to your other apps, like your timetable."
       }
+    }
+  },
+  "words": {
+    "shared": "組織の単語",
+    "title": "自分の単語",
+    "subtitle": "話す言葉と、Novaが書き起こす表記。",
+    "add": "追加",
+    "empty": "まだ単語がありません。",
+    "learned": "学習済み",
+    "sharedCount": "単語数：{{count}}",
+    "filter": {
+      "label": "種類",
+      "all": "すべて",
+      "word": "単語",
+      "snippet": "ショートカット"
+    },
+    "dialog": {
+      "title": "単語を追加",
+      "description": "固有名詞、略語、よく使う定型文など。",
+      "word": "単語",
+      "snippet": "定型文",
+      "said": "話す言葉",
+      "saidWord": "ナビエ ストークス",
+      "saidSnippet": "オンライン会議のリンク",
+      "written": "Novaが入力する内容",
+      "writtenWord": "Navier-Stokes",
+      "writtenSnippet": "挿入するテキスト",
+      "ways": "他の言い方",
+      "wayPlaceholder": "言い方を追加",
+      "removeWay": "「{{way}}」を削除",
+      "date": "今日の日付",
+      "file": "画像またはファイル",
+      "say": "単語を話す",
+      "add": "単語を追加",
+      "save": "保存"
+    },
+    "import": {
+      "open": "インポート",
+      "title": "単語をインポート",
+      "description": "Novaがドキュメント内の難しい単語を見つけます。",
+      "document": "PDFまたはWordの授業資料",
+      "documentHint": "Novaが登録する略語や固有名詞を提案します。ドキュメントは保存されません。",
+      "csv": "CSVリスト",
+      "csvHint": "2列：「話す言葉」「Novaが入力する内容」",
+      "export": "単語をエクスポート"
+    }
+  },
+  "microphone": {
+    "automatic": "自動",
+    "automaticHint": "接続されているマイクをNovaが自動で使用します",
+    "choose": "マイクを選択",
+    "level": "レベル",
+    "test": "マイクをテスト"
+  },
+  "settingsPage": {
+    "groups": {
+      "dictate": "音声入力",
+      "read": "読み上げと表示",
+      "nova": "Nova"
+    },
+    "key": {
+      "title": "音声入力キー",
+      "cancel": "キャンセルキー",
+      "hint": "変更するには別のキーを押してください",
+      "reset": "{{key}}に戻す"
+    },
+    "sound": {
+      "title": "サウンド",
+      "on": "オン",
+      "off": "オフ",
+      "signal": "開始・終了時の音",
+      "mute": "音声入力中はPCをミュート",
+      "output": "サウンドの出力先",
+      "outputHint": "Windowsで選択されている出力先"
+    },
+    "voice": {
+      "title": "自分の声",
+      "set": "設定済み",
+      "menu": "Novaがあなたの声に合わせます",
+      "calibrate": "自分の声を設定",
+      "calibrateHint": "授業中のようにいくつか文を読んでください",
+      "markers": "目印の言葉",
+      "markersHint": "「重要」「要復習」「定義」…",
+      "moreMarkers": "ブロックと数式を見る"
+    },
+    "reading": {
+      "title": "読み上げ",
+      "example": "例文",
+      "sample": "光合成は光をエネルギーに変えます。葉の中で行われます。",
+      "listen": "例文を聴く"
+    },
+    "theme": "テーマ",
+    "bubble": {
+      "title": "Novaバブル",
+      "hidden": "非表示",
+      "dictation": "音声入力バブル",
+      "shown": "音声入力中に表示",
+      "persistent": "常に表示",
+      "live": "ライブテキスト",
+      "position": "位置",
+      "color": "色",
+      "selection": "選択バブル",
+      "onSelection": "テキストを選択したとき"
+    },
+    "language": {
+      "title": "言語"
+    },
+    "about": {
+      "title": "ヘルプとバージョン",
+      "version": "バージョン {{version}}",
+      "data": "データフォルダー",
+      "logs": "ログフォルダー"
     }
   }
 }

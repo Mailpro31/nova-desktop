@@ -9,22 +9,23 @@
   "sidebar": {
     "models": "Leistung",
     "postProcessing": "Stile",
+    "styles": "Stile",
     "meeting": "Besprechung",
+    "personalization": "Personalisierung",
     "history": "Verlauf",
     "prompts": "Prompts",
     "structuredNotes": "Strukturierte Notizen",
-    "personalization": "Personalisierung",
     "home": "Startseite",
     "configuration": "Konfiguration",
     "account": "Konto",
-    "styles": "Stile",
     "aiSkills": "AI Skills",
     "settings": "Einstellungen",
     "organization": "Organisation",
     "learn": "Lernen",
     "novaCommands": "Nova Commands",
-    "connections": "Verbindungen",
-    "reader": "Vorleser"
+    "connections": "Apps",
+    "reader": "Vorleser",
+    "words": "Meine Wörter"
   },
   "onboarding": {
     "subtitle": "Wähle ein Transkriptionsmodell, um loszulegen",
@@ -260,24 +261,6 @@
     "modelSettings": {
       "title": "{{model}}-Einstellungen"
     },
-    "models": {
-      "title": "Transkriptionsmodelle",
-      "description": "Wähle ein Transkriptionsmodell aus oder lade zusätzliche Modelle herunter. Verschiedene Modelle bieten unterschiedliche Genauigkeits- und Geschwindigkeitsstufen.",
-      "deleteConfirm": "Bist du sicher, dass du {{modelName}} löschen möchtest? Du musst es erneut herunterladen, um es zu verwenden.",
-      "deleteActiveConfirm": "{{modelName}} ist dein aktives Modell. Das Löschen stoppt Transkriptionen, bis du ein neues Modell auswählst. Bist du sicher?",
-      "deleteTitle": "Modell löschen",
-      "filters": {
-        "allLanguages": "Alle Sprachen"
-      },
-      "noModelsMatch": "Keine Modelle entsprechen diesem Filter.",
-      "yourModels": "Heruntergeladene Modelle",
-      "availableModels": "Zum Download verfügbar",
-      "searchPlaceholder": "Modelle nach Namen suchen…",
-      "rescan": {
-        "label": "Neu scannen",
-        "tooltip": "Erneut nach Modellen scannen, die außerhalb von Nova zum Modellordner oder Hugging-Face-Cache hinzugefügt wurden"
-      }
-    },
     "general": {
       "shortcut": {
         "pressKeys": "Tasten drücken...",
@@ -292,6 +275,24 @@
         "noResults": "Keine Sprachen gefunden",
         "auto": "Auto"
       }
+    },
+    "models": {
+      "title": "Transkriptionsmodelle",
+      "description": "Wähle ein Transkriptionsmodell aus oder lade zusätzliche Modelle herunter. Verschiedene Modelle bieten unterschiedliche Genauigkeits- und Geschwindigkeitsstufen.",
+      "searchPlaceholder": "Modelle nach Namen suchen…",
+      "yourModels": "Heruntergeladene Modelle",
+      "availableModels": "Zum Download verfügbar",
+      "deleteConfirm": "Bist du sicher, dass du {{modelName}} löschen möchtest? Du musst es erneut herunterladen, um es zu verwenden.",
+      "deleteActiveConfirm": "{{modelName}} ist dein aktives Modell. Das Löschen stoppt Transkriptionen, bis du ein neues Modell auswählst. Bist du sicher?",
+      "deleteTitle": "Modell löschen",
+      "filters": {
+        "allLanguages": "Alle Sprachen"
+      },
+      "rescan": {
+        "label": "Neu scannen",
+        "tooltip": "Erneut nach Modellen scannen, die außerhalb von Nova zum Modellordner oder Hugging-Face-Cache hinzugefügt wurden"
+      },
+      "noModelsMatch": "Keine Modelle entsprechen diesem Filter."
     },
     "sound": {
       "volume": {
@@ -423,6 +424,9 @@
       }
     },
     "postProcessing": {
+      "enable": {
+        "title": "Umformulierung"
+      },
       "hotkey": {
         "title": "Tastenkürzel"
       },
@@ -434,6 +438,13 @@
         },
         "appleIntelligence": {
           "unavailable": "Apple Intelligence ist auf diesem Gerät nicht verfügbar. Erfordert einen Apple Silicon Mac mit macOS Tahoe (26.0) oder neuer und aktiviertem Apple Intelligence in den Systemeinstellungen."
+        },
+        "turbo": {
+          "managed": "Turbo wird von Nova verwaltet: Ihre Lizenz dient als Schlüssel, keine Einrichtung nötig.",
+          "confirmTitle": "Turbo aktivieren?",
+          "confirmDescription": "Turbo sendet Ihr Diktat zur Online-Umformulierung an Nova — etwas weniger privat als die Intelligence privée, die vollständig lokal bleibt. Sie können jederzeit zur Intelligence privée zurückwechseln.",
+          "confirmEnable": "Turbo aktivieren",
+          "cancel": "Abbrechen"
         },
         "baseUrl": {
           "title": "Basis-URL",
@@ -452,14 +463,13 @@
           "placeholderWithOptions": "Modell suchen oder auswählen",
           "placeholderNoOptions": "Modellnamen eingeben",
           "refreshModels": "Modelle aktualisieren"
-        },
-        "turbo": {
-          "managed": "Turbo wird von Nova verwaltet: Ihre Lizenz dient als Schlüssel, keine Einrichtung nötig.",
-          "confirmTitle": "Turbo aktivieren?",
-          "confirmDescription": "Turbo sendet Ihr Diktat zur Online-Umformulierung an Nova — etwas weniger privat als die Intelligence privée, die vollständig lokal bleibt. Sie können jederzeit zur Intelligence privée zurückwechseln.",
-          "confirmEnable": "Turbo aktivieren",
-          "cancel": "Abbrechen"
         }
+      },
+      "autoStyle": {
+        "option": "Automatisch",
+        "description": "Nova wählt den Stil passend zur App im Vordergrund (etwa einen E-Mail-Stil in einer Mail-App, einen Prompt-Stil in ChatGPT). Das aktive Fenster wird im Moment des Diktierens gelesen und danach vergessen — nichts wird gespeichert.",
+        "keywordPlaceholder": "Stichwort (App- oder Tabname)",
+        "save": "Speichern"
       },
       "prompts": {
         "title": "Stile",
@@ -482,15 +492,6 @@
         "duplicate": "Duplizieren",
         "edit": "Bearbeiten",
         "copySuffix": "Kopie"
-      },
-      "autoStyle": {
-        "description": "Nova wählt den Stil passend zur App im Vordergrund (etwa einen E-Mail-Stil in einer Mail-App, einen Prompt-Stil in ChatGPT). Das aktive Fenster wird im Moment des Diktierens gelesen und danach vergessen — nichts wird gespeichert.",
-        "keywordPlaceholder": "Stichwort (App- oder Tabname)",
-        "option": "Automatisch",
-        "save": "Speichern"
-      },
-      "enable": {
-        "title": "Umformulierung"
       },
       "powerProfile": {
         "label": "Leistungsprofil",
@@ -518,26 +519,25 @@
       "openFolder": "Aufnahmeordner öffnen",
       "loading": "Verlauf wird geladen...",
       "empty": "Noch keine Transkriptionen. Starte eine Aufnahme, um deinen Verlauf aufzubauen!",
-      "copyToClipboard": "Transkription in Zwischenablage kopieren",
       "copyError": "Kopieren in die Zwischenablage fehlgeschlagen.",
       "save": "Transkription speichern",
       "unsave": "Aus Gespeicherten entfernen",
-      "delete": "Eintrag löschen",
       "deleteError": "Eintrag konnte nicht gelöscht werden. Bitte versuche es erneut.",
       "retranscribe": "Erneut transkribieren",
       "retranscribeError": "Erneute Transkription fehlgeschlagen. Bitte versuche es erneut.",
       "transcribing": "Transkribiere...",
       "transcriptionFailed": "Transkription fehlgeschlagen. Du kannst über das Wiederholen-Symbol erneut transkribieren.",
       "correction": {
-        "start": "Text korrigieren",
+        "start": "Text bearbeiten",
         "field": "Korrigierter Text",
-        "save": "Korrektur speichern",
+        "save": "Speichern",
         "error": "Die Korrektur konnte nicht gespeichert werden.",
         "proposal": "Nova hat diese Begriffe vielleicht falsch verstanden. Angehakt, werden sie in Ihren nächsten Diktaten besser erkannt:",
         "term": "„{{expected}}“ (Nova hörte „{{heard}}“)",
         "learn": "Zu meinem Wortschatz hinzufügen",
         "skip": "Nicht jetzt",
-        "learned": "Zu Ihrem Wortschatz hinzugefügt."
+        "learned": "Zu Ihrem Wortschatz hinzugefügt.",
+        "learnTitle": "Diese Wörter lernen?"
       },
       "readAloud": "Vorlesen",
       "stopReading": "Vorlesen beenden",
@@ -549,7 +549,6 @@
         "saved": "Snippet gespeichert: Sagen Sie „{{trigger}}“.",
         "error": "Das Snippet konnte nicht gespeichert werden."
       },
-      "pastedVersion": "Von Nova eingefügte Version",
       "doubtfulWords": "Zu prüfende Wörter (von der Überprüfung geändert): {{words}}",
       "replayVoice": "Meine Stimme anhören"
     },
@@ -593,6 +592,10 @@
       "version": {
         "description": "Aktuelle Version von Nova"
       },
+      "whatsNewUpdates": {
+        "label": "Neuerungen anzeigen",
+        "description": "Versionshinweise nach Nova-Updates anzeigen"
+      },
       "sourceCode": {
         "description": "Quellcode ansehen und beitragen",
         "button": "Auf GitHub ansehen"
@@ -609,10 +612,6 @@
           "description": "Hochleistungs-Inferenz des Whisper-Spracherkennungsmodells von OpenAI",
           "details": "Nova verwendet ggml für schnelle, lokale Sprach-zu-Text-Verarbeitung. Dank an Georgi Gerganov und die Mitwirkenden für ihre großartige Arbeit."
         }
-      },
-      "whatsNewUpdates": {
-        "label": "Neuerungen anzeigen",
-        "description": "Versionshinweise nach Nova-Updates anzeigen"
       },
       "restart": {
         "title": "Nova neu starten"
@@ -674,13 +673,22 @@
     "updateNotificationTitle": "Nova-Update verfügbar",
     "updateNotificationBody": "Version {{version}} ist bereit. Öffnen Sie Nova und klicken Sie auf „Update verfügbar“."
   },
+  "whatsNew": {
+    "updatedNotice": "Nova wurde aktualisiert",
+    "updatedVersion": "Version {{version}} ist bereit.",
+    "view": "Neuigkeiten ansehen",
+    "title": "Neu in Nova v{{version}}"
+  },
   "common": {
     "loading": "Wird geladen...",
     "delete": "Löschen",
     "close": "Schließen",
     "copy": "Kopieren",
     "cancel": "Abbrechen",
-    "back": "Zurück"
+    "back": "Zurück",
+    "play": "Abspielen",
+    "pause": "Pausieren",
+    "audioPosition": "Position in der Aufnahme"
   },
   "accessibility": {
     "permissionsDescription": "Nova benötigt Bedienungshilfen-Berechtigungen, um transkribierten Text einzugeben.",
@@ -717,7 +725,7 @@
   },
   "theme": {
     "options": {
-      "system": "System",
+      "system": "Auto",
       "light": "Hell",
       "dark": "Dunkel"
     }
@@ -742,12 +750,6 @@
     "transcriptionFailed": "Transkription fehlgeschlagen: nichts eingefügt.",
     "transcriptionFailedSaved": "Transkription fehlgeschlagen. Im Verlauf erneut versuchen.",
     "dictationLimitShort": "Stopp in {{seconds}} s"
-  },
-  "whatsNew": {
-    "updatedNotice": "Nova wurde aktualisiert",
-    "updatedVersion": "Version {{version}} ist bereit.",
-    "view": "Neuigkeiten ansehen",
-    "title": "Neu in Nova v{{version}}"
   },
   "voiceCommands": {
     "title": "Sprachbefehle",
@@ -886,19 +888,19 @@
       "aboutSubtitle": "Informationen und Diagnosewerkzeuge für Nova."
     },
     "styles": {
-      "subtitle": "Wähle oder passe den Schreibstil an, der auf deine Diktate angewendet wird.",
+      "subtitle": "Sie sprechen. Nova schreibt.",
       "descriptions": {
         "auto": "Lass Nova automatisch die beste Formatierung für dein Diktat wählen.",
         "default_improve_transcriptions": "Räum deinen diktierten Text auf: Satzzeichen, Tippfehler und flüssige Formulierungen.",
-        "nova_style_everyday": "Bring alles, was du im Alltag schreibst, als schlichten Text in Ordnung: Rechtschreibung und Grammatik korrigiert, deine Worte bleiben.",
-        "nova_style_course_notes": "Bring deine Vorlesungsnotizen in der diktierten Reihenfolge in Form: nichts hinzugefügt, keine Zahl verändert.",
-        "nova_style_email": "Formatiere dein Diktat als klare, höfliche E-Mail.",
-        "nova_style_messages": "Mach aus deiner Stimme kurze Nachrichten, bereit zum Senden.",
-        "nova_style_prompt": "Verwandle dein Diktat in einen strukturierten Prompt für KI-Tools.",
-        "nova_style_todo": "Hol konkrete Aufgaben und Checklisten aus deinem Diktat.",
-        "nova_style_notes": "Ordne dein Diktat zu klaren, übersichtlichen Notizen.",
+        "nova_style_everyday": "Sauberer Text, in Ihren eigenen Worten.",
+        "nova_style_course_notes": "Überschriften und Punkte, in der diktierten Reihenfolge.",
+        "nova_style_email": "Eine klare, höfliche E-Mail.",
+        "nova_style_messages": "Kurz, bereit zum Senden.",
+        "nova_style_prompt": "Eine klare Anweisung für eine KI.",
+        "nova_style_todo": "Eine Aufgabenliste zum Abhaken.",
+        "nova_style_notes": "Ihre Ideen, in Punkte gegliedert.",
         "nova_style_meeting": "Fasse Besprechungsnotizen und Gesprächspunkte zusammen und formatiere sie.",
-        "nova_style_voice_to_text": "Dein Diktat Wort für Wort: Nur Satzzeichen, Großschreibung und Rechtschreibung werden korrigiert."
+        "nova_style_voice_to_text": "Wort für Wort, mit Zeichensetzung."
       },
       "title": "Schreibstile"
     },
@@ -921,7 +923,7 @@
       "imageFailed": "Das Bild konnte nicht gespeichert werden. Verwenden Sie ein PNG-, JPEG-, GIF- oder WebP-Bild."
     },
     "studyMarkers": {
-      "title": "Sprachmarker",
+      "title": "Markierungswörter",
       "rule": "Sagen Sie den Marker ganz am Anfang des Diktats und machen Sie eine kurze Pause: „{{example}}“ Nova setzt ihn an den Anfang der Notiz, ohne ihn umzuformulieren.",
       "blocksTitle": "Kursblöcke",
       "numbering": "Beispiele und Übungen werden während einer Stunde automatisch nummeriert. Sagen Sie „{{example}}“, um die Nummer zu wählen.",
@@ -943,11 +945,15 @@
     },
     "files": {
       "title": "Datei transkribieren",
-      "description": "Legen Sie eine Audiodatei ab, um sie mit dem Server Ihrer Organisation zu transkribieren.",
-      "dropzone": "Audioaufnahme hier ablegen oder klicken, um sie auszuwählen",
-      "supportedFormats": "Unterstützte Formate: WAV, MP3, M4A, OGG",
+      "description": "Eine Kursaufnahme oder eine Sprachnotiz.",
+      "dropzone": "Datei hier ablegen",
+      "supportedFormats": "oder auf dem PC auswählen: WAV, MP3, M4A, OGG",
       "transcribing": "Audiodatei wird auf dem Server transkribiert…",
-      "error": "Die Audiodatei konnte nicht transkribiert werden."
+      "error": "Die Audiodatei konnte nicht transkribiert werden.",
+      "choose": "Datei auswählen",
+      "format": "Formatieren als",
+      "formatNone": "Text wie gesprochen",
+      "formatFailed": "Formatierung fehlgeschlagen. Hier ist der Text wie gesprochen."
     },
     "sessionExpiredTitle": "Sitzung abgelaufen",
     "sessionExpired": "Melden Sie sich erneut an, um weiterhin zu nutzen, was Ihre Organisation bereitstellt.",
@@ -1012,15 +1018,14 @@
     "data": {
       "title": "Wohin Ihre Daten gehen",
       "audio": "Diktat-Audio",
-      "text": "Zum Umschreiben gesendeter Text",
+      "text": "Text zur Aufbereitung",
       "vocabulary": "Vokabular, Kurzbefehle und Regeln",
-      "history": "Verlauf",
-      "recordings": "Aufnahmen",
-      "appName": "Name der Anwendung im Vordergrund",
+      "history": "Verlauf und Aufnahmen",
+      "appName": "Name der geöffneten App",
       "onDevice": "Dieses Gerät",
       "note": "Der Server Ihrer Organisation zählt, wie viele Transkriptionen und Umformulierungen Sie täglich ausführen. Er speichert deren Inhalt nicht.",
       "onServer": "Server der Organisation",
-      "thenOnlineAi": ", dann ein Online-KI-Dienst"
+      "thenOnlineAi": ", dann Online-KI"
     },
     "updates": {
       "title": "Neues von Ihrer Organisation",
@@ -1051,18 +1056,17 @@
     },
     "diagnostic": {
       "description": "Eine Datei für Ihre Administration. Sie beschreibt die Version, den Rechner, die Verbindung zum Server und die gemessenen Zeiten. Sie enthält kein Diktat, keinen Verlauf, keine persönlichen Werte und kein Sitzungstoken.",
-      "save": "Bericht speichern",
+      "save": "Diagnosebericht speichern",
       "saved": "Bericht gespeichert.",
       "failed": "Der Bericht konnte nicht gespeichert werden."
     },
     "timetable": {
       "title": "Stundenplan",
-      "description": "Ordnen Sie jedes Diktat der Lehrveranstaltung zu, in der Sie es gemacht haben.",
-      "intro": "Verbinden Sie Ihren Stundenplan: Im Verlauf wird jedes Diktat unter der Lehrveranstaltung abgelegt, in der Sie es gemacht haben, und der Export trägt den Namen der Veranstaltung. Bereits gemachte Diktate werden ebenfalls zugeordnet.",
+      "description": "Jedes Diktat wird unter seinem Kurs abgelegt.",
       "linkLabel": "Abonnement-Link Ihres Stundenplans",
       "connect": "Verbinden",
       "linkHelp": "Diesen Link finden Sie in Ihrem Online-Stundenplan (ADE, Hyperplanning, Outlook, Google Kalender…), oft unter „Exportieren“, „Abonnieren“ oder „Synchronisieren“. Er beginnt mit webcal:// oder https://.",
-      "importFile": "Eine .ics-Datei importieren",
+      "importFile": ".ics-Datei",
       "importOther": "Eine andere Datei importieren",
       "fileFilter": "Kalender",
       "connected": "Stundenplan verbunden.",
@@ -1084,8 +1088,14 @@
         "too_large": "Dieser Kalender ist zu groß (über 5 MB).",
         "keyring": "Der Link konnte nicht im sicheren Speicher des Systems abgelegt werden.",
         "storage": "Der Stundenplan konnte auf diesem Computer nicht gespeichert werden."
-      }
-    }
+      },
+      "linked": "Verknüpft",
+      "dialogTitle": "Meinen Stundenplan verknüpfen",
+      "dialogIntro": "Fügen Sie den Abo-Link ein (ADE, Hyperplanning…)."
+    },
+    "connected": "Verbunden",
+    "pageDescription": "Ihr Konto und wohin Ihre Daten gehen.",
+    "accountTitle": "Mein Konto"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1207,7 +1217,9 @@
       "organizationSignedOut": {
         "title": "Von Ihrer Organisation abgemeldet",
         "detail": "Nova funktioniert auf diesem Computer weiter in Personal. Verbinden Sie Ihre Organisation in den Einstellungen erneut."
-      }
+      },
+      "press": "Drücken Sie <shortcut/> und sprechen Sie",
+      "hold": "Halten Sie <shortcut/> gedrückt und sprechen Sie"
     },
     "active": {
       "style": "Schreibstil",
@@ -1233,37 +1245,103 @@
       "later": "Später",
       "scale": "1 = gar nicht, 5 = sehr. Anonym: Ihre Einrichtung sieht nur den Durchschnitt.",
       "thanks": "Danke."
+    },
+    "key": {
+      "title": "Taste ändern",
+      "description": "Drücken Sie die gewünschte Taste.",
+      "keep": "{{key}} behalten",
+      "hold": "Zum Sprechen gedrückt halten",
+      "holdHint": "Sonst: einmal drücken zum Starten, einmal zum Stoppen."
+    },
+    "style": {
+      "next": "Stil des nächsten Diktats",
+      "automaticHint": "Je nach geöffneter App",
+      "create": "Stil erstellen"
     }
   },
   "styles": {
-    "section": {
-      "automatic": "Automatisch",
-      "builtin": "Stile",
-      "personal": "Ihre Stile",
-      "organization": "Von Ihrer Organisation"
-    },
-    "automaticHow": "Nova liest den Namen der Anwendung im Vordergrund und wendet den passenden Stil an. Von Ihnen gesperrte Anwendungen werden nie ausgelesen.",
-    "active": "Aktiv",
-    "emptyPersonal": "Sie haben noch keinen Stil erstellt.",
-    "rowActions": "Stil-Aktionen",
+    "active": "Verwendeter Stil",
     "error": {
       "save": "Der Stil konnte nicht gespeichert werden.",
-      "delete": "Der Stil konnte nicht gelöscht werden."
+      "delete": "Der Stil konnte nicht gelöscht werden.",
+      "rules": "Die Regeln konnten nicht gespeichert werden."
     },
     "organizationManaged": "Diese Stile werden von Ihrer Organisation veröffentlicht. Sie können hier nicht bearbeitet werden.",
     "disabledByOrganization": "Von Ihrer Organisation deaktiviert",
     "disabledByOrganizationHint": "Nova verwendet für Ihre Diktate einen anderen Stil.",
-    "personalClosed": "Ihre Organisation erlaubt das Erstellen von Stilen nicht."
+    "personalClosed": "Ihre Organisation erlaubt das Erstellen von Stilen nicht.",
+    "auto": {
+      "title": "Automatische Auswahl",
+      "hint": "E-Mail in Outlook, Notizen in OneNote, Nachrichten in Teams."
+    },
+    "rules": {
+      "title": "Meine Regeln nach App",
+      "count": "Regeln: {{count}}",
+      "menu": "In dieser App verwenden…",
+      "add": "App hinzufügen",
+      "application": "App"
+    },
+    "ignored": {
+      "title": "Apps, die Nova nie ansieht",
+      "description": "Nova liest niemals ihren Namen. Gängige Passwortmanager sind bereits geschützt.",
+      "label": "Apps, durch Kommas getrennt",
+      "placeholder": "meinebank, steuern"
+    },
+    "said": "Sie sagen",
+    "written": "Nova schreibt",
+    "use": "Diesen Stil verwenden",
+    "copyAndEdit": "Kopieren und bearbeiten",
+    "create": {
+      "description": "Sagen Sie Nova, wie es schreiben soll.",
+      "namePlaceholder": "Laborbericht",
+      "how": "Wie Nova schreiben soll",
+      "howPlaceholder": "Kurze Sätze. Eine Überschrift pro Abschnitt. Messwerte in einer Liste.",
+      "where": "Verwenden in (optional)",
+      "wherePlaceholder": "Word, OneNote"
+    },
+    "examples": {
+      "nova_style_everyday": {
+        "said": "ähm Treffen Dienstag in der Bibliothek genau",
+        "written": "Treffen am Dienstag in der Bibliothek."
+      },
+      "nova_style_course_notes": {
+        "said": "also Bernoulli der Druck sinkt wenn die Geschwindigkeit steigt",
+        "written": "**Bernoulli**\n• Der Druck sinkt, wenn die Geschwindigkeit steigt"
+      },
+      "nova_style_email": {
+        "said": "hallo hier ist der Bericht einen schönen Tag noch",
+        "written": "Hallo,\nhier ist der Bericht.\nEinen schönen Tag noch."
+      },
+      "nova_style_messages": {
+        "said": "hey treffen wir uns Dienstag in der Bib",
+        "written": "Treffen wir uns Dienstag in der Bib?"
+      },
+      "nova_style_prompt": {
+        "said": "ich möchte dass es mir Bernoulli in fünf Zeilen erklärt",
+        "written": "**Ziel**: Bernoulli erklären\n**Format**: 5 Zeilen"
+      },
+      "nova_style_todo": {
+        "said": "muss noch die Laborübung fertigmachen und das Buch zurückgeben",
+        "written": "• Laborübung abschließen\n• Buch zurückgeben"
+      },
+      "nova_style_notes": {
+        "said": "Idee für den Vortrag erst das Problem dann die Lösung",
+        "written": "**Vortrag**\n• Das Problem\n• Die Lösung"
+      },
+      "nova_style_voice_to_text": {
+        "said": "also wir treffen uns am Dienstag okay",
+        "written": "Also, wir treffen uns am Dienstag, okay?"
+      }
+    }
   },
   "history": {
-    "subtitle": "Alles, was Sie mit Nova diktiert haben.",
     "group": {
       "today": "Heute",
       "yesterday": "Gestern",
       "week": "Diese Woche",
       "older": "Früher"
     },
-    "searchPlaceholder": "Diktate durchsuchen",
+    "searchPlaceholder": "Wort, Kurs oder Datum suchen",
     "noMatch": "Nichts passt zu „{{query}}“.",
     "empty": "Hier erscheinen Ihre Diktate.",
     "copy": "Kopieren",
@@ -1285,6 +1363,26 @@
       "ankiTooOld": "Das Add-on AnkiConnect ist zu alt. Aktualisieren Sie es in Anki und versuchen Sie es erneut.",
       "ankiNoModel": "Anki hat keinen Notiztyp „Einfach“. Fügen Sie ihn unter Extras › Notiztypen verwalten hinzu und versuchen Sie es erneut.",
       "ankiFailed": "Anki hat die Karten abgelehnt. Versuchen Sie es erneut oder importieren Sie sie über „Lernkarten (Anki)“."
+    },
+    "filter": {
+      "title": "Verlauf filtern",
+      "all": "Alle",
+      "saved": "Favoriten",
+      "courses": "Nach Kurs"
+    },
+    "results": "Ergebnisse: {{count}}",
+    "nothingHere": "Hier ist noch nichts.",
+    "noTimetable": "Verknüpfen Sie Ihren Stundenplan in Apps: Ihre Diktate werden nach Kurs sortiert.",
+    "showMore": "Ältere Diktate anzeigen",
+    "said": "Was Sie gesagt haben",
+    "audioGone": "Die Aufnahme wird nach 7 Tagen gelöscht.",
+    "restyle": "Stil ändern",
+    "restyling": "Wird überarbeitet…",
+    "restyleError": "Der Stil konnte nicht angewendet werden. Ihr Text wurde nicht geändert.",
+    "exportOne": "Exportieren",
+    "delete": {
+      "title": "Dieses Diktat löschen?",
+      "body": "Text und Aufnahme werden von diesem PC gelöscht. Dies kann nicht rückgängig gemacht werden."
     }
   },
   "structuredNotes": {
@@ -1494,7 +1592,9 @@
     "aiSkillsPrivacyOffline": "Nova Commands laufen auf dem Server Ihrer Einrichtung, der gerade nicht erreichbar ist.",
     "notInOrganization": "Dieses Microsoft-Konto gehört nicht zu Ihrer Einrichtung.",
     "codeForbidden": "Seats or devices exhausted. Contact your institution administrator.",
-    "engineServer": "Server Ihrer Bildungseinrichtung"
+    "engineServer": "Server Ihrer Bildungseinrichtung",
+    "mine": "Meine Schule",
+    "sharedWords": "Wörter meiner Schule"
   },
   "revisionSheet": {
     "button": "Lernzettel",
@@ -1525,18 +1625,47 @@
   },
   "connections": {
     "local": {
-      "title": "Antidote und Lexibar",
-      "description": "Wenn Ihre Schule sie installiert hat, öffnet Nova sie mit einem Klick: Korrektur, Wörterbücher und Schreibhilfe-Leiste.",
       "antidote": "Antidote öffnen",
       "lexibar": "Lexibar öffnen",
       "missing": "{{app}} ist auf diesem Computer nicht installiert."
     },
     "windows": {
       "title": "Wortvorschläge von Windows",
-      "description": "Windows schlägt beim Tippen in allen Apps das nächste Wort vor. Aktivieren Sie „Textvorschläge anzeigen“ in den Eingabeeinstellungen.",
-      "open": "Eingabeeinstellungen öffnen"
+      "description": "Windows schlägt beim Tippen in allen Apps das nächste Wort vor. Aktivieren Sie „Textvorschläge anzeigen“ in den Eingabeeinstellungen."
     },
-    "description": "Mit Nova verbundene Apps: Die Auswahlblase sendet Text an sie, und der Stundenplan ordnet Ihre Diktate nach Kurs."
+    "description": "Markieren Sie einen Text: Die Blase sendet ihn, wohin Sie möchten.",
+    "use": {
+      "ai": "Eine KI fragen",
+      "translate": "Übersetzen",
+      "notes": "In meinen Notizen speichern",
+      "agenda": "Zum Kalender hinzufügen"
+    },
+    "change": "Ändern",
+    "changeFor": "Ändern: {{use}}",
+    "recommended": "Empfohlen",
+    "others": "Weitere",
+    "schoolAccount": "Mit einem Microsoft-Konto",
+    "linkedTo": "Bei {{app}} angemeldet",
+    "link": {
+      "title": "{{app}} verknüpfen",
+      "body": "Melden Sie sich einmalig in Ihrem Browser an.",
+      "later": "Später",
+      "signIn": "Anmelden"
+    },
+    "learn": {
+      "title": "Suchen und lernen",
+      "hint": "{{number}} Apps, werden bei Bedarf angezeigt",
+      "intro": "Nova zeigt sie an, wenn der Text passt"
+    },
+    "shareHint": "{{number}} Apps",
+    "shareIntro": "Wählen Sie aus, welche die Blase anzeigt",
+    "when": {
+      "always": "Immer",
+      "foreign": "Ein Fremdwort",
+      "formula": "Eine Formel",
+      "word": "Ein oder zwei Wörter",
+      "topic": "Ein Kursthema"
+    }
   },
   "bubble": {
     "action": {
@@ -1575,7 +1704,7 @@
     "pasted": "Text kopiert: Mit Strg+V in {{app}} einfügen",
     "group": {
       "ai": "Eine KI fragen",
-      "translate": "Übersetzen",
+      "translate": "Übersetzen, Kalender",
       "search": "Suchen",
       "words": "Wörterbücher",
       "math": "Mathe",
@@ -1587,20 +1716,29 @@
       "blocked": "Apps ohne Blase",
       "unblock": "Blase in {{app}} wieder anzeigen"
     },
-    "apps": {
-      "title": "Verbundene Apps",
-      "description": "Klicken Sie auf eine App, um sie zu öffnen und sich einmal anzumelden. Danach sendet die Blase markierten Text mit einem Klick dorthin."
-    },
-    "blockApp": "Blase in dieser App nicht mehr anzeigen",
+    "blockApp": "Blase hier nicht mehr anzeigen",
     "setup": {
       "title": "Ihre Apps",
       "description": "Wählen Sie für jeden Zweck eine App und melden Sie sich einmal an. Die Blase sendet dann Text mit einem Klick dorthin.",
       "signIn": "Bei {{app}} anmelden",
-      "connected": "Erledigt",
       "demoText": "Der Auftrieb eines Flügels hängt vom Anstellwinkel ab.",
       "demoCaption": "Markieren Sie überall Text: Diese Blase erscheint daneben.",
-      "later": "Sie können alles später unter Verbindungen ändern."
-    }
+      "later": "Sie können das alles später in Apps ändern."
+    },
+    "askNova": "Nova etwas anderes fragen…",
+    "send": "Senden",
+    "dictate": "Anweisung diktieren",
+    "ideas": "Ideen für diesen Text",
+    "idea": {
+      "polite": "Höflicher formulieren",
+      "points": "In drei Punkte gliedern",
+      "answer": "Antwort schreiben"
+    },
+    "sendTo": "Senden an",
+    "moreApps": "Mehr",
+    "allApps": "Alle Apps",
+    "translateTo": "Übersetzen in",
+    "otherLanguage": "Andere Sprache"
   },
   "reader": {
     "description": "Öffnen Sie ein Kurs-PDF oder fügen Sie einen Text ein: Nova liest ihn mit den Windows-Stimmen vor und markiert das gelesene Wort. Nichts verlässt diesen Computer.",
@@ -1682,6 +1820,118 @@
         "title": "Connections",
         "text": "Link Nova to your other apps, like your timetable."
       }
+    }
+  },
+  "words": {
+    "shared": "Wörter meiner Organisation",
+    "title": "Meine Wörter",
+    "subtitle": "Was Sie sagen und was Nova schreibt.",
+    "add": "Hinzufügen",
+    "empty": "Noch keine Wörter.",
+    "learned": "Gelernt",
+    "sharedCount": "Wörter: {{count}}",
+    "filter": {
+      "label": "Typ",
+      "all": "Alle",
+      "word": "Wortschatz",
+      "snippet": "Kürzel"
+    },
+    "dialog": {
+      "title": "Wort hinzufügen",
+      "description": "Ein Name, eine Abkürzung oder ein Text, den Sie oft verwenden.",
+      "word": "Ein Wort",
+      "snippet": "Ein wiederkehrender Text",
+      "said": "Sie sagen",
+      "saidWord": "navier stokes",
+      "saidSnippet": "mein Videolink",
+      "written": "Nova schreibt",
+      "writtenWord": "Navier-Stokes",
+      "writtenSnippet": "Der einzufügende Text",
+      "ways": "Weitere Möglichkeiten, es zu sagen",
+      "wayPlaceholder": "Eine Möglichkeit hinzufügen",
+      "removeWay": "„{{way}}“ entfernen",
+      "date": "Heutiges Datum",
+      "file": "Bild oder Datei",
+      "say": "Wort sagen",
+      "add": "Wort hinzufügen",
+      "save": "Speichern"
+    },
+    "import": {
+      "open": "Importieren",
+      "title": "Wörter importieren",
+      "description": "Nova findet die schwierigen Wörter in Ihren Dokumenten.",
+      "document": "Kursunterlagen als PDF oder Word",
+      "documentHint": "Nova schlägt Abkürzungen und Namen zum Übernehmen vor. Das Dokument wird nicht gespeichert.",
+      "csv": "Eine CSV-Liste",
+      "csvHint": "Zwei Spalten: Sie sagen, Nova schreibt.",
+      "export": "Meine Wörter exportieren"
+    }
+  },
+  "microphone": {
+    "automatic": "Automatisch",
+    "automaticHint": "Nova verwendet das angeschlossene Mikrofon",
+    "choose": "Mikrofon auswählen",
+    "level": "Pegel",
+    "test": "Mikrofon testen"
+  },
+  "settingsPage": {
+    "groups": {
+      "dictate": "Diktieren",
+      "read": "Lesen und sehen",
+      "nova": "Nova"
+    },
+    "key": {
+      "title": "Diktiertaste",
+      "cancel": "Abbruchtaste",
+      "hint": "Drücken Sie zum Ändern eine andere Taste",
+      "reset": "Zurück zu {{key}}"
+    },
+    "sound": {
+      "title": "Töne",
+      "on": "Ein",
+      "off": "Aus",
+      "signal": "Signalton am Anfang und Ende",
+      "mute": "PC beim Diktieren stummschalten",
+      "output": "Tonausgabe über",
+      "outputHint": "Die in Windows gewählte Ausgabe"
+    },
+    "voice": {
+      "title": "Meine Stimme",
+      "set": "Eingerichtet",
+      "menu": "Nova passt sich Ihrer Stimme an",
+      "calibrate": "Meine Stimme einrichten",
+      "calibrateHint": "Lesen Sie einige Sätze vor, wie im Unterricht",
+      "markers": "Markierungswörter",
+      "markersHint": "„Wichtig“, „Wiederholen“, „Definition“…",
+      "moreMarkers": "Blöcke und Formeln anzeigen"
+    },
+    "reading": {
+      "title": "Lesen",
+      "example": "Beispiel",
+      "sample": "Photosynthese wandelt Licht in Energie um. Sie findet in den Blättern statt.",
+      "listen": "Beispiel anhören"
+    },
+    "theme": "Design",
+    "bubble": {
+      "title": "Nova-Blase",
+      "hidden": "Ausgeblendet",
+      "dictation": "Diktierblase",
+      "shown": "Beim Diktieren anzeigen",
+      "persistent": "Immer sichtbar",
+      "live": "Live-Text",
+      "position": "Position",
+      "color": "Farbe",
+      "selection": "Auswahlblase",
+      "onSelection": "Wenn ich Text markiere"
+    },
+    "language": {
+      "title": "Sprache"
+    },
+    "about": {
+      "title": "Hilfe und Version",
+      "version": "Version {{version}}",
+      "data": "Datenordner",
+      "logs": "Protokollordner"
     }
   }
 }

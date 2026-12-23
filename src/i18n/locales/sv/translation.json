@@ -9,22 +9,23 @@
   "sidebar": {
     "models": "Prestanda",
     "postProcessing": "Stilar",
+    "styles": "Stilar",
     "meeting": "Möte",
+    "personalization": "Anpassning",
     "history": "Historik",
     "prompts": "Promptar",
     "structuredNotes": "Strukturerade anteckningar",
-    "personalization": "Anpassning",
     "home": "Hem",
     "configuration": "Konfiguration",
     "account": "Konto",
-    "styles": "Stilar",
     "aiSkills": "AI Skills",
     "settings": "Inställningar",
     "organization": "Organisation",
     "learn": "Lär dig",
     "novaCommands": "Nova Commands",
-    "connections": "Anslutningar",
-    "reader": "Uppläsare"
+    "connections": "Appar",
+    "reader": "Uppläsare",
+    "words": "Mina ord"
   },
   "onboarding": {
     "subtitle": "För att komma igång, välj en transkriptionsmodell",
@@ -278,6 +279,7 @@
     "models": {
       "title": "Transkriptionsmodeller",
       "description": "Välj en transkriptionsmodell eller ladda ner ytterligare modeller. Olika modeller erbjuder varierande nivåer av noggrannhet och hastighet.",
+      "searchPlaceholder": "Sök modeller efter namn…",
       "yourModels": "Nedladdade modeller",
       "availableModels": "Tillgängliga att ladda ner",
       "deleteConfirm": "Är du säker på att du vill ta bort {{modelName}}? Du måste ladda ner den igen för att använda den.",
@@ -286,12 +288,11 @@
       "filters": {
         "allLanguages": "Alla språk"
       },
-      "noModelsMatch": "Inga modeller matchar detta filter.",
-      "searchPlaceholder": "Sök modeller efter namn…",
       "rescan": {
         "label": "Skanna om",
         "tooltip": "Skanna om efter modeller som lagts till i modellmappen eller Hugging Face-cachen utanför Nova"
-      }
+      },
+      "noModelsMatch": "Inga modeller matchar detta filter."
     },
     "sound": {
       "volume": {
@@ -423,6 +424,9 @@
       }
     },
     "postProcessing": {
+      "enable": {
+        "title": "Omformulering"
+      },
       "hotkey": {
         "title": "Snabbkommando"
       },
@@ -434,6 +438,13 @@
         },
         "appleIntelligence": {
           "unavailable": "Apple Intelligence är inte tillgängligt på den här enheten. Kräver en Apple Silicon Mac som kör macOS Tahoe (26.0) eller senare med Apple Intelligence aktiverat i systeminställningarna."
+        },
+        "turbo": {
+          "managed": "Turbo hanteras av Nova: din licens fungerar som nyckel, ingen konfiguration behövs.",
+          "confirmTitle": "Aktivera Turbo?",
+          "confirmDescription": "Turbo skickar din diktering till Nova för omformulering online — lite mindre privat än Intelligence privée, som förblir helt lokal. Du kan när som helst växla tillbaka till Intelligence privée.",
+          "confirmEnable": "Aktivera Turbo",
+          "cancel": "Avbryt"
         },
         "baseUrl": {
           "title": "Bas-URL",
@@ -452,14 +463,13 @@
           "placeholderWithOptions": "Sök eller välj en modell",
           "placeholderNoOptions": "Ange ett modellnamn",
           "refreshModels": "Uppdatera modeller"
-        },
-        "turbo": {
-          "managed": "Turbo hanteras av Nova: din licens fungerar som nyckel, ingen konfiguration behövs.",
-          "confirmTitle": "Aktivera Turbo?",
-          "confirmDescription": "Turbo skickar din diktering till Nova för omformulering online — lite mindre privat än Intelligence privée, som förblir helt lokal. Du kan när som helst växla tillbaka till Intelligence privée.",
-          "confirmEnable": "Aktivera Turbo",
-          "cancel": "Avbryt"
         }
+      },
+      "autoStyle": {
+        "option": "Automatiskt",
+        "description": "Nova väljer stil åt dig utifrån appen i förgrunden (till exempel en e-poststil i en mejlapp, en promptstil i ChatGPT). Det aktiva fönstret läses i samma stund som du dikterar och glöms sedan — inget sparas.",
+        "keywordPlaceholder": "Nyckelord (app- eller fliknamn)",
+        "save": "Spara"
       },
       "prompts": {
         "title": "Stilar",
@@ -482,15 +492,6 @@
         "duplicate": "Duplicera",
         "edit": "Redigera",
         "copySuffix": "kopia"
-      },
-      "autoStyle": {
-        "description": "Nova väljer stil åt dig utifrån appen i förgrunden (till exempel en e-poststil i en mejlapp, en promptstil i ChatGPT). Det aktiva fönstret läses i samma stund som du dikterar och glöms sedan — inget sparas.",
-        "keywordPlaceholder": "Nyckelord (app- eller fliknamn)",
-        "option": "Automatiskt",
-        "save": "Spara"
-      },
-      "enable": {
-        "title": "Omformulering"
       },
       "powerProfile": {
         "label": "Prestandaprofil",
@@ -518,26 +519,25 @@
       "openFolder": "Öppna mapp för inspelningar",
       "loading": "Laddar historik...",
       "empty": "Inga transkriptioner ännu. Börja spela in för att bygga upp din historik!",
-      "copyToClipboard": "Kopiera transkription till urklipp",
       "copyError": "Det gick inte att kopiera till urklipp.",
       "save": "Spara transkription",
       "unsave": "Ta bort från sparade",
-      "delete": "Ta bort post",
       "deleteError": "Misslyckades med att ta bort post. Försök igen.",
       "retranscribe": "Transkribera igen",
       "retranscribeError": "Misslyckades med att transkribera igen. Försök igen.",
       "transcribing": "Transkriberar...",
       "transcriptionFailed": "Transkribering misslyckades. Du kan transkribera igen med hjälp av ikonen för nytt försök.",
       "correction": {
-        "start": "Rätta texten",
+        "start": "Redigera texten",
         "field": "Rättad text",
-        "save": "Spara rättelsen",
+        "save": "Spara",
         "error": "Rättelsen kunde inte sparas.",
         "proposal": "Nova kan ha hört fel på de här orden. Om de är markerade känns de igen bättre i dina nästa dikteringar:",
         "term": "”{{expected}}” (Nova hörde ”{{heard}}”)",
         "learn": "Lägg till i mitt ordförråd",
         "skip": "Inte nu",
-        "learned": "Tillagt i ditt ordförråd."
+        "learned": "Tillagt i ditt ordförråd.",
+        "learnTitle": "Lära in de här orden?"
       },
       "readAloud": "Läs upp",
       "stopReading": "Sluta läsa upp",
@@ -549,7 +549,6 @@
         "saved": "Snippet sparat: säg ”{{trigger}}”.",
         "error": "Det gick inte att spara snippetet."
       },
-      "pastedVersion": "Version inklistrad av Nova",
       "doubtfulWords": "Ord att kontrollera (ändrade av granskningen): {{words}}",
       "replayVoice": "Lyssna på min röst igen"
     },
@@ -593,6 +592,10 @@
       "version": {
         "description": "Nuvarande version av Nova"
       },
+      "whatsNewUpdates": {
+        "label": "Visa nyheter",
+        "description": "Visa versionsinformation efter Nova-uppdateringar"
+      },
       "sourceCode": {
         "description": "Visa källkod och bidra",
         "button": "Visa på GitHub"
@@ -609,10 +612,6 @@
           "description": "Högpresterande inferens av OpenAI:s Whisper-modell för automatisk taligenkänning",
           "details": "Nova använder ggml för snabb, lokal tal-till-text-behandling. Tack till det fantastiska arbete som utförts av Georgi Gerganov med medarbetare."
         }
-      },
-      "whatsNewUpdates": {
-        "label": "Visa nyheter",
-        "description": "Visa versionsinformation efter Nova-uppdateringar"
       },
       "restart": {
         "title": "Starta om Nova"
@@ -674,13 +673,22 @@
     "updateNotificationTitle": "Nova-uppdatering tillgänglig",
     "updateNotificationBody": "Version {{version}} är klar. Öppna Nova och klicka på ”Uppdatering tillgänglig”."
   },
+  "whatsNew": {
+    "updatedNotice": "Nova har uppdaterats",
+    "updatedVersion": "Version {{version}} är klar.",
+    "view": "Visa nyheter",
+    "title": "Nytt i Nova v{{version}}"
+  },
   "common": {
     "loading": "Laddar...",
     "delete": "Ta bort",
     "close": "Stäng",
     "copy": "Kopiera",
     "cancel": "Avbryt",
-    "back": "Tillbaka"
+    "back": "Tillbaka",
+    "play": "Spela upp",
+    "pause": "Pausa",
+    "audioPosition": "Position i inspelningen"
   },
   "accessibility": {
     "permissionsDescription": "Nova behöver behörighet för hjälpmedel för att kunna skriva transkriberad text.",
@@ -702,11 +710,11 @@
       "macos": "Bevilja mikrofonåtkomst i Systeminställningar → Integritet och säkerhet → Mikrofon.",
       "linux": "Bevilja mikrofonåtkomst i systemets ljud- eller integritetsinställningar."
     },
+    "noInputDeviceTitle": "Ingen mikrofon hittades",
+    "noInputDevice": "Ingen ljudenhet hittades. Anslut en mikrofon eller ett headset och försök igen.",
     "recordingFailed": "Misslyckades med att starta inspelning: {{error}}",
     "modelLoadFailed": "Misslyckades med att ladda modell: {{model}}",
     "modelLoadFailedUnknown": "okänd modell",
-    "noInputDeviceTitle": "Ingen mikrofon hittades",
-    "noInputDevice": "Ingen ljudenhet hittades. Anslut en mikrofon eller ett headset och försök igen.",
     "pasteFailedTitle": "Det gick inte att klistra in texten",
     "pasteFailed": "Texten kunde inte klistras in i det aktiva programmet.",
     "transcriptionFailedTitle": "Transkriptionen misslyckades",
@@ -717,7 +725,7 @@
   },
   "theme": {
     "options": {
-      "system": "System",
+      "system": "Auto",
       "light": "Ljust",
       "dark": "Mörkt"
     }
@@ -742,12 +750,6 @@
     "transcriptionFailed": "Transkriberingen misslyckades: inget klistrades in.",
     "transcriptionFailedSaved": "Transkriberingen misslyckades. Försök igen från historiken.",
     "dictationLimitShort": "Stoppar om {{seconds}} s"
-  },
-  "whatsNew": {
-    "updatedNotice": "Nova har uppdaterats",
-    "updatedVersion": "Version {{version}} är klar.",
-    "view": "Visa nyheter",
-    "title": "Nytt i Nova v{{version}}"
   },
   "voiceCommands": {
     "title": "Röstkommandon",
@@ -886,19 +888,19 @@
       "aboutSubtitle": "Information och felsökningsverktyg för Nova."
     },
     "styles": {
-      "subtitle": "Välj eller anpassa skrivstilen som används för dina dikteringar.",
+      "subtitle": "Du pratar. Nova skriver.",
       "descriptions": {
         "auto": "Låt Nova automatiskt välja den bästa formateringen för din diktering.",
         "default_improve_transcriptions": "Snygga till din dikterade text: skiljetecken, stavfel och flytande formuleringar.",
-        "nova_style_everyday": "Snygga till allt du skriver i vardagen, som ren text: stavning och grammatik rättade, dina egna ord kvar.",
-        "nova_style_course_notes": "Ställ upp dina föreläsningsanteckningar i den ordning du dikterade dem: inget tillagt, inga siffror ändrade.",
-        "nova_style_email": "Formatera dikteringen som ett tydligt och artigt mejl.",
-        "nova_style_messages": "Gör om din röst till korta meddelanden som är redo att skickas.",
-        "nova_style_prompt": "Gör om dikteringen till en strukturerad prompt för AI-verktyg.",
-        "nova_style_todo": "Plocka ut konkreta uppgifter och checklistor ur dikteringen.",
-        "nova_style_notes": "Strukturera om dikteringen till tydliga och ordnade anteckningar.",
+        "nova_style_everyday": "Ren text, med dina egna ord.",
+        "nova_style_course_notes": "Rubriker och punkter, i den ordning du sa dem.",
+        "nova_style_email": "Ett tydligt och artigt mejl.",
+        "nova_style_messages": "Kort, redo att skicka.",
+        "nova_style_prompt": "En tydlig instruktion för en AI.",
+        "nova_style_todo": "En lista med uppgifter att bocka av.",
+        "nova_style_notes": "Dina idéer, ordnade i punkter.",
         "nova_style_meeting": "Sammanfatta och formatera mötesanteckningar och diskussionspunkter.",
-        "nova_style_voice_to_text": "Din diktering ord för ord: bara skiljetecken, versaler och stavning rättas."
+        "nova_style_voice_to_text": "Ord för ord, med skiljetecken."
       },
       "title": "Skrivstilar"
     },
@@ -921,7 +923,7 @@
       "imageFailed": "Bilden kunde inte sparas. Använd en PNG-, JPEG-, GIF- eller WebP-bild."
     },
     "studyMarkers": {
-      "title": "Röstmarkeringar",
+      "title": "Markeringsord",
       "rule": "Säg markeringen allra först i dikteringen och gör en kort paus: ”{{example}}” Nova lägger den överst i anteckningen, utan att formulera om den.",
       "blocksTitle": "Lektionsblock",
       "numbering": "Exempel och övningar numreras automatiskt under en lektion. Säg ”{{example}}” för att välja numret.",
@@ -943,11 +945,15 @@
     },
     "files": {
       "title": "Transkribera en fil",
-      "description": "Släpp en ljudfil här för att transkribera den med din organisations server.",
-      "dropzone": "Släpp en ljudinspelning här eller klicka för att bläddra",
-      "supportedFormats": "Format som stöds: WAV, MP3, M4A, OGG",
+      "description": "En inspelad lektion eller ett röstmemo.",
+      "dropzone": "Släpp filen här",
+      "supportedFormats": "eller välj den på datorn: WAV, MP3, M4A, OGG",
       "transcribing": "Ljudfilen transkriberas på servern…",
-      "error": "Det gick inte att transkribera ljudfilen."
+      "error": "Det gick inte att transkribera ljudfilen.",
+      "choose": "Välj en fil",
+      "format": "Formatera som",
+      "formatNone": "Text som den sades",
+      "formatFailed": "Formateringen misslyckades. Här är texten som den sades."
     },
     "sessionExpiredTitle": "Sessionen har gått ut",
     "sessionExpired": "Logga in igen för att fortsätta använda det din organisation tillhandahåller.",
@@ -1012,15 +1018,14 @@
     "data": {
       "title": "Vart dina data går",
       "audio": "Dikteringens ljud",
-      "text": "Text som skickas för omskrivning",
+      "text": "Text som ska renskrivas",
       "vocabulary": "Ordlista, genvägar och regler",
-      "history": "Historik",
-      "recordings": "Inspelningar",
-      "appName": "Namnet på programmet i förgrunden",
+      "history": "Historik och inspelningar",
+      "appName": "Namn på den öppna appen",
       "onDevice": "Den här enheten",
       "note": "Din organisations server räknar hur många transkriberingar och omformuleringar du gör per dag. Innehållet sparas inte.",
       "onServer": "Organisationens server",
-      "thenOnlineAi": ", sedan en AI-tjänst online"
+      "thenOnlineAi": ", sedan AI online"
     },
     "updates": {
       "title": "Nytt från din organisation",
@@ -1051,18 +1056,17 @@
     },
     "diagnostic": {
       "description": "En fil att lämna till din administratör. Den beskriver versionen, datorn, anslutningen till servern och de uppmätta tiderna. Den innehåller ingen diktering, ingen historik, inga personliga värden och ingen sessionstoken.",
-      "save": "Spara rapporten",
+      "save": "Spara en diagnostikrapport",
       "saved": "Rapporten sparades.",
       "failed": "Rapporten kunde inte sparas."
     },
     "timetable": {
       "title": "Schema",
-      "description": "Sortera varje diktering under lektionen där du gjorde den.",
-      "intro": "Koppla ditt schema: i historiken sorteras varje diktering under lektionen då du gjorde den, och exporten får lektionens namn. Dikteringar du redan har gjort sorteras också.",
+      "description": "Varje diktering sorteras under sin kurs.",
       "linkLabel": "Prenumerationslänk till ditt schema",
       "connect": "Koppla",
       "linkHelp": "Du hittar länken i ditt schema på nätet (ADE, Hyperplanning, Outlook, Google Kalender…), ofta under ”Exportera”, ”Prenumerera” eller ”Synkronisera”. Den börjar med webcal:// eller https://.",
-      "importFile": "Importera en .ics-fil",
+      "importFile": ".ics-fil",
       "importOther": "Importera en annan fil",
       "fileFilter": "Kalender",
       "connected": "Schemat är kopplat.",
@@ -1084,8 +1088,14 @@
         "too_large": "Kalendern är för stor (över 5 MB).",
         "keyring": "Länken kunde inte sparas i systemets säkra lagring.",
         "storage": "Schemat kunde inte sparas på den här datorn."
-      }
-    }
+      },
+      "linked": "Kopplat",
+      "dialogTitle": "Koppla mitt schema",
+      "dialogIntro": "Klistra in prenumerationslänken (ADE, Hyperplanning…)."
+    },
+    "connected": "Ansluten",
+    "pageDescription": "Ditt konto och vart dina data tar vägen.",
+    "accountTitle": "Mitt konto"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1207,7 +1217,9 @@
       "organizationSignedOut": {
         "title": "Utloggad från din organisation",
         "detail": "Nova fortsätter att fungera i Personal på den här datorn. Anslut din organisation igen i inställningarna."
-      }
+      },
+      "press": "Tryck på <shortcut/> och prata",
+      "hold": "Håll in <shortcut/> och prata"
     },
     "active": {
       "style": "Skrivstil",
@@ -1233,37 +1245,103 @@
       "later": "Senare",
       "scale": "1 = inte alls, 5 = mycket. Anonymt: din skola ser bara medelvärdet.",
       "thanks": "Tack."
+    },
+    "key": {
+      "title": "Byt tangent",
+      "description": "Tryck på tangenten du vill använda.",
+      "keep": "Behåll {{key}}",
+      "hold": "Håll in för att prata",
+      "holdHint": "Annars: tryck en gång för att starta, en gång för att stoppa."
+    },
+    "style": {
+      "next": "Stil för nästa diktering",
+      "automaticHint": "Baserat på den öppna appen",
+      "create": "Skapa en Stil"
     }
   },
   "styles": {
-    "section": {
-      "automatic": "Automatiskt",
-      "builtin": "Stilar",
-      "personal": "Dina stilar",
-      "organization": "Från din organisation"
-    },
-    "automaticHow": "Nova läser namnet på programmet i förgrunden och tillämpar motsvarande stil. Program du blockerar granskas aldrig.",
-    "active": "Aktiv",
-    "emptyPersonal": "Du har inte skapat någon stil ännu.",
-    "rowActions": "Stilåtgärder",
+    "active": "Aktiv Stil",
     "error": {
       "save": "Stilen kunde inte sparas.",
-      "delete": "Stilen kunde inte tas bort."
+      "delete": "Stilen kunde inte tas bort.",
+      "rules": "Reglerna kunde inte sparas."
     },
     "organizationManaged": "Dessa stilar publiceras av din organisation. De kan inte redigeras här.",
     "disabledByOrganization": "Inaktiverad av din organisation",
     "disabledByOrganizationHint": "Nova använder en annan stil för dina dikteringar.",
-    "personalClosed": "Din organisation tillåter inte att stilar skapas."
+    "personalClosed": "Din organisation tillåter inte att stilar skapas.",
+    "auto": {
+      "title": "Automatiskt val",
+      "hint": "Mejl i Outlook, anteckningar i OneNote, meddelanden i Teams."
+    },
+    "rules": {
+      "title": "Mina regler per app",
+      "count": "Regler: {{count}}",
+      "menu": "I den här appen, använd…",
+      "add": "Lägg till en app",
+      "application": "App"
+    },
+    "ignored": {
+      "title": "Appar som Nova aldrig tittar på",
+      "description": "Nova läser aldrig deras namn. Vanliga lösenordshanterare är redan skyddade.",
+      "label": "Appar, åtskilda med kommatecken",
+      "placeholder": "minbank, skatt"
+    },
+    "said": "Du säger",
+    "written": "Nova skriver",
+    "use": "Använd denna Stil",
+    "copyAndEdit": "Kopiera och redigera",
+    "create": {
+      "description": "Berätta för Nova hur den ska skriva.",
+      "namePlaceholder": "Labbrapport",
+      "how": "Hur Nova ska skriva",
+      "howPlaceholder": "Korta meningar. En rubrik per del. Mätvärden i en lista.",
+      "where": "Använd den i (valfritt)",
+      "wherePlaceholder": "Word, OneNote"
+    },
+    "examples": {
+      "nova_style_everyday": {
+        "said": "eh möte på tisdag på biblioteket ja",
+        "written": "Möte på tisdag på biblioteket."
+      },
+      "nova_style_course_notes": {
+        "said": "alltså Bernoulli trycket sjunker om hastigheten ökar",
+        "written": "**Bernoulli**\n• Trycket sjunker om hastigheten ökar"
+      },
+      "nova_style_email": {
+        "said": "hej här är rapporten ha en fin dag",
+        "written": "Hej,\nHär är rapporten.\nHa en fin dag."
+      },
+      "nova_style_messages": {
+        "said": "hördu ska vi ses på tisdag på bibblan",
+        "written": "Ses vi på tisdag på bibblan?"
+      },
+      "nova_style_prompt": {
+        "said": "jag vill att den förklarar Bernoulli på fem rader",
+        "written": "**Mål**: förklara Bernoulli\n**Format**: 5 rader"
+      },
+      "nova_style_todo": {
+        "said": "måste göra klart labben och lämna tillbaka boken",
+        "written": "• Gör klart labben\n• Lämna tillbaka boken"
+      },
+      "nova_style_notes": {
+        "said": "idé till presentationen först problemet sedan lösningen",
+        "written": "**Presentation**\n• Problemet\n• Lösningen"
+      },
+      "nova_style_voice_to_text": {
+        "said": "så vi ses på tisdag okej",
+        "written": "Så vi ses på tisdag, okej?"
+      }
+    }
   },
   "history": {
-    "subtitle": "Allt du har dikterat med Nova.",
     "group": {
       "today": "I dag",
       "yesterday": "I går",
       "week": "Denna vecka",
       "older": "Tidigare"
     },
-    "searchPlaceholder": "Sök bland dina dikteringar",
+    "searchPlaceholder": "Sök efter ord, kurs eller datum",
     "noMatch": "Inget matchar ”{{query}}”.",
     "empty": "Här visas dina dikteringar.",
     "copy": "Kopiera",
@@ -1285,6 +1363,26 @@
       "ankiTooOld": "Tillägget AnkiConnect är för gammalt. Uppdatera det i Anki och försök igen.",
       "ankiNoModel": "Anki har ingen anteckningstyp ”Grundläggande”. Lägg till den under Verktyg › Hantera anteckningstyper och försök igen.",
       "ankiFailed": "Anki avvisade korten. Försök igen eller använd ”Repetitionskort (Anki)” för att importera dem."
+    },
+    "filter": {
+      "title": "Filtrera historiken",
+      "all": "Alla",
+      "saved": "Favoriter",
+      "courses": "Per kurs"
+    },
+    "results": "Resultat: {{count}}",
+    "nothingHere": "Inget här än.",
+    "noTimetable": "Koppla ditt schema i Appar: dina dikteringar sorteras efter kurs.",
+    "showMore": "Visa äldre dikteringar",
+    "said": "Vad du sa",
+    "audioGone": "Inspelningen raderas efter 7 dagar.",
+    "restyle": "Byt stil",
+    "restyling": "Snyggar till…",
+    "restyleError": "Stilen kunde inte tillämpas. Din text har inte ändrats.",
+    "exportOne": "Exportera",
+    "delete": {
+      "title": "Ta bort den här dikteringen?",
+      "body": "Texten och inspelningen raderas från den här datorn. Det går inte att ångra."
     }
   },
   "structuredNotes": {
@@ -1494,7 +1592,9 @@
     "aiSkillsPrivacyOffline": "Nova Commands körs på din lärosätesserver, som just nu inte går att nå.",
     "notInOrganization": "Det här Microsoft-kontot tillhör inte din institution.",
     "codeForbidden": "Seats or devices exhausted. Contact your institution administrator.",
-    "engineServer": "Din skolas server"
+    "engineServer": "Din skolas server",
+    "mine": "Min skola",
+    "sharedWords": "Ord från min skola"
   },
   "revisionSheet": {
     "button": "Repetitionsblad",
@@ -1525,18 +1625,47 @@
   },
   "connections": {
     "local": {
-      "title": "Antidote och Lexibar",
-      "description": "Om skolan har installerat dem öppnar Nova dem med ett klick: korrektur, ordböcker och skrivhjälpsfältet.",
       "antidote": "Öppna Antidote",
       "lexibar": "Öppna Lexibar",
       "missing": "{{app}} är inte installerat på den här datorn."
     },
     "windows": {
       "title": "Ordförslag i Windows",
-      "description": "Windows föreslår nästa ord medan du skriver, i alla appar. Aktivera ”Visa textförslag” i inställningarna för skrivning.",
-      "open": "Öppna inställningar för skrivning"
+      "description": "Windows föreslår nästa ord medan du skriver, i alla appar. Aktivera ”Visa textförslag” i inställningarna för skrivning."
     },
-    "description": "Appar kopplade till Nova: markeringsbubblan skickar text till dem, och schemat sorterar dina dikteringar per lektion."
+    "description": "Markera en text: bubblan skickar den dit du vill.",
+    "use": {
+      "ai": "Fråga en AI",
+      "translate": "Översätt",
+      "notes": "Spara i mina anteckningar",
+      "agenda": "Lägg till i min kalender"
+    },
+    "change": "Ändra",
+    "changeFor": "Ändra: {{use}}",
+    "recommended": "Rekommenderad",
+    "others": "Övriga",
+    "schoolAccount": "Med ett Microsoft-konto",
+    "linkedTo": "Inloggad i {{app}}",
+    "link": {
+      "title": "Koppla {{app}}",
+      "body": "Logga in en gång i webbläsaren.",
+      "later": "Senare",
+      "signIn": "Logga in"
+    },
+    "learn": {
+      "title": "Sök och lär",
+      "hint": "{{number}} appar, visas när de är användbara",
+      "intro": "Nova visar dem när texten passar"
+    },
+    "shareHint": "{{number}} appar",
+    "shareIntro": "Välj vilka bubblan ska visa",
+    "when": {
+      "always": "Alltid",
+      "foreign": "Ett främmande ord",
+      "formula": "En formel",
+      "word": "Ett eller två ord",
+      "topic": "Ett kursämne"
+    }
   },
   "bubble": {
     "action": {
@@ -1575,7 +1704,7 @@
     "pasted": "Texten kopierad: klistra in den i {{app}} med Ctrl+V",
     "group": {
       "ai": "Fråga en AI",
-      "translate": "Översätt",
+      "translate": "Översätt, kalender",
       "search": "Sök",
       "words": "Ordböcker",
       "math": "Matte",
@@ -1587,20 +1716,29 @@
       "blocked": "Appar utan bubbla",
       "unblock": "Visa bubblan igen i {{app}}"
     },
-    "apps": {
-      "title": "Kopplade appar",
-      "description": "Klicka på en app för att öppna den och logga in en gång. Sedan skickar bubblan markerad text dit med ett klick."
-    },
-    "blockApp": "Visa inte bubblan i den här appen",
+    "blockApp": "Visa inte bubblan här",
     "setup": {
       "title": "Dina appar",
       "description": "Välj en app för varje användning och logga in en gång. Sedan skickar bubblan text dit med ett klick.",
       "signIn": "Logga in på {{app}}",
-      "connected": "Klart",
       "demoText": "En vinges lyftkraft beror på anfallsvinkeln.",
       "demoCaption": "Markera text var som helst: den här bubblan visas bredvid.",
-      "later": "Du kan ändra allt senare under Anslutningar."
-    }
+      "later": "Du kan ändra allt detta senare i Appar."
+    },
+    "askNova": "Be Nova om något annat…",
+    "send": "Skicka",
+    "dictate": "Diktera instruktionen",
+    "ideas": "Idéer för den här texten",
+    "idea": {
+      "polite": "Gör den artigare",
+      "points": "Gör om till tre punkter",
+      "answer": "Skriv svaret"
+    },
+    "sendTo": "Skicka till",
+    "moreApps": "Fler",
+    "allApps": "Alla appar",
+    "translateTo": "Översätt till",
+    "otherLanguage": "Annat språk"
   },
   "reader": {
     "description": "Öppna en kurs-pdf eller klistra in en text: Nova läser upp den med Windows röster och markerar ordet som läses. Inget lämnar den här datorn.",
@@ -1682,6 +1820,118 @@
         "title": "Connections",
         "text": "Link Nova to your other apps, like your timetable."
       }
+    }
+  },
+  "words": {
+    "shared": "Ord från min organisation",
+    "title": "Mina ord",
+    "subtitle": "Vad du säger och vad Nova skriver.",
+    "add": "Lägg till",
+    "empty": "Inga ord än.",
+    "learned": "Inlärt",
+    "sharedCount": "Ord: {{count}}",
+    "filter": {
+      "label": "Typ",
+      "all": "Alla",
+      "word": "Ordförråd",
+      "snippet": "Genvägar"
+    },
+    "dialog": {
+      "title": "Lägg till ett ord",
+      "description": "Ett namn, en förkortning eller en text du upprepar.",
+      "word": "Ett ord",
+      "snippet": "En återkommande text",
+      "said": "Du säger",
+      "saidWord": "navier stokes",
+      "saidSnippet": "min videolänk",
+      "written": "Nova skriver",
+      "writtenWord": "Navier-Stokes",
+      "writtenSnippet": "Texten som ska infogas",
+      "ways": "Andra sätt att säga det",
+      "wayPlaceholder": "Lägg till ett sätt att säga det",
+      "removeWay": "Ta bort ”{{way}}”",
+      "date": "Dagens datum",
+      "file": "Bild eller fil",
+      "say": "Säg ordet",
+      "add": "Lägg till ordet",
+      "save": "Spara"
+    },
+    "import": {
+      "open": "Importera",
+      "title": "Importera ord",
+      "description": "Nova hittar de svåra orden i dina dokument.",
+      "document": "Kursmaterial i PDF eller Word",
+      "documentHint": "Nova föreslår förkortningar och namn att behålla. Dokumentet sparas inte.",
+      "csv": "En CSV-lista",
+      "csvHint": "Två kolumner: du säger, Nova skriver.",
+      "export": "Exportera mina ord"
+    }
+  },
+  "microphone": {
+    "automatic": "Automatisk",
+    "automaticHint": "Nova använder den anslutna mikrofonen",
+    "choose": "Välj mikrofon",
+    "level": "Nivå",
+    "test": "Testa mikrofonen"
+  },
+  "settingsPage": {
+    "groups": {
+      "dictate": "Diktera",
+      "read": "Läs och se",
+      "nova": "Nova"
+    },
+    "key": {
+      "title": "Dikteringstangent",
+      "cancel": "Avbryt-tangent",
+      "hint": "Tryck på en annan tangent för att ändra",
+      "reset": "Återgå till {{key}}"
+    },
+    "sound": {
+      "title": "Ljud",
+      "on": "På",
+      "off": "Av",
+      "signal": "Ljudsignal vid start och slut",
+      "mute": "Stäng av datorns ljud under diktering",
+      "output": "Spela upp ljud på",
+      "outputHint": "Utgången som valts i Windows"
+    },
+    "voice": {
+      "title": "Min röst",
+      "set": "Inställd",
+      "menu": "Nova anpassar sig efter din röst",
+      "calibrate": "Ställ in min röst",
+      "calibrateHint": "Läs några meningar, som i klassrummet",
+      "markers": "Markörord",
+      "markersHint": "”Viktigt”, ”Att repetera”, ”Definition”…",
+      "moreMarkers": "Visa block och formler"
+    },
+    "reading": {
+      "title": "Läsning",
+      "example": "Exempel",
+      "sample": "Fotosyntesen omvandlar ljus till energi. Den sker i bladen.",
+      "listen": "Lyssna på ett exempel"
+    },
+    "theme": "Tema",
+    "bubble": {
+      "title": "Nova-bubbla",
+      "hidden": "Dold",
+      "dictation": "Dikteringsbubbla",
+      "shown": "Visa under diktering",
+      "persistent": "Alltid synlig",
+      "live": "Text i realtid",
+      "position": "Position",
+      "color": "Färg",
+      "selection": "Markeringsbubbla",
+      "onSelection": "När jag markerar text"
+    },
+    "language": {
+      "title": "Språk"
+    },
+    "about": {
+      "title": "Hjälp och version",
+      "version": "Version {{version}}",
+      "data": "Datamapp",
+      "logs": "Loggmapp"
     }
   }
 }
