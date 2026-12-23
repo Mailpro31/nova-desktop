@@ -79,6 +79,12 @@ const loadMarkdown = async () => {
   ReactMarkdown ??= (await import("react-markdown")).default;
 };
 
+/**
+ * Environ deux pages : borne le coût d'une action. Le poste coupe aussi la
+ * sélection à 20 000 signes : au-delà, « Remplacer » effacerait la fin.
+ */
+const MAX_NOVA_CHARS = 6_000;
+
 interface Selection {
   text: string;
   editable: boolean;
@@ -243,6 +249,10 @@ export const SelectionBubble: React.FC = () => {
     !!c && !preferences.hidden.includes(c.id) && fits(c, text);
 
   const runNova = async (job: Job) => {
+    if (text.length > MAX_NOVA_CHARS) {
+      setView({ name: "error", job, message: clientCommandMessage("tooLong") });
+      return;
+    }
     const markdown = loadMarkdown().catch((error) =>
       console.error("Failed to load the Markdown view:", error),
     );

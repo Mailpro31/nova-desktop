@@ -1164,6 +1164,8 @@
       "emptyResultTitle": "Gösterilecek bir şey yok",
       "refusedTitle": "Sonuç kenara bırakıldı",
       "refused": "Sonuç metninizi değiştiriyordu (bir sayı, bir tarih, dil ya da anlam), bu yüzden Nova onu önermiyor.",
+      "tooLongTitle": "Bu metin çok uzun",
+      "tooLong": "Nova bir seferde yaklaşık iki sayfa okur. Daha kısa bir bölüm seçin veya kendi yapay zekânızda devam edin.",
       "notUnderstoodTitle": "Anlayamadım",
       "notUnderstood": "Nova bu metni anlayamadı. Tam bir cümle seçin ya da ne istediğinizi yazın.",
       "refusedFormulaTitle": "Formülü derste kontrol edin",

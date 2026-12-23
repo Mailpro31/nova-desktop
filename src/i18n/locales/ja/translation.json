@@ -1164,6 +1164,8 @@
       "emptyResultTitle": "表示するものがありません",
       "refusedTitle": "結果を表示しませんでした",
       "refused": "結果があなたの文章（数値、日付、言語、または意味）を変えていたため、Nova は提示しません。",
+      "tooLongTitle": "このテキストは長すぎます",
+      "tooLong": "Nova が一度に読めるのは約2ページです。短い範囲を選ぶか、お使いの AI で続けてください。",
       "notUnderstoodTitle": "理解できませんでした",
       "notUnderstood": "Nova はこの文章を理解できませんでした。文全体を選択するか、してほしいことを書いてください。",
       "refusedFormulaTitle": "数式は授業資料で確認してください",
