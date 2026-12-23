@@ -66,7 +66,13 @@ type View =
   | { name: "pill" }
   | { name: "more" }
   | { name: "running"; action: NovaActionId }
-  | { name: "result"; action: NovaActionId; result: string }
+  | {
+      name: "result";
+      action: NovaActionId;
+      result: string;
+      /** « Remplacer » refusé : le résultat reste affiché, donc copiable. */
+      replaceError?: CommandMessage;
+    }
   | { name: "error"; action: NovaActionId; message: CommandMessage }
   | { name: "pasted"; app: string };
 
@@ -434,6 +440,14 @@ export const SelectionBubble: React.FC = () => {
                 {t("novaCommands.generatedNote")}
               </p>
             </div>
+            {view.replaceError && (
+              <p
+                role="alert"
+                className="border-t border-hairline px-4 py-2 text-sm leading-relaxed text-text"
+              >
+                {t(view.replaceError.bodyKey)}
+              </p>
+            )}
             <footer className="flex flex-wrap items-center gap-1 border-t border-hairline px-2 py-1.5">
               <FooterButton onClick={() => toggleSpeech(view.result)}>
                 {speaking ? <Square size={14} /> : <Volume2 size={15} />}
@@ -461,9 +475,8 @@ export const SelectionBubble: React.FC = () => {
                       .then((outcome) => {
                         if (outcome.status === "error") {
                           setView({
-                            name: "error",
-                            action: view.action,
-                            message: commandMessage(outcome.error),
+                            ...view,
+                            replaceError: commandMessage(outcome.error),
                           });
                         }
                       });
