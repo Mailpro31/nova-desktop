@@ -157,6 +157,8 @@ mod platform {
     const HIDE_EVENT: &str = "selection-bubble-hide";
     /// Au-delà, la sélection est un document entier, pas un passage à expliquer.
     const MAX_CHARS: usize = 20_000;
+    /// Le temps laissé à une application pour donner sa sélection.
+    const PATIENCE: Duration = Duration::from_secs(6);
 
     #[derive(Clone, Serialize)]
     struct ShowPayload {
@@ -339,7 +341,9 @@ mod platform {
 
     fn worker(app: AppHandle, rx: mpsc::Receiver<Signal>) {
         let mut pressed = None;
-        for signal in rx {
+        // Le geste arrivé pendant une lecture : il passe avant elle.
+        let mut next = None;
+        while let Some(signal) = next.take().or_else(|| rx.recv().ok()) {
             match signal {
                 Signal::Press(x, y) => {
                     pressed = window_rect(Some((x, y)));
@@ -381,9 +385,6 @@ mod platform {
                     {
                         continue;
                     }
-                    // L'application met sa sélection à jour juste après le geste ;
-                    // certaines (Chrome, lecteurs PDF) plus lentement : un second
-                    // essai plutôt qu'une bulle manquée (bug 0.6 d).
                     let read = || {
                         crate::auto_style::read_selection(
                             &settings.auto_style_blocklist,
@@ -392,21 +393,30 @@ mod platform {
                             y,
                         )
                     };
-                    std::thread::sleep(Duration::from_millis(if keyboard { 100 } else { 60 }));
+                    let first = Duration::from_millis(if keyboard { 100 } else { 60 });
+                    let selection = match read_patiently(&rx, first, read) {
+                        Ok(selection) => selection,
+                        Err(signal) => {
+                            next = signal;
+                            None
+                        }
+                    };
                     let Some(ReadSelection {
                         text,
                         editable,
                         lines,
-                    }) = read().or_else(|| {
-                        std::thread::sleep(Duration::from_millis(150));
-                        read()
-                    })
+                    }) = selection
                     else {
                         debug!(
-                            "Bulle : aucune sélection lue dans {process} (clavier : {keyboard})"
+                            "Bulle : aucune sélection lue dans {process} (clavier : {keyboard}, interrompue : {})",
+                            next.is_some()
                         );
                         continue;
                     };
+                    // L'élève a changé d'application pendant la lecture.
+                    if crate::auto_style::foreground_window_identity().1 != pid {
+                        continue;
+                    }
                     // Test de Sash (24/10) : cliquer ailleurs dans une page dont le
                     // texte restait sélectionné déplaçait la bulle sous le clic.
                     // Seulement si la bulle est encore là : bulle fermée, resélectionner
@@ -453,6 +463,31 @@ mod platform {
                     }
                 }
             }
+        }
+    }
+
+    /// Lit la sélection, en insistant : l'application la met à jour juste après
+    /// le geste, et Chrome ne prépare le texte d'une page qu'à la première
+    /// lecture (mesuré le 23/12 : 0,6 s sur une page courte, 5,5 s sur une longue).
+    /// `Err` : l'élève a fait un autre geste, cette sélection n'est plus la bonne.
+    pub(super) fn read_patiently<S, T>(
+        rx: &mpsc::Receiver<S>,
+        first: Duration,
+        read: impl Fn() -> Option<T>,
+    ) -> Result<Option<T>, Option<S>> {
+        let started = Instant::now();
+        let mut wait = first;
+        loop {
+            match rx.recv_timeout(wait) {
+                Ok(signal) => return Err(Some(signal)),
+                Err(mpsc::RecvTimeoutError::Disconnected) => return Err(None),
+                Err(mpsc::RecvTimeoutError::Timeout) => {}
+            }
+            let selection = read();
+            if selection.is_some() || started.elapsed() >= PATIENCE {
+                return Ok(selection);
+            }
+            wait = Duration::from_millis(150);
         }
     }
 
@@ -762,6 +797,26 @@ pub fn change_selection_bubble_enabled_setting(
 #[cfg(test)]
 mod tests {
     use super::{anchor_for, place, Anchor, KeyTracker};
+
+    #[cfg(target_os = "windows")]
+    #[test]
+    fn a_slow_application_is_read_again_until_the_next_gesture() {
+        use super::platform::read_patiently;
+        use std::{cell::Cell, sync::mpsc, time::Duration};
+        let (tx, rx) = mpsc::channel::<u8>();
+        let tries = Cell::new(0);
+        // Le texte n'arrive qu'à la quatrième lecture, comme dans Chrome.
+        let slow = || {
+            tries.set(tries.get() + 1);
+            (tries.get() >= 4).then_some("texte")
+        };
+        assert_eq!(read_patiently(&rx, Duration::ZERO, slow), Ok(Some("texte")));
+        // Un geste déjà en attente passe avant une lecture périmée.
+        tx.send(7).unwrap();
+        tries.set(0);
+        assert_eq!(read_patiently(&rx, Duration::ZERO, slow), Err(Some(7)));
+        assert_eq!(tries.get(), 0);
+    }
 
     /// Trois lignes de 20 px, de y = 100 à y = 160.
     const LINES: [[f64; 4]; 3] = [
