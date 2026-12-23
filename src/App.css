@@ -23,6 +23,11 @@
   --color-hairline-strong: var(--color-hairline-strong);
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
+  --color-on-accent: var(--color-on-accent);
+  --color-pop: var(--color-pop);
+  --color-pop-solid: var(--color-pop-solid);
+  --color-edge: var(--color-edge);
+  --color-hover: var(--color-hover);
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
   --color-danger: var(--color-danger);
@@ -39,6 +44,8 @@
   --shadow-raised: var(--shadow-raised);
   --shadow-floating: var(--shadow-floating);
   --shadow-overlay: var(--shadow-overlay);
+  --shadow-glass: var(--shadow-glass);
+  --ease-spring: var(--spring);
 }
 
 :root {
@@ -67,10 +74,7 @@
     transparent 70%
   );
 
-  /* Log console surface — a subtle shade off the app background so the live log
-     viewer reads as a distinct console. In light mode this is a faint gray code
-     block (matching other surfaces); the dark theme overrides it below. */
-  --color-log-surface: color-mix(in srgb, var(--color-background), black 6%);
+  --color-log-surface: var(--color-inset);
 
   /* Apply colors */
   color: var(--color-text);
@@ -110,20 +114,16 @@ body {
   overflow: hidden;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+/* Dans `base` : le contour propre à un composant remplace celui-ci au lieu de s'y ajouter. */
+@layer base {
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
 .container {
@@ -135,106 +135,121 @@ textarea:focus-visible,
   text-align: center;
 }
 
+/* Nuit et jour. Chaque palette est écrite deux fois : préférence du système et
+   choix explicite. Les deux copies doivent rester identiques. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-text: var(--nova-text);
     --color-background: var(--nova-window);
+    --nova-window-sky: var(--nova-sky);
     --color-logo-primary: var(--nova-accent);
     --color-logo-stroke: var(--nova-text);
     --color-surface: var(--nova-surface);
     --color-sidebar: var(--nova-sidebar);
     --color-inset: var(--nova-inset);
+    --color-pop: var(--nova-pop);
+    --color-pop-solid: var(--nova-pop-solid);
+    --color-edge: var(--nova-edge);
+    --color-hover: var(--nova-hover);
+    --color-shade: var(--nova-shade);
     --color-text-secondary: var(--nova-text-secondary);
     --color-hairline: var(--nova-hairline);
     --color-hairline-strong: var(--nova-hairline-strong);
+    --color-accent: var(--nova-accent);
     --color-accent-hover: var(--nova-accent-hover);
+    --color-on-accent: var(--nova-on-accent);
     --color-success: var(--nova-success);
     --color-warning: var(--nova-warning);
     --color-danger: var(--nova-danger);
     --color-ultra: var(--nova-ultra);
-    --color-log-surface: color-mix(in srgb, var(--color-background), black 15%);
+    --color-log-surface: var(--nova-inset);
   }
 }
 
-/* Palette claire complète — factorisée en mixin-like pour les deux déclencheurs
-   (choix explicite « clair » et préférence OS quand le réglage est « system »).
-   Les deux blocs doivent rester strictement identiques. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --color-text: var(--nova-light-text);
     --color-background: var(--nova-light-window);
-    --color-logo-primary: var(--nova-accent);
+    --nova-window-sky: var(--nova-light-sky);
+    --color-logo-primary: var(--nova-light-accent);
     --color-logo-stroke: var(--nova-light-text);
     --color-surface: var(--nova-light-surface);
     --color-sidebar: var(--nova-light-sidebar);
     --color-inset: var(--nova-light-inset);
+    --color-pop: var(--nova-light-pop);
+    --color-pop-solid: var(--nova-light-pop-solid);
+    --color-edge: var(--nova-light-edge);
+    --color-hover: var(--nova-light-hover);
+    --color-shade: var(--nova-light-shade);
     --color-text-secondary: var(--nova-light-text-secondary);
     --color-hairline: var(--nova-light-hairline);
     --color-hairline-strong: var(--nova-light-hairline-strong);
+    --color-accent: var(--nova-light-accent);
     --color-accent-hover: var(--nova-light-accent-hover);
+    --color-on-accent: var(--nova-light-on-accent);
     --color-success: var(--nova-light-success);
     --color-warning: var(--nova-light-warning);
     --color-danger: var(--nova-light-danger);
     --color-ultra: var(--nova-light-ultra);
-    --color-log-surface: color-mix(in srgb, var(--color-background), black 4%);
-
-    /* Ombres retendues pour le clair : sur fond pâle, les valeurs sombres
-       écrasent la surface au lieu de la détacher. */
-    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.06);
-    --shadow-floating: 0 8px 24px -8px rgba(0, 0, 0, 0.18);
-    --shadow-overlay: 0 24px 60px -16px rgba(0, 0, 0, 0.26);
+    --color-log-surface: var(--nova-light-inset);
   }
 }
 
-/*
- * Explicit theme override, driven by the `theme` setting via
- * `document.documentElement.dataset.theme`. When set, the higher-specificity
- * attribute selectors win over the `prefers-color-scheme` media query above,
- * so a user can keep Nova light or dark regardless of the OS setting.
- * `system` (or no attribute) leaves the OS in charge.
- */
+/* Choix explicite de l'élève (réglage « Thème ») : l'emporte sur le système. */
 :root[data-theme="light"] {
   color-scheme: light;
   --color-text: var(--nova-light-text);
   --color-background: var(--nova-light-window);
-  --color-logo-primary: var(--nova-accent);
+  --nova-window-sky: var(--nova-light-sky);
+  --color-logo-primary: var(--nova-light-accent);
   --color-logo-stroke: var(--nova-light-text);
   --color-surface: var(--nova-light-surface);
   --color-sidebar: var(--nova-light-sidebar);
   --color-inset: var(--nova-light-inset);
+  --color-pop: var(--nova-light-pop);
+  --color-pop-solid: var(--nova-light-pop-solid);
+  --color-edge: var(--nova-light-edge);
+  --color-hover: var(--nova-light-hover);
+  --color-shade: var(--nova-light-shade);
   --color-text-secondary: var(--nova-light-text-secondary);
   --color-hairline: var(--nova-light-hairline);
   --color-hairline-strong: var(--nova-light-hairline-strong);
+  --color-accent: var(--nova-light-accent);
   --color-accent-hover: var(--nova-light-accent-hover);
+  --color-on-accent: var(--nova-light-on-accent);
   --color-success: var(--nova-light-success);
   --color-warning: var(--nova-light-warning);
   --color-danger: var(--nova-light-danger);
   --color-ultra: var(--nova-light-ultra);
-  --color-log-surface: color-mix(in srgb, var(--color-background), black 4%);
-
-  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-floating: 0 8px 24px -8px rgba(0, 0, 0, 0.18);
-  --shadow-overlay: 0 24px 60px -16px rgba(0, 0, 0, 0.26);
+  --color-log-surface: var(--nova-light-inset);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-text: var(--dark-color-text);
-  --color-background: var(--dark-color-background);
-  --color-logo-primary: var(--dark-color-logo-primary);
-  --color-logo-stroke: var(--dark-color-logo-stroke);
+  --color-text: var(--nova-text);
+  --color-background: var(--nova-window);
+  --nova-window-sky: var(--nova-sky);
+  --color-logo-primary: var(--nova-accent);
+  --color-logo-stroke: var(--nova-text);
   --color-surface: var(--nova-surface);
   --color-sidebar: var(--nova-sidebar);
   --color-inset: var(--nova-inset);
+  --color-pop: var(--nova-pop);
+  --color-pop-solid: var(--nova-pop-solid);
+  --color-edge: var(--nova-edge);
+  --color-hover: var(--nova-hover);
+  --color-shade: var(--nova-shade);
   --color-text-secondary: var(--nova-text-secondary);
   --color-hairline: var(--nova-hairline);
   --color-hairline-strong: var(--nova-hairline-strong);
+  --color-accent: var(--nova-accent);
   --color-accent-hover: var(--nova-accent-hover);
+  --color-on-accent: var(--nova-on-accent);
   --color-success: var(--nova-success);
   --color-warning: var(--nova-warning);
   --color-danger: var(--nova-danger);
   --color-ultra: var(--nova-ultra);
-  --color-log-surface: color-mix(in srgb, var(--color-background), black 15%);
+  --color-log-surface: var(--nova-inset);
 }
 
 /* macOS - tint native overlay scrollbar thumb */
@@ -282,6 +297,7 @@ textarea:focus-visible,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 120ms !important;
     scroll-behavior: auto !important;
@@ -307,25 +323,84 @@ textarea:focus-visible,
   stroke-width: 1;
 }
 
-@keyframes nova-dialog-backdrop-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes nova-dialog-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.985);
-  }
-}
-
 .nova-dialog-backdrop {
-  animation: nova-dialog-backdrop-in var(--nova-motion-standard) ease-out;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  animation: nova-fade 130ms ease-out;
+}
+
+/* ---- Verre --------------------------------------------------------------- */
+@utility nova-sky {
+  background: var(--nova-window-sky);
+}
+
+@utility nova-glass {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Seuls menus et dialogues floutent leur arrière-plan. */
+@utility nova-pop {
+  background: var(--color-pop);
+  box-shadow: var(--shadow-floating);
+  backdrop-filter: blur(22px) saturate(1.7);
+}
+
+/* ---- Mouvement : transform et opacity seulement -------------------------- */
+@utility nova-press {
+  transition:
+    transform 380ms var(--spring),
+    background-color 120ms,
+    color 120ms,
+    border-color 120ms;
+  &:active:not(:disabled) {
+    transform: scale(0.94);
+    transition-duration: 90ms, 120ms, 120ms, 120ms;
+  }
+}
+
+@keyframes nova-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nova-pop-in {
+  from {
+    transform: scale(0.9) translateY(-6px);
+  }
+}
+@keyframes nova-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* Un mot passe du flou au net ; flou court, sur du texte seulement. */
+@keyframes nova-sharpen {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(4px);
+  }
+}
+@utility nova-pop-in {
+  animation:
+    nova-pop-in 400ms var(--spring),
+    nova-fade 130ms ease-out;
+}
+/* Cartes en cascade : `--i` porte le rang. */
+@utility nova-rise {
+  animation: nova-rise 420ms var(--motion-ease) backwards;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+@utility nova-sharpen {
+  display: inline-block;
+  white-space: pre;
+  animation: nova-sharpen 420ms var(--motion-ease) backwards;
+  animation-delay: calc(var(--i, 0) * 28ms);
 }
 
 .nova-dialog-panel {
-  animation: nova-dialog-panel-in var(--nova-motion-panel) var(--nova-ease);
+  animation: nova-pop-in 420ms var(--spring);
 }
 
 /* Le bloc `prefers-reduced-motion` plus haut neutralise déjà durées et
@@ -337,10 +412,15 @@ textarea:focus-visible,
   }
 }
 
+/* Transparence réduite : les menus, seuls posés sur du texte, deviennent
+   opaques. Le ciel et les cartes restent : ce sont des couleurs peintes, rien
+   ne défile derrière. */
 @media (prefers-reduced-transparency: reduce) {
-  .nova-translucent {
-    background: var(--color-sidebar) !important;
-    backdrop-filter: none !important;
+  :root:root {
+    --color-pop: var(--color-pop-solid);
+  }
+  .nova-pop {
+    backdrop-filter: none;
   }
 }
 
@@ -387,4 +467,51 @@ textarea:focus-visible,
   50% {
     filter: brightness(1.12);
   }
+}
+
+/* Petite fenêtre ancrée sous sa ligne (voir ui/Menu.tsx). */
+.nova-menu {
+  position: fixed;
+  inset: auto;
+  margin: 6px 0;
+  border: 0;
+  max-width: calc(100vw - 24px);
+  max-height: min(480px, 62vh);
+  overflow-y: auto;
+  position-area: block-end span-inline-start;
+  position-try-fallbacks: flip-block, flip-inline, --nova-menu-center;
+  transform-origin: calc(100% - 26px) 0;
+}
+/* Ni dessous ni dessus : centrée sur la ligne, dans la fenêtre. */
+@position-try --nova-menu-center {
+  position-area: center span-inline-start;
+  margin: 0;
+}
+.nova-menu:popover-open {
+  animation:
+    nova-pop-in 400ms var(--spring),
+    nova-fade 130ms ease-out;
+}
+
+/* Un trait entre deux lignes ; une petite fenêtre fermée n'en est pas une. */
+.nova-rows > :not([popover]) ~ :not([popover]) {
+  border-top: 1px solid var(--color-hairline);
+}
+
+/* Curseurs : une bille blanche, comme l'interrupteur. */
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px -1px var(--color-shade);
+}
+
+/* Le mot trouvé par la recherche. */
+mark {
+  border-radius: 4px;
+  padding: 0 2px;
+  background: #ffe08a;
+  color: #0e1628;
 }

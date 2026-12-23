@@ -48,14 +48,20 @@ pub async fn correct_history_entry(
         .await
         .map_err(|e| e.to_string())?
         .ok_or_else(|| format!("History entry {} not found", id))?;
-    let terms = crate::voice_calibration::corrected_terms(&entry.transcription_text, &corrected);
+    // L'élève corrige ce qu'il voit : la version mise au propre quand il y en a une.
+    let (transcription, polished, terms) = match entry.post_processed_text {
+        Some(shown) if !shown.trim().is_empty() => {
+            let terms = crate::voice_calibration::corrected_terms(&shown, &corrected);
+            (entry.transcription_text, Some(corrected), terms)
+        }
+        _ => {
+            let terms =
+                crate::voice_calibration::corrected_terms(&entry.transcription_text, &corrected);
+            (corrected, None, terms)
+        }
+    };
     history_manager
-        .update_transcription(
-            id,
-            corrected,
-            entry.post_processed_text,
-            entry.post_process_prompt,
-        )
+        .update_transcription(id, transcription, polished, entry.post_process_prompt)
         .map_err(|e| e.to_string())?;
     Ok(terms
         .into_iter()
@@ -64,6 +70,42 @@ pub async fn correct_history_entry(
             heard: term.heard,
         })
         .collect())
+}
+
+/// Réécrit une dictée passée dans un autre Style. Le texte transcrit reste : seule
+/// la version mise au propre change.
+#[tauri::command]
+#[specta::specta]
+pub async fn restyle_history_entry(
+    app: AppHandle,
+    history_manager: State<'_, Arc<HistoryManager>>,
+    id: i64,
+    style_id: String,
+) -> Result<(), String> {
+    let entry = history_manager
+        .get_entry_by_id(id)
+        .await
+        .map_err(|e| e.to_string())?
+        .ok_or_else(|| format!("History entry {} not found", id))?;
+    let (text, style) =
+        crate::actions::write_in_style(&app, &entry.transcription_text, &style_id).await?;
+    history_manager
+        .update_transcription(id, entry.transcription_text, Some(text), Some(style))
+        .map(|_| ())
+        .map_err(|e| e.to_string())
+}
+
+/// Met un texte dans un Style, pour la transcription d'un fichier.
+#[tauri::command]
+#[specta::specta]
+pub async fn format_text_in_style(
+    app: AppHandle,
+    text: String,
+    style_id: String,
+) -> Result<String, String> {
+    crate::actions::write_in_style(&app, &text, &style_id)
+        .await
+        .map(|(text, _)| text)
 }
 
 #[tauri::command]

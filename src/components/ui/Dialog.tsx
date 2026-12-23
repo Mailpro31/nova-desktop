@@ -14,7 +14,7 @@ const FOCUSABLE_SELECTOR = [
 interface DialogProps {
   open: boolean;
   title: React.ReactNode;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   onOpenChange: (open: boolean) => void;
   description?: React.ReactNode;
   footer?: React.ReactNode;
@@ -162,13 +162,13 @@ export const Dialog: React.FC<DialogProps> = ({
     : undefined;
   const sizeClass = {
     sm: "max-w-[400px]",
-    md: "max-w-[520px]",
+    md: "max-w-[560px]",
     lg: "max-w-[680px]",
   }[size];
 
   return createPortal(
     <div
-      className="nova-dialog-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px] sm:p-6"
+      className="nova-dialog-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-[3px] sm:p-6"
       onMouseDown={handleBackdropMouseDown}
     >
       <div
@@ -178,11 +178,14 @@ export const Dialog: React.FC<DialogProps> = ({
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
-        className={`nova-dialog-panel flex max-h-[calc(100dvh-2rem)] w-full ${sizeClass} flex-col overflow-hidden rounded-panel border border-hairline bg-surface shadow-overlay outline-none sm:max-h-[calc(100dvh-3rem)] ${className}`}
+        className={`nova-dialog-panel flex max-h-[calc(100dvh-2rem)] w-full ${sizeClass} flex-col overflow-hidden rounded-panel nova-pop shadow-overlay outline-none sm:max-h-[calc(100dvh-3rem)] ${className}`}
       >
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-hairline px-4 py-2.5">
+        <div className="flex shrink-0 items-start justify-between gap-3 px-7 pb-1 pt-6">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-base font-semibold text-text">
+            <h2
+              id={titleId}
+              className="text-[23px] font-[640] leading-tight tracking-[-0.02em] text-text"
+            >
               {title}
             </h2>
             {description && (
@@ -199,20 +202,24 @@ export const Dialog: React.FC<DialogProps> = ({
               type="button"
               onClick={() => onOpenChange(false)}
               aria-label={closeLabel}
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-chip border border-transparent text-text-secondary transition-colors duration-[120ms] hover:bg-mid-gray/10 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-inset text-text-secondary nova-press hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
-        <div
-          className={`min-h-0 overflow-y-auto px-6 py-5 ${contentClassName}`}
-          style={contentStyle}
-        >
-          {children}
-        </div>
+        {children ? (
+          <div
+            className={`min-h-0 overflow-y-auto px-7 py-4 ${contentClassName}`}
+            style={contentStyle}
+          >
+            {children}
+          </div>
+        ) : (
+          <div className="h-4 shrink-0" />
+        )}
         {footer && (
-          <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-hairline px-4 py-3">
+          <div className="flex shrink-0 flex-wrap justify-end gap-2.5 px-7 pb-6 pt-2">
             {footer}
           </div>
         )}

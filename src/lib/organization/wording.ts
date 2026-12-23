@@ -34,6 +34,14 @@ import type { OrganizationType } from "./model";
  * cela ne se fait pas dans un renommage mécanique.
  */
 export const ORGANIZATION_WORDING = {
+  mine: {
+    education: "educationWording.mine",
+    organization: "sidebar.organization",
+  },
+  sharedWords: {
+    education: "educationWording.sharedWords",
+    organization: "words.shared",
+  },
   sessionExpired: {
     education: "educationWording.sessionExpired",
     organization: "organization.sessionExpired",

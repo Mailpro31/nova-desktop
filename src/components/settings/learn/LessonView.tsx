@@ -150,7 +150,7 @@ export const LessonView: React.FC<LessonViewProps> = ({ lesson, onBack }) => {
             type="button"
             onClick={advance}
             disabled={blockedOnCurrent}
-            className="rounded-chip bg-accent px-3.5 py-1.5 text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="rounded-chip bg-accent px-3.5 py-1.5 text-sm text-on-accent transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {t("learn.lesson.continue")}
           </button>
@@ -159,7 +159,7 @@ export const LessonView: React.FC<LessonViewProps> = ({ lesson, onBack }) => {
             type="button"
             onClick={finish}
             disabled={!canComplete || completed}
-            className="inline-flex items-center gap-2 rounded-chip bg-accent px-3.5 py-1.5 text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex items-center gap-2 rounded-chip bg-accent px-3.5 py-1.5 text-sm text-on-accent transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Check size={14} aria-hidden />
             {completed ? t("learn.status.completed") : t("learn.lesson.finish")}

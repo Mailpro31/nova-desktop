@@ -12,35 +12,60 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import {
   ArrowLeft,
-  ArrowUpRight,
+  Ban,
+  BookOpenText,
   Check,
   Copy,
+  CornerDownLeft,
   Ellipsis,
+  ListCollapse,
+  Loader2,
+  MessageSquareText,
+  Mic,
+  PencilLine,
+  Plus,
   Replace,
+  Search,
+  Sparkles,
   Square,
   Volume2,
   X,
-  BookOpenText,
+  type IconType,
 } from "@/components/icons/iconsax";
 
 import { commands, type TargetWindow } from "@/bindings";
 import { AppLogo } from "@/components/shared/AppLogo";
-import { NOVA_ACTION_DEFS, translationTarget } from "@/lib/bubble/actions";
+import {
+  IconButton,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+} from "@/components/ui/Menu";
+import {
+  NOVA_ACTION_DEFS,
+  translateInstruction,
+  translationTarget,
+} from "@/lib/bubble/actions";
 import {
   CONNECTIONS,
-  GROUP_ORDER,
+  GROUP_ROWS,
   connectionById,
   fits,
   launchFor,
   type Connection,
 } from "@/lib/bubble/connections";
-import { countHabit, loadBubblePreferences } from "@/lib/bubble/preferences";
+import {
+  CHOSEN_GROUPS,
+  countHabit,
+  loadBubblePreferences,
+} from "@/lib/bubble/preferences";
 import {
   NOVA_ACTIONS,
   suggest,
   traits,
   type NovaActionId,
 } from "@/lib/bubble/suggest";
+import { TRANSLATION_LANGUAGES } from "@/lib/commands/catalog";
 import {
   clientCommandMessage,
   commandMessage,
@@ -62,22 +87,43 @@ interface Selection {
   target: TargetWindow;
 }
 
+/** Ce qui est demandé à Nova : une action, ou la consigne de l'élève. */
+interface Job {
+  icon: IconType;
+  title: string;
+  instruction: string;
+  /** La question à poser à une autre IA, avec le même texte. */
+  prompt: string;
+  /** Le résultat réécrit la sélection : « Remplacer » a un sens. */
+  rewrites: boolean;
+}
+
 type View =
   | { name: "pill" }
   | { name: "more" }
-  | { name: "running"; action: NovaActionId }
+  | { name: "apps" }
+  | { name: "ask" }
+  | { name: "languages"; all: boolean; from: "pill" | "more" }
+  | { name: "running"; job: Job }
   | {
       name: "result";
-      action: NovaActionId;
+      job: Job;
       result: string;
       /** « Remplacer » refusé : le résultat reste affiché, donc copiable. */
       replaceError?: CommandMessage;
     }
-  | { name: "error"; action: NovaActionId; message: CommandMessage }
+  | { name: "error"; job: Job; message: CommandMessage }
   | { name: "pasted"; app: string };
 
-/** Les vues qui restent à l'écran quand l'élève clique ailleurs. */
-const PINNED: View["name"][] = ["running", "result", "error"];
+/** Les vues qui restent à l'écran quand l'élève clique ailleurs ou tape. */
+const PINNED: View["name"][] = ["ask", "running", "result", "error"];
+
+const FIRST_LANGUAGES = ["en", "es", "de", "it", "ar"];
+const IDEAS = [
+  { id: "polite", icon: PencilLine },
+  { id: "points", icon: ListCollapse },
+  { id: "answer", icon: MessageSquareText },
+] as const;
 
 /**
  * La bulle de sélection.
@@ -85,7 +131,8 @@ const PINNED: View["name"][] = ["running", "result", "error"];
  * Une pastille de trois actions choisies pour le texte (`suggest`), plus Lire
  * et « Plus ». Un clic sur une action de Nova affiche la réponse dans la bulle,
  * un clic sur une application l'ouvre avec le texte. La fenêtre prend la
- * taille de son contenu (`selectionBubbleLayout`) et ne prend jamais le focus.
+ * taille de son contenu (`selectionBubbleLayout`) et ne prend le focus que
+ * pour écrire une consigne (vue « ask »).
  */
 export const SelectionBubble: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -93,6 +140,7 @@ export const SelectionBubble: React.FC = () => {
   const [view, setView] = useState<View>({ name: "pill" });
   const [speaking, setSpeaking] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [question, setQuestion] = useState("");
   const box = useRef<HTMLDivElement>(null);
   // Une réponse arrivée après une nouvelle sélection ne doit pas s'afficher.
   const request = useRef(0);
@@ -103,6 +151,7 @@ export const SelectionBubble: React.FC = () => {
       stopSpeaking();
       setSpeaking(false);
       setCopied(false);
+      setQuestion("");
       fitToScreen();
       setSelection(event.payload);
       setView({ name: "pill" });
@@ -145,6 +194,25 @@ export const SelectionBubble: React.FC = () => {
     return () => observer.disconnect();
   }, [selection, view]);
 
+  // La consigne se tape : la bulle prend le clavier, puis le rend à
+  // l'application de l'élève. Cliquer ailleurs pendant ce temps la ferme.
+  const asking = view.name === "ask";
+  useEffect(() => {
+    if (!asking) return;
+    void commands.selectionBubbleFocus(true);
+    let left = false;
+    const blur = () => {
+      // Le clavier est rendu exprès quand la vue change : ce n'est pas un départ.
+      if (!left) void commands.selectionBubbleHide();
+    };
+    window.addEventListener("blur", blur);
+    return () => {
+      left = true;
+      window.removeEventListener("blur", blur);
+      void commands.selectionBubbleFocus(false);
+    };
+  }, [asking]);
+
   useEffect(() => {
     if (view.name !== "pasted") return;
     const timer = window.setTimeout(
@@ -158,25 +226,33 @@ export const SelectionBubble: React.FC = () => {
   const { text } = selection;
   const ui = i18n.language;
 
-  const runNova = async (action: NovaActionId) => {
-    countHabit(action);
+  const preferences = loadBubblePreferences();
+  const preferredAi =
+    connectionById(preferences.apps.ai) ?? connectionById("copilot")!;
+  const preferredNotes =
+    connectionById(preferences.apps.notes) ?? connectionById("onenote")!;
+  const usable = (c: Connection | undefined): c is Connection =>
+    !!c && !preferences.hidden.includes(c.id) && fits(c, text);
+
+  const runNova = async (job: Job) => {
     void loadMarkdown();
     const id = ++request.current;
-    setView({ name: "running", action });
+    setCopied(false);
+    setView({ name: "running", job });
     try {
       // Le serveur et le jeton de l'école sont joints côté Rust.
       const response = await new OrganizationApi("").executeCommand(
-        NOVA_ACTION_DEFS[action].instruction(ui, text),
+        job.instruction,
         text,
       );
       if (id !== request.current) return;
       const result = response.text?.trim() ?? "";
       setView(
         result
-          ? { name: "result", action, result }
+          ? { name: "result", job, result }
           : {
               name: "error",
-              action,
+              job,
               message: clientCommandMessage("emptyResult"),
             },
       );
@@ -184,22 +260,66 @@ export const SelectionBubble: React.FC = () => {
       if (id !== request.current) return;
       setView({
         name: "error",
-        action,
+        job,
         message: clientCommandMessage(serverFailure(error)),
       });
     }
   };
 
+  const act = (action: NovaActionId, from: "pill" | "more") => {
+    if (action === "translate") {
+      setView({ name: "languages", all: false, from });
+      return;
+    }
+    countHabit(action);
+    const { icon, labelKey, rewrites, instruction } = NOVA_ACTION_DEFS[action];
+    void runNova({
+      icon,
+      title: t(labelKey),
+      instruction: instruction(ui, text),
+      prompt: t(`bubble.ask.${action}`),
+      rewrites,
+    });
+  };
+
+  const translateTo = (code: string) => {
+    countHabit("translate");
+    void runNova({
+      icon: NOVA_ACTION_DEFS.translate.icon,
+      title: `${t("bubble.translateTo")} ${languageName(code).toLocaleLowerCase(ui)}`,
+      instruction: translateInstruction(code, text),
+      prompt: t("bubble.ask.translate"),
+      rewrites: true,
+    });
+  };
+
+  const ask = (instruction: string) => {
+    if (!instruction.trim()) return;
+    void runNova({
+      icon: Sparkles,
+      title: instruction.trim(),
+      instruction: instruction.trim(),
+      prompt: instruction.trim(),
+      rewrites: true,
+    });
+  };
+
+  const languageName = (code: string) => {
+    const name =
+      new Intl.DisplayNames([ui], { type: "language" }).of(code) ?? code;
+    return name.charAt(0).toLocaleUpperCase(ui) + name.slice(1);
+  };
+
   const openApp = async (
     connection: Connection,
-    action: NovaActionId = "explain",
+    prompt = t("bubble.ask.explain"),
     content = text,
   ) => {
     countHabit(`open:${connection.id}`);
     const launch = launchFor(
       connection,
       content,
-      t(`bubble.ask.${action}`),
+      prompt,
       translationTarget(ui, content),
       preferences.connected.includes(connection.id),
     );
@@ -222,7 +342,7 @@ export const SelectionBubble: React.FC = () => {
       const connection = connectionById(id.slice(5));
       if (connection) void openApp(connection);
     } else {
-      void runNova(id as NovaActionId);
+      act(id as NovaActionId, "pill");
     }
   };
 
@@ -239,12 +359,6 @@ export const SelectionBubble: React.FC = () => {
     });
     setSpeaking(started);
   };
-
-  const preferences = loadBubblePreferences();
-  const preferredAi =
-    connectionById(preferences.apps.ai) ?? connectionById("copilot")!;
-  const preferredNotes =
-    connectionById(preferences.apps.notes) ?? connectionById("onenote")!;
 
   // « Ne plus afficher dans cette application » : la liste vit dans les
   // réglages, où l'élève peut la défaire (page Connexions).
@@ -263,286 +377,371 @@ export const SelectionBubble: React.FC = () => {
 
   return (
     // La marge laisse la place à l'ombre ; elle fait partie de la fenêtre mesurée.
-    <div ref={box} className="w-max p-2">
-      <div>
-        {view.name === "pill" && (
-          <Pill>
-            {suggest(
-              text,
-              traits(text, selection.editable),
-              preferences.habits,
-              preferences.apps.agenda,
-            ).map((id) => (
-              <React.Fragment key={id}>{actionButton(id)}</React.Fragment>
-            ))}
-            <Divider />
-            <IconButton
-              label={speaking ? t("bubble.stop") : t("bubble.read")}
+    <div ref={box} className="w-max p-2 text-text">
+      {view.name === "pill" && (
+        <Shell key="pill" pill>
+          {suggest(
+            text,
+            traits(text, selection.editable),
+            preferences.habits,
+            preferences.apps.agenda,
+            preferences.hidden,
+          ).map((id) => (
+            <React.Fragment key={id}>{actionButton(id)}</React.Fragment>
+          ))}
+          <IconButton {...speechButton(text)} />
+          <IconButton
+            icon={Ellipsis}
+            label={t("bubble.more")}
+            onClick={() => setView({ name: "more" })}
+          />
+        </Shell>
+      )}
+
+      {view.name === "more" && (
+        <Shell key="more" width={392}>
+          <button
+            type="button"
+            onClick={() => setView({ name: "ask" })}
+            className={`${FIELD} w-full cursor-text text-start text-text-secondary`}
+          >
+            <Sparkles size={18} className="shrink-0 text-accent" />
+            <span className="min-w-0 flex-1 truncate">
+              {t("bubble.askNova")}
+            </span>
+            <Mic size={18} className="shrink-0" />
+          </button>
+          <MenuLabel>{t("bubble.withNova")}</MenuLabel>
+          <div className="grid grid-cols-4 gap-[3px]">
+            {NOVA_ACTIONS.map((action) => {
+              const { icon: Icon, labelKey } = NOVA_ACTION_DEFS[action];
+              return (
+                <button
+                  key={action}
+                  type="button"
+                  onClick={() => act(action, "more")}
+                  className={TILE}
+                >
+                  <Icon size={20} />
+                  {t(labelKey)}
+                </button>
+              );
+            })}
+            <button
+              type="button"
               onClick={() => toggleSpeech(text)}
+              className={TILE}
             >
-              {speaking ? <Square size={15} /> : <Volume2 size={16} />}
-            </IconButton>
-            <IconButton
-              label={t("bubble.more")}
-              onClick={() => setView({ name: "more" })}
-            >
-              <Ellipsis size={17} />
-            </IconButton>
-          </Pill>
-        )}
-
-        {view.name === "more" && (
-          <Card>
-            <header className="flex items-center gap-2 border-b border-hairline px-2 py-1.5">
-              <IconButton
-                label={t("bubble.back")}
-                onClick={() => setView({ name: "pill" })}
-              >
-                <ArrowLeft size={16} />
-              </IconButton>
-              <p className="min-w-0 flex-1 truncate text-xs text-text-secondary">
-                {text}
-              </p>
-            </header>
-            <div className="max-h-[min(360px,var(--bubble-max-h))] overflow-y-auto px-3 pb-3">
-              <GroupTitle>{t("bubble.withNova")}</GroupTitle>
-              <div className="grid grid-cols-4 gap-1">
-                {NOVA_ACTIONS.map((action) => {
-                  const { icon: Icon, labelKey } = NOVA_ACTION_DEFS[action];
-                  return (
-                    <button
-                      key={action}
-                      type="button"
-                      onClick={() => void runNova(action)}
-                      className={TILE}
-                    >
-                      <Icon size={18} className="text-accent" />
-                      <span className="text-center">{t(labelKey)}</span>
-                    </button>
-                  );
-                })}
+              {speaking ? <Square size={20} /> : <Volume2 size={20} />}
+              {speaking ? t("bubble.stop") : t("bubble.read")}
+            </button>
+          </div>
+          <MenuLabel>{t("bubble.sendTo")}</MenuLabel>
+          <div className="grid grid-cols-5 gap-[3px]">
+            {CHOSEN_GROUPS.map((group) =>
+              connectionById(preferences.apps[group]),
+            )
+              .filter(usable)
+              .map((connection) => (
                 <button
+                  key={connection.id}
                   type="button"
-                  onClick={() => toggleSpeech(text)}
+                  onClick={() => void openApp(connection)}
                   className={TILE}
                 >
-                  {speaking ? (
-                    <Square size={18} className="text-accent" />
-                  ) : (
-                    <Volume2 size={18} className="text-accent" />
-                  )}
-                  <span>{speaking ? t("bubble.stop") : t("bubble.read")}</span>
+                  <AppLogo connection={connection} size={30} />
+                  {connection.name}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    void commands.readInEdge(text, t("bubble.readInEdgeHint"));
-                    void commands.selectionBubbleHide();
-                  }}
-                  className={TILE}
-                >
-                  <BookOpenText size={18} className="text-accent" />
-                  <span>{t("bubble.readInEdge")}</span>
-                </button>
-              </div>
-              {GROUP_ORDER.map((group) => {
-                const apps = CONNECTIONS.filter(
-                  (c) => c.group === group && fits(c, text),
-                ).sort(
-                  (a, b) =>
-                    Number(b.id === preferredAi.id) -
-                    Number(a.id === preferredAi.id),
-                );
-                if (apps.length === 0) return null;
-                return (
-                  <section key={group}>
-                    <GroupTitle>{t(`bubble.group.${group}`)}</GroupTitle>
-                    <div className="flex flex-wrap gap-1.5">
-                      {apps.map((connection) => (
-                        <button
-                          key={connection.id}
-                          type="button"
-                          onClick={() => void openApp(connection)}
-                          className="flex items-center gap-1.5 rounded-chip border border-hairline py-1 pe-2.5 ps-1.5 text-[12px] text-text transition-colors duration-[120ms] hover:border-accent/40 hover:bg-accent/5 active:bg-accent/15 cursor-pointer"
-                        >
-                          <AppLogo connection={connection} size={16} />
-                          {connection.name}
-                        </button>
-                      ))}
-                    </div>
-                  </section>
-                );
-              })}
-              {selection.target.process && (
-                <button
-                  type="button"
-                  onClick={() => void blockApp()}
-                  className="mt-4 w-full rounded-chip px-2 py-1.5 text-start text-xs text-text-secondary transition-colors duration-[120ms] hover:bg-mid-gray/10 hover:text-text cursor-pointer"
-                >
-                  {t("bubble.blockApp")}
-                </button>
-              )}
-            </div>
-          </Card>
-        )}
-
-        {view.name === "running" && (
-          <Card>
-            {cardHeader(view.action)}
-            <div
-              className="space-y-2 px-4 py-4"
-              role="status"
-              aria-label={t("bubble.running")}
-            >
-              <p className="text-xs text-text-secondary">
-                {t("bubble.running")}
-              </p>
-              {[92, 78, 60].map((width) => (
-                <div
-                  key={width}
-                  style={{ width: `${width}%` }}
-                  className="h-2.5 rounded-full bg-mid-gray/15 motion-safe:animate-pulse"
-                />
               ))}
-            </div>
-          </Card>
-        )}
+            <button
+              type="button"
+              onClick={() => setView({ name: "apps" })}
+              className={TILE}
+            >
+              <span className="flex h-[30px] w-[30px] items-center justify-center rounded-[8px] bg-hover">
+                <Plus size={18} />
+              </span>
+              {t("bubble.moreApps")}
+            </button>
+          </div>
+        </Shell>
+      )}
 
-        {view.name === "result" && (
-          <Card wide>
-            {cardHeader(view.action)}
-            <div className="max-h-[min(300px,var(--bubble-max-h))] overflow-y-auto px-4 py-3">
-              {/* Les modèles répondent en markdown : afficher le gras et les listes, pas les ** (tournage 10/11). */}
-              <div className="text-[15px] leading-relaxed text-text [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+*]:mt-2 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5">
-                <Suspense
-                  fallback={
-                    <p className="whitespace-pre-wrap">{view.result}</p>
-                  }
-                >
-                  <ReactMarkdown
-                    allowedElements={[
-                      "p",
-                      "strong",
-                      "em",
-                      "ul",
-                      "ol",
-                      "li",
-                      "br",
-                      "code",
-                    ]}
-                    unwrapDisallowed
-                  >
-                    {view.result}
-                  </ReactMarkdown>
-                </Suspense>
-              </div>
-              <p className="mt-3 text-xs text-text-secondary">
-                {t("novaCommands.generatedNote")}
-              </p>
-            </div>
-            {view.replaceError && (
-              <p
-                role="alert"
-                className="border-t border-hairline px-4 py-2 text-sm leading-relaxed text-text"
-              >
-                {t(view.replaceError.bodyKey)}
-              </p>
+      {view.name === "apps" && (
+        <Shell key="apps" width={768}>
+          {backHeader(t("bubble.allApps"), "more")}
+          <div className="max-h-[calc(var(--bubble-max-h)*1.4)] overflow-y-auto">
+            {GROUP_ROWS.map((groups) => {
+              const apps = CONNECTIONS.filter(
+                (c) => groups.includes(c.group) && usable(c),
+              ).sort(
+                (a, b) =>
+                  groups.indexOf(a.group) - groups.indexOf(b.group) ||
+                  Number(b.id === preferences.apps.ai) -
+                    Number(a.id === preferences.apps.ai),
+              );
+              if (apps.length === 0) return null;
+              return (
+                <section key={groups[0]}>
+                  <MenuLabel>{t(`bubble.group.${groups[0]}`)}</MenuLabel>
+                  <div className="flex flex-wrap gap-1.5 px-2 py-px">
+                    {apps.map((connection) => (
+                      <button
+                        key={connection.id}
+                        type="button"
+                        onClick={() => void openApp(connection)}
+                        className="nova-press flex h-[33px] cursor-pointer items-center gap-[7px] whitespace-nowrap rounded-[11px] border border-hairline bg-inset pe-[11px] ps-1.5 text-[13.5px] font-[530] hover:bg-hover"
+                      >
+                        <AppLogo connection={connection} size={21} />
+                        {connection.name}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+            <MenuSeparator />
+            <MenuItem
+              icon={BookOpenText}
+              title={t("bubble.readInEdge")}
+              onClick={() => {
+                void commands.readInEdge(text, t("bubble.readInEdgeHint"));
+                void commands.selectionBubbleHide();
+              }}
+            />
+            {selection.target.process && (
+              <MenuItem
+                icon={Ban}
+                title={t("bubble.blockApp")}
+                onClick={() => void blockApp()}
+              />
             )}
-            <footer className="flex flex-wrap items-center gap-1 border-t border-hairline px-2 py-1.5">
-              <FooterButton onClick={() => toggleSpeech(view.result)}>
-                {speaking ? <Square size={14} /> : <Volume2 size={15} />}
-                {speaking ? t("bubble.stop") : t("bubble.read")}
-              </FooterButton>
-              <FooterButton
-                onClick={() => {
-                  void commands
-                    .copyFormattedText(view.result)
-                    .then(({ status }) => setCopied(status === "ok"));
-                }}
-              >
-                {copied ? <Check size={15} /> : <Copy size={15} />}
-                {copied ? t("bubble.copied") : t("bubble.copy")}
-              </FooterButton>
-              {selection.editable && NOVA_ACTION_DEFS[view.action].rewrites && (
-                <FooterButton
-                  onClick={() => {
-                    void commands
-                      .selectionBubbleReplace(
-                        view.result,
-                        selection.text,
-                        selection.target,
-                      )
-                      .then((outcome) => {
-                        if (outcome.status === "error") {
-                          setView({
-                            ...view,
-                            replaceError: commandMessage(outcome.error),
-                          });
-                        }
-                      });
-                  }}
-                >
-                  <Replace size={15} />
-                  {t("bubble.replace")}
-                </FooterButton>
-              )}
-              <span className="flex-1" />
-              <FooterButton
-                label={t("bubble.saveTo", { app: preferredNotes.name })}
-                onClick={() =>
-                  void openApp(preferredNotes, view.action, view.result)
-                }
-              >
-                <AppLogo connection={preferredNotes} size={15} />
-                {/* Avec « Remplacer », la place manque : les logos, et leur nom au survol. */}
-                {!selection.editable && preferredNotes.name}
-              </FooterButton>
-              <FooterButton
-                label={t("bubble.continueIn", { app: preferredAi.name })}
-                onClick={() => void openApp(preferredAi, view.action)}
-              >
-                <AppLogo connection={preferredAi} size={15} />
-                {!selection.editable && preferredAi.name}
-                <ArrowUpRight size={13} className="text-text-secondary" />
-              </FooterButton>
-            </footer>
-          </Card>
-        )}
+          </div>
+        </Shell>
+      )}
 
-        {view.name === "error" && (
-          <Card>
-            {cardHeader(view.action)}
-            <div className="px-4 py-3">
-              <p className="text-sm font-medium text-text">
-                {t(view.message.titleKey)}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                {t(view.message.bodyKey)}
-              </p>
+      {view.name === "ask" && (
+        <Shell key="ask" width={392}>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              ask(question);
+            }}
+            className={`${FIELD} pe-1 outline-2 outline-accent`}
+          >
+            <Sparkles size={18} className="shrink-0 text-accent" />
+            <input
+              autoFocus
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              aria-label={t("bubble.askNova")}
+              placeholder={t("bubble.askNova")}
+              maxLength={500}
+              className="bubble-input min-w-0 flex-1 bg-transparent text-text placeholder:text-text-secondary"
+            />
+            {question.trim() ? (
+              <IconButton
+                type="submit"
+                icon={CornerDownLeft}
+                label={t("bubble.send")}
+                active
+              />
+            ) : (
+              <IconButton
+                icon={Mic}
+                label={t("bubble.dictate")}
+                onClick={() => void commands.triggerTranscription("transcribe")}
+              />
+            )}
+          </form>
+          <MenuLabel>{t("bubble.ideas")}</MenuLabel>
+          {IDEAS.map(({ id, icon }) => (
+            <MenuItem
+              key={id}
+              icon={icon}
+              title={t(`bubble.idea.${id}`)}
+              onClick={() => ask(t(`bubble.idea.${id}`))}
+            />
+          ))}
+        </Shell>
+      )}
+
+      {view.name === "languages" && (
+        <Shell key="languages" width={300}>
+          {backHeader(t("bubble.translateTo"), view.from)}
+          <div className="max-h-[var(--bubble-max-h)] overflow-y-auto">
+            {(view.all
+              ? [...TRANSLATION_LANGUAGES].sort((a, b) =>
+                  languageName(a).localeCompare(languageName(b), ui),
+                )
+              : [
+                  ...new Set([translationTarget(ui, text), ...FIRST_LANGUAGES]),
+                ].slice(0, 5)
+            ).map((code) => (
+              <MenuItem
+                key={code}
+                title={languageName(code)}
+                selected={code === translationTarget(ui, text)}
+                onClick={() => translateTo(code)}
+              />
+            ))}
+          </div>
+          {!view.all && (
+            <>
+              <MenuSeparator />
+              <MenuItem
+                icon={Search}
+                title={t("bubble.otherLanguage")}
+                onClick={() => setView({ ...view, all: true })}
+              />
+            </>
+          )}
+        </Shell>
+      )}
+
+      {view.name === "running" && (
+        <Shell key="running" width={430}>
+          {jobHeader(view.job)}
+          <div
+            role="status"
+            className="flex items-center gap-2.5 px-2 pb-2 pt-1 text-[15px] text-text-secondary"
+          >
+            <Loader2 size={18} className="animate-spin text-accent" />
+            {t("bubble.running")}
+          </div>
+        </Shell>
+      )}
+
+      {view.name === "result" && (
+        <Shell key="result" width={430}>
+          {jobHeader(view.job)}
+          <div className="max-h-[min(320px,var(--bubble-max-h))] overflow-y-auto px-2 pb-1">
+            {/* Les modèles répondent en markdown : afficher le gras et les listes, pas les ** (tournage 10/11). */}
+            <div className="bubble-sharpen text-[16.5px] leading-normal [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+*]:mt-2 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5">
+              <Suspense
+                fallback={<p className="whitespace-pre-wrap">{view.result}</p>}
+              >
+                <ReactMarkdown
+                  allowedElements={[
+                    "p",
+                    "strong",
+                    "em",
+                    "ul",
+                    "ol",
+                    "li",
+                    "br",
+                    "code",
+                  ]}
+                  unwrapDisallowed
+                >
+                  {view.result}
+                </ReactMarkdown>
+              </Suspense>
+            </div>
+            <p className="mt-3 text-[13px] text-text-secondary">
+              {t("novaCommands.generatedNote")}
+            </p>
+          </div>
+          {view.replaceError && (
+            <p role="alert" className="px-2 pt-2 text-sm leading-relaxed">
+              {t(view.replaceError.bodyKey)}
+            </p>
+          )}
+          <footer className="mt-2.5 flex items-center gap-1.5 px-1 pb-0.5">
+            {selection.editable && view.job.rewrites && (
               <button
                 type="button"
-                onClick={() => void openApp(preferredAi, view.action)}
-                className="mt-3 flex items-center gap-2 rounded-control bg-accent px-3 py-1.5 text-sm font-medium text-white transition-colors duration-[120ms] hover:bg-accent-hover cursor-pointer"
+                onClick={() => {
+                  void commands
+                    .selectionBubbleReplace(
+                      view.result,
+                      selection.text,
+                      selection.target,
+                    )
+                    .then((outcome) => {
+                      if (outcome.status === "error") {
+                        setView({
+                          ...view,
+                          replaceError: commandMessage(outcome.error),
+                        });
+                      }
+                    });
+                }}
+                className={`${BUTTON} bg-accent text-on-accent hover:bg-accent-hover`}
               >
-                <AppLogo connection={preferredAi} size={16} />
-                {t("bubble.askIn", { app: preferredAi.name })}
-                <ArrowUpRight size={14} />
+                <Replace size={17} />
+                {t("bubble.replace")}
               </button>
-            </div>
-          </Card>
-        )}
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                void commands
+                  .copyFormattedText(view.result)
+                  .then(({ status }) => setCopied(status === "ok"));
+              }}
+              className={`${BUTTON} border border-hairline bg-inset hover:bg-hover`}
+            >
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? t("bubble.copied") : t("bubble.copy")}
+            </button>
+            <span className="flex-1" />
+            <IconButton {...speechButton(view.result)} />
+            {logoButton(
+              preferredNotes,
+              t("bubble.saveTo", { app: preferredNotes.name }),
+              () => void openApp(preferredNotes, "", view.result),
+            )}
+            {logoButton(
+              preferredAi,
+              t("bubble.continueIn", { app: preferredAi.name }),
+              () => void openApp(preferredAi, view.job.prompt),
+            )}
+          </footer>
+        </Shell>
+      )}
 
-        {view.name === "pasted" && (
-          <Pill>
-            <span className="flex items-center gap-2 px-2 py-1 text-[13px] text-text">
-              <Check size={15} className="text-accent" />
-              {t("bubble.pasted", { app: view.app })}
-            </span>
-          </Pill>
-        )}
-      </div>
+      {view.name === "error" && (
+        <Shell key="error" width={430}>
+          {jobHeader(view.job)}
+          <div className="px-2 pb-1.5">
+            <p className="text-[15px] font-[610]">{t(view.message.titleKey)}</p>
+            <p className="mt-1 text-sm leading-relaxed text-text-secondary">
+              {t(view.message.bodyKey)}
+            </p>
+            <button
+              type="button"
+              onClick={() => void openApp(preferredAi, view.job.prompt)}
+              className={`${BUTTON} mt-3 border border-hairline bg-inset hover:bg-hover`}
+            >
+              <AppLogo connection={preferredAi} size={18} />
+              {t("bubble.askIn", { app: preferredAi.name })}
+            </button>
+          </div>
+        </Shell>
+      )}
+
+      {view.name === "pasted" && (
+        <Shell key="pasted" pill>
+          <span
+            role="status"
+            className="flex items-center gap-2 px-3 text-[15px] font-[560]"
+          >
+            <Check size={18} className="nova-pop-in text-accent" />
+            {t("bubble.pasted", { app: view.app })}
+          </span>
+        </Shell>
+      )}
     </div>
   );
+
+  function speechButton(content: string) {
+    return {
+      icon: speaking ? Square : Volume2,
+      label: speaking ? t("bubble.stop") : t("bubble.read"),
+      onClick: () => toggleSpeech(content),
+    };
+  }
 
   function actionButton(id: string) {
     const connection = id.startsWith("open:")
@@ -557,30 +756,63 @@ export const SelectionBubble: React.FC = () => {
       <button
         type="button"
         onClick={() => run(id)}
-        className="flex items-center h-8 gap-1.5 rounded-chip px-2.5 text-[13px] font-medium text-text transition-colors duration-[120ms] hover:bg-accent/10 active:bg-accent/20 cursor-pointer"
+        className="nova-press flex h-[38px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-3 text-base font-[560] hover:bg-hover"
       >
         {connection ? (
-          <AppLogo connection={connection} size={16} />
+          <AppLogo connection={connection} size={20} />
         ) : (
-          Icon && <Icon size={17} className="text-accent" />
+          Icon && <Icon size={19} className="text-accent" />
         )}
         {connection ? connection.name : t(action!.labelKey)}
       </button>
     );
   }
 
-  function cardHeader(action: NovaActionId) {
-    const { icon: Icon, labelKey } = NOVA_ACTION_DEFS[action];
+  function logoButton(
+    connection: Connection,
+    label: string,
+    onClick: () => void,
+  ) {
     return (
-      <header className="flex items-center gap-2 border-b border-hairline py-1.5 pe-1.5 ps-3.5">
-        <Icon size={17} className="text-accent" />
-        <h2 className="flex-1 text-sm font-medium text-text">{t(labelKey)}</h2>
+      <button
+        type="button"
+        aria-label={label}
+        title={label}
+        onClick={onClick}
+        className="nova-press flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full hover:bg-hover"
+      >
+        <AppLogo connection={connection} size={24} />
+      </button>
+    );
+  }
+
+  function backHeader(title: string, to: "pill" | "more") {
+    return (
+      <header className="flex items-center gap-1 text-[15px] font-[610]">
         <IconButton
+          icon={ArrowLeft}
+          label={t("bubble.back")}
+          onClick={() =>
+            setView(to === "pill" ? { name: "pill" } : { name: "more" })
+          }
+        />
+        <h2>{title}</h2>
+      </header>
+    );
+  }
+
+  function jobHeader({ icon: Icon, title }: Job) {
+    return (
+      <header className="flex items-center gap-2.5 pb-1.5 ps-2">
+        <Icon size={19} className="shrink-0 text-accent" />
+        <h2 className="min-w-0 flex-1 truncate text-[15px] font-[640]">
+          {title}
+        </h2>
+        <IconButton
+          icon={X}
           label={t("bubble.close")}
           onClick={() => void commands.selectionBubbleHide()}
-        >
-          <X size={16} />
-        </IconButton>
+        />
       </header>
     );
   }
@@ -604,72 +836,62 @@ function fitToScreen(): void {
   );
 }
 
-/** Une action de la grille « Plus ». */
 const TILE =
-  "flex flex-col items-center gap-1 rounded-chip px-1 py-2 text-[12px] leading-tight text-text transition-colors duration-[120ms] hover:bg-accent/10 active:bg-accent/20 cursor-pointer";
+  "nova-press flex min-w-0 cursor-pointer flex-col items-center gap-1.5 rounded-[13px] px-0.5 py-[9px] text-center text-[13px] font-[530] leading-tight hover:bg-hover";
+const FIELD =
+  "flex min-h-10 items-center gap-2.5 rounded-control border border-hairline bg-inset px-3 text-[14.5px]";
+const BUTTON =
+  "nova-press flex h-[38px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[14.5px] font-[610]";
 
-// Pastille et carte ont la même forme, celle des menus de Windows 11 : l'une
-// s'agrandit en l'autre. Rayon extérieur 12 = rayon des boutons 8 + marge 4.
-const Pill: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="bubble-in flex items-center gap-0.5 rounded-card border border-hairline-strong bg-surface p-1 shadow-bubble">
-    {children}
-  </div>
-);
+/** La taille de la forme précédente : la suivante grandit à partir d'elle. */
+let lastSize: { width: number; height: number } | null = null;
 
-const Card: React.FC<{ children: React.ReactNode; wide?: boolean }> = ({
-  children,
-  wide,
-}) => (
-  <div
-    className={`bubble-in flex max-w-[var(--bubble-max-w)] flex-col overflow-hidden rounded-card border border-hairline-strong bg-surface shadow-bubble ${
-      wide ? "w-[400px]" : "w-[360px]"
-    }`}
-  >
-    {children}
-  </div>
-);
-
-const Divider: React.FC = () => (
-  <span aria-hidden="true" className="mx-0.5 h-5 w-px bg-hairline" />
-);
-
-const GroupTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <h3 className="mb-1.5 mt-3 text-[11px] font-semibold uppercase tracking-wide text-text-secondary">
-    {children}
-  </h3>
-);
-
-const IconButton: React.FC<{
-  label: string;
-  onClick: () => void;
+/**
+ * La forme de la bulle, pastille ou carte. Une vue plus grande que la
+ * précédente s'étire depuis elle : seul le fond bouge, le texte reste net.
+ */
+const Shell: React.FC<{
   children: React.ReactNode;
-}> = ({ label, onClick, children }) => (
-  <button
-    type="button"
-    aria-label={label}
-    title={label}
-    onClick={onClick}
-    className="flex h-8 w-8 items-center justify-center rounded-chip text-text-secondary transition-colors duration-[120ms] hover:bg-mid-gray/10 active:bg-mid-gray/20 hover:text-text cursor-pointer"
-  >
-    {children}
-  </button>
-);
-
-const FooterButton: React.FC<{
-  onClick: () => void;
-  children: React.ReactNode;
-  /** Le nom complet, quand le bouton n'en montre qu'une partie. */
-  label?: string;
-}> = ({ onClick, children, label }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-label={label}
-    title={label}
-    className="flex items-center gap-1.5 whitespace-nowrap rounded-chip px-2 py-1.5 text-[13px] text-text transition-colors duration-[120ms] hover:bg-mid-gray/10 active:bg-mid-gray/20 cursor-pointer"
-  >
-    {children}
-  </button>
-);
+  pill?: boolean;
+  width?: number;
+}> = ({ children, pill, width }) => {
+  const back = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const element = back.current;
+    if (!element) return;
+    const { offsetWidth, offsetHeight } = element;
+    const from = pill ? null : lastSize;
+    lastSize = { width: offsetWidth, height: offsetHeight };
+    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Jamais plus grand que la fenêtre : elle couperait le mouvement.
+    const x = Math.min(1, from.width / offsetWidth);
+    const y = Math.min(1, from.height / offsetHeight);
+    element.animate(
+      [{ transform: `scale(${x}, ${y})` }, { transform: "none" }],
+      { duration: 360, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" },
+    );
+  }, [pill]);
+  return (
+    <div
+      style={{ width }}
+      className={`relative max-w-[var(--bubble-max-w)] ${pill ? "bubble-in" : ""}`}
+    >
+      <div
+        ref={back}
+        aria-hidden="true"
+        className={`shadow-bubble absolute inset-0 origin-top-left bg-pop-solid ${
+          pill ? "rounded-full" : "rounded-[22px]"
+        }`}
+      />
+      <div
+        className={`bubble-content relative ${
+          pill ? "flex h-[52px] items-center px-[9px]" : "p-[9px]"
+        }`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
 
 export default SelectionBubble;

@@ -649,6 +649,13 @@ async selectionBubbleHide() : Promise<void> {
     await TAURI_INVOKE("selection_bubble_hide");
 },
 /**
+ * Donne le clavier à la bulle le temps d'écrire une consigne, puis le rend à
+ * l'application de l'élève.
+ */
+async selectionBubbleFocus(focused: boolean) : Promise<void> {
+    await TAURI_INVOKE("selection_bubble_focus", { focused });
+},
+/**
  * Remplace la sélection de l'élève par `result` (Corriger, Simplifier).
  * 
  * La bulle n'a jamais pris le focus : la sélection est toujours active dans
@@ -1807,6 +1814,29 @@ async deleteHistoryEntry(id: number) : Promise<Result<null, string>> {
 async retryHistoryEntryTranscription(id: number) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("retry_history_entry_transcription", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Réécrit une dictée passée dans un autre Style. Le texte transcrit reste : seule
+ * la version mise au propre change.
+ */
+async restyleHistoryEntry(id: number, styleId: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("restyle_history_entry", { id, styleId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Met un texte dans un Style, pour la transcription d'un fichier.
+ */
+async formatTextInStyle(text: string, styleId: string) : Promise<Result<string, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("format_text_in_style", { text, styleId }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };

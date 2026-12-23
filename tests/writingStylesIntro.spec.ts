@@ -85,7 +85,7 @@ test("the styles step presents three chosen styles, each with what it does", asy
     await expect(styles.getByText(name, { exact: true })).toBeVisible();
   }
   await expect(
-    styles.getByText(/Clean up everything you write day to day/),
+    styles.getByText("Clean text, in your own words."),
   ).toBeVisible();
   // Rien de cliquable qui ne fasse rien.
   await expect(styles.getByRole("button")).toHaveCount(0);

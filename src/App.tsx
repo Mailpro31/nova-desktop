@@ -524,18 +524,20 @@ function App() {
         unstyled: true,
         classNames: {
           toast:
-            "bg-background border border-mid-gray/20 rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 text-sm",
+            "nova-pop rounded-card px-4 py-3 flex items-center gap-3 text-sm",
           // Le bouton d'action (« Voir les nouveautés ») restait du texte nu :
           // une pastille accentuée, comme « Essayer » sur la bulle.
           actionButton:
-            "shrink-0 rounded-full border-0 bg-logo-primary px-3 py-1 text-xs font-semibold text-white hover:brightness-110",
+            "shrink-0 rounded-full border-0 bg-logo-primary px-3 py-1 text-xs font-semibold text-on-accent hover:brightness-110",
           title: "font-medium",
           description: "text-mid-gray",
           // Sans style (`unstyled`), la croix de fermeture restait un carré
           // noir par défaut (capture de Sash, 20/10).
+          // `!` : les règles de sonner, hors couche, passent avant Tailwind.
           closeButton:
-            "order-last ml-auto shrink-0 rounded-full border-0 bg-transparent p-1 text-mid-gray hover:text-text hover:bg-mid-gray/10 [&>svg]:size-3.5",
+            "order-last ml-auto flex! size-7! shrink-0 items-center! justify-center! rounded-full border-0! bg-transparent! p-0! text-text-secondary! hover:text-text! hover:bg-mid-gray/10! [&>svg]:size-3.5",
         },
+        closeButtonAriaLabel: t("common.close"),
       }}
     />
   );
@@ -709,7 +711,10 @@ function App() {
             </div>
           }
         >
-          {renderSettingsContent(currentSection, setCurrentSection)}
+          {/* Une page nouvelle se pose : la clé rejoue le mouvement. */}
+          <div key={currentSection} className="nova-rise">
+            {renderSettingsContent(currentSection, setCurrentSection)}
+          </div>
         </Suspense>
       </AppShell>
     );

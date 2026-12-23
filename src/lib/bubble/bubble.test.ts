@@ -161,3 +161,14 @@ describe("connexions", () => {
     );
   });
 });
+
+test("une application coupée laisse sa place à une action de Nova", () => {
+  const text = "photosynthèse";
+  const t = traits(text, false);
+  expect(suggest(text, t)).toContain("open:larousse");
+  const shown = suggest(text, t, { "open:larousse": 9 }, undefined, [
+    "larousse",
+  ]);
+  expect(shown).not.toContain("open:larousse");
+  expect(shown).toHaveLength(3);
+});

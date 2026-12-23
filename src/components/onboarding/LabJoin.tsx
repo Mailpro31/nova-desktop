@@ -77,7 +77,7 @@ export const LabJoin: React.FC<LabJoinProps> = ({ onEnrolled }) => {
   };
 
   return (
-    <div className="flex h-screen w-screen flex-col items-center justify-center gap-7 overflow-y-auto px-6 py-8">
+    <div className="flex h-screen w-screen flex-col nova-sky items-center justify-center gap-7 overflow-y-auto px-6 py-8">
       <div className="max-w-[480px] space-y-3 text-center">
         <p className="text-xs font-medium tracking-wide text-text-secondary">
           {t("organization.onboarding.lab.productName")}

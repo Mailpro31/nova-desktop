@@ -2,9 +2,11 @@ import { describe, expect, test } from "bun:test";
 
 import en from "../../../i18n/locales/en/translation.json";
 import {
+  dictationText,
   filterEntries,
   groupByRecency,
   historyStyleLabel,
+  splitMatches,
 } from "./useHistoryGroups";
 import type { HistoryEntry } from "@/bindings";
 
@@ -130,5 +132,29 @@ describe("Style affiché dans l'historique", () => {
   test("rien d'enregistré, aucun libellé", () => {
     expect(historyStyleLabel(null, styles)).toBeNull();
     expect(historyStyleLabel("   ", styles)).toBeNull();
+  });
+});
+
+describe("texte affiché et mots trouvés", () => {
+  test("le texte mis au propre passe avant le texte dit", () => {
+    const said = { transcription_text: " dit ", post_processed_text: null };
+    expect(dictationText(said)).toBe("dit");
+    expect(dictationText({ ...said, post_processed_text: " " })).toBe("dit");
+    expect(dictationText({ ...said, post_processed_text: "écrit" })).toBe(
+      "écrit",
+    );
+  });
+
+  test("chaque mot trouvé est surligné, accents compris", () => {
+    const parts = splitMatches("Réunion, puis reunion.", "reunion");
+    expect(parts.filter((part) => part.match).map((part) => part.text)).toEqual(
+      ["Réunion", "reunion"],
+    );
+    expect(parts.map((part) => part.text).join("")).toBe(
+      "Réunion, puis reunion.",
+    );
+    expect(splitMatches("texte", "")).toEqual([
+      { text: "texte", match: false },
+    ]);
   });
 });

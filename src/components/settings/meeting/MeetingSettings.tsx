@@ -317,7 +317,7 @@ export const MeetingSettings: React.FC = () => {
                   {report.dialogue.trim() &&
                     report.dialogue.trim() !== report.report.trim() && (
                       <details className="group">
-                        <summary className="cursor-pointer text-xs text-mid-gray hover:text-white select-none">
+                        <summary className="cursor-pointer text-xs text-mid-gray hover:text-text select-none">
                           {t("meeting.showTranscript")}
                         </summary>
                         <pre className="mt-2 text-sm whitespace-pre-wrap rounded-[10px] border border-hairline bg-inset p-4 font-sans leading-relaxed">

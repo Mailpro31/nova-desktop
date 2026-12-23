@@ -40,17 +40,16 @@ tauri_panel! {
 // where the card sits — only OVERLAY_TOP_OFFSET / OVERLAY_BOTTOM_OFFSET do. Keep
 // these in sync with the CSS card geometry.
 //
-// Compact overlay (Minimal / transcribing / processing): the 40h pill animates
-// width from 172 (--ov-rest-w) to 216 (--ov-work-w) and expands from center, so
-// the window must fit the widest state plus a little slack.
+// Compact overlay (Minimal / transcribing / processing): the 46h pill animates
+// width from --ov-rest-w to --ov-work-w and expands from center, so the window
+// must fit the widest state plus a little slack.
 // Match the native window to the visible card for each compact state. This
-// prevents transparent window slack from intercepting clicks on Windows. The
-// listening width drops 27.9% (172 -> 124px); height stays a usable 40px.
-const OVERLAY_IDLE_WIDTH: f64 = 102.0;
-const OVERLAY_COMPACT_WIDTH: f64 = 126.0;
-const OVERLAY_WORK_WIDTH: f64 = 218.0;
+// prevents transparent window slack from intercepting clicks on Windows.
+const OVERLAY_IDLE_WIDTH: f64 = 124.0;
+const OVERLAY_COMPACT_WIDTH: f64 = 142.0;
+const OVERLAY_WORK_WIDTH: f64 = 226.0;
 const OVERLAY_MENU_WIDTH: f64 = 232.0;
-const OVERLAY_HEIGHT: f64 = 42.0;
+const OVERLAY_HEIGHT: f64 = 48.0;
 
 // Bulle au repos repliée : une fine poignée. Toujours affichée au-dessus de
 // toutes les fenêtres, la pilule entière masquait le bas des applications ;
@@ -64,11 +63,11 @@ const OVERLAY_HANDLE_HEIGHT: f64 = 14.0;
 // flush au bord de l'écran, donc cette hauteur supplémentaire n'apparaît que du
 // côté opposé au bord (transparent le reste du temps). On NE grossit PAS l'état
 // de repos (`idle`, toujours affiché) pour ne pas agrandir sa zone de clics.
-const OVERLAY_RECORDING_HEIGHT: f64 = 62.0;
+const OVERLAY_RECORDING_HEIGHT: f64 = 68.0;
 
 // Actual is 394x118, just a little extra
 const OVERLAY_STREAM_WIDTH: f64 = 400.0;
-const OVERLAY_STREAM_HEIGHT: f64 = 120.0;
+const OVERLAY_STREAM_HEIGHT: f64 = 126.0;
 const OVERLAY_ERROR_WIDTH: f64 = 280.0;
 // Quatre lignes : « Nova n'a pas bien entendu… » fait 86 px en anglais, 69 en
 // français (mesuré dans les 22 langues).
@@ -757,11 +756,11 @@ mod tests {
         // Au repos, la bulle n'est qu'une fine poignée : la pilule entière
         // masquait le bas des applications (champ de saisie, boutons).
         assert_eq!(overlay_dimensions("idle"), (48.0, 14.0));
-        assert_eq!(overlay_dimensions("recording"), (126.0, 62.0));
-        assert_eq!(overlay_dimensions("preparing"), (218.0, 42.0));
-        assert_eq!(overlay_dimensions("transcribing"), (218.0, 42.0));
-        assert_eq!(overlay_dimensions("processing"), (218.0, 42.0));
-        assert_eq!(overlay_dimensions("after-paste"), (340.0, 42.0));
+        assert_eq!(overlay_dimensions("recording"), (142.0, 68.0));
+        assert_eq!(overlay_dimensions("preparing"), (226.0, 48.0));
+        assert_eq!(overlay_dimensions("transcribing"), (226.0, 48.0));
+        assert_eq!(overlay_dimensions("processing"), (226.0, 48.0));
+        assert_eq!(overlay_dimensions("after-paste"), (340.0, 48.0));
     }
 
     #[test]
@@ -769,13 +768,13 @@ mod tests {
         // Poignée par défaut ; pilule au survol ; menu ou suggestion au besoin.
         assert_eq!(idle_window_size(0.0), (48.0, 14.0));
         assert_eq!(idle_window_size(14.0), (48.0, 14.0));
-        assert_eq!(idle_window_size(42.0), (102.0, 42.0));
+        assert_eq!(idle_window_size(48.0), (124.0, 48.0));
         assert_eq!(idle_window_size(230.0), (232.0, 230.0));
     }
 
     #[test]
     fn expanded_states_keep_their_existing_footprint() {
-        assert_eq!(overlay_dimensions("streaming"), (400.0, 120.0));
-        assert_eq!(overlay_dimensions("paste-fallback"), (400.0, 120.0));
+        assert_eq!(overlay_dimensions("streaming"), (400.0, 126.0));
+        assert_eq!(overlay_dimensions("paste-fallback"), (400.0, 126.0));
     }
 }

@@ -7,16 +7,13 @@
     "cancel": "Annuler"
   },
   "sidebar": {
-    "general": "Général",
     "models": "Performance",
-    "advanced": "Avancé",
     "postProcessing": "Styles",
     "meeting": "Mode réunion",
     "personalization": "Personnalisation",
     "history": "Historique",
     "prompts": "Prompts",
     "structuredNotes": "Notes structurées",
-    "about": "À propos",
     "home": "Accueil",
     "configuration": "Configuration",
     "account": "Compte",
@@ -26,8 +23,9 @@
     "organization": "Organisation",
     "learn": "Apprendre",
     "novaCommands": "Nova Commands",
-    "connections": "Connexions",
-    "reader": "Lecteur"
+    "connections": "Applications",
+    "reader": "Lecteur",
+    "words": "Mes mots"
   },
   "onboarding": {
     "subtitle": "Pour commencer, choisissez un modèle de transcription",
@@ -282,67 +280,23 @@
       }
     },
     "general": {
-      "title": "Général",
       "shortcut": {
-        "title": "Raccourcis Nova",
-        "description": "Les touches pour dicter et pour annuler.",
-        "loading": "Chargement des raccourcis…",
-        "none": "Aucun raccourci configuré",
-        "notFound": "Raccourci non trouvé",
         "pressKeys": "Appuyez sur les touches…",
-        "bindings": {
-          "transcribe": {
-            "name": "Raccourci de dictée",
-            "description": "Le raccourci clavier pour enregistrer et transcrire votre voix."
-          },
-          "cancel": {
-            "name": "Raccourci d’annulation",
-            "description": "Le raccourci clavier pour annuler l’enregistrement en cours."
-          },
-          "transcribe_with_post_process": {
-            "name": "Dictée avec Style",
-            "description": "Dicte et applique le Style choisi, même si la mise au propre est désactivée."
-          }
-        },
         "errors": {
-          "restore": "Échec de la restauration du raccourci original",
           "set": "Échec de la définition du raccourci : {{error}}",
           "reset": "Échec de la réinitialisation du raccourci à sa valeur d’origine"
         }
       },
       "language": {
         "title": "Langue",
-        "description": "Sélectionnez la langue pour la reconnaissance vocale. Auto déterminera automatiquement la langue, tandis que sélectionner une langue spécifique peut améliorer la précision pour cette langue.",
         "searchPlaceholder": "Rechercher des langues…",
         "noResults": "Aucune langue trouvée",
         "auto": "Auto"
-      },
-      "pushToTalk": {
-        "label": "Appuyer pour parler",
-        "description": "Maintenez pour enregistrer, relâchez pour arrêter"
       }
     },
     "sound": {
-      "title": "Son",
-      "microphone": {
-        "title": "Microphone",
-        "description": "Sélectionnez votre périphérique d’entrée audio",
-        "placeholder": "Sélectionner un microphone…",
-        "loading": "Chargement…"
-      },
-      "audioFeedback": {
-        "label": "Signal sonore",
-        "description": "Jouer un son au début et à la fin de l’enregistrement"
-      },
-      "outputDevice": {
-        "title": "Périphérique de sortie",
-        "description": "Sélectionnez votre périphérique de sortie audio pour le signal sonore",
-        "placeholder": "Sélectionner un périphérique de sortie…",
-        "loading": "Chargement…"
-      },
       "volume": {
-        "title": "Volume",
-        "description": "Ajuster le volume du signal sonore"
+        "title": "Volume"
       }
     },
     "advanced": {
@@ -393,18 +347,7 @@
         "description": "Afficher l’icône de Nova dans la barre système."
       },
       "overlay": {
-        "style": {
-          "title": "Bulle de dictée",
-          "description": "« Minimal » affiche une pastille, « En direct » le texte pendant que vous parlez.",
-          "options": {
-            "none": "Aucun",
-            "minimal": "Minimal",
-            "live": "En direct"
-          }
-        },
         "position": {
-          "title": "Position de la bulle",
-          "description": "En haut ou en bas de l’écran.",
           "options": {
             "bottom": "Bas",
             "top": "Haut"
@@ -472,7 +415,6 @@
         "title": "Lexique personnel",
         "description": "Ajoutez des mots et des termes de plusieurs mots (marques, noms propres, termes techniques comme « repo GitHub ») souvent mal entendus ou mal orthographiés. Nova corrige les tournures proches pour coller à votre liste et préserve ces termes intacts pendant la reformulation.",
         "placeholder": "Ajouter un mot ou un terme",
-        "add": "Ajouter",
         "remove": "Supprimer {{word}}",
         "duplicate": "« {{word}} » existe déjà"
       },
@@ -526,11 +468,7 @@
       "autoStyle": {
         "option": "Automatique",
         "description": "Nova choisit le Style tout seul selon l’application au premier plan (messagerie → E-mail, ChatGPT → Prompt, etc.). La fenêtre est lue au moment où vous dictez, puis oubliée — rien n’est enregistré.",
-        "blocklistLabel": "Applications ignorées (confidentialité)",
-        "blocklistTip": "Séparez par des virgules. Ces applications ne sont jamais inspectées (ex. banque, gestionnaire de mots de passe). Les gestionnaires courants le sont déjà par défaut.",
-        "rulesLabel": "Règles personnalisées",
         "keywordPlaceholder": "Mot-clé (nom d’app ou d’onglet)",
-        "addRule": "Ajouter une règle",
         "save": "Enregistrer"
       },
       "prompts": {
@@ -543,14 +481,9 @@
         "selectPrompt": "Sélectionner un Style",
         "createNew": "Créer un Style",
         "promptLabel": "Nom du Style",
-        "promptLabelPlaceholder": "Entrez le nom du Style",
-        "promptInstructions": "Instructions du prompt",
-        "promptInstructionsPlaceholder": "Écrivez les instructions à exécuter après la transcription. Exemple : Améliorer la grammaire et la clarté du texte suivant : ${output}",
         "promptTip": "Astuce : Utilisez <code>${output}</code> pour insérer le texte transcrit dans votre prompt.",
-        "updatePrompt": "Mettre à jour le Style",
         "deletePrompt": "Supprimer le Style",
         "createPrompt": "Créer le Style",
-        "cancel": "Annuler",
         "selectToEdit": "Sélectionnez un Style ci-dessus pour le voir et le modifier.",
         "createFirst": "Cliquez sur 'Créer un nouveau prompt' ci-dessus pour créer votre premier prompt de post-traitement.",
         "badgeAuto": "Automatique",
@@ -586,26 +519,25 @@
       "openFolder": "Ouvrir le dossier des enregistrements",
       "loading": "Chargement de l’historique…",
       "empty": "Pas encore de transcriptions. Commencez à enregistrer pour créer votre historique !",
-      "copyToClipboard": "Copier la transcription dans le presse-papiers",
       "copyError": "Échec de la copie dans le presse-papiers.",
       "save": "Ajouter aux favoris",
       "unsave": "Retirer des favoris",
-      "delete": "Supprimer l’entrée",
       "deleteError": "Échec de la suppression de l’entrée. Veuillez réessayer.",
       "retranscribe": "Retranscrire hors ligne",
       "retranscribeError": "Impossible de re-transcrire. Veuillez réessayer.",
       "transcribing": "Transcription en cours…",
       "transcriptionFailed": "La transcription a échoué. Vous pouvez retranscrire avec l’icône de réessai.",
       "correction": {
-        "start": "Corriger le texte",
+        "start": "Modifier le texte",
         "field": "Texte corrigé",
-        "save": "Enregistrer la correction",
+        "save": "Enregistrer",
         "error": "La correction n’a pas pu être enregistrée.",
         "proposal": "Nova a peut-être mal entendu ces termes. Cochés, ils seront mieux reconnus dans vos prochaines dictées :",
         "term": "« {{expected}} » (Nova entendait « {{heard}} »)",
         "learn": "Ajouter à mon vocabulaire",
         "skip": "Pas maintenant",
-        "learned": "Ajouté à votre vocabulaire."
+        "learned": "Ajouté à votre vocabulaire.",
+        "learnTitle": "Apprendre ces mots ?"
       },
       "readAloud": "Lire le texte",
       "stopReading": "Arrêter la lecture",
@@ -617,19 +549,10 @@
         "saved": "Snippet enregistré : dites « {{trigger}} ».",
         "error": "Le snippet n’a pas pu être enregistré."
       },
-      "pastedVersion": "Mise en forme par l’IA",
       "doubtfulWords": "Mots à vérifier (corrigés par la relecture) : {{words}}",
       "replayVoice": "Réécouter ma voix"
     },
     "debug": {
-      "logDirectory": {
-        "title": "Répertoire des journaux",
-        "description": "Emplacement où les fichiers journaux sont stockés"
-      },
-      "updateChecks": {
-        "label": "Vérifier les mises à jour",
-        "description": "Vérifier automatiquement les nouvelles versions de Nova"
-      },
       "historyLimit": {
         "title": "Limite d’historique",
         "description": "Nombre maximum d’entrées d’historique à conserver",
@@ -645,21 +568,9 @@
         "months3": "Après 3 mois",
         "placeholder": "Sélectionner la période de conservation…"
       },
-      "alwaysOnMicrophone": {
-        "label": "Microphone toujours actif",
-        "description": "Garder le microphone actif pour une réponse plus rapide"
-      },
-      "clamshellMicrophone": {
-        "title": "Microphone en mode fermé",
-        "description": "Microphone à utiliser lorsque le couvercle du portable est fermé"
-      },
       "postProcessingToggle": {
         "label": "Reformulation par IA (Styles)",
         "description": "Activer l’affinage du texte par IA après la transcription"
-      },
-      "muteWhileRecording": {
-        "label": "Muet pendant l’enregistrement",
-        "description": "Couper le son du système pendant l’enregistrement"
       },
       "appendTrailingSpace": {
         "label": "Ajouter une espace final",
@@ -679,15 +590,9 @@
     "about": {
       "title": "À propos",
       "version": {
-        "title": "Version",
         "description": "Version actuelle de Nova"
       },
-      "appDataDirectory": {
-        "title": "Emplacement des données de l’application",
-        "description": "Emplacement où Nova stocke ses données"
-      },
       "sourceCode": {
-        "title": "Site officiel",
         "description": "Découvrir Nova",
         "button": "Visiter novaspeak.app"
       },
@@ -709,9 +614,7 @@
         "description": "Afficher les notes de version après les mises à jour de Nova"
       },
       "restart": {
-        "title": "Redémarrer Nova",
-        "description": "Ferme et rouvre Nova. Utile si votre organisation vient de changer les réglages.",
-        "button": "Redémarrer"
+        "title": "Redémarrer Nova"
       },
       "credits": {
         "title": "Crédits",
@@ -723,8 +626,6 @@
       "subtitle": "Un aperçu de votre utilisation de Nova."
     },
     "readingComfort": {
-      "title": "Lecture et confort",
-      "description": "Rendre le texte de Nova plus facile à lire, et se faire lire ses notes à voix haute.",
       "textSize": {
         "title": "Taille du texte",
         "normal": "Normale",
@@ -753,13 +654,6 @@
         "try": "Essayer",
         "sample": "Voici comment Nova lira vos notes à voix haute."
       }
-    },
-    "voiceCalibration": {
-      "title": "Ma voix",
-      "descriptionGain": "Nova relève votre voix de {{db}} dB.",
-      "descriptionNone": "Aucun réglage : votre voix arrive telle quelle.",
-      "recalibrate": "Recalibrer ma voix",
-      "reset": "Réinitialiser"
     }
   },
   "footer": {
@@ -783,13 +677,12 @@
     "loading": "Chargement…",
     "delete": "Supprimer",
     "close": "Fermer",
-    "open": "Ouvrir",
     "copy": "Copier",
-    "noOptionsFound": "Aucune option trouvée",
     "cancel": "Annuler",
-    "remove": "Retirer",
-    "selectOption": "Choisir une option…",
-    "back": "Retour"
+    "back": "Retour",
+    "play": "Écouter",
+    "pause": "Mettre en pause",
+    "audioPosition": "Position dans l’enregistrement"
   },
   "accessibility": {
     "permissionsDescription": "Nova a besoin des autorisations d’accessibilité pour taper le texte transcrit.",
@@ -804,7 +697,6 @@
     "postProcessFallback": "Votre texte original a été collé.",
     "cpuOnlyModeTitle": "Accélération GPU désactivée",
     "cpuOnlyMode": "Le pilote graphique a bloqué le moteur de Nova lors d’un lancement précédent : la transcription fonctionne désormais sur le processeur (CPU), plus lentement. Mettez à jour votre pilote graphique, puis réactivez le GPU dans Réglages → Configuration → Avancé.",
-    "loadDirectory": "Erreur lors du chargement du répertoire : {{error}}",
     "micPermissionDeniedTitle": "Accès au microphone refusé",
     "micPermissionDenied": {
       "generic": "L’accès au microphone a été refusé par le système d’exploitation. Veuillez accorder l’autorisation du microphone dans les paramètres système.",
@@ -825,15 +717,9 @@
     "microphoneNotFoundTitle": "Micro introuvable",
     "microphoneNotFound": "« {name} » n’est pas disponible — le micro par défaut est utilisé à la place."
   },
-  "appLanguage": {
-    "title": "Langue de l’application",
-    "description": "Changer la langue de l’interface de Nova"
-  },
   "theme": {
-    "title": "Thème de l’application",
-    "description": "Choisissez si Nova suit le thème du système ou reste clair ou sombre",
     "options": {
-      "system": "Système",
+      "system": "Auto",
       "light": "Clair",
       "dark": "Sombre"
     }
@@ -983,109 +869,61 @@
       }
     },
     "account": {
-      "server": "Serveur",
-      "email": "Connecté en tant que",
       "role": "Rôle",
       "access": "Administration",
       "securityRoles": {
         "organization_admin": "Administrateur de l’organisation",
         "it_admin": "Administrateur informatique"
       },
-      "cohort": "Cohorte",
-      "groups": "Vos groupes",
       "logout": "Se déconnecter",
       "logoutConfirmTitle": "Se déconnecter de votre organisation ?",
       "logoutConfirmDescription": "Vous devrez vous reconnecter pour utiliser ce que votre organisation fournit. Voulez-vous continuer ?",
       "logoutConfirmButton": "Se déconnecter",
-      "refresh": "Actualiser",
       "checking": "Vérification de la connexion…"
     },
     "errors": {
       "network": "Impossible de joindre le serveur. Vérifiez l’adresse et votre connexion."
     },
     "settings": {
-      "aboutSubtitle": "Informations et outils de diagnostic pour Nova.",
-      "shortcuts": {
-        "title": "Raccourcis clavier",
-        "description": "Configurez comment vous déclenchez la dictée"
-      },
-      "sound": {
-        "title": "Son",
-        "description": "Micro, retour sonore et volume"
-      }
+      "aboutSubtitle": "Informations et outils de diagnostic pour Nova."
     },
     "styles": {
-      "subtitle": "Choisissez ou personnalisez le Style appliqué à vos dictées.",
+      "subtitle": "Vous parlez. Nova met en forme.",
       "descriptions": {
         "auto": "Laissez Nova choisir automatiquement la meilleure mise en forme pour votre dictée.",
         "default_improve_transcriptions": "Nettoyez votre texte dicté : ponctuation, fautes et phrases fluides.",
-        "nova_style_everyday": "Mettez au propre tout ce que vous écrivez au quotidien, en texte simple : orthographe et grammaire corrigées, vos mots gardés.",
-        "nova_style_course_notes": "Mettez en forme vos notes de cours dans l’ordre dicté : rien d’ajouté, aucun chiffre changé.",
-        "nova_style_email": "Mettez en forme votre dictée sous la forme d’un e-mail clair et poli.",
-        "nova_style_messages": "Transformez votre voix en messages concis prêts à l’envoi.",
-        "nova_style_prompt": "Transformez votre dictée en consigne structurée pour outils IA.",
-        "nova_style_todo": "Extrayez des tâches et listes de contrôle actionnables de votre dictée.",
-        "nova_style_notes": "Restructurez votre dictée en notes claires et organisées.",
+        "nova_style_everyday": "Texte propre, vos mots gardés.",
+        "nova_style_course_notes": "Titres et points, dans l’ordre dicté.",
+        "nova_style_email": "Un e-mail clair et poli.",
+        "nova_style_messages": "Court, prêt à envoyer.",
+        "nova_style_prompt": "Une consigne nette pour une IA.",
+        "nova_style_todo": "Une liste de tâches à cocher.",
+        "nova_style_notes": "Vos idées, rangées en points.",
         "nova_style_meeting": "Résumez et mettez en forme vos notes et points de réunion.",
-        "nova_style_voice_to_text": "Votre dictée mot pour mot : seules la ponctuation, les majuscules et l’orthographe sont corrigées."
+        "nova_style_voice_to_text": "Mot pour mot, avec la ponctuation."
       },
       "title": "Styles d’écriture"
     },
     "dictionary": {
-      "title": "Dictionnaire",
-      "description": "Vocabulaire partagé par l’organisation et lexique personnel.",
-      "sharedTitle": "Vocabulaire de l’organisation",
       "sharedDescription": "Termes et orthographes recommandés par votre organisation (lecture seule).",
-      "sharedEmpty": "Aucun terme partagé par l’organisation.",
-      "sharedBadge": "Organisation",
-      "personalTitle": "Vocabulaire personnel",
-      "personalDescription": "Les sigles, noms propres et termes de vos cours.",
-      "personalEmpty": "Aucun terme personnalisé. Ajoutez vos expressions ci-dessous.",
-      "learnedBadge": "Appris",
-      "manualBadge": "Personnel",
-      "termLabel": "Terme",
-      "termPlaceholder": "Ex. : navier stokes",
-      "replacementLabel": "Correction / Remplacement (optionnel)",
-      "replacementPlaceholder": "Ex. : Navier-Stokes",
-      "addTerm": "Ajouter le terme",
-      "exportCsv": "Exporter CSV",
-      "importCsv": "Importer CSV",
       "importSuccess": "Termes importés : {{count}}.",
-      "analyzeDoc": "Analyser un document",
-      "analyzeDocTitle": "Analyser un document existant",
-      "analyzeDocDescription": "Envoyez un document texte au serveur de votre établissement pour en extraire le vocabulaire et les noms propres. Seuls les termes extraits sont enregistrés — le document lui-même n’est pas conservé.",
-      "analyzeDocPlaceholder": "Collez ici le texte d’un document…",
-      "analyzeDocButton": "Lancer l’analyse",
       "analyzeSuccess": "Nouveaux termes ajoutés : {{count}}.",
       "analyzeEmpty": "Aucun nouveau terme trouvé dans le document.",
       "analyzing": "Analyse du vocabulaire en cours…",
-      "chooseDocument": "Choisir un document (PDF, Word, PowerPoint)",
       "foundTerms": "Termes trouvés : décochez ceux à écarter",
-      "addKept": "Ajouter les termes cochés ({{count}})",
-      "learnedHint": "Appris de vos corrections. Retirez-le avec la corbeille."
+      "addKept": "Ajouter les termes cochés ({{count}})"
     },
     "snippets": {
-      "title": "Snippets vocaux",
-      "description": "Associez une expression orale courte à un texte long ou récurrent.",
-      "empty": "Aucun snippet vocal configuré.",
-      "triggerLabel": "Expression prononcée",
       "triggerPlaceholder": "Ex. : mon lien visio",
       "aliases": "Plusieurs façons de le dire ? Séparez-les par une virgule : « {{example}} ».",
       "contentLabel": "Texte inséré",
-      "contentPlaceholder": "Ex. : https://meet.google.com/abc-def-ghi",
-      "add": "Ajouter le snippet",
-      "tip": "Astuce : Dites « {{trigger}} » lors d’une dictée pour insérer vos informations instantanément !",
-      "values": "Dans le texte inséré, {{date}} et {{time}} deviennent la date et l’heure de la dictée.",
-      "importFile": "Importer un fichier texte",
       "fileNotText": "Ce fichier n’est pas du texte. Choisissez un fichier .txt ou .md.",
       "fileTooLong": "Ce fichier dépasse {{max}} caractères.",
-      "importImage": "Ajouter une image",
       "imageTooLarge": "Cette image dépasse {{max}} Mo.",
       "imageFailed": "L’image n’a pas pu être enregistrée. Utilisez une image PNG, JPEG, GIF ou WebP."
     },
     "studyMarkers": {
-      "title": "Repères vocaux",
-      "description": "Marquez ce qui compte pendant le cours, simplement en le disant.",
+      "title": "Mots repères",
       "rule": "Dites le repère tout au début de la dictée, puis marquez une courte pause : « {{example}} » Nova le place en tête de la note, sans le modifier.",
       "blocksTitle": "Blocs de cours",
       "numbering": "Les exemples et les exercices se numérotent seuls pendant un cours. Dites « {{example}} » pour choisir le numéro.",
@@ -1099,23 +937,23 @@
       "title": "Règles de formatage",
       "description": "Règles appliquées automatiquement à la mise au propre de vos dictées.",
       "sharedTitle": "Règles de l’organisation",
-      "sharedDescription": "Règles imposées par la charte de votre organisation (lecture seule).",
       "sharedEmpty": "Aucune règle partagée par l’organisation.",
       "personalTitle": "Règles personnelles",
-      "personalDescription": "Vos propres consignes de mise en forme.",
       "personalEmpty": "Aucune règle personnelle configurée.",
       "rulePlaceholder": "Ex. : écrire les pourcentages en chiffres suivis du symbole %",
       "addRule": "Ajouter la règle"
     },
     "files": {
       "title": "Transcrire un fichier",
-      "description": "Déposez un fichier audio pour le transcrire avec le serveur de votre organisation.",
-      "actionButton": "Transcrire un fichier",
-      "dropzone": "Glissez un enregistrement audio ici ou cliquez pour choisir",
-      "supportedFormats": "Formats supportés : WAV, MP3, M4A, OGG",
+      "description": "Un cours enregistré ou un mémo vocal.",
+      "dropzone": "Déposez le fichier ici",
+      "supportedFormats": "ou choisissez-le sur le PC : WAV, MP3, M4A, OGG",
       "transcribing": "Transcription du fichier par le serveur en cours…",
-      "copiedToClipboard": "Transcription copiée dans le presse-papiers et archivée dans l’Historique !",
-      "error": "Échec de la transcription du fichier audio."
+      "error": "Échec de la transcription du fichier audio.",
+      "choose": "Choisir un fichier",
+      "format": "Mettre en forme",
+      "formatNone": "Texte tel quel",
+      "formatFailed": "La mise en forme a échoué. Voici le texte tel quel."
     },
     "sessionExpiredTitle": "Session expirée",
     "sessionExpired": "Reconnectez-vous pour continuer à utiliser ce que votre organisation fournit.",
@@ -1146,19 +984,12 @@
       "connect": "Continuer avec {{provider}}"
     },
     "personalization": {
-      "description": "Adaptez l’apparence et l’interaction de Nova sans modifier les règles de votre organisation.",
-      "orb": "Bulle Nova",
-      "orbColor": "Couleur de la bulle",
-      "orbDescription": "La couleur de la bulle de dictée.",
-      "alwaysVisible": "Toujours afficher la bulle",
-      "alwaysVisibleDescription": "Gardez l’indicateur compact de Nova visible. Il ne capte les clics que lorsque la souris le survole."
+      "description": "Adaptez l’apparence et l’interaction de Nova sans modifier les règles de votre organisation."
     },
     "organization": {
       "title": "Organisation",
       "subtitle": "Votre organisation, ce qu’elle fournit, et où vont vos données.",
-      "connection": "Connexion",
-      "managedBy": "Géré par {{organization}}",
-      "identityTitle": "Identité"
+      "managedBy": "Géré par {{organization}}"
     },
     "provides": {
       "title": "Ce que votre organisation fournit",
@@ -1187,15 +1018,14 @@
     "data": {
       "title": "Où vont vos données",
       "audio": "Audio de la dictée",
-      "text": "Texte envoyé pour réécriture",
+      "text": "Texte à mettre au propre",
       "vocabulary": "Vocabulaire, raccourcis et règles",
-      "history": "Historique",
-      "recordings": "Enregistrements",
-      "appName": "Nom de l’application au premier plan",
+      "history": "Historique et enregistrements",
+      "appName": "Nom de l’application ouverte",
       "onDevice": "Cet appareil",
       "note": "Le serveur de votre organisation compte le nombre de transcriptions et de mises au propre effectuées chaque jour. Il n’en conserve pas le contenu.",
       "onServer": "Serveur de l’organisation",
-      "thenOnlineAi": ", puis un service d’IA en ligne"
+      "thenOnlineAi": ", puis IA en ligne"
     },
     "updates": {
       "title": "Nouveautés de votre organisation",
@@ -1225,20 +1055,18 @@
       "failed": "Le rapport n’a pas pu être envoyé. Vérifiez votre connexion à votre école, puis réessayez."
     },
     "diagnostic": {
-      "title": "Rapport de diagnostic",
       "description": "Un fichier pour votre administrateur. Il ne contient aucune dictée ni donnée personnelle.",
-      "save": "Enregistrer le rapport",
+      "save": "Enregistrer un rapport de diagnostic",
       "saved": "Rapport enregistré.",
       "failed": "Le rapport n’a pas pu être enregistré."
     },
     "timetable": {
       "title": "Emploi du temps",
-      "description": "Rangez chaque dictée sous le cours où vous l’avez faite.",
-      "intro": "Reliez votre emploi du temps : chaque dictée est rangée sous le cours où vous l’avez faite.",
+      "description": "Chaque dictée est rangée sous son cours.",
       "linkLabel": "Lien d’abonnement de votre emploi du temps",
       "connect": "Relier",
       "linkHelp": "Le lien se trouve dans votre emploi du temps en ligne (ADE, Hyperplanning…), sous « Exporter » ou « S’abonner ». Un lien Moodle ne donne que les échéances, pas les cours.",
-      "importFile": "Importer un fichier .ics",
+      "importFile": "Fichier .ics",
       "importOther": "Importer un autre fichier",
       "fileFilter": "Calendrier",
       "connected": "Emploi du temps relié.",
@@ -1260,8 +1088,14 @@
         "too_large": "Ce calendrier est trop volumineux (plus de 5 Mo).",
         "keyring": "Le lien n’a pas pu être rangé dans le stockage sécurisé du système.",
         "storage": "L’emploi du temps n’a pas pu être enregistré sur cet ordinateur."
-      }
-    }
+      },
+      "linked": "Relié",
+      "dialogTitle": "Relier mon emploi du temps",
+      "dialogIntro": "Collez le lien d'abonnement (ADE, Hyperplanning…)."
+    },
+    "connected": "Connecté",
+    "pageDescription": "Votre compte, et où vont vos données.",
+    "accountTitle": "Mon compte"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1383,28 +1217,24 @@
       "organizationSignedOut": {
         "title": "Déconnecté de votre organisation",
         "detail": "Nova continue de fonctionner en Personal sur cet ordinateur. Reconnectez votre organisation depuis les réglages."
-      }
+      },
+      "press": "Appuyez sur <shortcut/> et parlez",
+      "hold": "Gardez <shortcut/> appuyé et parlez"
     },
     "active": {
-      "title": "Actif",
       "style": "Style d’écriture",
       "styleAutomatic": "Automatique",
-      "engine": "Moteur",
       "microphone": "Microphone",
       "lastDictation": "Dernière dictée"
     },
     "engine": {
-      "local-fallback": "Ce poste (serveur injoignable)",
-      "local": "Ce poste",
-      "organization": "Le serveur de votre organisation",
-      "organizationWithOnlineAi": "Serveur de votre école + IA en ligne"
+      "organization": "Le serveur de votre organisation"
     },
     "checklist": {
       "title": "Premiers pas",
       "voice": "Voix prête",
       "firstDictation": "Première dictée",
       "style": "Essayer un Style",
-      "aiSkill": "Utiliser un premier AI Skill",
       "done": "Fait",
       "todo": "À faire",
       "organization": "Compte d’organisation lié"
@@ -1415,37 +1245,103 @@
       "later": "Plus tard",
       "scale": "1 = pas du tout, 5 = beaucoup. Anonyme : votre établissement ne voit que la moyenne.",
       "thanks": "Merci."
+    },
+    "key": {
+      "title": "Changer la touche",
+      "description": "Appuyez sur la touche que vous voulez.",
+      "keep": "Garder {{key}}",
+      "hold": "Garder appuyé pour parler",
+      "holdHint": "Sinon : un appui démarre, un appui arrête."
+    },
+    "style": {
+      "next": "Style de la prochaine dictée",
+      "automaticHint": "Selon l’application ouverte",
+      "create": "Créer un Style"
     }
   },
   "styles": {
-    "section": {
-      "automatic": "Automatique",
-      "builtin": "Styles",
-      "personal": "Vos Styles",
-      "organization": "De votre organisation"
-    },
-    "automaticHow": "Nova lit le nom de l’application au premier plan et applique le Style correspondant. Les applications que vous bloquez ne sont jamais inspectées.",
-    "active": "Actif",
-    "emptyPersonal": "Vous n’avez pas encore créé de Style.",
-    "rowActions": "Actions du Style",
+    "active": "Style utilisé",
     "error": {
       "save": "Le Style n’a pas pu être enregistré.",
-      "delete": "Le Style n’a pas pu être supprimé."
+      "delete": "Le Style n’a pas pu être supprimé.",
+      "rules": "Les règles n’ont pas pu être enregistrées."
     },
     "organizationManaged": "Ces Styles sont publiés par votre organisation. Ils ne peuvent pas être modifiés ici.",
     "disabledByOrganization": "Désactivé par votre organisation",
     "disabledByOrganizationHint": "Nova utilise un autre Style pour vos dictées.",
-    "personalClosed": "Votre organisation ne permet pas de créer des Styles."
+    "personalClosed": "Votre organisation ne permet pas de créer des Styles.",
+    "auto": {
+      "title": "Choix automatique",
+      "hint": "E-mail dans Outlook, notes dans OneNote, message dans Teams."
+    },
+    "rules": {
+      "title": "Mes règles par application",
+      "count": "Règles : {{count}}",
+      "menu": "Dans cette application, utiliser…",
+      "add": "Ajouter une application",
+      "application": "Application"
+    },
+    "ignored": {
+      "title": "Applications jamais regardées",
+      "description": "Nova ne lit jamais leur nom. Les gestionnaires de mots de passe courants sont déjà protégés.",
+      "label": "Applications, séparées par une virgule",
+      "placeholder": "mabanque, impots"
+    },
+    "said": "Vous dites",
+    "written": "Nova écrit",
+    "use": "Utiliser ce Style",
+    "copyAndEdit": "Copier et modifier",
+    "create": {
+      "description": "Dites à Nova comment écrire.",
+      "namePlaceholder": "Compte rendu de TP",
+      "how": "Comment Nova doit écrire",
+      "howPlaceholder": "Des phrases courtes. Un titre par partie. Les mesures dans une liste.",
+      "where": "L’utiliser dans (facultatif)",
+      "wherePlaceholder": "Word, OneNote"
+    },
+    "examples": {
+      "nova_style_everyday": {
+        "said": "euh rendez-vous mardi à la bibliothèque voilà",
+        "written": "Rendez-vous mardi à la bibliothèque."
+      },
+      "nova_style_course_notes": {
+        "said": "alors Bernoulli la pression baisse si la vitesse augmente",
+        "written": "**Bernoulli**\n• La pression baisse si la vitesse augmente"
+      },
+      "nova_style_email": {
+        "said": "bonjour voici le compte rendu bonne journée",
+        "written": "Bonjour,\nVoici le compte rendu.\nBonne journée."
+      },
+      "nova_style_messages": {
+        "said": "dis on se voit mardi à la bibli",
+        "written": "On se voit mardi à la bibli ?"
+      },
+      "nova_style_prompt": {
+        "said": "je veux qu’elle m’explique Bernoulli en cinq lignes",
+        "written": "**But** : expliquer Bernoulli\n**Format** : 5 lignes"
+      },
+      "nova_style_todo": {
+        "said": "il faut finir le TP et rendre le livre",
+        "written": "• Finir le TP\n• Rendre le livre"
+      },
+      "nova_style_notes": {
+        "said": "idée pour l’exposé d’abord le problème ensuite la solution",
+        "written": "**Exposé**\n• Le problème\n• La solution"
+      },
+      "nova_style_voice_to_text": {
+        "said": "donc on se retrouve mardi d’accord",
+        "written": "Donc, on se retrouve mardi, d’accord ?"
+      }
+    }
   },
   "history": {
-    "subtitle": "Tout ce que vous avez dicté avec Nova.",
     "group": {
       "today": "Aujourd’hui",
       "yesterday": "Hier",
       "week": "Cette semaine",
       "older": "Plus ancien"
     },
-    "searchPlaceholder": "Rechercher dans vos dictées",
+    "searchPlaceholder": "Chercher un mot, un cours, une date",
     "noMatch": "Rien ne correspond à « {{query}} ».",
     "empty": "Vos dictées apparaîtront ici.",
     "copy": "Copier",
@@ -1467,12 +1363,27 @@
       "ankiTooOld": "Le module AnkiConnect est trop ancien. Mettez-le à jour dans Anki, puis réessayez.",
       "ankiNoModel": "Anki n’a pas de type de note « Basique ». Ajoutez-le dans Outils › Gérer les types de notes, puis réessayez.",
       "ankiFailed": "Anki a refusé les cartes. Réessayez, ou utilisez « Cartes de révision (Anki) » pour les importer."
+    },
+    "filter": {
+      "title": "Filtrer l'historique",
+      "all": "Tout",
+      "saved": "Favoris",
+      "courses": "Par cours"
+    },
+    "results": "Résultats : {{count}}",
+    "nothingHere": "Rien ici pour le moment.",
+    "noTimetable": "Reliez votre emploi du temps dans Applications : vos dictées seront rangées par cours.",
+    "showMore": "Voir les dictées plus anciennes",
+    "said": "Ce que vous avez dit",
+    "audioGone": "L'enregistrement est effacé après 7 jours.",
+    "restyle": "Changer de Style",
+    "restyling": "Mise au propre…",
+    "restyleError": "Le Style n'a pas pu être appliqué. Votre texte n'a pas changé.",
+    "exportOne": "Exporter",
+    "delete": {
+      "title": "Supprimer cette dictée ?",
+      "body": "Le texte et l'enregistrement seront effacés de ce PC. Vous ne pourrez pas revenir en arrière."
     }
-  },
-  "prompts": {
-    "subtitle": "Les prompts que Nova a écrits à partir de vos dictées, prêts à réutiliser.",
-    "empty": "Dictez avec le Style prompt : vos prompts apparaîtront ici.",
-    "searchPlaceholder": "Rechercher dans vos prompts"
   },
   "structuredNotes": {
     "title": "Notes structurées",
@@ -1523,12 +1434,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "Voix"
-  },
   "personalization": {
-    "appearance": "Apparence",
-    "orb": "Bulle"
+    "appearance": "Apparence"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1454,8 @@
     "signedOut": "Connectez-vous pour utiliser les AI Skills."
   },
   "organizationConnection": {
-    "title": "Organisation",
     "description": "Connectez Nova à votre organisation pour utiliser le contenu et les réglages qu’elle fournit.",
-    "connect": "Connecter l’organisation",
-    "connected": "Connecté",
-    "local": "Hors ligne, avec les derniers réglages connus",
-    "signedOut": "Déconnecté"
+    "connect": "Connecter l’organisation"
   },
   "learn": {
     "title": "Apprendre",
@@ -1689,7 +1592,9 @@
     "aiSkillsPrivacyOffline": "Les Nova Commands passent par le serveur de votre établissement, actuellement injoignable.",
     "notInOrganization": "Ce compte Microsoft ne fait pas partie de votre établissement.",
     "codeForbidden": "L’accès est indisponible. Contactez votre administrateur.",
-    "engineServer": "Le serveur de votre établissement"
+    "engineServer": "Le serveur de votre établissement",
+    "mine": "Mon école",
+    "sharedWords": "Les mots de mon école"
   },
   "revisionSheet": {
     "button": "Fiche de révision",
@@ -1720,18 +1625,47 @@
   },
   "connections": {
     "local": {
-      "title": "Antidote et Lexibar",
-      "description": "Si l'école les a installés, Nova les ouvre d'un clic : correction, dictionnaires et barre d'aide à l'écriture.",
       "antidote": "Ouvrir Antidote",
       "lexibar": "Ouvrir Lexibar",
       "missing": "{{app}} n'est pas installé sur ce poste."
     },
     "windows": {
       "title": "Suggestions de mots de Windows",
-      "description": "Windows propose le mot suivant pendant que vous tapez, dans toutes les applications. Activez « Afficher les suggestions de texte » dans les réglages de saisie.",
-      "open": "Ouvrir les réglages de saisie"
+      "description": "Windows propose le mot suivant pendant que vous tapez, dans toutes les applications. Activez « Afficher les suggestions de texte » dans les réglages de saisie."
     },
-    "description": "Les applications reliées à Nova : la bulle de sélection leur envoie un texte, et l'emploi du temps range vos dictées par cours."
+    "description": "Sélectionnez un texte : la bulle l'envoie où vous voulez.",
+    "use": {
+      "ai": "Demander à une IA",
+      "translate": "Traduire",
+      "notes": "Garder dans mes notes",
+      "agenda": "Ajouter à l'agenda"
+    },
+    "change": "Changer",
+    "changeFor": "Changer : {{use}}",
+    "recommended": "Conseillée",
+    "others": "Autres",
+    "schoolAccount": "Avec un compte Microsoft",
+    "linkedTo": "Connecté à {{app}}",
+    "link": {
+      "title": "Relier {{app}}",
+      "body": "Connectez-vous une seule fois, dans votre navigateur.",
+      "later": "Plus tard",
+      "signIn": "Me connecter"
+    },
+    "learn": {
+      "title": "Chercher et apprendre",
+      "hint": "{{number}} applications, montrées si elles sont utiles",
+      "intro": "Nova les montre quand le texte s'y prête"
+    },
+    "shareHint": "{{number}} applications",
+    "shareIntro": "Choisissez celles que la bulle montre",
+    "when": {
+      "always": "Toujours",
+      "foreign": "Un mot étranger",
+      "formula": "Une formule",
+      "word": "Un ou deux mots",
+      "topic": "Un sujet de cours"
+    }
   },
   "bubble": {
     "action": {
@@ -1770,7 +1704,7 @@
     "pasted": "Texte copié : collez-le dans {{app}} avec Ctrl+V",
     "group": {
       "ai": "Demander à une IA",
-      "translate": "Traduire",
+      "translate": "Traduire, agenda",
       "search": "Chercher",
       "words": "Dictionnaires",
       "math": "Maths",
@@ -1779,28 +1713,32 @@
       "share": "Partager"
     },
     "settings": {
-      "title": "Bulle de sélection",
-      "description": "Sélectionnez un texte n'importe où : Nova propose de l'expliquer, de le lire ou de l'envoyer vers une application.",
-      "enabled": "Afficher la bulle quand je sélectionne un texte",
-      "enabledDescription": "La bulle apparaît à côté du texte sélectionné et disparaît au premier clic ailleurs.",
       "blocked": "Applications sans bulle",
-      "blockedDescription": "La bulle ne s'affiche pas dans ces applications. Cliquez sur l'une d'elles pour la rétablir.",
       "unblock": "Rétablir la bulle dans {{app}}"
     },
-    "apps": {
-      "title": "Applications reliées",
-      "description": "Cliquez sur une application pour l'ouvrir et vous y connecter une fois. La bulle y enverra ensuite le texte sélectionné en un clic."
-    },
-    "blockApp": "Ne plus afficher la bulle dans cette application",
+    "blockApp": "Ne plus afficher la bulle ici",
     "setup": {
       "title": "Vos applications",
       "description": "Choisissez une application pour chaque usage et connectez-vous-y une fois. La bulle y enverra ensuite le texte en un clic.",
       "signIn": "Me connecter à {{app}}",
-      "connected": "C'est fait",
       "demoText": "La portance d'une aile dépend de son angle d'incidence.",
       "demoCaption": "Sélectionnez un texte n'importe où : cette bulle apparaît à côté.",
-      "later": "Vous pourrez tout changer plus tard dans Connexions."
-    }
+      "later": "Vous pourrez tout changer plus tard dans Applications."
+    },
+    "askNova": "Demander autre chose à Nova…",
+    "send": "Envoyer",
+    "dictate": "Dicter la consigne",
+    "ideas": "Idées pour ce texte",
+    "idea": {
+      "polite": "Rends-le plus poli",
+      "points": "Fais-en trois points",
+      "answer": "Écris la réponse"
+    },
+    "sendTo": "Envoyer vers",
+    "moreApps": "Plus",
+    "allApps": "Toutes les applications",
+    "translateTo": "Traduire en",
+    "otherLanguage": "Autre langue"
   },
   "reader": {
     "description": "Ouvrez un PDF de cours ou collez un texte : Nova le lit avec les voix de Windows et surligne le mot lu. Rien ne quitte le poste.",
@@ -1823,8 +1761,6 @@
     "open": "Ouvrir",
     "close": "Fermer la visite",
     "replay": {
-      "title": "Visite de Nova",
-      "description": "Revoir les fonctions de Nova, une par une.",
       "button": "Revoir la visite"
     },
     "cards": {
@@ -1841,7 +1777,7 @@
         "text": "Nova reformule ce que vous dites : mail, message, texte clair. Choisissez le Style qui vous convient."
       },
       "commands": {
-        "title": "Nova Commands",
+        "title": "Bulle de Nova",
         "text": "Sélectionnez un texte : Nova l’explique, le résume, le corrige ou le traduit."
       },
       "aiSkills": {
@@ -1853,7 +1789,7 @@
         "text": "Ouvrez un PDF ou collez un texte. Nova le lit à voix haute et surligne le mot lu."
       },
       "dictionary": {
-        "title": "Dictionnaire et raccourcis",
+        "title": "Mes mots",
         "text": "Ajoutez vos mots difficiles. Associez une phrase courte à un long texte."
       },
       "courseNotes": {
@@ -1881,9 +1817,121 @@
         "text": "Retrouvez tout ce que vous avez dicté, pour le copier ou le relire."
       },
       "connections": {
-        "title": "Connexions",
+        "title": "Applications",
         "text": "Reliez Nova à vos autres applications, comme l’emploi du temps."
       }
+    }
+  },
+  "words": {
+    "shared": "Les mots de mon organisation",
+    "title": "Mes mots",
+    "subtitle": "Ce que vous dites, et ce que Nova écrit.",
+    "add": "Ajouter",
+    "empty": "Aucun mot pour l’instant.",
+    "learned": "Appris",
+    "sharedCount": "Mots : {{count}}",
+    "filter": {
+      "label": "Type",
+      "all": "Tout",
+      "word": "Vocabulaire",
+      "snippet": "Raccourcis"
+    },
+    "dialog": {
+      "title": "Ajouter un mot",
+      "description": "Un nom, un sigle, ou un texte que vous répétez.",
+      "word": "Un mot",
+      "snippet": "Un texte répété",
+      "said": "Vous dites",
+      "saidWord": "navier stokes",
+      "saidSnippet": "mon lien visio",
+      "written": "Nova écrit",
+      "writtenWord": "Navier-Stokes",
+      "writtenSnippet": "Le texte à insérer",
+      "ways": "Autres façons de le dire",
+      "wayPlaceholder": "Ajouter une façon de le dire",
+      "removeWay": "Retirer « {{way}} »",
+      "date": "Date du jour",
+      "file": "Image ou fichier",
+      "say": "Dire le mot",
+      "add": "Ajouter le mot",
+      "save": "Enregistrer"
+    },
+    "import": {
+      "open": "Importer",
+      "title": "Importer des mots",
+      "description": "Nova trouve les mots difficiles de vos documents.",
+      "document": "Un cours en PDF ou Word",
+      "documentHint": "Nova propose les sigles et les noms à garder. Le document n’est pas conservé.",
+      "csv": "Une liste CSV",
+      "csvHint": "Deux colonnes : vous dites, Nova écrit.",
+      "export": "Exporter mes mots"
+    }
+  },
+  "microphone": {
+    "automatic": "Automatique",
+    "automaticHint": "Nova prend le micro branché",
+    "choose": "Choisir un micro",
+    "level": "Niveau",
+    "test": "Tester le micro"
+  },
+  "settingsPage": {
+    "groups": {
+      "dictate": "Dicter",
+      "read": "Lire et voir",
+      "nova": "Nova"
+    },
+    "key": {
+      "title": "Touche de dictée",
+      "cancel": "Touche d’annulation",
+      "hint": "Appuyez sur une autre touche pour changer",
+      "reset": "Revenir à {{key}}"
+    },
+    "sound": {
+      "title": "Sons",
+      "on": "Activés",
+      "off": "Coupés",
+      "signal": "Signal au début et à la fin",
+      "mute": "Couper le son du PC pendant la dictée",
+      "output": "Sortie du signal",
+      "outputHint": "La sortie choisie dans Windows"
+    },
+    "voice": {
+      "title": "Ma voix",
+      "set": "Réglée",
+      "menu": "Nova s’adapte à votre voix",
+      "calibrate": "Régler ma voix",
+      "calibrateHint": "Lisez quelques phrases, comme en classe",
+      "markers": "Mots repères",
+      "markersHint": "« Important », « À revoir », « Définition »…",
+      "moreMarkers": "Voir les blocs et les formules"
+    },
+    "reading": {
+      "title": "Lecture",
+      "example": "Exemple",
+      "sample": "La photosynthèse transforme la lumière en énergie. Elle a lieu dans les feuilles.",
+      "listen": "Écouter un exemple"
+    },
+    "theme": "Thème",
+    "bubble": {
+      "title": "Bulle de Nova",
+      "hidden": "Masquée",
+      "dictation": "Bulle de dictée",
+      "shown": "Afficher pendant la dictée",
+      "persistent": "Toujours visible",
+      "live": "Texte en direct",
+      "position": "Position",
+      "color": "Couleur",
+      "selection": "Bulle de sélection",
+      "onSelection": "Quand je sélectionne un texte"
+    },
+    "language": {
+      "title": "Langue"
+    },
+    "about": {
+      "title": "Aide et version",
+      "version": "Version {{version}}",
+      "data": "Dossier des données",
+      "logs": "Dossier des journaux"
     }
   }
 }

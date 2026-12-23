@@ -84,10 +84,5 @@ export const DATA_ROWS: DataRow[] = [
     location: "campus",
   },
   { id: "history", labelKey: "organization.data.history", location: "device" },
-  {
-    id: "recordings",
-    labelKey: "organization.data.recordings",
-    location: "device",
-  },
   { id: "appName", labelKey: "organization.data.appName", location: "device" },
 ];

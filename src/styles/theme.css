@@ -1,60 +1,81 @@
 /* ==========================================================================
    Nova — tokens de design (palette, géométrie, élévation, mouvement)
    --------------------------------------------------------------------------
-   Source de vérité du système visuel, aligné sur la planche de fondation
-   « Quiet Engineering ». L'app est CLAIRE par défaut, avec une contrepartie
-   sombre complète (identité « bleu nuit » de Nova). Chaque token nommé
-   ci-dessous est référencé par les utilitaires Tailwind (voir App.css
-   `@theme inline`) et par les composants, donc une valeur hex ne vit qu'à un
-   seul endroit.
+   Source de vérité du système visuel « Ciel » (23/12/2026) : verre blanc
+   translucide sur un ciel bleu-violet peint une seule fois, et son pendant
+   de nuit. Une valeur ne vit qu'ici ; App.css et les composants la lisent.
 
-   Accent d'ACTION unique : bleu Apple #0A84FF (boutons primaires,
-   interrupteurs actifs, sélections, focus). Jamais un autre accent pour une
-   action ; les couleurs de statut restent réservées au sens « statut ».
-   Verrou « Ultra » : lilas #C9B6F0.
+   Règle de fluidité : seuls les éléments vraiment flottants (menus,
+   dialogues) floutent ce qu'il y a derrière. Cartes et menu latéral sont
+   translucides sans flou : le fond est déjà doux.
+
+   Un seul accent d'ACTION : bleu, foncé le jour, clair la nuit, avec sa
+   couleur de texte (`--color-on-accent`).
    ========================================================================== */
 
 :root {
-  /* ---- Palette sombre Nova (identité « bleu nuit », défaut) --------------- */
-  --nova-window: #1f1f22; /* fond de fenêtre           */
-  --nova-sidebar: #28282c; /* barre latérale            */
-  --nova-surface: #2c2c30; /* groupes / cartes          */
-  --nova-inset: #1a1a1d; /* champs / insets           */
-  --nova-text: #f2f2f4; /* texte principal           */
-  --nova-text-secondary: #98989f; /* texte secondaire / gris   */
-  --nova-hairline: rgba(255, 255, 255, 0.07); /* séparateur       */
-  --nova-hairline-strong: rgba(255, 255, 255, 0.16); /* contour de contrôle */
-  --nova-accent: #0a84ff; /* bleu Apple — ACTION unique */
-  --nova-accent-hover: #3b9bff;
-  --nova-success: #30d158;
-  --nova-warning: #ff9f0a; /* dégradé / repli local      */
-  --nova-danger: #ff453a;
-  --nova-ultra: #c9b6f0; /* verrou Nova Ultra          */
+  /* ---- Ciel de nuit (sombre) --------------------------------------------- */
+  --nova-window: #1b2456; /* aplat opaque : bulles, dernier recours */
+  /* Couleurs relevées sur la planche « Ciel de nuit ». */
+  --nova-sky:
+    radial-gradient(55% 70% at 12% 6%, #04389a 0, transparent 75%),
+    radial-gradient(50% 65% at 94% 4%, #22208a 0, transparent 72%),
+    radial-gradient(50% 60% at 34% 102%, #3c2088 0, transparent 75%),
+    radial-gradient(45% 60% at 100% 98%, #054684 0, transparent 75%), #0b1450;
+  --nova-sidebar: rgba(255, 255, 255, 0.05);
+  --nova-surface: rgba(255, 255, 255, 0.09); /* carte de verre */
+  --nova-inset: rgba(255, 255, 255, 0.13); /* champ */
+  --nova-pop: rgba(36, 46, 96, 0.82); /* menu, dialogue : seuls à flouter */
+  --nova-pop-solid: #26305f; /* fenêtres sans flou possible */
+  --nova-edge: rgba(255, 255, 255, 0.2); /* reflet du bord du verre */
+  --nova-hover: rgba(138, 184, 255, 0.2);
+  --nova-shade: rgba(0, 0, 20, 0.75); /* ombre teintée */
+  --nova-text: #f3f6ff;
+  --nova-text-secondary: #c3cdea;
+  --nova-hairline: rgba(255, 255, 255, 0.13);
+  --nova-hairline-strong: rgba(255, 255, 255, 0.24);
+  --nova-accent: #8ab8ff;
+  --nova-accent-hover: #a8caff;
+  --nova-on-accent: #081330;
+  --nova-success: #5fe08f;
+  --nova-warning: #ffc061;
+  --nova-danger: #ff9d97;
+  --nova-ultra: #d5c6f5;
 
-  /* ---- Palette claire Nova -------------------------------------------------
-     Fenêtre gris perle, cartes blanches, texte encre. L'accent d'action reste
-     le bleu Nova ; les couleurs de statut
-     sont assombries pour garder le contraste sur fond clair. */
-  --nova-light-window: #f5f5f7;
-  --nova-light-sidebar: #ececee;
-  --nova-light-surface: #ffffff;
-  --nova-light-inset: #f0f0f2;
-  --nova-light-text: #1d1d1f;
-  --nova-light-text-secondary: #6e6e73;
-  --nova-light-hairline: rgba(0, 0, 0, 0.08);
-  --nova-light-hairline-strong: rgba(0, 0, 0, 0.14);
-  --nova-light-accent-hover: #0066cc;
-  --nova-light-success: #248a3d;
-  --nova-light-warning: #b25000; /* ambre assombri : lisible sur blanc */
-  --nova-light-danger: #d70015;
-  --nova-light-ultra: #7a5cba; /* lilas Ultra assombri : lisible sur blanc */
+  /* ---- Ciel (clair, défaut) ----------------------------------------------- */
+  --nova-light-window: #e6f1ff;
+  /* Couleurs relevées sur la planche « Ciel ». */
+  --nova-light-sky:
+    radial-gradient(55% 75% at 12% 6%, #6fe6ff 0, transparent 78%),
+    radial-gradient(50% 70% at 94% 4%, #a4c4ff 0, transparent 75%),
+    radial-gradient(48% 58% at 34% 102%, #d8bcff 0, transparent 78%),
+    radial-gradient(45% 60% at 100% 96%, #6ef7ff 0, transparent 78%), #b0dcff;
+  --nova-light-sidebar: rgba(255, 255, 255, 0.24);
+  --nova-light-surface: rgba(255, 255, 255, 0.4);
+  --nova-light-inset: rgba(255, 255, 255, 0.55);
+  --nova-light-pop: rgba(244, 249, 255, 0.78);
+  --nova-light-pop-solid: #f4f9ff;
+  --nova-light-edge: rgba(255, 255, 255, 0.8);
+  --nova-light-hover: rgba(0, 98, 204, 0.12);
+  --nova-light-shade: rgba(20, 45, 130, 0.5);
+  --nova-light-text: #0e1628;
+  --nova-light-text-secondary: #36425a;
+  --nova-light-hairline: rgba(50, 80, 150, 0.15);
+  --nova-light-hairline-strong: rgba(50, 80, 150, 0.28);
+  --nova-light-accent: #0062cc;
+  --nova-light-accent-hover: #0052ab;
+  --nova-light-on-accent: #ffffff;
+  --nova-light-success: #13692c;
+  --nova-light-warning: #8a3d00;
+  --nova-light-danger: #a8000e;
+  --nova-light-ultra: #5f3fa3;
 
   /* ---- Paire claire/sombre (consommée par App.css data-theme) --------------
      Le sélecteur de thème bascule réellement : sombre = identité « bleu
      nuit », clair = palette claire Nova ci-dessus. */
   --light-color-text: var(--nova-light-text);
   --light-color-background: var(--nova-light-window);
-  --light-color-logo-primary: var(--nova-accent);
+  --light-color-logo-primary: var(--nova-light-accent);
   --light-color-logo-stroke: var(--nova-light-text);
 
   --dark-color-text: var(--nova-text);
@@ -63,16 +84,14 @@
   --dark-color-logo-stroke: var(--nova-text);
 
   /* ---- Tokens historiques référencés dans tout le code ------------------- */
-  /* #da5893 (rose Handy) -> bleu d'action Nova. C'est LA couleur des boutons
-     primaires et des interrupteurs actifs. */
-  --color-background-ui: var(--nova-accent);
+  --color-background-ui: var(--color-accent);
   --color-text-stroke: var(--nova-light-text);
-  --color-mid-gray: var(--nova-text-secondary);
+  --color-mid-gray: #6c7a9c;
 
   /* ---- Active tokens (default = light Nova) ------------------------------ */
   --color-text: var(--nova-light-text);
   --color-background: var(--nova-light-window);
-  --color-logo-primary: var(--nova-accent);
+  --color-logo-primary: var(--nova-light-accent);
   --color-logo-stroke: var(--nova-light-text);
 
   /* ---- Surfaces Nova exposées à Tailwind (voir App.css) ------------------ */
@@ -82,7 +101,14 @@
   --color-text-secondary: var(--nova-light-text-secondary);
   --color-hairline: var(--nova-light-hairline);
   --color-hairline-strong: var(--nova-light-hairline-strong);
-  --color-accent: var(--nova-accent);
+  --color-accent: var(--nova-light-accent);
+  --color-on-accent: var(--nova-light-on-accent);
+  --color-pop: var(--nova-light-pop);
+  --color-pop-solid: var(--nova-light-pop-solid);
+  --color-edge: var(--nova-light-edge);
+  --color-hover: var(--nova-light-hover);
+  --color-shade: var(--nova-light-shade);
+  --nova-window-sky: var(--nova-light-sky);
   --color-accent-hover: var(--nova-light-accent-hover);
   --color-success: var(--nova-light-success);
   --color-warning: var(--nova-light-warning);
@@ -97,9 +123,9 @@
   --nova-space-md: 1rem;
   --nova-space-lg: 1.5rem;
   --nova-space-xl: 2rem;
-  --nova-radius-control: 9px;
-  --nova-radius-card: 13px;
-  --nova-radius-modal: 16px;
+  --nova-radius-control: 14px;
+  --nova-radius-card: 20px;
+  --nova-radius-modal: 26px;
   --nova-control-height: 2.5rem;
   --nova-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
   --nova-shadow-floating: 0 8px 30px rgba(0, 0, 0, 0.1);
@@ -120,30 +146,63 @@
   --orb-glow: 126, 146, 214;
 
   /* ---- Géométrie (planche de fondation « Quiet Engineering ») -------------
-     Quatre rayons seulement, du plus serré au plus large. La pilule (999px)
-     reste réservée au statut. Exposés à Tailwind dans App.css : rounded-chip,
+     Quatre rayons, du plus serré au plus large. Les boutons sont des pilules. Exposés à Tailwind dans App.css : rounded-chip,
      rounded-control, rounded-card, rounded-panel. */
-  --radius-chip: 8px; /* badge, pastille          */
-  --radius-control: 10px; /* bouton, champ            */
-  --radius-card: 12px; /* carte, groupe            */
-  --radius-panel: 16px; /* panneau, dialogue        */
+  --radius-chip: 12px; /* badge, pastille          */
+  --radius-control: 14px; /* bouton, champ            */
+  --radius-card: 20px; /* carte, groupe            */
+  --radius-panel: 26px; /* panneau, dialogue        */
 
   /* Hauteurs de contrôle. Exprimées en px et non en rem : la base typographique
      est à 15px, un `h-9` Tailwind vaudrait 33,75px et non 36px. */
-  --control-h-sm: 32px;
-  --control-h: 36px;
-  --control-h-lg: 40px;
+  --control-h-sm: 34px;
+  --control-h: 40px;
+  --control-h-lg: 44px;
 
   /* ---- Élévation : trois niveaux, jamais plus ----------------------------
      1 surface posée · 2 panneau flottant, menu · 3 overlay modal.
      Partout ailleurs, un filet `--color-hairline` suffit. */
-  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow-floating: 0 8px 24px -8px rgba(0, 0, 0, 0.65);
-  --shadow-overlay: 0 24px 60px -16px rgba(0, 0, 0, 0.8);
+  --shadow-raised: 0 2px 6px -1px var(--color-shade);
+  --shadow-floating:
+    inset 0 0 0 1px var(--color-edge), 0 22px 44px -14px var(--color-shade);
+  --shadow-overlay:
+    inset 0 0 0 1px var(--color-edge), 0 30px 70px -20px var(--color-shade);
+  --shadow-glass:
+    inset 0 0 0 1px var(--color-edge),
+    inset 0 1.5px 0 color-mix(in srgb, var(--color-edge) 60%, transparent),
+    0 14px 32px -18px var(--color-shade);
 
   /* ---- Mouvement : court, sobre, interruptible --------------------------- */
   --motion-micro: 120ms; /* survol, appui, bascule   */
   --motion-standard: 180ms; /* apparition, sélection    */
   --motion-panel: 220ms; /* dialogue, overlay        */
+  /* Ressort physique échantillonné : le moteur d'affichage le joue seul. */
+  --spring: linear(
+    0,
+    0.048,
+    0.163,
+    0.309,
+    0.462,
+    0.606,
+    0.731,
+    0.833,
+    0.911,
+    0.969,
+    1.007,
+    1.03,
+    1.042,
+    1.046,
+    1.044,
+    1.039,
+    1.032,
+    1.025,
+    1.019,
+    1.013,
+    1.008,
+    1.004,
+    1.002,
+    1,
+    1
+  );
   --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

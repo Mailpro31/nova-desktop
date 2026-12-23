@@ -117,7 +117,7 @@ const Home: React.FC<{
           <button
             type="button"
             onClick={() => onOpen(next.lesson.id)}
-            className="mt-3 rounded-chip bg-accent px-3.5 py-1.5 text-sm text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-3 rounded-chip bg-accent px-3.5 py-1.5 text-sm text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {resuming ? t("learn.resume") : t("learn.start")}
           </button>

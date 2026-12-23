@@ -23,10 +23,12 @@ export interface BubblePreferences {
   apps: Record<ChosenGroup, string>;
   /** Les applications où l'élève dit s'être connecté. */
   connected: string[];
+  /** Les applications coupées dans la page Applications : la bulle les tait. */
+  hidden: string[];
   habits: Record<string, number>;
 }
 
-const DEFAULT_APPS: Record<ChosenGroup, string> = {
+export const DEFAULT_APPS: Record<ChosenGroup, string> = {
   ai: "copilot",
   translate: "deepl",
   notes: "onenote",
@@ -44,10 +46,11 @@ export function loadBubblePreferences(): BubblePreferences {
         ...raw.apps,
       },
       connected: Array.isArray(raw.connected) ? raw.connected : [],
+      hidden: Array.isArray(raw.hidden) ? raw.hidden : [],
       habits: raw.habits && typeof raw.habits === "object" ? raw.habits : {},
     };
   } catch {
-    return { apps: { ...DEFAULT_APPS }, connected: [], habits: {} };
+    return { apps: { ...DEFAULT_APPS }, connected: [], hidden: [], habits: {} };
   }
 }
 

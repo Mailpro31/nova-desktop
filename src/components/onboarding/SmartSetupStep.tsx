@@ -2,7 +2,9 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle, Check } from "@/components/icons/iconsax";
 
+import { Card, Row } from "../ui/Menu";
 import OnboardingStepShell from "./OnboardingStepShell";
+import { getLanguageLabel } from "@/lib/constants/languages";
 import { formatKeyCombination } from "../../lib/utils/keyboard";
 import { useOsType } from "../../hooks/useOsType";
 import { useOrganizationContext } from "@/hooks/useOrganizationContext";
@@ -21,7 +23,7 @@ interface SmartSetupStepProps {
 
 type RowTone = "ok" | "warn";
 
-interface Row {
+interface SetupRow {
   label: string;
   value: string;
   tone: RowTone;
@@ -53,11 +55,14 @@ export const SmartSetupStep: React.FC<SmartSetupStepProps> = ({
   // servir donnait le registre école à un tenant dont on ne savait rien.
   const { organization } = useOrganizationContext();
 
-  const rows: Row[] = [
+  const rows: SetupRow[] = [
     {
       label: t("onboarding.smartSetup.row.microphone"),
       value:
-        readiness.microphoneName ?? t("onboarding.smartSetup.value.notSet"),
+        readiness.microphoneName?.toLowerCase() === "default"
+          ? t("microphone.automatic")
+          : (readiness.microphoneName ??
+            t("onboarding.smartSetup.value.notSet")),
       tone: readiness.microphone === "ready" ? "ok" : "warn",
     },
     {
@@ -77,7 +82,9 @@ export const SmartSetupStep: React.FC<SmartSetupStepProps> = ({
     {
       label: t("onboarding.smartSetup.row.language"),
       value:
-        readiness.language ?? t("onboarding.smartSetup.value.autoDetected"),
+        readiness.language && readiness.language !== "auto"
+          ? (getLanguageLabel(readiness.language) ?? readiness.language)
+          : t("onboarding.smartSetup.value.autoDetected"),
       tone: "ok",
     },
   ];
@@ -94,40 +101,33 @@ export const SmartSetupStep: React.FC<SmartSetupStepProps> = ({
       onContinue={onAccept}
       continueLabel={t("onboarding.smartSetup.use")}
     >
-      <div className="rounded-card border border-hairline px-4">
+      <Card>
         {rows.map((row) => (
-          <div
+          <Row
             key={row.label}
-            className="flex items-center justify-between gap-6 py-3 border-b border-hairline last:border-b-0"
+            title={row.label}
+            value={
+              <span className={row.tone === "ok" ? "" : "text-warning"}>
+                {row.value}
+              </span>
+            }
           >
-            <span className="text-sm text-text-secondary shrink-0">
-              {row.label}
-            </span>
-            <span
-              className={`flex items-center gap-2 text-sm font-medium text-right ${
-                row.tone === "ok" ? "text-text" : "text-warning"
-              }`}
-            >
-              {row.tone === "ok" ? (
-                <Check
-                  size={14}
-                  strokeWidth={2}
-                  className="text-success shrink-0"
-                  aria-hidden="true"
-                />
-              ) : (
-                <AlertTriangle
-                  size={14}
-                  strokeWidth={2}
-                  className="shrink-0"
-                  aria-hidden="true"
-                />
-              )}
-              <span className="truncate">{row.value}</span>
-            </span>
-          </div>
+            {row.tone === "ok" ? (
+              <Check
+                size={18}
+                className="shrink-0 text-success"
+                aria-hidden="true"
+              />
+            ) : (
+              <AlertTriangle
+                size={18}
+                className="shrink-0 text-warning"
+                aria-hidden="true"
+              />
+            )}
+          </Row>
         ))}
-      </div>
+      </Card>
     </OnboardingStepShell>
   );
 };

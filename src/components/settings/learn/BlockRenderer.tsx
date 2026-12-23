@@ -223,7 +223,7 @@ const AiExercise: React.FC<BlockProps> = ({ block, onSettled }) => {
           await runExercise(block.id, exerciseId, answer);
           onSettled(block.id);
         }}
-        className="inline-flex items-center gap-2 rounded-chip bg-accent px-3 py-1.5 text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="inline-flex items-center gap-2 rounded-chip bg-accent px-3 py-1.5 text-sm text-on-accent transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Sparkles size={14} aria-hidden />
         {state.status === "running"

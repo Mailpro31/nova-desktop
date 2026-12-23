@@ -75,11 +75,11 @@ test.describe("Nova Campus visual reference", () => {
 
     await page
       .getByRole("button", {
-        name: /Example Engineering School.*Managed by Example Engineering School/,
+        name: /My school.*Managed by Example Engineering School/,
       })
       .click();
     await expect(
-      page.getByRole("heading", { name: "Example Engineering School" }),
+      page.getByRole("heading", { name: "My school" }),
     ).toBeVisible();
     await capture(page, testInfo, "campus-organization-light");
 

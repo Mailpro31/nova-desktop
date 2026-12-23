@@ -78,11 +78,15 @@ describe("La page Styles", () => {
 
   test("un Style désactivé porte le bandeau de l'organisation", () => {
     expect(styles).toContain('t("styles.disabledByOrganization")');
-    expect(styles).toContain("serverIdentity?.disabledStyleIds");
+    expect(
+      code("src/components/settings/post-processing/useStyles.ts"),
+    ).toContain("serverIdentity?.disabledStyleIds");
   });
 
   test("un Style désactivé ne se choisit pas", () => {
-    expect(styles).toContain("disabledByOrganization ? undefined : onSelect");
+    expect(styles).toContain(
+      "disabled={active || style.disabledByOrganization}",
+    );
   });
 });
 

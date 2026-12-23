@@ -1,17 +1,13 @@
-import React, { useId, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PencilLine } from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
-import { Button } from "../../ui/Button";
 import { commands, type LearnableTerm } from "@/bindings";
-import { useSettings } from "@/hooks/useSettings";
-
-interface HistoryCorrectionProps {
-  entryId: number;
-  text: string;
-  disabled?: boolean;
-}
+import { Button } from "../../ui/Button";
+import { Dialog } from "../../ui/Dialog";
+import { Card, Row } from "../../ui/Menu";
+import { Switch } from "../../ui/Switch";
+import { Textarea } from "../../ui/Textarea";
 
 const termKey = (term: LearnableTerm) => `${term.heard}→${term.expected}`;
 
@@ -20,24 +16,22 @@ const termKey = (term: LearnableTerm) => `${term.heard}→${term.expected}`;
  *
  * Ce que l'élève corrige est ce que le moteur entend mal chez lui. Nova le lui
  * **propose** pour son vocabulaire — qui guide aussi, côté serveur, la
- * transcription suivante. Chaque terme est une case décochable ; rien n'est
- * ajouté sans un clic. Ce qui peut s'apprendre, et surtout ce qui ne s'apprend
- * jamais (un mot courant, une majuscule de début de phrase, une phrase
- * réécrite), est décidé côté Rust : `voice_calibration::corrected_terms`.
+ * transcription suivante. Chaque terme se décoche ; rien n'est ajouté sans un
+ * clic. Ce qui peut s'apprendre, et surtout ce qui ne s'apprend jamais (un mot
+ * courant, une majuscule de début de phrase, une phrase réécrite), est décidé
+ * côté Rust : `voice_calibration::corrected_terms`.
  */
-export const HistoryCorrection: React.FC<HistoryCorrectionProps> = ({
-  entryId,
-  text,
-  disabled,
-}) => {
+export const HistoryCorrection: React.FC<{
+  entryId: number;
+  text: string;
+  onClose: () => void;
+}> = ({ entryId, text, onClose }) => {
   const { t } = useTranslation();
-  const { getSetting, updateSetting } = useSettings();
-  const fieldId = useId();
-  const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(text);
   const [saving, setSaving] = useState(false);
   const [terms, setTerms] = useState<LearnableTerm[]>([]);
-  const [rejected, setRejected] = useState<Set<string>>(new Set());
+  const [rejected, setRejected] = useState<string[]>([]);
+  const learning = terms.length > 0;
 
   const save = async () => {
     setSaving(true);
@@ -47,121 +41,86 @@ export const HistoryCorrection: React.FC<HistoryCorrectionProps> = ({
       toast.error(t("settings.history.correction.error"));
       return;
     }
-    setEditing(false);
-    setRejected(new Set());
-    setTerms(result.data);
+    if (result.data.length === 0) onClose();
+    else setTerms(result.data);
   };
 
   const learn = async () => {
-    const accepted = terms.filter((term) => !rejected.has(termKey(term)));
+    const accepted = terms.filter((term) => !rejected.includes(termKey(term)));
+    setSaving(true);
     for (const term of accepted) {
       await commands.learnOrganizationDictionary(term.heard, term.expected);
     }
-    setTerms([]);
     if (accepted.length > 0)
       toast.success(t("settings.history.correction.learned"));
+    onClose();
   };
 
-  const toggle = (term: LearnableTerm) =>
-    setRejected((previous) => {
-      const next = new Set(previous);
-      const key = termKey(term);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-
-  if (editing) {
-    return (
-      <div className="flex flex-col gap-2">
-        <label htmlFor={fieldId} className="text-xs text-text-secondary">
-          {t("settings.history.correction.field")}
-        </label>
-        <textarea
-          id={fieldId}
+  return (
+    <Dialog
+      open
+      title={t(
+        learning
+          ? "settings.history.correction.learnTitle"
+          : "settings.history.correction.start",
+      )}
+      description={
+        learning ? t("settings.history.correction.proposal") : undefined
+      }
+      closeLabel={t("common.close")}
+      // Un clic à côté ne doit pas perdre un texte déjà corrigé.
+      closeOnBackdrop={draft === text}
+      onOpenChange={onClose}
+      footer={
+        <>
+          <Button variant="secondary" disabled={saving} onClick={onClose}>
+            {t(learning ? "settings.history.correction.skip" : "common.cancel")}
+          </Button>
+          <Button
+            disabled={saving || !draft.trim()}
+            onClick={() => void (learning ? learn() : save())}
+          >
+            {t(
+              learning
+                ? "settings.history.correction.learn"
+                : "settings.history.correction.save",
+            )}
+          </Button>
+        </>
+      }
+    >
+      {learning ? (
+        <Card>
+          {terms.map((term) => {
+            const key = termKey(term);
+            const label = t("settings.history.correction.term", {
+              expected: term.expected,
+              heard: term.heard,
+            });
+            return (
+              <Row key={key} title={label}>
+                <Switch
+                  label={label}
+                  checked={!rejected.includes(key)}
+                  onChange={(on) =>
+                    setRejected((now) =>
+                      on ? now.filter((other) => other !== key) : [...now, key],
+                    )
+                  }
+                />
+              </Row>
+            );
+          })}
+        </Card>
+      ) : (
+        <Textarea
+          aria-label={t("settings.history.correction.field")}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          rows={4}
-          className="w-full resize-y rounded-control border border-hairline-strong bg-inset px-3 py-2 text-sm text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          rows={8}
+          className="w-full"
         />
-        <div className="flex items-center gap-2">
-          <Button
-            variant="primary"
-            size="sm"
-            disabled={saving || !draft.trim()}
-            onClick={() => void save()}
-          >
-            {t("settings.history.correction.save")}
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={saving}
-            onClick={() => {
-              setEditing(false);
-              setDraft(text);
-            }}
-          >
-            {t("common.cancel")}
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex flex-col gap-2">
-      <div>
-        <Button
-          variant="ghost"
-          size="sm"
-          disabled={disabled}
-          onClick={() => {
-            setDraft(text);
-            setTerms([]);
-            setEditing(true);
-          }}
-        >
-          <PencilLine size={14} strokeWidth={2} aria-hidden="true" />
-          {t("settings.history.correction.start")}
-        </Button>
-      </div>
-      {terms.length > 0 && (
-        <fieldset className="flex flex-col gap-2 rounded-card border border-hairline px-3.5 py-3">
-          <legend className="px-1 text-sm text-text">
-            {t("settings.history.correction.proposal")}
-          </legend>
-          {terms.map((term) => (
-            <label
-              key={termKey(term)}
-              className="flex cursor-pointer items-start gap-3 text-sm text-text"
-            >
-              <input
-                type="checkbox"
-                className="mt-1"
-                checked={!rejected.has(termKey(term))}
-                onChange={() => toggle(term)}
-              />
-              <span>
-                {t("settings.history.correction.term", {
-                  expected: term.expected,
-                  heard: term.heard,
-                })}
-              </span>
-            </label>
-          ))}
-          <div className="flex items-center gap-2 pt-1">
-            <Button variant="primary" size="sm" onClick={() => void learn()}>
-              {t("settings.history.correction.learn")}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => setTerms([])}>
-              {t("settings.history.correction.skip")}
-            </Button>
-          </div>
-        </fieldset>
       )}
-    </div>
+    </Dialog>
   );
 };
-
-export default HistoryCorrection;

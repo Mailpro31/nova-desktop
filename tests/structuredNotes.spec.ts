@@ -34,7 +34,10 @@ const school = (engineeringNotes: boolean) => ({
 });
 
 test.describe("Structured notes", () => {
-  test("sits after Prompts and structures notes by type", async ({ page }) => {
+  // Page hors du menu depuis la refonte du 23/12 : le code reste.
+  test.skip("sits after Prompts and structures notes by type", async ({
+    page,
+  }) => {
     await mockTauri(page, {
       session,
       config: school(true),

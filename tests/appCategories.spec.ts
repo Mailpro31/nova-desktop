@@ -76,7 +76,9 @@ test.describe("app categories follow the organization", () => {
     }
   });
 
-  test("Nova Commands and AI Skills stay when open", async ({ page }) => {
+  test("the menu keeps five pages, whatever the organization opens", async ({
+    page,
+  }) => {
     await mockTauri(page, {
       session,
       config: {
@@ -91,25 +93,17 @@ test.describe("app categories follow the organization", () => {
     });
     await page.goto("/");
 
-    for (const name of ["Nova Commands", "AI Skills"]) {
+    for (const name of ["Home", "History", "Styles", "My words", "Apps"]) {
       await expect(
         nav(page).getByRole("button", { name, exact: true }),
       ).toBeVisible();
+      await nav(page).getByRole("button", { name, exact: true }).click();
+      await expect(page.locator("main")).toBeVisible();
     }
-  });
-
-  test("without an announcement every category stays", async ({ page }) => {
-    await mockTauri(page, {
-      session,
-      config: school,
-      onboardingCompleted: true,
-    });
-    await page.goto("/");
-
-    for (const name of ["Styles", "Prompts", "History", "Learn"]) {
+    for (const name of ["Nova Commands", "AI Skills", "Prompts", "Learn"]) {
       await expect(
         nav(page).getByRole("button", { name, exact: true }),
-      ).toBeVisible();
+      ).toHaveCount(0);
     }
   });
 });

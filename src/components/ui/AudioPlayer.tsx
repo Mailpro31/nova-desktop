@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { Play, Pause } from "@/components/icons/iconsax";
+import { IconButton } from "./Menu";
 
 interface AudioPlayerProps {
   /** Audio source URL. If not provided, onLoadRequest must be provided. */
@@ -16,6 +18,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
   className = "",
   autoPlay = false,
 }) => {
+  const { t } = useTranslation();
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -231,26 +234,21 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
     <div className={`flex items-center gap-3 ${className}`}>
       <audio ref={audioRef} src={src ?? undefined} preload="metadata" />
 
-      <button
+      <IconButton
+        icon={isPlaying ? Pause : Play}
+        label={t(isPlaying ? "common.pause" : "common.play")}
         onClick={togglePlay}
         disabled={isLoading}
-        className="transition-colors duration-[120ms] cursor-pointer text-text hover:text-accent disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-chip"
-        aria-label={isPlaying ? "Pause" : "Play"}
-      >
-        {isPlaying ? (
-          <Pause width={20} height={20} fill="currentColor" />
-        ) : (
-          <Play width={20} height={20} fill="currentColor" />
-        )}
-      </button>
+      />
 
-      <div className="flex-1 flex items-center gap-2">
-        <span className="text-xs text-text/60 min-w-[30px] tabular-nums">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <span className="text-xs text-text-secondary min-w-[30px] tabular-nums">
           {formatTime(currentTime)}
         </span>
 
         <input
           type="range"
+          aria-label={t("common.audioPosition")}
           min="0"
           max={duration || 0}
           step="0.01"
@@ -258,13 +256,13 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
           onChange={handleSeek}
           onMouseDown={handleSliderMouseDown}
           onTouchStart={handleSliderTouchStart}
-          className={`flex-1 h-1 rounded-full appearance-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${progressPercent >= 99.5 ? "[&::-webkit-slider-thumb]:translate-x-0.5 [&::-moz-range-thumb]:translate-x-0.5" : ""}`}
+          className={`min-w-0 flex-1 h-1.5 rounded-full appearance-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${progressPercent >= 99.5 ? "[&::-webkit-slider-thumb]:translate-x-0.5 [&::-moz-range-thumb]:translate-x-0.5" : ""}`}
           style={{
-            background: `linear-gradient(to right, var(--color-accent) 0%, var(--color-accent) ${progressPercent}%, rgba(128, 128, 128, 0.2) ${progressPercent}%, rgba(128, 128, 128, 0.2) 100%)`,
+            background: `linear-gradient(to right, var(--color-accent) 0%, var(--color-accent) ${progressPercent}%, var(--color-hairline-strong) ${progressPercent}%, var(--color-hairline-strong) 100%)`,
           }}
         />
 
-        <span className="text-xs text-text/60 min-w-[30px] tabular-nums">
+        <span className="text-xs text-text-secondary min-w-[30px] tabular-nums">
           {formatTime(duration)}
         </span>
       </div>

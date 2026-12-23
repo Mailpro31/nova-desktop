@@ -73,7 +73,7 @@ export class AppErrorBoundary extends React.Component<Props, State> {
         </div>
         <button
           type="button"
-          className="inline-flex h-[var(--control-h-lg)] cursor-pointer items-center justify-center rounded-control border border-accent bg-accent px-[18px] text-sm font-semibold text-white"
+          className="inline-flex h-[var(--control-h-lg)] cursor-pointer items-center justify-center rounded-control border border-accent bg-accent px-[18px] text-sm font-semibold text-on-accent"
           onClick={() => {
             relaunch().catch(() => window.location.reload());
           }}

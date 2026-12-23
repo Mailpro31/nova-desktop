@@ -1011,12 +1011,17 @@ test.describe("each organization reads its own words", () => {
     await page.goto("/");
 
     await page.getByRole("button", { name: /Example Company/ }).click();
+    await page
+      .getByRole("main")
+      .getByRole("button", { name: /Example Company/ })
+      .click();
     await expect(
       page.getByText("What your organization provides"),
     ).toBeVisible();
     await expect(page.locator("body")).not.toContainText(
       /institution|Nova Campus|Campus connected|school/i,
     );
+    await page.keyboard.press("Escape");
 
     await page.getByRole("button", { name: "Sign out", exact: true }).click();
     await expect(
@@ -1039,6 +1044,10 @@ test.describe("each organization reads its own words", () => {
     await page.goto("/");
 
     await page.getByRole("button", { name: /Example School/ }).click();
+    await page
+      .getByRole("main")
+      .getByRole("button", { name: /Example School/ })
+      .click();
     await expect(
       page.getByText("What your institution provides"),
     ).toBeVisible();

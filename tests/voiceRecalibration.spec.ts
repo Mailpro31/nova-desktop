@@ -41,9 +41,8 @@ test.describe("voice recalibration", () => {
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
 
-    // Le micro vit sous l'onglet Voix : c'est là qu'on cherche sa voix.
-    await page.getByRole("tab", { name: "Voice", exact: true }).click();
-    await page.getByRole("button", { name: "Recalibrate my voice" }).click();
+    await page.getByRole("button", { name: /^My voice/ }).click();
+    await page.getByRole("button", { name: /^Set up my voice/ }).click();
     await expect(
       page.getByRole("heading", { name: "Let Nova learn your voice" }),
     ).toBeVisible();
@@ -51,8 +50,6 @@ test.describe("voice recalibration", () => {
     // Rien n'est enregistré tant que le calibrage n'est pas mené au bout :
     // l'annuler ramène aux réglages tels qu'ils étaient.
     await page.getByRole("button", { name: "Cancel", exact: true }).click();
-    await expect(
-      page.getByRole("button", { name: "Recalibrate my voice" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: /^My voice/ })).toBeVisible();
   });
 });

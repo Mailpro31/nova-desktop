@@ -1,153 +1,93 @@
 import React, { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Check, ChevronRight, FileAudio } from "@/components/icons/iconsax";
+import { Trans, useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
-import NovaOrb from "./NovaOrb";
-import { useHomeState, type HeroSituation } from "./useHomeState";
-import { OrganizationFileTranscribeModal } from "./OrganizationFileTranscribeModal";
-import { PilotSurvey } from "./PilotSurvey";
-import { Button } from "../../ui/Button";
-import { KeyboardShortcut } from "../../ui/KeyboardShortcut";
-import { announcedTypeFrom } from "@/lib/organization/wording";
+import { commands } from "@/bindings";
+import { Check, Copy, FileAudio } from "@/components/icons/iconsax";
+import { useSettings } from "@/hooks/useSettings";
+import { styleColor } from "@/lib/styleColors";
 import { useOrganizationStore } from "@/stores/organizationStore";
-import { homeEngineLabelKey } from "./engineLabel";
 import { formatRelativeTime } from "@/utils/dateFormat";
 import type { SidebarSection } from "../../Sidebar";
+import { Button } from "../../ui/Button";
+import { KeyboardShortcut } from "../../ui/KeyboardShortcut";
+import {
+  Card,
+  IconButton,
+  Row,
+  SectionLabel,
+  SharpText,
+  StyleTag,
+} from "../../ui/Menu";
+import { dictationText, historyStyleLabel } from "../history/useHistoryGroups";
+import { MicrophoneRow } from "../MicrophoneRow";
+import { ShortcutDialog } from "../ShortcutDialog";
+import { FileTranscription } from "./FileTranscription";
+import NovaOrb from "./NovaOrb";
+import { PilotSurvey } from "./PilotSurvey";
+import { StyleRow } from "./StyleRow";
+import { useHomeState, type HomeState } from "./useHomeState";
 
 interface HomeSettingsProps {
   onNavigate?: (section: SidebarSection) => void;
 }
 
-/**
- * Accueil de Nova — le centre de contrôle calme.
- *
- * Un seul accueil pour les deux distributions : le contenu s'adapte, la page
- * ne se dédouble pas. Il répond à quatre questions, dans cet ordre : Nova
- * est-il prêt ? comment m'en servir maintenant ? qu'est-ce qui est actif ?
- * qu'est-ce qui reste à découvrir ?
- *
- * Il **évolue avec l'usage** : tant que rien n'a été dicté, le héros explique
- * le geste et la liste de démarrage est visible ; ensuite le héros se resserre
- * et la liste disparaît d'elle-même. Personne ne doit lire « appuyez sur
- * Ctrl+Espace pour commencer » pendant six mois.
- *
- * Ce qu'il ne fait pas : afficher un statut déjà porté par la barre latérale,
- * montrer du texte dicté, ni empiler des cartes. Voir le compte rendu d'étape
- * pour ce qui en a été retiré et pourquoi.
- */
+/** Accueil : Nova est-il prêt, comment dicter, et la dernière dictée. */
 export const HomeSettings: React.FC<HomeSettingsProps> = ({ onNavigate }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const home = useHomeState();
-  // Nature annoncée par le serveur : elle choisit « établissement » ou un
-  // libellé neutre pour la rangée Moteur.
-  const organizationType = useOrganizationStore((state) =>
-    announcedTypeFrom(
-      state.serverIdentity?.organizationType,
-      state.config?.organization_type,
-    ),
-  );
-  const externalAi = useOrganizationStore(
-    (state) => state.config?.processing_location === "external_ai_provider",
-  );
   const connected = useOrganizationStore((state) => state.session !== null);
-  const [fileModalOpen, setFileModalOpen] = useState(false);
-
-  const compact = !home.isNewUser;
+  const [open, setOpen] = useState<"key" | "file" | null>(null);
 
   return (
     <>
-      <section
-        className="flex flex-col items-center text-center"
-        // Assez d'air pour que le héros respire, assez peu pour qu'une
-        // fenêtre de 620 px laisse voir le début de la liste de démarrage.
-        style={{
-          paddingTop: compact ? 16 : 28,
-          paddingBottom: compact ? 24 : 32,
-        }}
-      >
-        <NovaOrb state={home.orb} size={compact ? 40 : 64} />
-
+      <section className="mb-[26px] flex flex-col items-center pt-[18px] text-center">
+        <NovaOrb state={home.orb} size={88} />
         <h1
-          className="mt-5 font-semibold tracking-[-0.015em] text-text"
-          style={{ fontSize: compact ? 20 : 26 }}
-          // L'état est annoncé, pas seulement peint : l'orbe ne le porte jamais
-          // seule.
+          className="mt-5 text-[32px] font-[640] leading-tight tracking-[-0.02em] text-text"
+          // L'état est annoncé, pas seulement peint par l'orbe.
           aria-live="polite"
         >
-          {t(`home.hero.${home.situation}.title`)}
+          <SharpText text={t(`home.hero.${home.situation}.title`)} />
         </h1>
-
         <HeroAction
-          situation={home.situation}
-          serverName={home.serverName}
-          organizationSuspended={home.organizationSuspended}
-          shortcut={home.shortcut}
+          home={home}
           onNavigate={onNavigate}
+          onChangeKey={() => setOpen("key")}
         />
       </section>
 
-      {/* « Qu'est-ce qui est actif ? » — des rangées, pas des cartes : quatre
-          couples libellé/valeur ne forment pas quatre regroupements. */}
-      <section aria-labelledby="home-active">
-        <h2
-          id="home-active"
-          className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-secondary"
-        >
-          {t("home.active.title")}
-        </h2>
-        <dl>
-          <ActiveRow
-            label={t("home.active.style")}
-            value={home.styleName ?? t("home.active.styleAutomatic")}
-            onClick={() => onNavigate?.("postprocessing")}
-          />
-          {home.engineKey && (
-            <ActiveRow
-              label={t("home.active.engine")}
-              value={t(
-                homeEngineLabelKey(
-                  home.engineKey,
-                  organizationType,
-                  externalAi,
-                ),
-              )}
-            />
-          )}
-          {home.microphoneName && (
-            <ActiveRow
-              label={t("home.active.microphone")}
-              value={home.microphoneName}
-            />
-          )}
-          {home.lastDictationAt !== null && (
-            // Un horodatage, jamais le contenu : l'accueil peut être vu
-            // par-dessus l'épaule de l'utilisateur.
-            <ActiveRow
-              label={t("home.active.lastDictation")}
-              value={formatRelativeTime(
-                String(home.lastDictationAt),
-                i18n.language,
-              )}
-              onClick={() => onNavigate?.("history")}
-            />
-          )}
-        </dl>
-      </section>
+      <Card>
+        <StyleRow onCreate={() => onNavigate?.("postprocessing")} />
+        <MicrophoneRow title={t("home.active.microphone")} />
+        <Row
+          icon={FileAudio}
+          title={t("organization.files.title")}
+          onClick={() => setOpen("file")}
+        />
+      </Card>
+
+      {home.lastEntry && <LastDictation entry={home.lastEntry} />}
 
       {home.showChecklist && (
-        <section className="mt-[32px]" aria-labelledby="home-checklist">
-          <h2
-            id="home-checklist"
-            className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-secondary"
-          >
-            {t("home.checklist.title")}
-          </h2>
-          <ul className="flex flex-col gap-0.5">
+        <section>
+          <SectionLabel>{t("home.checklist.title")}</SectionLabel>
+          <Card>
             {home.checklist.map((item) => (
-              <ChecklistRow
+              <Row
                 key={item.id}
-                label={t(item.labelKey)}
-                done={item.done}
+                media={<ChecklistMark done={item.done} />}
+                title={
+                  <>
+                    {t(item.labelKey)}
+                    <span className="sr-only">
+                      {" "}
+                      {item.done
+                        ? t("home.checklist.done")
+                        : t("home.checklist.todo")}
+                    </span>
+                  </>
+                }
                 onClick={
                   item.target && !item.done
                     ? () => onNavigate?.(item.target!)
@@ -155,219 +95,175 @@ export const HomeSettings: React.FC<HomeSettingsProps> = ({ onNavigate }) => {
                 }
               />
             ))}
-          </ul>
+          </Card>
         </section>
       )}
 
-      {/* Transcription de fichier : seule porte d'entrée de cette capacité
-          dans tout le produit, donc elle reste ici — ce n'est pas un raccourci
-          redondant vers une destination de la barre latérale. */}
-      <section className="mt-[32px] border-t border-hairline pt-[20px]">
-        <button
-          type="button"
-          onClick={() => setFileModalOpen(true)}
-          className="flex w-full items-center gap-3 rounded-chip px-2 py-2 text-start transition-colors duration-[140ms] cursor-pointer hover:bg-mid-gray/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <FileAudio
-            size={17}
-            strokeWidth={1.75}
-            className="shrink-0 text-text-secondary"
-            aria-hidden="true"
-          />
-          <span className="flex-1 text-sm text-text">
-            {t("organization.files.actionButton")}
-          </span>
-          <ChevronRight
-            size={15}
-            strokeWidth={2}
-            className="shrink-0 text-text-secondary"
-            aria-hidden="true"
-          />
-        </button>
-      </section>
-
       {connected && !home.isNewUser && <PilotSurvey />}
 
-      <OrganizationFileTranscribeModal
-        isOpen={fileModalOpen}
-        onClose={() => setFileModalOpen(false)}
-      />
+      {open === "key" && <ShortcutDialog onClose={() => setOpen(null)} />}
+      {open === "file" && <FileTranscription onClose={() => setOpen(null)} />}
     </>
   );
 };
 
-/**
- * L'action qui suit l'état. Un raccourci quand il y en a un, un bouton vers
- * l'endroit où le problème se règle sinon — jamais un raccourci inventé.
- */
+/** La coche et le cercle vide se distinguent par leur forme, pas la couleur. */
+const ChecklistMark: React.FC<{ done: boolean }> = ({ done }) => (
+  <span
+    aria-hidden="true"
+    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+      done
+        ? "bg-accent text-on-accent"
+        : "shadow-[inset_0_0_0_1.5px_var(--color-hairline-strong)]"
+    }`}
+  >
+    {done && <Check size={12} />}
+  </span>
+);
+
+const LastDictation: React.FC<{
+  entry: NonNullable<HomeState["lastEntry"]>;
+}> = ({ entry }) => {
+  const { t, i18n } = useTranslation();
+  const { getSetting } = useSettings();
+  const styles = getSetting("post_process_prompts") ?? [];
+  const style = historyStyleLabel(entry.post_process_prompt, styles);
+  const text = dictationText(entry);
+
+  const copy = async () => {
+    const result = await commands.copyFormattedText(text);
+    if (result.status === "ok") toast.success(t("history.copied"));
+    else toast.error(t("settings.history.copyError"));
+  };
+
+  return (
+    <section>
+      <SectionLabel>{t("home.active.lastDictation")}</SectionLabel>
+      <Card>
+        <div className="flex min-h-[58px] items-start gap-3 py-3">
+          <div className="min-w-0 flex-1">
+            <p className="line-clamp-3 whitespace-pre-wrap break-words text-[15px] leading-relaxed text-text">
+              {text || t("settings.history.transcriptionFailed")}
+            </p>
+            <p className="mt-2 flex items-center gap-2 text-sm text-text-secondary">
+              {style && (
+                <StyleTag
+                  color={styleColor(
+                    styles.find((item) => item.name === style)?.id ?? style,
+                  )}
+                >
+                  {style}
+                </StyleTag>
+              )}
+              {formatRelativeTime(String(entry.timestamp), i18n.language)}
+            </p>
+          </div>
+          {text && (
+            <IconButton
+              icon={Copy}
+              label={t("settings.history.copyToClipboard")}
+              onClick={() => void copy()}
+            />
+          )}
+        </div>
+      </Card>
+    </section>
+  );
+};
+
+/** L'action qui suit l'état : la touche, ou l'endroit où le problème se règle. */
 const HeroAction: React.FC<{
-  situation: HeroSituation;
-  serverName: string | null;
-  organizationSuspended: boolean;
-  shortcut: string | null;
+  home: HomeState;
   onNavigate?: (section: SidebarSection) => void;
-}> = ({
-  situation,
-  serverName,
-  organizationSuspended,
-  shortcut,
-  onNavigate,
-}) => {
+  onChangeKey: () => void;
+}> = ({ home, onNavigate, onChangeKey }) => {
   const { t } = useTranslation();
+  const { getSetting } = useSettings();
+  const { situation, shortcut } = home;
 
-  if (situation === "checking") return null;
+  if (
+    situation === "checking" ||
+    situation === "listening" ||
+    situation === "processing"
+  )
+    return null;
 
-  // Pendant une dictée, aucune action : l'utilisateur parle ou attend.
-  if (situation === "listening" || situation === "processing") return null;
-
-  // Le texte est dans le presse-papiers — c'est la seule chose à savoir, et la
-  // touche à presser vaut mieux qu'un bouton vers les réglages.
+  // Le texte est dans le presse-papiers : la touche à presser vaut mieux qu'un
+  // bouton vers les réglages.
   if (situation === "insertionFailed") {
     return (
       <>
-        <p className="mt-2 max-w-[380px] text-sm leading-relaxed text-text-secondary">
+        <p className="mt-3 max-w-[420px] text-[16.5px] text-text-secondary">
           {t("home.hero.insertionFailed.detail")}
         </p>
-        <p className="mt-3">
-          <KeyboardShortcut binding="Ctrl+V" size="sm" />
-        </p>
+        <KeyboardShortcut binding="Ctrl+V" className="mt-3" />
       </>
     );
   }
 
-  if (situation === "ready" || situation === "organizationLocal") {
+  if (
+    shortcut &&
+    (situation === "ready" || situation === "organizationLocal")
+  ) {
     return (
-      <p className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-text-secondary">
-        {shortcut && <KeyboardShortcut binding={shortcut} />}
-        <span>{t("home.hero.dictateHint")}</span>
+      <>
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[16.5px] text-text-secondary">
+          <Trans
+            i18nKey={
+              getSetting("push_to_talk") ? "home.hero.hold" : "home.hero.press"
+            }
+            components={{
+              shortcut: (
+                <button
+                  type="button"
+                  title={t("home.key.title")}
+                  onClick={onChangeKey}
+                  className="nova-press cursor-pointer rounded-[10px]"
+                >
+                  <KeyboardShortcut binding={shortcut} />
+                </button>
+              ),
+            }}
+          />
+        </p>
         {situation === "organizationLocal" && (
-          // Un repli muet se lit comme un choix. Le poste est enrôlé : il doit
-          // dire quel serveur ne répond pas, sinon personne ne sait qu'il y a
-          // quelque chose à réparer.
-          <span
-            className="w-full text-xs text-warning"
+          // Un repli muet se lirait comme un choix : dire quel serveur se tait.
+          <p
+            className="mt-3 max-w-[460px] text-sm text-warning"
             role="status"
             aria-live="polite"
           >
-            {organizationSuspended
-              ? // Suspendu, rien n'est en panne : nommer un serveur « hors
-                // ligne » enverrait chercher un problème réseau qui n'existe pas.
-                t("organization.suspended.title")
+            {home.organizationSuspended
+              ? t("organization.suspended.title")
               : t("home.hero.organizationLocal.detail", {
                   server:
-                    serverName ??
+                    home.serverName ??
                     t("home.hero.organizationLocal.unknownServer"),
                 })}
-          </span>
+          </p>
         )}
-      </p>
+      </>
     );
   }
 
   return (
     <>
-      <p className="mt-2 max-w-[380px] text-sm leading-relaxed text-text-secondary">
+      <p className="mt-3 max-w-[420px] text-[16.5px] text-text-secondary">
         {t(`home.hero.${situation}.detail`)}
       </p>
       <Button
-        variant="secondary"
-        size="sm"
         className="mt-4"
-        onClick={() => onNavigate?.("configuration")}
+        onClick={() =>
+          situation === "shortcutMissing"
+            ? onChangeKey()
+            : onNavigate?.("configuration")
+        }
       >
-        {t("home.hero.openSettings")}
+        {situation === "shortcutMissing"
+          ? t("home.key.title")
+          : t("home.hero.openSettings")}
       </Button>
     </>
-  );
-};
-
-const ActiveRow: React.FC<{
-  label: string;
-  value: string;
-  onClick?: () => void;
-}> = ({ label, value, onClick }) => {
-  const content = (
-    <>
-      <dt className="shrink-0 text-sm text-text-secondary">{label}</dt>
-      <dd className="min-w-0 flex-1 truncate text-end text-sm text-text">
-        {value}
-      </dd>
-    </>
-  );
-
-  if (!onClick) {
-    return (
-      <div className="flex items-center gap-4 border-b border-hairline px-2 py-2.5 last:border-b-0">
-        {content}
-      </div>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex w-full items-center gap-4 border-b border-hairline px-2 py-2.5 text-start transition-colors duration-[140ms] cursor-pointer last:border-b-0 hover:bg-mid-gray/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    >
-      {content}
-      <ChevronRight
-        size={15}
-        strokeWidth={2}
-        className="shrink-0 text-text-secondary"
-        aria-hidden="true"
-      />
-    </button>
-  );
-};
-
-const ChecklistRow: React.FC<{
-  label: string;
-  done: boolean;
-  onClick?: () => void;
-}> = ({ label, done, onClick }) => {
-  const { t } = useTranslation();
-
-  const inner = (
-    <>
-      {/* La coche et le cercle vide se distinguent par leur forme autant que
-          par leur couleur ; l'état est aussi énoncé pour les lecteurs d'écran. */}
-      <span
-        aria-hidden="true"
-        className={`flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full border transition-colors duration-[160ms] ${
-          done
-            ? "border-accent bg-accent/12 text-accent"
-            : "border-hairline-strong text-transparent"
-        }`}
-      >
-        <Check size={10} strokeWidth={3} />
-      </span>
-      <span
-        className={`flex-1 text-sm transition-colors duration-[160ms] ${
-          done ? "text-text-secondary" : "text-text"
-        }`}
-      >
-        {label}
-      </span>
-      <span className="sr-only">
-        {done ? t("home.checklist.done") : t("home.checklist.todo")}
-      </span>
-    </>
-  );
-
-  return (
-    <li>
-      {onClick ? (
-        <button
-          type="button"
-          onClick={onClick}
-          className="flex w-full items-center gap-2.5 rounded-chip px-2 py-1.5 text-start transition-colors duration-[140ms] cursor-pointer hover:bg-mid-gray/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          {inner}
-        </button>
-      ) : (
-        <div className="flex items-center gap-2.5 px-2 py-1.5">{inner}</div>
-      )}
-    </li>
   );
 };
 

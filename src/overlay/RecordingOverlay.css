@@ -2,31 +2,26 @@
 
 :root {
   --s-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  /* Near-opaque app surface (theme.css --color-background at 98%). Auto-flips
-     light/dark with --color-background, so no dark-mode override is needed. */
-  --s-surface: color-mix(in srgb, var(--color-background) 98%, transparent);
-  /* Nova blue is the only action accent; the glass orb keeps its identity. */
+  /* Fenêtre transparente : rien à flouter derrière, le fond est donc opaque. */
+  --s-surface: var(--color-pop-solid);
   --s-accent: var(--color-accent);
-  --s-accent-soft: color-mix(in srgb, var(--s-accent) 16%, transparent);
+  --s-accent-soft: var(--color-hover);
   --s-danger: var(--color-danger);
-  /* Neutrals. Hairlines reuse the app's mid-gray at low opacity — same vocabulary
-     as the app's border-mid-gray/* utilities. muted is the overlay-specific
-     secondary text gray (no theme equivalent), readable at 11 px (WCAG AA). */
-  --s-muted: #6e6e6e;
-  --s-border: color-mix(in srgb, var(--color-mid-gray) 22%, transparent);
-  --s-hair: color-mix(in srgb, var(--color-mid-gray) 12%, transparent);
+  --s-muted: var(--color-text-secondary);
+  --s-border: var(--color-hairline-strong);
+  --s-hair: var(--color-hairline);
 
   /* Card geometry — single source of truth for the visible overlay sizes. The
      native overlay window (overlay.rs) is sized from these: it must be at least
      the card's max footprint (--ov-work-w for compact, --ov-open-w for Live),
      since the card is anchored flush to the screen edge in CSS. Keep overlay.rs
      in sync when these change. */
-  --ov-rest-w: 124px; /* 27.9% narrower than 172px; 40px remains clickable */
+  --ov-rest-w: 140px;
   --ov-pill-w: 184px; /* base width / Live pill before it opens or collapses */
-  --ov-work-w: 216px; /* working pill (transcribing / polishing) -- wide enough to
+  --ov-work-w: 224px; /* working pill (transcribing / polishing) -- wide enough to
                          center longer labels; shared by Live (collapsed) + minimal */
   --ov-open-w: 392px; /* Live panel, expanded */
-  --ov-base-h: 40px; /* control-row height (.sbase) */
+  --ov-base-h: 46px; /* control-row height (.sbase) */
   --ov-cap-max-h: 64px; /* max height of the scrolling live-text region */
 }
 /* Dark bubble, keyed on the theme Nova resolved (overlayTheme.ts sets
@@ -46,12 +41,11 @@
   --color-warning: var(--nova-warning);
   --color-danger: var(--nova-danger);
   --color-ultra: var(--nova-ultra);
-  /* Keep the same action blue in both themes; only its soft surface changes. */
-  --s-accent-soft: color-mix(in srgb, var(--s-accent) 20%, transparent);
-  --s-muted: #a3a09a;
-  /* Hairlines flip to the near-white text token for contrast on dark. */
-  --s-border: color-mix(in srgb, var(--color-text) 12%, transparent);
-  --s-hair: color-mix(in srgb, var(--color-text) 8%, transparent);
+  --color-accent: var(--nova-accent);
+  --color-on-accent: var(--nova-on-accent);
+  --color-pop-solid: var(--nova-pop-solid);
+  --color-edge: var(--nova-edge);
+  --color-hover: var(--nova-hover);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -135,7 +129,8 @@
   margin: 0;
 }
 
-/* Shared base card. Flat: theme surface + hairline border, no shadow or blur. */
+/* Shared base card : le verre des menus de Nova, sans ombre portée (la fenêtre
+   s'arrête à la carte). */
 .scard {
   width: var(--ov-pill-w);
   border-radius: 24px;
@@ -146,12 +141,12 @@
   transform-origin: bottom center;
   background: var(--s-surface);
   border: 1px solid var(--s-border);
-  /* Flat: no drop shadow, no backdrop blur/saturate (was a glassy gradient look). */
+  box-shadow: inset 0 0 0 1px var(--color-edge);
   /* pop-in plays on mount; morph (width/radius) is a transition */
   animation: scard-pop var(--nova-motion-standard) var(--nova-ease);
   transition:
-    width var(--nova-motion-panel) var(--nova-ease),
-    border-radius var(--nova-motion-panel) var(--nova-ease);
+    width 360ms var(--nova-ease),
+    border-radius 360ms var(--nova-ease);
   will-change: transform, width, opacity;
 }
 @keyframes scard-pop {
@@ -174,11 +169,11 @@
 }
 .scard.open {
   width: var(--ov-open-w);
-  border-radius: 16px;
+  border-radius: 20px;
 }
 .scard.working {
   width: var(--ov-work-w);
-  border-radius: 18px;
+  border-radius: 24px;
 }
 
 /* Compact form: two fixed widths so the recording→working change is an animatable
@@ -222,7 +217,6 @@
   padding-left: 14px;
   padding-right: 14px;
   font-size: 15px;
-  font-style: italic;
   line-height: 1.35;
   letter-spacing: -0.003em;
   color: color-mix(in srgb, var(--color-text) 90%, transparent);
@@ -285,8 +279,8 @@
 }
 /* Orbe « bille de verre » de Nova — identité de la marque, remplace le point. */
 .sdot {
-  width: 15px;
-  height: 15px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   flex: none;
   background: radial-gradient(
@@ -325,22 +319,20 @@
   opacity: 1;
 }
 
-/* Waveform — simple reactive bars, themed; heights set inline from mic levels. */
+/* Onde : chaque barre suit le micro par `transform`, sans remise en page. */
 .swave {
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding-right: 0;
-  height: 18px;
+  gap: 3px;
+  height: 24px;
   flex: none;
 }
 .swave i {
-  width: 4px;
-  min-height: 3px;
-  max-height: 18px;
-  border-radius: 2px;
+  width: 3.5px;
+  height: 24px;
+  border-radius: 4px;
   background: var(--s-accent);
-  transition: height 45ms linear;
+  transition: transform 60ms linear;
 }
 
 /* Retour micro discret (point 3). La pilule + l'indice sont empilés : l'indice
@@ -389,8 +381,8 @@
   color: var(--s-muted);
 }
 .sx {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   flex: none;
   padding: 0;
@@ -409,8 +401,8 @@
     transform 100ms ease;
 }
 .sx svg {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
   display: block;
 }
 .sx:hover {
@@ -421,12 +413,33 @@
   transform: scale(0.97);
 }
 .sfinish {
-  color: var(--color-background);
-  background: var(--color-text);
+  color: var(--s-accent);
+  background: transparent;
 }
-.sfinish:hover {
-  color: var(--color-background);
-  background: color-mix(in srgb, var(--color-text) 84%, transparent);
+.sfinish svg {
+  width: 17px;
+  height: 17px;
+}
+/* L'orbe de l'écoute devient la croix sous la souris ou au clavier. */
+.sorb {
+  position: relative;
+  background: transparent;
+}
+.sorb .sdot,
+.sorb svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: opacity 160ms ease;
+}
+.sorb svg,
+.scard:hover .sorb .sdot,
+.sorb:focus-visible .sdot {
+  opacity: 0;
+}
+.scard:hover .sorb svg,
+.sorb:focus-visible svg {
+  opacity: 1;
 }
 
 /* Immediate capture failure: a persistent, readable reason in the floating
@@ -436,7 +449,7 @@
   width: 280px;
   min-height: 54px;
   padding: 8px 10px 8px 12px;
-  border-radius: 13px;
+  border-radius: 20px;
   flex-direction: row;
   align-items: center;
   gap: 9px;
@@ -488,8 +501,8 @@
 .ov-stage.top .scard.safter {
   box-sizing: border-box;
   width: 338px;
-  height: 40px;
-  padding: 0 6px 0 14px;
+  height: var(--ov-base-h);
+  padding: 0 8px 0 16px;
   flex-direction: row;
   align-items: center;
   gap: 6px;
@@ -520,7 +533,7 @@
 .safter button:not(.sx) {
   flex: none;
   height: 28px;
-  padding: 0 10px;
+  padding: 0 8px;
   border: 0;
   border-radius: 999px;
   background: var(--s-hair);
@@ -539,9 +552,10 @@
   stroke-linecap: round;
 }
 .scard.sfallback {
+  box-sizing: border-box;
   width: var(--ov-open-w);
   min-height: 104px;
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 13px 16px 12px;
   gap: 8px;
   color: var(--color-text);
@@ -591,21 +605,22 @@
 .sfallback-copy {
   align-self: center;
   border: 0;
-  border-radius: 7px;
-  padding: 7px 13px;
-  background: var(--s-hair);
-  color: var(--color-text);
-  font: 600 12px var(--s-font);
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: var(--s-accent);
+  color: var(--color-on-accent);
+  font: 600 13px var(--s-font);
   cursor: pointer;
 }
 .sfallback-copy:hover {
-  background: var(--s-accent-soft);
+  background: var(--color-accent-hover);
 }
 
 /* working state (transcribing / polishing) — spinner + label */
 .sspinner {
-  width: 13px;
-  height: 13px;
+  margin-inline-start: 6px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   border: 2px solid var(--s-hair);
   border-top-color: var(--s-accent);
@@ -639,8 +654,9 @@
   }
 }
 .swork-label {
-  font-size: 12px;
-  color: var(--s-muted);
+  font-size: 14px;
+  font-weight: 560;
+  color: var(--color-text);
   white-space: nowrap;
   padding: 0 8px; /* breathing room from the spinner / cancel when content-sized */
   /* Safety net: ellipsize rather than clip if a label exceeds the max pill width. */
@@ -648,27 +664,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.sworking-base {
-  position: relative;
-}
-.sthinking-track {
-  position: absolute;
-  left: 38px;
-  right: 38px;
-  bottom: 4px;
-  height: 2px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--s-hair);
-}
-.sthinking-track i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--s-accent);
-  transition: width 100ms linear;
-}
-
 /* ============================================================
    Bulle au repos (mode « toujours affichée ») + menu de choix de Style.
    Orbe + engrenage ; le menu liste les Styles avec un repère neutre.
@@ -690,31 +685,17 @@
   flex-direction: row;
   align-items: center;
   gap: 2px;
-  padding: 0 8px;
+  padding: 0 7px;
   height: var(--ov-base-h);
   border-radius: 999px;
 }
 /* Orbe centrale de la bulle : plus grande que dans la pilule d'écoute, c'est
    l'identité Nova au repos (bille de verre qui respire, cf. @keyframes sorb-breath). */
 .scard.sidle .sdot {
-  width: 17px;
-  height: 17px;
-  border-radius: 999px;
-  flex: none;
-  margin: 0 3px;
-}
-/* Fins filets verticaux séparant les trois zones (engrenage | orbe | étoile). */
-.scard.sidle .sdot::before,
-.scard.sidle .sdot::after {
-  content: "";
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  width: 1px;
-  background: var(--s-border);
-}
-.scard.sidle .sdot {
   position: relative;
+  width: 24px;
+  height: 24px;
+  margin: 0 5px;
 }
 .sunread {
   position: absolute;
@@ -726,19 +707,13 @@
   background: var(--s-danger);
   box-shadow: 0 0 0 2px var(--s-surface);
 }
-.scard.sidle .sdot::before {
-  left: -5px;
-}
-.scard.sidle .sdot::after {
-  right: -5px;
-}
 .sgear {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border: none;
   background: transparent;
   /* L'icône s'adapte au thème actif de l'app (sombre ou clair) pour rester
@@ -758,32 +733,18 @@
   color: var(--s-accent);
 }
 .sgear svg {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
 }
-/* Étoile (menu des Styles) : même gabarit que l'engrenage, trait plein au
-   survol pour marquer l'action. */
-.sstar:hover svg path {
-  fill: currentColor;
-  fill-opacity: 0.25;
-}
-
-:root[data-theme="dark"] .sgear {
-  color: rgba(255, 255, 255, 0.92);
-}
-:root[data-theme="dark"] .sgear:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.14);
-}
-
 .smenu {
   width: 220px;
   max-height: 320px;
   overflow-y: auto;
   background: var(--s-surface);
   border: 1px solid var(--s-border);
-  border-radius: 12px;
-  padding: 5px;
+  box-shadow: inset 0 0 0 1px var(--color-edge);
+  border-radius: 20px;
+  padding: 7px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -793,14 +754,15 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  height: 32px;
-  padding: 0 8px;
+  flex: none;
+  height: 34px;
+  padding: 0 10px;
   border: none;
   background: transparent;
   color: var(--color-text);
-  font-size: 13px;
-  text-align: left;
-  border-radius: 8px;
+  font: 560 14px var(--s-font);
+  text-align: start;
+  border-radius: 13px;
   cursor: pointer;
   transition: background 140ms ease;
 }
@@ -808,33 +770,7 @@
   background: var(--s-hair);
 }
 .smenu-item.active {
-  background: color-mix(in srgb, var(--s-accent) 16%, transparent);
-}
-.smenu-item.locked {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.smenu-item.locked:hover {
-  background: transparent;
-}
-/* Compact entitlement label. It stays neutral so the action accent remains
-   reserved for selection and direct action. */
-.smenu-lock {
-  flex: none;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--s-muted);
-  border: 1px solid var(--s-border);
-  border-radius: 999px;
-  padding: 1.5px 6px;
-  background: var(--s-hair);
-}
-.smenu-lock.ultra {
-  color: var(--s-muted);
-  background: var(--s-hair);
+  background: var(--s-accent-soft);
 }
 .smenu-dot {
   width: 12px;
@@ -866,7 +802,7 @@
    `.sidle-col`, elle se place au-dessus (bas) / en dessous (haut) de la pilule,
    comme le menu. Une seule action accentuée ; « ne plus afficher » discret. */
 .ssuggest {
-  width: 248px;
+  width: 230px;
   box-sizing: border-box;
   background: var(--s-surface);
   border: 1px solid var(--s-border);
@@ -909,7 +845,7 @@
 .ssuggest-apply {
   border: none;
   background: var(--s-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   font-size: 12px;
   font-weight: 600;
   padding: 5px 14px;
@@ -953,8 +889,7 @@
   .sgear,
   .smenu-item,
   .ssuggest-dismiss,
-  .ssuggest-apply,
-  .sthinking-track i {
+  .ssuggest-apply {
     transition-duration: 1ms;
   }
 }
@@ -991,7 +926,6 @@
   .shandle,
   .sdot,
   .swave i,
-  .sthinking-track i,
   .sunread {
     forced-color-adjust: none;
     background: Highlight;

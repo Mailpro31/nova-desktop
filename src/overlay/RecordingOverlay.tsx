@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./RecordingOverlay.css";
-import { Settings, Sparkles } from "@/components/icons/iconsax";
+import { Check, Settings, Sparkles, X } from "@/components/icons/iconsax";
 import { commands, events } from "@/bindings";
 import { pickableStyles } from "@/lib/builtinStyles";
 import type {
@@ -52,7 +52,7 @@ const SUGGEST_COUNTS_KEY = "nova.styleSuggest.counts";
 const SUGGEST_DISMISSED_KEY = "nova.styleSuggest.dismissed";
 // Hauteur de fenêtre overlay (px) pour loger la carte de suggestion au repos,
 // via le même mécanisme que le menu des Styles (`set_overlay_menu_height`).
-const SUGGEST_OVERLAY_HEIGHT = 150;
+const SUGGEST_OVERLAY_HEIGHT = 160;
 // Styles génériques qu'il n'y a aucun intérêt à suggérer.
 const SUGGEST_SKIP_STYLES = new Set(["auto", "default_improve_transcriptions"]);
 
@@ -93,7 +93,6 @@ const RecordingOverlay: React.FC = () => {
     tentative: "",
   });
   const [phase, setPhase] = useState<StreamPhase>("listening");
-  const [thinkingProgress, setThinkingProgress] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [fallbackText, setFallbackText] = useState("");
   // Le Style qui va s'appliquer à la dictée en cours, annoncé au relâchement.
@@ -163,11 +162,13 @@ const RecordingOverlay: React.FC = () => {
   };
 
   // Hauteur d'une rangée de menu (px), doit rester en phase avec la CSS .smenu-item.
-  const MENU_ROW_H = 34;
+  const MENU_ROW_H = 36;
 
   const resizeForMenu = async (open: boolean, count: number) => {
     // Menu refermé : la souris est encore sur la bulle, qui reste dépliée.
-    const height = open ? 46 + count * MENU_ROW_H + 14 : IDLE_PILL_HEIGHT;
+    const height = open
+      ? IDLE_PILL_HEIGHT + count * MENU_ROW_H + 26
+      : IDLE_PILL_HEIGHT;
     try {
       await invoke("set_overlay_menu_height", { height });
     } catch {
@@ -354,13 +355,9 @@ const RecordingOverlay: React.FC = () => {
         }
         if (overlayState === "recording" || overlayState === "streaming") {
           setStreamText({ committed: "", tentative: "" });
-          setThinkingProgress(0);
           setStyleName(null);
         } else {
           setLimitWarning(null);
-        }
-        if (overlayState === "transcribing") {
-          setThinkingProgress(4);
         }
         if (overlayState === "streaming") {
           setPhase("listening");
@@ -423,16 +420,13 @@ const RecordingOverlay: React.FC = () => {
       const unlistenPhase = await events.streamPhaseEvent.listen((event) => {
         const payload: StreamPhaseEvent = event.payload;
         setPhase(payload.phase);
-        if (payload.phase === "working") setThinkingProgress(4);
       });
 
       const unlistenThinkingComplete = await listen<number>(
         "thinking-complete",
         (event) => {
-          setThinkingProgress(100);
-          // Acknowledge after React committed and the browser had one chance to
-          // paint the completed progress bar. The backend can then paste without
-          // an unconditional delay on every transcription.
+          // Accusé de réception après une image : Rust colle alors le texte,
+          // sans attente fixe à chaque dictée.
           requestAnimationFrame(() => {
             invoke("acknowledge_thinking_frame", { id: event.payload }).catch(
               () => {},
@@ -586,23 +580,6 @@ const RecordingOverlay: React.FC = () => {
     return () => clearInterval(id);
   }, [state, isVisible]);
 
-  // Progression volontairement asymptotique : elle avance vite pendant le
-  // traitement sans annoncer une fin prématurée, puis le backend envoie 100 %
-  // juste avant de coller le texte.
-  useEffect(() => {
-    const working =
-      state === "transcribing" ||
-      state === "processing" ||
-      (state === "streaming" && phase === "working");
-    if (!working || !isVisible || thinkingProgress >= 100) return;
-    const id = setInterval(() => {
-      setThinkingProgress((current) =>
-        Math.min(92, current + Math.max(0.35, (92 - current) * 0.045)),
-      );
-    }, 80);
-    return () => clearInterval(id);
-  }, [state, phase, isVisible, thinkingProgress]);
-
   // Stick to the bottom as text streams in — but only while pinned, so a user who
   // has scrolled up to read history isn't yanked back down by the next chunk.
   useLayoutEffect(() => {
@@ -636,7 +613,7 @@ const RecordingOverlay: React.FC = () => {
         <i
           key={i}
           style={{
-            height: `${Math.max(3, Math.min(18, 3 + Math.pow(v, 0.7) * 15))}px`,
+            transform: `scaleY(${Math.max(0.16, Math.min(1, 0.16 + Math.pow(v, 0.7) * 0.84))})`,
           }}
         />
       ))}
@@ -649,14 +626,20 @@ const RecordingOverlay: React.FC = () => {
       aria-label={t("tray.cancel")}
       onClick={() => commands.cancelOperation()}
     >
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          d="M4 4 L12 12 M12 4 L4 12"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-      </svg>
+      <X />
+    </button>
+  );
+
+  // Pendant l'écoute, l'orbe est le bouton Annuler : la croix vient au survol.
+  const orbBtn = (
+    <button
+      className="sx sorb"
+      aria-label={t("tray.cancel")}
+      title={t("tray.cancel")}
+      onClick={() => commands.cancelOperation()}
+    >
+      <span className="sdot" />
+      <X />
     </button>
   );
 
@@ -664,18 +647,10 @@ const RecordingOverlay: React.FC = () => {
     <button
       className="sx sfinish"
       aria-label={t("onboarding.step.finish")}
+      title={t("onboarding.step.finish")}
       onClick={() => commands.finishRecording()}
     >
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          d="M3.2 8.2 6.5 11.4 12.9 4.8"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <Check />
     </button>
   );
 
@@ -683,7 +658,7 @@ const RecordingOverlay: React.FC = () => {
   // pill & panel, so the Live morph is a pure width change.
   const listeningRow = (showTimer: boolean) => (
     <div className="sbase">
-      <div className="sbase-l">{cancelBtn}</div>
+      <div className="sbase-l">{orbBtn}</div>
       {waveform}
       <div className="sbase-r">
         {showTimer &&
@@ -712,22 +687,13 @@ const RecordingOverlay: React.FC = () => {
 
   // spinner (left) | label (center) | cancel (right) — same 3-zone grid as the
   // listening row, so the label is centered.
-  const workingRow = (
-    label: string,
-    showCancel: boolean,
-    showProgress = true,
-  ) => (
+  const workingRow = (label: string) => (
     <div className="sbase sworking-base">
       <div className="sbase-l">
         <span className="sspinner" />
       </div>
       <span className="swork-label">{label}</span>
-      <div className="sbase-r">{showCancel && cancelBtn}</div>
-      {showProgress && (
-        <div className="sthinking-track" aria-hidden="true">
-          <i style={{ width: `${thinkingProgress}%` }} />
-        </div>
-      )}
+      <div className="sbase-r">{cancelBtn}</div>
     </div>
   );
 
@@ -888,7 +854,7 @@ const RecordingOverlay: React.FC = () => {
               </div>
             </div>
           </div>
-          {working ? workingRow(workingLabel, true) : listeningRow(open)}
+          {working ? workingRow(workingLabel) : listeningRow(open)}
         </div>
       </div>
     );
@@ -1035,9 +1001,7 @@ const RecordingOverlay: React.FC = () => {
         <div
           className={`scard compact ${working && isVisible ? "cworking" : ""}`}
         >
-          {working
-            ? workingRow(workLabel, true, !preparing)
-            : listeningRow(false)}
+          {working ? workingRow(workLabel) : listeningRow(false)}
         </div>
         {/* Indice micro discret : jamais dans la même rangée que la forme d'onde
             (au-dessus/en dessous de la pilule), ne la recouvre donc jamais. */}

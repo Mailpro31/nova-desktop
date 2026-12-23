@@ -328,7 +328,7 @@ export const NovaCommandPalette: React.FC<NovaCommandPaletteProps> = ({
 const SectionLabel: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
-  <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+  <h3 className="mb-1.5 text-[13px] font-semibold text-text-secondary">
     {children}
   </h3>
 );

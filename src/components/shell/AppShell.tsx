@@ -1,6 +1,5 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 
-import Footer from "../footer";
 import { Sidebar, type SidebarSection } from "../Sidebar";
 
 interface AppShellProps {
@@ -14,8 +13,7 @@ interface AppShellProps {
 }
 
 /**
- * Structure globale de l'application : barre latérale, zone de contenu,
- * pied de page.
+ * Structure globale de l'application : barre latérale et zone de contenu.
  *
  * Deux invariants tiennent toute la cohérence des écrans :
  *
@@ -36,27 +34,31 @@ export const AppShell: React.FC<AppShellProps> = ({
   banner,
   dir,
   children,
-}) => (
-  <div
-    dir={dir}
-    className="h-screen flex flex-col select-none cursor-default bg-background text-text"
-  >
-    <div className="flex-1 flex overflow-hidden">
+}) => {
+  // Une page nouvelle commence en haut.
+  const main = useRef<HTMLElement>(null);
+  // Accolades obligatoires : `scrollTo` rend une promesse dans les WebView2
+  // récentes, et React l'appellerait comme un nettoyage.
+  useEffect(() => {
+    main.current?.scrollTo(0, 0);
+  }, [activeSection]);
+  return (
+    <div
+      dir={dir}
+      className="nova-sky flex h-screen cursor-default select-none overflow-hidden text-text"
+    >
       <Sidebar
         activeSection={activeSection}
         onSectionChange={onSectionChange}
       />
-
-      <main className="flex-1 overflow-y-auto min-w-0">
-        <div className="mx-auto w-full max-w-3xl px-[32px] py-[32px]">
+      <main ref={main} className="min-w-0 flex-1 overflow-y-auto">
+        <div className="mx-auto w-full max-w-[868px] px-[clamp(28px,6.5%,62px)] pb-12 pt-[34px]">
           {banner}
           {children}
         </div>
       </main>
     </div>
-
-    <Footer />
-  </div>
-);
+  );
+};
 
 export default AppShell;

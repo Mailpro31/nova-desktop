@@ -14,7 +14,7 @@
 export const IDLE_HANDLE_HEIGHT = 14;
 
 /** Hauteur de la pilule dépliée (réglages, orbe, Styles). */
-export const IDLE_PILL_HEIGHT = 42;
+export const IDLE_PILL_HEIGHT = 48;
 
 /** Délai avant de replier la bulle quand la souris l'a quittée. */
 export const IDLE_COLLAPSE_DELAY_MS = 600;

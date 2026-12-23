@@ -62,6 +62,7 @@ test.describe("reading comfort", () => {
     });
     await page.goto("/");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("button", { name: /^Reading/ }).click();
 
     await page
       .getByRole("radiogroup", { name: "Letter and line spacing" })
@@ -81,6 +82,7 @@ test.describe("reading comfort", () => {
     await page.reload();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect.poll(spacing).toBeGreaterThan(0.11);
+    await page.getByRole("button", { name: /^Reading/ }).click();
     await expect(
       page
         .getByRole("radiogroup", { name: "Letter and line spacing" })

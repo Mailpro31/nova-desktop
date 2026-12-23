@@ -5,7 +5,7 @@ import { formatKeyPart } from "@/lib/utils/keyboard";
 interface KeyboardShortcutProps {
   /** Raccourci tel que stocké dans les réglages, par ex. `Ctrl+Space`. */
   binding: string;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   className?: string;
 }
 
@@ -27,10 +27,11 @@ export const KeyboardShortcut: React.FC<KeyboardShortcutProps> = ({
   const keys = splitBinding(binding);
   if (keys.length === 0) return null;
 
-  const keyClasses =
-    size === "sm"
-      ? "h-[20px] min-w-[20px] px-1.5 text-[11px]"
-      : "h-[26px] min-w-[26px] px-2 text-[13px]";
+  const keyClasses = {
+    sm: "h-[20px] min-w-[20px] rounded-[6px] px-1.5 text-[11px]",
+    md: "h-[32px] min-w-[32px] rounded-[9px] px-2.5 text-sm",
+    lg: "h-[70px] min-w-[70px] rounded-[18px] px-6 text-[28px]",
+  }[size];
 
   return (
     <span
@@ -47,7 +48,7 @@ export const KeyboardShortcut: React.FC<KeyboardShortcutProps> = ({
           )}
           <kbd
             aria-hidden="true"
-            className={`inline-flex items-center justify-center rounded-chip border border-hairline-strong bg-surface font-medium text-text ${keyClasses}`}
+            className={`inline-flex items-center justify-center bg-inset shadow-[inset_0_0_0_1px_var(--color-edge),0_2px_0_var(--color-hairline-strong),0_6px_12px_-8px_var(--color-shade)] font-[640] text-text ${keyClasses}`}
           >
             {key}
           </kbd>

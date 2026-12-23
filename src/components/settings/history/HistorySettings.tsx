@@ -1,54 +1,76 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { writeText } from "@tauri-apps/plugin-clipboard-manager";
+import { convertFileSrc } from "@tauri-apps/api/core";
+import { readFile } from "@tauri-apps/plugin-fs";
+import { openUrl } from "@tauri-apps/plugin-opener";
+import { toast } from "sonner";
+
+import { commands, events, type HistoryEntry } from "@/bindings";
 import {
+  ArrowLeft,
   CalendarDays,
   Check,
   Copy,
+  Download,
+  Ellipsis,
+  History,
+  ListFilter,
+  MessageSquarePlus,
+  PencilLine,
   RotateCcw,
   Search,
+  Sparkles,
+  Square,
   Star,
   Trash2,
-  Square,
   Volume2,
 } from "@/components/icons/iconsax";
-import { speak, stopSpeaking } from "@/lib/speech";
-import { loadReadingComfort } from "@/lib/readingComfort";
+import { AppLogo } from "@/components/shared/AppLogo";
+import { useOsType } from "@/hooks/useOsType";
+import { useSettings } from "@/hooks/useSettings";
+import { connectionById, launchFor } from "@/lib/bubble/connections";
+import { DEFAULT_APPS, loadBubblePreferences } from "@/lib/bubble/preferences";
 import { splitDoubtful } from "@/lib/doubtfulWords";
-import { toast } from "sonner";
-
+import { loadReadingComfort } from "@/lib/readingComfort";
+import { speak, stopSpeaking } from "@/lib/speech";
+import { styleColor } from "@/lib/styleColors";
+import { courseAt, courseRuns } from "@/lib/timetable";
+import { useOrganizationStore } from "@/stores/organizationStore";
+import { useTimetableStore } from "@/stores/timetableStore";
 import { PageHeader } from "../../shell/PageHeader";
+import { AudioPlayer } from "../../ui/AudioPlayer";
 import { Button } from "../../ui/Button";
+import { Dialog } from "../../ui/Dialog";
 import { Input } from "../../ui/Input";
 import { KeyboardShortcut } from "../../ui/KeyboardShortcut";
-import { AudioPlayer } from "../../ui/AudioPlayer";
+import {
+  Card,
+  IconButton,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+  Popover,
+  SectionLabel,
+  StyleTag,
+} from "../../ui/Menu";
+import { StyleDot } from "../home/StyleRow";
+import { useStyles, type StyleItem } from "../post-processing/useStyles";
 import { HistoryCorrection } from "./HistoryCorrection";
 import { HistorySnippet } from "./HistorySnippet";
-import { RevisionExport } from "./RevisionExport";
-import { RevisionSheetButton } from "./RevisionSheetButton";
+import { RevisionExportItems, RevisionSheetItem } from "./RevisionExport";
 import {
+  dictationText,
   entriesForStyle,
   filterEntries,
   groupByRecency,
   historyStyleLabel,
+  splitMatches,
   type HistoryBucket,
 } from "./useHistoryGroups";
-import { useSettings } from "../../../hooks/useSettings";
-import {
-  commands,
-  events,
-  type HistoryEntry,
-  type LLMPrompt,
-} from "@/bindings";
-import { formatDateTime } from "@/utils/dateFormat";
-import { courseAt, courseRuns, type CourseRun } from "@/lib/timetable";
-import { useTimetableStore } from "@/stores/timetableStore";
-import { styleColor } from "@/lib/styleColors";
-import { useOsType } from "@/hooks/useOsType";
-import { convertFileSrc } from "@tauri-apps/api/core";
-import { readFile } from "@tauri-apps/plugin-fs";
 
 const AUDIO_KEPT_SECONDS = 7 * 24 * 60 * 60;
+/** Assez pour plusieurs jours ; le reste à la demande, la page reste vive. */
+const PAGE = 60;
 const BUCKET_LABEL: Record<HistoryBucket, string> = {
   today: "history.group.today",
   yesterday: "history.group.yesterday",
@@ -56,52 +78,44 @@ const BUCKET_LABEL: Record<HistoryBucket, string> = {
   older: "history.group.older",
 };
 
+/** `all`, `saved`, `courses`, ou l'identifiant d'un Style. */
+type Filter = string;
+
+interface Section {
+  key: string;
+  title: string;
+  /** Nom et jour donnés à la fiche et à l'export. */
+  name: string;
+  date?: number;
+  entries: HistoryEntry[];
+}
+
 /**
  * Historique — ce que Nova a réellement transcrit.
  *
  * Pas un journal technique : la question est « qu'ai-je dicté récemment ? ».
- * Une liste dense, groupée par proximité temporelle, où l'on parcourt vite.
- *
- * **C'est la seule surface du produit qui montre du contenu dicté**, et
- * uniquement parce que l'utilisateur l'a ouverte volontairement. L'accueil, la
- * barre latérale et la palette n'en montrent nulle part.
+ * Groupé par proximité temporelle, avec un filtre par Style, par favori ou
+ * par cours : les prompts et les notes de cours se retrouvent ici.
  *
  * L'historique est borné par `history_limit` (1000 au maximum) et vit dans une
  * base SQLite locale : tout charger d'un coup est correct, et la recherche se
  * fait donc en mémoire, sans requête serveur ni pagination à trous.
  */
-/** Style intégré qui transforme une dictée en prompt pour une IA. */
-const PROMPT_STYLE_ID = "nova_style_prompt";
-
-interface HistorySettingsProps {
-  /**
-   * `history` : toutes les dictées. `prompts` : seulement celles que le Style
-   * prompt a écrites — la page « Prompts », pour les retrouver et les
-   * réutiliser sans fouiller l'historique.
-   */
-  variant?: "history" | "prompts";
-}
-
-export const HistorySettings: React.FC<HistorySettingsProps> = ({
-  variant = "history",
-}) => {
+export const HistorySettings: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const prompts = variant === "prompts";
   const { getSetting } = useSettings();
-  const osType = useOsType();
-  const styles = (getSetting("post_process_prompts") ?? []) as LLMPrompt[];
+  const { styles } = useStyles();
+  const prompts = getSetting("post_process_prompts") ?? [];
 
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
+  const [limit, setLimit] = useState(PAGE);
   const [expanded, setExpanded] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState<number | null>(null);
 
-  const shortcut =
-    (
-      getSetting("bindings") as
-        | Record<string, { current_binding?: string }>
-        | undefined
-    )?.transcribe?.current_binding ?? null;
+  const shortcut = getSetting("bindings")?.transcribe?.current_binding ?? null;
 
   const load = useCallback(async () => {
     try {
@@ -146,8 +160,7 @@ export const HistorySettings: React.FC<HistorySettingsProps> = ({
     };
   }, []);
 
-  // L'emploi du temps relié range les dictées par cours ; sans lui, rien ne
-  // change.
+  // L'emploi du temps relié range les dictées par cours.
   const courses = useTimetableStore((state) => state.events);
   const timetableLoaded = useTimetableStore((state) => state.loaded);
   const loadTimetable = useTimetableStore((state) => state.load);
@@ -155,36 +168,73 @@ export const HistorySettings: React.FC<HistorySettingsProps> = ({
     if (!timetableLoaded) void loadTimetable();
   }, [timetableLoaded, loadTimetable]);
 
-  const visibleEntries = useMemo(
+  // Un Style publié n'a pas de consigne ici : seul son nom est enregistré.
+  const named = useMemo(
     () =>
-      prompts ? entriesForStyle(entries, styles, PROMPT_STYLE_ID) : entries,
-    [prompts, entries, styles],
+      styles.map(({ id, name, prompt }) => ({
+        id,
+        name,
+        prompt: prompt ?? name,
+      })),
+    [styles],
   );
-  const groups = useMemo(
+  const usedStyles = useMemo(
     () =>
-      groupByRecency(
-        filterEntries(
-          visibleEntries,
-          query,
-          // Le cours et le Style : chercher « E-mail » filtre par Style (n° 23).
-          (entry) =>
-            [
-              courseAt(courses, entry.timestamp)?.summary,
-              historyStyleLabel(entry.post_process_prompt, styles),
-            ].join(" "),
-        ),
-      ),
-    [visibleEntries, query, courses, styles],
+      styles.filter(({ id }) => entriesForStyle(entries, named, id).length > 0),
+    [styles, entries, named],
   );
-  const runsOf = (list: HistoryEntry[]): CourseRun[] =>
-    prompts ? [{ course: null, entries: list }] : courseRuns(list, courses);
-  const clock = (seconds: number) =>
-    new Intl.DateTimeFormat(i18n.language, { timeStyle: "short" }).format(
+
+  const format = (options: Intl.DateTimeFormatOptions, seconds: number) =>
+    new Intl.DateTimeFormat(i18n.language, options).format(
       new Date(seconds * 1000),
     );
-  const matchCount = groups.reduce((n, g) => n + g.entries.length, 0);
+
+  const found = useMemo(() => {
+    const kept =
+      filter === "all"
+        ? entries
+        : filter === "saved"
+          ? entries.filter((entry) => entry.saved)
+          : filter === "courses"
+            ? entries.filter((entry) => courseAt(courses, entry.timestamp))
+            : entriesForStyle(entries, named, filter);
+    if (!query.trim()) return kept;
+    const day = new Intl.DateTimeFormat(i18n.language, { dateStyle: "full" });
+    // Le cours, le Style et la date : « E-mail » ou « lundi » trouvent aussi.
+    return filterEntries(kept, query, (entry) =>
+      [
+        courseAt(courses, entry.timestamp)?.summary,
+        historyStyleLabel(entry.post_process_prompt, prompts),
+        day.format(new Date(entry.timestamp * 1000)),
+      ].join(" "),
+    );
+  }, [entries, filter, query, courses, named, prompts, i18n.language]);
+
+  const sections = useMemo<Section[]>(() => {
+    const shown = found.slice(0, limit);
+    if (query.trim()) {
+      const title = t("history.results", { count: found.length });
+      return [{ key: "found", title, name: query.trim(), entries: shown }];
+    }
+    if (filter === "courses") {
+      return courseRuns(shown, courses).map(({ course, entries: list }) => ({
+        key: `${course?.key}-${list[0].id}`,
+        title: `${course?.summary} · ${format({ weekday: "long", day: "numeric", month: "long" }, course!.start)}, ${format({ timeStyle: "short" }, course!.start)}–${format({ timeStyle: "short" }, course!.end)}`,
+        name: course!.summary,
+        date: course!.start,
+        entries: list,
+      }));
+    }
+    return groupByRecency(shown).map(({ bucket, entries: list }) => ({
+      key: bucket,
+      title: t(BUCKET_LABEL[bucket]),
+      name: t(BUCKET_LABEL[bucket]),
+      entries: list,
+    }));
+  }, [found, limit, query, filter, courses, t, i18n.language]);
 
   const remove = async (id: number) => {
+    setDeleting(null);
     const previous = entries;
     setEntries((prev) => prev.filter((e) => e.id !== id));
     try {
@@ -198,38 +248,86 @@ export const HistorySettings: React.FC<HistorySettingsProps> = ({
     }
   };
 
+  const filters: Array<{ id: Filter; label: string; icon?: typeof Star }> = [
+    { id: "all", label: t("history.filter.all"), icon: History },
+    ...usedStyles.map(({ id, name }) => ({ id, label: name })),
+    { id: "saved", label: t("history.filter.saved"), icon: Star },
+  ];
+  const byCourse = t("history.filter.courses");
+  const filterLabel =
+    filter === "courses"
+      ? byCourse
+      : (filters.find(({ id }) => id === filter)?.label ?? filters[0].label);
+  const choose = (id: Filter) => {
+    setFilter(id);
+    setLimit(PAGE);
+  };
+
   return (
     <>
       <PageHeader
-        title={prompts ? t("sidebar.prompts") : t("settings.history.title")}
-        description={prompts ? t("prompts.subtitle") : t("history.subtitle")}
+        title={t("settings.history.title")}
+        actions={
+          entries.length > 0 && (
+            <Popover
+              label={t("history.filter.title")}
+              width={270}
+              trigger={(props) => (
+                <Button variant="secondary" size="sm" {...props}>
+                  <ListFilter size={17} aria-hidden="true" />
+                  {filterLabel}
+                </Button>
+              )}
+            >
+              {(close) => (
+                <>
+                  {filters.map(({ id, label, icon }) => (
+                    <MenuItem
+                      key={id}
+                      icon={icon}
+                      media={icon ? undefined : <StyleDot id={id} />}
+                      title={label}
+                      selected={id === filter}
+                      onClick={() => {
+                        close();
+                        choose(id);
+                      }}
+                    />
+                  ))}
+                  <MenuSeparator />
+                  <MenuItem
+                    icon={CalendarDays}
+                    title={byCourse}
+                    selected={filter === "courses"}
+                    onClick={() => {
+                      close();
+                      choose("courses");
+                    }}
+                  />
+                </>
+              )}
+            </Popover>
+          )
+        }
       />
 
-      {/* La recherche n'apparaît que lorsqu'il y a matière à chercher : un
-          champ au-dessus de trois entrées est du décor. */}
-      {visibleEntries.length > 8 && (
-        <div className="relative mb-[20px]">
+      {entries.length > 0 && (
+        <div className="relative">
           <Search
-            size={15}
-            strokeWidth={1.75}
+            size={19}
             aria-hidden="true"
-            className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-text-secondary"
+            className="pointer-events-none absolute start-3.5 top-1/2 z-10 -translate-y-1/2 text-text-secondary"
           />
           <Input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              prompts
-                ? t("prompts.searchPlaceholder")
-                : t("history.searchPlaceholder")
-            }
-            aria-label={
-              prompts
-                ? t("prompts.searchPlaceholder")
-                : t("history.searchPlaceholder")
-            }
-            className="w-full ps-9"
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setLimit(PAGE);
+            }}
+            placeholder={t("history.searchPlaceholder")}
+            aria-label={t("history.searchPlaceholder")}
+            className="w-full ps-11"
           />
         </div>
       )}
@@ -238,153 +336,188 @@ export const HistorySettings: React.FC<HistorySettingsProps> = ({
         <p className="py-6 text-sm text-text-secondary">
           {t("settings.history.loading")}
         </p>
-      ) : visibleEntries.length === 0 ? (
-        <div className="py-[48px] text-center">
-          <p className="text-sm text-text">
-            {prompts ? t("prompts.empty") : t("history.empty")}
-          </p>
-          {shortcut && (
-            <p className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-text-secondary">
-              <KeyboardShortcut binding={shortcut} size="sm" />
-              <span>{t("home.hero.dictateHint")}</span>
-            </p>
-          )}
-        </div>
-      ) : matchCount === 0 ? (
-        <p className="py-6 text-sm text-text-secondary">
-          {t("history.noMatch", { query })}
+      ) : entries.length === 0 ? (
+        <Card className="py-10 text-center">
+          <div>
+            <p className="text-[15px] text-text">{t("history.empty")}</p>
+            {shortcut && (
+              <p className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-text-secondary">
+                <KeyboardShortcut binding={shortcut} size="sm" />
+                <span>{t("home.hero.dictateHint")}</span>
+              </p>
+            )}
+          </div>
+        </Card>
+      ) : found.length === 0 ? (
+        <p className="px-1 py-6 text-[15px] text-text-secondary">
+          {query.trim()
+            ? t("history.noMatch", { query })
+            : filter === "courses" && courses.length === 0
+              ? t("history.noTimetable")
+              : t("history.nothingHere")}
         </p>
       ) : (
-        <div className="flex flex-col gap-[24px]">
-          {groups.map((group) => (
-            <section key={group.bucket}>
-              <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-xs font-semibold uppercase tracking-wide text-text-secondary">
-                  {t(BUCKET_LABEL[group.bucket])}
-                </h2>
-                <div className="flex flex-wrap items-center gap-1">
-                  <RevisionSheetButton
-                    entries={group.entries}
-                    section={t(BUCKET_LABEL[group.bucket])}
-                  />
-                  <RevisionExport
-                    entries={group.entries}
-                    section={t(BUCKET_LABEL[group.bucket])}
-                  />
-                </div>
-              </div>
-              {runsOf(group.entries).map((run) => (
-                <div key={`${run.course?.key ?? "none"}-${run.entries[0].id}`}>
-                  {run.course && (
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-2 pb-1">
-                      <h3 className="flex min-w-0 items-baseline gap-2 text-sm font-semibold text-text">
-                        <CalendarDays
-                          size={14}
-                          aria-hidden="true"
-                          className="shrink-0 self-center text-text-secondary"
-                        />
-                        <span className="truncate">{run.course.summary}</span>
-                        <span className="shrink-0 text-xs font-normal tabular-nums text-text-secondary">
-                          {`${clock(run.course.start)}–${clock(run.course.end)}`}
-                        </span>
-                      </h3>
-                      <div className="flex flex-wrap items-center gap-1">
-                        <RevisionSheetButton
-                          entries={run.entries}
-                          section={run.course.summary}
-                          date={run.course.start}
-                        />
-                        <RevisionExport
-                          entries={run.entries}
-                          section={run.course.summary}
-                          date={run.course.start}
-                        />
-                      </div>
-                    </div>
+        sections.map((section) => (
+          <section key={section.key}>
+            <div className="flex items-end justify-between gap-3">
+              <SectionLabel>{section.title}</SectionLabel>
+              {!query.trim() && (
+                <Popover
+                  label={t("history.export.button")}
+                  width={290}
+                  trigger={(props) => (
+                    <IconButton
+                      icon={Download}
+                      label={`${t("history.export.button")} : ${section.name}`}
+                      className="mb-1"
+                      {...props}
+                    />
                   )}
-                  <ul>
-                    {run.entries.map((entry) => (
-                      <HistoryRow
-                        key={entry.id}
-                        entry={entry}
-                        bucket={group.bucket}
-                        expanded={expanded === entry.id}
-                        onToggle={() =>
-                          setExpanded((id) =>
-                            id === entry.id ? null : entry.id,
-                          )
-                        }
-                        onDelete={() => void remove(entry.id)}
-                        osType={osType}
-                        locale={i18n.language}
-                        styles={styles}
-                      />
-                    ))}
-                  </ul>
-                </div>
+                >
+                  {(close) => (
+                    <>
+                      <MenuLabel>{section.title}</MenuLabel>
+                      <RevisionSheetItem {...revision(section, close)} />
+                      <RevisionExportItems {...revision(section, close)} />
+                    </>
+                  )}
+                </Popover>
+              )}
+            </div>
+            <Card>
+              {section.entries.map((entry) => (
+                <HistoryRow
+                  key={entry.id}
+                  entry={entry}
+                  query={query}
+                  time={format(
+                    section.key === "today" ||
+                      section.key === "yesterday" ||
+                      filter === "courses"
+                      ? { timeStyle: "short" }
+                      : {
+                          weekday: "short",
+                          day: "numeric",
+                          month: "short",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        },
+                    entry.timestamp,
+                  )}
+                  course={
+                    filter === "courses"
+                      ? undefined
+                      : courseAt(courses, entry.timestamp)?.summary
+                  }
+                  styleName={historyStyleLabel(
+                    entry.post_process_prompt,
+                    prompts,
+                  )}
+                  styles={styles}
+                  expanded={expanded === entry.id}
+                  onToggle={() =>
+                    setExpanded((id) => (id === entry.id ? null : entry.id))
+                  }
+                  onDelete={() => setDeleting(entry.id)}
+                />
               ))}
-            </section>
-          ))}
+            </Card>
+          </section>
+        ))
+      )}
+      {found.length > limit && (
+        <div className="mt-5 text-center">
+          <Button
+            variant="secondary"
+            onClick={() => setLimit((now) => now + PAGE)}
+          >
+            {t("history.showMore")}
+          </Button>
         </div>
+      )}
+
+      {deleting !== null && (
+        <Dialog
+          open
+          size="md"
+          title={t("history.delete.title")}
+          description={t("history.delete.body")}
+          closeLabel={t("common.close")}
+          showCloseButton={false}
+          onOpenChange={() => setDeleting(null)}
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setDeleting(null)}>
+                {t("common.cancel")}
+              </Button>
+              <Button variant="danger" onClick={() => void remove(deleting)}>
+                {t("common.delete")}
+              </Button>
+            </>
+          }
+        />
       )}
     </>
   );
 };
 
+const revision = (section: Section, onDone: () => void) => ({
+  entries: section.entries,
+  section: section.name,
+  date: section.date,
+  onDone,
+});
+
 interface HistoryRowProps {
   entry: HistoryEntry;
-  bucket: HistoryBucket;
+  query: string;
+  time: string;
+  course?: string;
+  styleName: string | null;
+  styles: readonly StyleItem[];
   expanded: boolean;
   onToggle: () => void;
   onDelete: () => void;
-  osType: string | null;
-  locale: string;
-  /** Styles configurés, pour retrouver le nom d'un Style à partir de sa consigne. */
-  styles: readonly LLMPrompt[];
 }
 
 /**
- * Une dictée : heure, texte, actions. Repliée elle tient en trois lignes, ce
- * qui permet d'en parcourir beaucoup ; dépliée elle montre le texte entier, la
- * date, le Style employé et l'audio.
+ * Une dictée : heure, Style, texte, actions. Repliée elle tient en trois
+ * lignes ; dépliée elle montre le texte entier, ce qui a été dit, et la voix.
  */
 const HistoryRow: React.FC<HistoryRowProps> = ({
   entry,
-  bucket,
+  query,
+  time,
+  course,
+  styleName,
+  styles,
   expanded,
   onToggle,
   onDelete,
-  osType,
-  locale,
-  styles,
 }) => {
   const { t, i18n } = useTranslation();
+  const osType = useOsType();
   const [copied, setCopied] = useState(false);
-  const [retrying, setRetrying] = useState(false);
+  const [busy, setBusy] = useState<"transcribing" | "restyling" | null>(null);
   const [reading, setReading] = useState(false);
   // Le mot que la voix lit, surligné pour suivre des yeux (1.2).
   const [spoken, setSpoken] = useState<[number, number] | null>(null);
+  const [dialog, setDialog] = useState<"correct" | "snippet" | null>(null);
 
-  const text = entry.transcription_text.trim();
+  const text = dictationText(entry);
+  const said = entry.transcription_text.trim();
   const hasText = text.length > 0;
   // Absent d'une entrée venue d'une version plus ancienne du poste.
   const doubtful = entry.doubtful_words ?? [];
   // L'audio est supprimé après 7 jours (`AUDIO_KEPT_SECONDS`, history.rs).
   const hasRecording = Date.now() / 1000 - entry.timestamp < AUDIO_KEPT_SECONDS;
-  // Ce que Nova a collé, quand ce n'est pas mot pour mot ce que l'élève a
-  // dit : vérifier la fidélité d'un coup d'œil, sans rouvrir le document.
-  const pasted = (entry.post_processed_text ?? "").trim();
-  const showPasted = pasted.length > 0 && pasted !== text;
-
-  // Le Style employé est enregistré avec la transcription mais n'était affiché
-  // nulle part. C'est la seule métadonnée réellement stockée qui explique
-  // pourquoi un texte est rédigé ainsi. Ce qui est stocké est la consigne du
-  // Style, pas son nom : on affiche le nom, jamais la consigne.
-  const styleName = historyStyleLabel(entry.post_process_prompt, styles);
 
   const copy = async () => {
-    if (!hasText) return;
-    await writeText(text);
+    const result = await commands.copyFormattedText(text);
+    if (result.status === "error") {
+      toast.error(t("settings.history.copyError"));
+      return;
+    }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   };
@@ -413,14 +546,26 @@ const HistoryRow: React.FC<HistoryRowProps> = ({
   };
 
   const retranscribe = async () => {
-    setRetrying(true);
+    setBusy("transcribing");
     try {
       const result = await commands.retryHistoryEntryTranscription(entry.id);
       if (result.status !== "ok") throw new Error(String(result.error));
     } catch {
       toast.error(t("settings.history.retranscribeError"));
     } finally {
-      setRetrying(false);
+      setBusy(null);
+    }
+  };
+
+  const restyle = async (styleId: string) => {
+    setBusy("restyling");
+    try {
+      const result = await commands.restyleHistoryEntry(entry.id, styleId);
+      if (result.status !== "ok") throw new Error(result.error);
+    } catch {
+      toast.error(t("history.restyleError"));
+    } finally {
+      setBusy(null);
     }
   };
 
@@ -440,200 +585,350 @@ const HistoryRow: React.FC<HistoryRowProps> = ({
     }
   }, [entry.file_name, osType]);
 
-  // Dans les tranches récentes, le jour est déjà donné par l'en-tête de
-  // section : répéter la date complète à chaque ligne ne dit rien de plus.
-  const time =
-    bucket === "today" || bucket === "yesterday"
-      ? new Intl.DateTimeFormat(locale, { timeStyle: "short" }).format(
-          new Date(entry.timestamp * 1000),
-        )
-      : formatDateTime(String(entry.timestamp), locale);
+  const styleId = styles.find((style) => style.name === styleName)?.id;
 
   return (
-    <li className="border-b border-hairline last:border-b-0">
-      <div className="flex items-start gap-3 py-2.5">
+    <div className="py-3">
+      <div className="relative flex items-start gap-3">
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={expanded}
-          className="min-w-0 flex-1 cursor-pointer px-2 text-start focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+          className="min-w-0 flex-1 cursor-pointer rounded-chip text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          <span className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-xs tabular-nums text-text-secondary">
+          <span className="flex min-h-7 flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-[13px] tabular-nums text-text-secondary">
               {time}
             </span>
             {styleName && (
-              // Un badge par Style, son nom écrit dedans : jamais la couleur seule (n° 23).
-              <span
-                className="rounded-chip px-1.5 text-xs font-medium"
-                style={{
-                  backgroundColor: styleColor(
-                    styles.find((style) => style.name === styleName)?.id ??
-                      styleName,
-                  ),
-                  color: "#1d1d1f",
-                }}
-              >
+              <StyleTag color={styleColor(styleId ?? styleName)}>
                 {styleName}
+              </StyleTag>
+            )}
+            {course && (
+              <span className="min-w-0 truncate text-[13px] text-text-secondary">
+                {course}
               </span>
             )}
           </span>
           <span
             // `line-clamp` impose son propre `display` : lui adjoindre `block`
             // annulerait la troncature, l'ordre des classes n'y changeant rien.
-            className={`mt-0.5 whitespace-pre-wrap break-words text-sm ${
+            className={`mt-1 whitespace-pre-wrap break-words text-[15px] leading-[1.5] ${
               expanded || spoken ? "block" : "line-clamp-3"
-            } ${hasText ? "text-text" : "italic text-text-secondary"}`}
+            } ${hasText && !busy ? "text-text" : "text-text-secondary"}`}
           >
-            {retrying
-              ? t("settings.history.transcribing")
+            {busy
+              ? t(
+                  busy === "transcribing"
+                    ? "settings.history.transcribing"
+                    : "history.restyling",
+                )
               : hasText
-                ? spoken
-                  ? [
-                      text.slice(0, spoken[0]),
-                      <mark
-                        key="spoken"
-                        className="rounded-sm bg-accent/30 text-text"
-                      >
-                        {text.slice(spoken[0], spoken[1])}
-                      </mark>,
-                      text.slice(spoken[1]),
-                    ]
-                  : splitDoubtful(text, doubtful).map((part, index) =>
-                      part.doubtful ? (
-                        // Souligné, pas seulement coloré : la liste écrite suit, dépliée.
-                        <mark
-                          key={index}
-                          className="bg-transparent text-text underline decoration-wavy decoration-danger underline-offset-2"
-                        >
-                          {part.text}
-                        </mark>
-                      ) : (
-                        part.text
-                      ),
-                    )
+                ? shownText(text, { spoken, query, doubtful })
                 : t("settings.history.transcriptionFailed")}
           </span>
         </button>
 
-        <div className="flex shrink-0 items-center gap-0.5 pe-1">
-          <RowAction
+        <div className="flex shrink-0 items-center">
+          <IconButton
+            icon={copied ? Check : Copy}
+            label={copied ? t("history.copied") : t("history.copy")}
+            disabled={!hasText || busy !== null}
+            active={copied}
             onClick={() => void copy()}
-            label={t("settings.history.copyToClipboard")}
-            disabled={!hasText || retrying}
-          >
-            {copied ? <Check size={15} /> : <Copy size={15} />}
-          </RowAction>
-          <RowAction
-            onClick={readAloud}
+          />
+          <IconButton
+            icon={reading ? Square : Volume2}
             label={
               reading
                 ? t("settings.history.stopReading")
                 : t("settings.history.readAloud")
             }
-            disabled={!hasText || retrying}
+            disabled={!hasText || busy !== null}
             active={reading}
-          >
-            {reading ? <Square size={14} /> : <Volume2 size={15} />}
-          </RowAction>
-          <RowAction
-            onClick={() => void commands.toggleHistoryEntrySaved(entry.id)}
+            onClick={readAloud}
+          />
+          <IconButton
+            icon={Star}
             label={
               entry.saved
                 ? t("settings.history.unsave")
                 : t("settings.history.save")
             }
+            aria-pressed={entry.saved}
             active={entry.saved}
+            className={entry.saved ? "[&_path]:fill-current" : ""}
+            onClick={() => void commands.toggleHistoryEntrySaved(entry.id)}
+          />
+          <Popover
+            label={t("bubble.more")}
+            width={290}
+            trigger={(props) => (
+              <IconButton
+                icon={Ellipsis}
+                label={t("bubble.more")}
+                disabled={busy !== null}
+                {...props}
+              />
+            )}
           >
-            <Star size={15} fill={entry.saved ? "currentColor" : "none"} />
-          </RowAction>
-          <RowAction
-            onClick={onDelete}
-            label={t("settings.history.delete")}
-            disabled={retrying}
-            danger
-          >
-            <Trash2 size={15} />
-          </RowAction>
+            {(close) => (
+              <EntryMenu
+                entry={entry}
+                text={text}
+                styles={styles}
+                styleId={styleId}
+                section={course ?? styleName ?? t("settings.history.title")}
+                close={close}
+                onDialog={setDialog}
+                onRestyle={(id) => void restyle(id)}
+                onDelete={onDelete}
+              />
+            )}
+          </Popover>
         </div>
       </div>
 
       {expanded && (
-        <div className="flex flex-col gap-3 px-2 pb-3">
+        <div className="nova-rise mt-3 flex flex-col gap-3 rounded-control bg-hover px-3.5 py-3 text-sm">
           {doubtful.length > 0 && (
-            <p className="text-sm text-text">
+            <p className="text-text">
               {t("settings.history.doubtfulWords", {
                 words: doubtful.join(", "),
               })}
             </p>
           )}
-          {showPasted && (
-            <div className="rounded-card border border-hairline px-3 py-2">
-              <p className="text-xs font-medium text-text-secondary">
-                {t("settings.history.pastedVersion")}
+          {said !== text && (
+            <div>
+              <p className="text-[13px] font-[610] text-text-secondary">
+                {t("history.said")}
               </p>
-              <p className="mt-1 whitespace-pre-wrap break-words text-sm text-text">
-                {pasted}
+              <p className="mt-1 whitespace-pre-wrap break-words leading-relaxed text-text">
+                {said}
               </p>
             </div>
           )}
-          {hasRecording && (
-            <>
-              <p className="text-xs font-medium text-text-secondary">
+          {hasRecording ? (
+            <div>
+              <p className="mb-1.5 text-[13px] font-[610] text-text-secondary">
                 {t("settings.history.replayVoice")}
               </p>
-              <AudioPlayer onLoadRequest={loadAudio} className="w-full" />
-              <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <AudioPlayer
+                  onLoadRequest={loadAudio}
+                  className="min-w-60 flex-1"
+                />
                 <Button
-                  variant="ghost"
+                  variant="secondary"
                   size="sm"
-                  disabled={retrying}
+                  disabled={busy !== null}
                   onClick={() => void retranscribe()}
                 >
-                  <RotateCcw size={14} strokeWidth={2} aria-hidden="true" />
+                  <RotateCcw size={15} aria-hidden="true" />
                   {t("settings.history.retranscribe")}
                 </Button>
               </div>
-            </>
+            </div>
+          ) : (
+            <p className="text-text-secondary">{t("history.audioGone")}</p>
           )}
-          {hasText && (
-            <HistoryCorrection
-              entryId={entry.id}
-              text={text}
-              disabled={retrying}
-            />
-          )}
-          {hasText && <HistorySnippet text={text} disabled={retrying} />}
         </div>
       )}
-    </li>
+
+      {dialog === "correct" && (
+        <HistoryCorrection
+          entryId={entry.id}
+          text={text}
+          onClose={() => setDialog(null)}
+        />
+      )}
+      {dialog === "snippet" && (
+        <HistorySnippet text={text} onClose={() => setDialog(null)} />
+      )}
+    </div>
   );
 };
 
-const RowAction: React.FC<{
-  onClick: () => void;
-  label: string;
-  disabled?: boolean;
-  active?: boolean;
-  danger?: boolean;
-  children: React.ReactNode;
-}> = ({ onClick, label, disabled, active, danger, children }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    disabled={disabled}
-    aria-label={label}
-    title={label}
-    className={`cursor-pointer rounded-chip p-1.5 transition-colors duration-[140ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-35 ${
-      active
-        ? "text-accent"
-        : danger
-          ? "text-text-secondary hover:bg-danger/10 hover:text-danger"
-          : "text-text-secondary hover:bg-mid-gray/10 hover:text-text"
-    }`}
-  >
-    {children}
-  </button>
-);
+/** Un seul repère à la fois : la voix, sinon la recherche, sinon les doutes. */
+function shownText(
+  text: string,
+  marks: {
+    spoken: [number, number] | null;
+    query: string;
+    doubtful: string[];
+  },
+): React.ReactNode {
+  const { spoken, query, doubtful } = marks;
+  if (spoken) {
+    return (
+      <>
+        {text.slice(0, spoken[0])}
+        <mark className="rounded-[4px] bg-accent/30 text-text">
+          {text.slice(spoken[0], spoken[1])}
+        </mark>
+        {text.slice(spoken[1])}
+      </>
+    );
+  }
+  if (query.trim()) {
+    return splitMatches(text, query).map((part, index) =>
+      part.match ? (
+        <mark
+          key={index}
+          className="rounded-[4px] bg-[#ffe08a] px-0.5 text-[#0e1628]"
+        >
+          {part.text}
+        </mark>
+      ) : (
+        part.text
+      ),
+    );
+  }
+  return splitDoubtful(text, doubtful).map((part, index) =>
+    part.doubtful ? (
+      // Souligné, pas seulement coloré : la liste écrite suit, dépliée.
+      <mark
+        key={index}
+        className="bg-transparent text-text underline decoration-danger decoration-wavy underline-offset-2"
+      >
+        {part.text}
+      </mark>
+    ) : (
+      part.text
+    ),
+  );
+}
+
+/** Le menu « … » d'une dictée ; Style et export s'ouvrent à la même place. */
+const EntryMenu: React.FC<{
+  entry: HistoryEntry;
+  text: string;
+  styles: readonly StyleItem[];
+  styleId?: string;
+  section: string;
+  close: () => void;
+  onDialog: (dialog: "correct" | "snippet") => void;
+  onRestyle: (styleId: string) => void;
+  onDelete: () => void;
+}> = ({
+  entry,
+  text,
+  styles,
+  styleId,
+  section,
+  close,
+  onDialog,
+  onRestyle,
+  onDelete,
+}) => {
+  const { t } = useTranslation();
+  const connected = useOrganizationStore((state) => state.session !== null);
+  const [page, setPage] = useState<"main" | "style" | "export">("main");
+  const revising = {
+    entries: [entry],
+    section,
+    date: entry.timestamp,
+    onDone: close,
+  };
+
+  if (page !== "main") {
+    return (
+      <>
+        <MenuItem
+          icon={ArrowLeft}
+          title={t(page === "style" ? "history.restyle" : "history.exportOne")}
+          onClick={() => setPage("main")}
+        />
+        <MenuSeparator />
+        {page === "export" ? (
+          <RevisionExportItems {...revising} />
+        ) : (
+          styles
+            .filter((style) => !style.disabledByOrganization)
+            .map((style) => (
+              <MenuItem
+                key={style.id}
+                media={<StyleDot id={style.id} />}
+                title={style.name}
+                selected={style.id === styleId}
+                onClick={() => {
+                  close();
+                  onRestyle(style.id);
+                }}
+              />
+            ))
+        )}
+      </>
+    );
+  }
+
+  const notes =
+    connectionById(loadBubblePreferences().apps.notes) ??
+    connectionById(DEFAULT_APPS.notes)!;
+  const sendToNotes = async () => {
+    close();
+    const result = await commands.copyFormattedText(text);
+    if (result.status === "error") {
+      toast.error(t("settings.history.copyError"));
+      return;
+    }
+    toast.success(t("bubble.pasted", { app: notes.name }));
+    await openUrl(launchFor(notes, text, "", "fr").url);
+  };
+  const open = (dialog: "correct" | "snippet") => {
+    close();
+    onDialog(dialog);
+  };
+
+  return (
+    <>
+      {text && (
+        <>
+          <MenuItem
+            icon={PencilLine}
+            title={t("settings.history.correction.start")}
+            onClick={() => open("correct")}
+          />
+          {connected && (
+            <MenuItem
+              icon={Sparkles}
+              title={t("history.restyle")}
+              onClick={() => setPage("style")}
+            />
+          )}
+          <MenuItem
+            media={<AppLogo connection={notes} size={19} />}
+            title={t("bubble.saveTo", { app: notes.name })}
+            onClick={() => void sendToNotes()}
+          />
+          <RevisionSheetItem {...revising} />
+          <MenuItem
+            icon={Download}
+            title={t("history.exportOne")}
+            onClick={() => setPage("export")}
+          />
+          {connected && (
+            <MenuItem
+              icon={MessageSquarePlus}
+              title={t("settings.history.snippet.start")}
+              onClick={() => open("snippet")}
+            />
+          )}
+          <MenuSeparator />
+        </>
+      )}
+      <MenuItem
+        icon={Trash2}
+        title={t("common.delete")}
+        danger
+        onClick={() => {
+          close();
+          onDelete();
+        }}
+      />
+    </>
+  );
+};
 
 export default HistorySettings;

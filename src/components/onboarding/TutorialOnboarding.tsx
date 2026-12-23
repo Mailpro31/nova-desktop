@@ -154,7 +154,7 @@ const TutorialOnboarding: React.FC<TutorialOnboardingProps> = ({
       }
     >
       <div className="space-y-4">
-        <div className="flex flex-col items-center gap-3 border-y border-hairline px-4 py-5">
+        <div className="flex flex-col items-center gap-3 px-4 py-2">
           <Kbd className="px-3 text-sm text-accent">{shortcutLabel}</Kbd>
           <p className="max-w-sm text-center text-sm leading-relaxed text-text-secondary">
             {instructions}
@@ -164,7 +164,7 @@ const TutorialOnboarding: React.FC<TutorialOnboardingProps> = ({
           </p>
         </div>
 
-        <div className="flex min-h-[110px] flex-col justify-center gap-2 border border-hairline bg-surface px-4 py-4 [border-radius:var(--nova-radius-card)]">
+        <div className="flex min-h-[110px] flex-col justify-center gap-2 nova-glass rounded-card px-4 py-4">
           {phase === "waiting" && (
             <p className="text-center text-sm text-text-secondary">
               {t("onboarding.tutorial.awaiting")}

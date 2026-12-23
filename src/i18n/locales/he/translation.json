@@ -7,27 +7,25 @@
     "cancel": "ביטול"
   },
   "sidebar": {
-    "general": "כללי",
     "models": "ביצועים",
-    "advanced": "מתקדם",
     "postProcessing": "סגנונות",
+    "styles": "סגנונות",
     "meeting": "פגישה",
+    "personalization": "התאמה אישית",
     "history": "היסטוריה",
     "prompts": "פרומפטים",
     "structuredNotes": "הערות מובנות",
-    "about": "אודות",
-    "personalization": "התאמה אישית",
     "home": "בית",
     "configuration": "הגדרות",
     "account": "חשבון",
-    "styles": "סגנונות",
     "aiSkills": "AI Skills",
     "settings": "הגדרות",
     "organization": "ארגון",
     "learn": "למידה",
     "novaCommands": "Nova Commands",
-    "connections": "חיבורים",
-    "reader": "קורא"
+    "connections": "אפליקציות",
+    "reader": "קורא",
+    "words": "המילים שלי"
   },
   "onboarding": {
     "subtitle": "כדי להתחיל, בחר מודל תמלול",
@@ -264,49 +262,24 @@
       "title": "הגדרות עבור {{model}}"
     },
     "general": {
-      "title": "כללי",
       "shortcut": {
-        "title": "קיצורי מקשים של Nova",
-        "description": "הגדר קיצורי מקשים כדי להפעיל הקלטה ותמלול דיבור",
-        "loading": "טוען קיצורי מקשים...",
-        "none": "לא הוגדרו קיצורי מקשים",
-        "notFound": "קיצור הדרך לא נמצא",
         "pressKeys": "לחץ על המקשים...",
-        "bindings": {
-          "transcribe": {
-            "name": "קיצור מקשים לתמלול",
-            "description": "קיצור המקלדת להקלטה ולתמלול הקול שלך."
-          },
-          "cancel": {
-            "name": "קיצור מקשים לביטול",
-            "description": "קיצור המקלדת לביטול ההקלטה הנוכחית."
-          },
-          "transcribe_with_post_process": {
-            "name": "הכתבה עם סגנון",
-            "description": "מקליט ומחיל את הסגנון הנבחר גם כשהניסוח מחדש כבוי."
-          }
-        },
         "errors": {
-          "restore": "שחזור קיצור הדרך המקורי נכשל",
           "set": "הגדרת קיצור הדרך נכשלה: {{error}}",
           "reset": "איפוס קיצור הדרך לערך המקורי נכשל"
         }
       },
       "language": {
         "title": "שפה",
-        "description": "בחר את שפת זיהוי הדיבור. מצב אוטומטי יזהה את השפה לבד, בעוד שבחירת שפה מסוימת יכולה לשפר את הדיוק עבורה.",
         "searchPlaceholder": "חפש שפות...",
         "noResults": "לא נמצאו שפות",
         "auto": "אוטומטי"
-      },
-      "pushToTalk": {
-        "label": "לחץ כדי לדבר",
-        "description": "החזק כדי להקליט, שחרר כדי לעצור"
       }
     },
     "models": {
       "title": "מודלי תמלול",
       "description": "בחר מודל תמלול או הורד מודלים נוספים. מודלים שונים מציעים רמות שונות של דיוק ומהירות.",
+      "searchPlaceholder": "חיפוש מודלים לפי שם…",
       "yourModels": "מודלים שהורדו",
       "availableModels": "זמינים להורדה",
       "deleteConfirm": "האם למחוק את {{modelName}}? יהיה צורך להוריד אותו שוב כדי להשתמש בו.",
@@ -315,34 +288,15 @@
       "filters": {
         "allLanguages": "כל השפות"
       },
-      "noModelsMatch": "אין מודלים שמתאימים לסינון הזה.",
-      "searchPlaceholder": "חיפוש מודלים לפי שם…",
       "rescan": {
         "label": "סריקה מחדש",
         "tooltip": "סריקה מחדש לאיתור מודלים שנוספו לתיקיית המודלים או למטמון של Hugging Face מחוץ ל-Nova"
-      }
+      },
+      "noModelsMatch": "אין מודלים שמתאימים לסינון הזה."
     },
     "sound": {
-      "title": "שמע",
-      "microphone": {
-        "title": "מיקרופון",
-        "description": "בחר את המיקרופון המועדף עליך",
-        "placeholder": "בחר מיקרופון...",
-        "loading": "טוען..."
-      },
-      "audioFeedback": {
-        "label": "משוב קולי",
-        "description": "נגן צליל כשההקלטה מתחילה ומסתיימת"
-      },
-      "outputDevice": {
-        "title": "התקן פלט",
-        "description": "בחר את התקן השמע המועדף עליך עבור צלילי המשוב",
-        "placeholder": "בחר התקן פלט...",
-        "loading": "טוען..."
-      },
       "volume": {
-        "title": "עוצמת קול",
-        "description": "כוונן את עוצמת צלילי המשוב"
+        "title": "עוצמת קול"
       }
     },
     "advanced": {
@@ -393,18 +347,7 @@
         "description": "הצג את האייקון של Nova במגש המערכת."
       },
       "overlay": {
-        "style": {
-          "title": "מחוון הקלטה",
-          "description": "בחרו את מחוון ההקלטה: „ללא” מסתיר אותו, „מינימלי” מציג פס קטן, „בזמן אמת” מציג את התמלול תוך כדי דיבור (רק במודלים שתומכים בסטרימינג — חפשו את התג „סטרימינג” בבורר המודלים). ב-Linux מומלץ „ללא”.",
-          "options": {
-            "none": "ללא",
-            "minimal": "מינימלי",
-            "live": "בזמן אמת"
-          }
-        },
         "position": {
-          "title": "מיקום שכבת המשוב",
-          "description": "הצג שכבת משוב חזותית בזמן הקלטה ותמלול. בלינוקס מומלץ לבחור 'ללא'.",
           "options": {
             "bottom": "למטה",
             "top": "למעלה"
@@ -472,7 +415,6 @@
         "title": "מילים מותאמות אישית",
         "description": "הוסף מילים שנשמעות או נכתבות לא נכון לעיתים קרובות במהלך התמלול. המערכת תתקן אוטומטית מילים דומות כך שיתאימו לרשימה שלך.",
         "placeholder": "הוסף מילה",
-        "add": "הוסף",
         "remove": "הסר את {{word}}",
         "duplicate": "\"{{word}}\" כבר קיימת"
       },
@@ -482,6 +424,9 @@
       }
     },
     "postProcessing": {
+      "enable": {
+        "title": "ניסוח מחדש"
+      },
       "hotkey": {
         "title": "קיצור מקשים"
       },
@@ -493,6 +438,13 @@
         },
         "appleIntelligence": {
           "unavailable": "Apple Intelligence לא זמין במכשיר הזה. נדרש Mac עם Apple Silicon שמריץ macOS Tahoe (26.0) ומעלה, עם Apple Intelligence מופעל בהגדרות המערכת."
+        },
+        "turbo": {
+          "managed": "Turbo מנוהל על ידי Nova: הרישיון שלכם משמש כמפתח, ואין צורך בהגדרה.",
+          "confirmTitle": "להפעיל את Turbo?",
+          "confirmDescription": "Turbo שולח את ההכתבה שלך ל-Nova לניסוח מחדש באינטרנט — פרטי מעט פחות מ-Intelligence privée, שנשארת מקומית לחלוטין. תוכל לחזור ל-Intelligence privée בכל עת.",
+          "confirmEnable": "הפעלת Turbo",
+          "cancel": "ביטול"
         },
         "baseUrl": {
           "title": "כתובת URL בסיסית",
@@ -511,14 +463,13 @@
           "placeholderWithOptions": "חפש או בחר מודל",
           "placeholderNoOptions": "הקלד שם מודל",
           "refreshModels": "רענן מודלים"
-        },
-        "turbo": {
-          "managed": "Turbo מנוהל על ידי Nova: הרישיון שלכם משמש כמפתח, ואין צורך בהגדרה.",
-          "confirmTitle": "להפעיל את Turbo?",
-          "confirmDescription": "Turbo שולח את ההכתבה שלך ל-Nova לניסוח מחדש באינטרנט — פרטי מעט פחות מ-Intelligence privée, שנשארת מקומית לחלוטין. תוכל לחזור ל-Intelligence privée בכל עת.",
-          "confirmEnable": "הפעלת Turbo",
-          "cancel": "ביטול"
         }
+      },
+      "autoStyle": {
+        "option": "אוטומטי",
+        "description": "Nova בוחר עבורכם את הסגנון לפי האפליקציה שבחזית (למשל סגנון אימייל באפליקציית דואר, סגנון פרומפט ב-ChatGPT). החלון הפעיל נקרא ברגע ההכתבה ואז נשכח — שום דבר לא נשמר.",
+        "keywordPlaceholder": "מילת מפתח (שם אפליקציה או כרטיסייה)",
+        "save": "שמירה"
       },
       "prompts": {
         "title": "סגנונות",
@@ -530,14 +481,9 @@
         "selectPrompt": "בחר פרומפט",
         "createNew": "צור פרומפט חדש",
         "promptLabel": "שם הפרומפט",
-        "promptLabelPlaceholder": "הזן שם לפרומפט",
-        "promptInstructions": "הוראות לפרומפט",
-        "promptInstructionsPlaceholder": "כתוב את ההוראות שירוצו אחרי התמלול. לדוגמה: שפר דקדוק ובהירות עבור הטקסט הבא: ${output}",
         "promptTip": "טיפ: השתמש ב-<code>${output}</code> כדי להכניס את הטקסט המתומלל לפרומפט שלך.",
-        "updatePrompt": "עדכן פרומפט",
         "deletePrompt": "מחק פרומפט",
         "createPrompt": "צור פרומפט",
-        "cancel": "ביטול",
         "selectToEdit": "בחר פרומפט למעלה כדי לצפות בפרטים שלו ולערוך אותם.",
         "createFirst": "לחץ על 'צור פרומפט חדש' למעלה כדי ליצור את פרומפט העיבוד הראשון שלך.",
         "badgeAuto": "אוטומטי",
@@ -546,19 +492,6 @@
         "duplicate": "שכפל",
         "edit": "ערוך",
         "copySuffix": "עותק"
-      },
-      "autoStyle": {
-        "addRule": "הוספת כלל",
-        "blocklistLabel": "אפליקציות שמתעלמים מהן (פרטיות)",
-        "blocklistTip": "מופרדות בפסיקים. האפליקציות האלה לעולם לא נבדקות (למשל בנקאות, מנהל סיסמאות). מנהלי סיסמאות נפוצים כבר מוחרגים כברירת מחדל.",
-        "description": "Nova בוחר עבורכם את הסגנון לפי האפליקציה שבחזית (למשל סגנון אימייל באפליקציית דואר, סגנון פרומפט ב-ChatGPT). החלון הפעיל נקרא ברגע ההכתבה ואז נשכח — שום דבר לא נשמר.",
-        "keywordPlaceholder": "מילת מפתח (שם אפליקציה או כרטיסייה)",
-        "option": "אוטומטי",
-        "rulesLabel": "כללים מותאמים",
-        "save": "שמירה"
-      },
-      "enable": {
-        "title": "ניסוח מחדש"
       },
       "powerProfile": {
         "label": "פרופיל עוצמה",
@@ -586,26 +519,25 @@
       "openFolder": "פתח את תיקיית ההקלטות",
       "loading": "טוען היסטוריה...",
       "empty": "עדיין אין תמלולים. התחל להקליט כדי לבנות את ההיסטוריה שלך!",
-      "copyToClipboard": "העתק תמלול ללוח",
       "copyError": "ההעתקה ללוח נכשלה.",
       "save": "שמור תמלול",
       "unsave": "הסר משמורים",
-      "delete": "מחק רשומה",
       "deleteError": "מחיקת הרשומה נכשלה. נסה שוב.",
       "retranscribe": "תמלל מחדש",
       "retranscribeError": "תמלול מחדש נכשל. נסה שוב.",
       "transcribing": "מתמלל...",
       "transcriptionFailed": "התמלול נכשל. אפשר לתמלל מחדש באמצעות אייקון הניסיון החוזר.",
       "correction": {
-        "start": "תקנו את הטקסט",
+        "start": "עריכת הטקסט",
         "field": "טקסט מתוקן",
-        "save": "שמרו את התיקון",
+        "save": "שמירה",
         "error": "לא ניתן היה לשמור את התיקון.",
         "proposal": "ייתכן ש-Nova שמע את המונחים האלה לא נכון. המסומנים יזוהו טוב יותר בהכתבות הבאות שלכם:",
         "term": "„{{expected}}” (Nova שמע „{{heard}}”)",
         "learn": "הוסיפו לאוצר המילים שלי",
         "skip": "לא עכשיו",
-        "learned": "נוסף לאוצר המילים שלכם."
+        "learned": "נוסף לאוצר המילים שלכם.",
+        "learnTitle": "ללמוד את המילים האלה?"
       },
       "readAloud": "הקרא בקול",
       "stopReading": "עצור הקראה",
@@ -617,19 +549,10 @@
         "saved": "הקטע נשמר: אמרו \"{{trigger}}\".",
         "error": "לא ניתן היה לשמור את הקטע."
       },
-      "pastedVersion": "הגרסה ש-Nova הדביק",
       "doubtfulWords": "מילים לבדיקה (שונו בבדיקה): {{words}}",
       "replayVoice": "להאזין שוב לקול שלי"
     },
     "debug": {
-      "logDirectory": {
-        "title": "תיקיית לוגים",
-        "description": "המיקום שבו נשמרים קבצי הלוג"
-      },
-      "updateChecks": {
-        "label": "בדוק עדכונים",
-        "description": "בדוק אוטומטית אם קיימות גרסאות חדשות של Nova"
-      },
       "historyLimit": {
         "title": "מגבלת היסטוריה",
         "description": "המספר המרבי של רשומות היסטוריה לשמירה",
@@ -645,21 +568,9 @@
         "months3": "אחרי 3 חודשים",
         "placeholder": "בחר משך שמירה..."
       },
-      "alwaysOnMicrophone": {
-        "label": "מיקרופון תמיד פעיל",
-        "description": "השאר את המיקרופון פעיל לתגובה מהירה יותר"
-      },
-      "clamshellMicrophone": {
-        "title": "מיקרופון במצב clamshell",
-        "description": "המיקרופון שישמש כשהמחשב הנייד סגור"
-      },
       "postProcessingToggle": {
         "label": "עיבוד משלים",
         "description": "הפעל שיפור טקסט מבוסס AI אחרי התמלול"
-      },
-      "muteWhileRecording": {
-        "label": "השתק בזמן הקלטה",
-        "description": "השתק את שמע המערכת בזמן הקלטה"
       },
       "appendTrailingSpace": {
         "label": "הוסף רווח בסוף",
@@ -679,15 +590,13 @@
     "about": {
       "title": "אודות",
       "version": {
-        "title": "גרסה",
         "description": "הגרסה הנוכחית של Nova"
       },
-      "appDataDirectory": {
-        "title": "תיקיית נתוני אפליקציה",
-        "description": "המיקום שבו Nova שומר את הנתונים שלו"
+      "whatsNewUpdates": {
+        "label": "הצג מה חדש",
+        "description": "הצג הערות גרסה לאחר עדכוני Nova"
       },
       "sourceCode": {
-        "title": "קוד מקור",
         "description": "צפה בקוד המקור ותרום",
         "button": "צפה ב-GitHub"
       },
@@ -704,14 +613,8 @@
           "details": "Nova משתמש ב-ggml לתמלול מהיר ומקומי. תודה לעבודה המדהימה של Georgi Gerganov וכל התורמים."
         }
       },
-      "whatsNewUpdates": {
-        "label": "הצג מה חדש",
-        "description": "הצג הערות גרסה לאחר עדכוני Nova"
-      },
       "restart": {
-        "title": "הפעלה מחדש של Nova",
-        "description": "סוגר את היישום ופותח אותו מחדש. שימושי לאחר שהארגון שלך מפרסם תוכן חדש.",
-        "button": "הפעלה מחדש"
+        "title": "הפעלה מחדש של Nova"
       },
       "credits": {
         "title": "קרדיטים",
@@ -723,8 +626,6 @@
       "subtitle": "סקירה כללית של השימוש שלך ב-Nova."
     },
     "readingComfort": {
-      "title": "נוחות קריאה",
-      "description": "הפכו את הטקסט של Nova לקל יותר לקריאה, והאזינו להערות שלכם בקול.",
       "textSize": {
         "title": "גודל טקסט",
         "normal": "רגיל",
@@ -753,13 +654,6 @@
         "try": "נסו",
         "sample": "כך Nova יקריא את ההערות שלכם."
       }
-    },
-    "voiceCalibration": {
-      "title": "הקול שלי",
-      "descriptionGain": "Nova מגביר את הקול שלכם ב-{{db}} dB.",
-      "descriptionNone": "ללא כוונון: הקול שלכם מגיע כפי שהוא.",
-      "recalibrate": "כיול מחדש של הקול",
-      "reset": "איפוס"
     }
   },
   "footer": {
@@ -779,17 +673,22 @@
     "updateNotificationTitle": "עדכון של Nova זמין",
     "updateNotificationBody": "גרסה {{version}} מוכנה. פתחו את Nova ולחצו על „עדכון זמין”."
   },
+  "whatsNew": {
+    "updatedNotice": "Nova עודכנה",
+    "updatedVersion": "גרסה {{version}} מוכנה.",
+    "view": "הצגת החידושים",
+    "title": "חדש ב-Nova v{{version}}"
+  },
   "common": {
     "loading": "טוען...",
     "delete": "מחק",
     "close": "סגור",
-    "open": "פתח",
     "copy": "העתק",
-    "noOptionsFound": "לא נמצאו אפשרויות",
     "cancel": "ביטול",
-    "remove": "הסרה",
-    "selectOption": "בחרו אפשרות…",
-    "back": "חזרה"
+    "back": "חזרה",
+    "play": "השמעה",
+    "pause": "השהיה",
+    "audioPosition": "מיקום בהקלטה"
   },
   "accessibility": {
     "permissionsDescription": "Nova צריך הרשאות נגישות כדי להקליד את הטקסט המתומלל.",
@@ -804,7 +703,6 @@
     "postProcessFallback": "הטקסט המקורי הודבק.",
     "cpuOnlyModeTitle": "האצת GPU כבויה",
     "cpuOnlyMode": "מנהל הכרטיס הגרפי תקע את המנוע של Nova בהפעלה קודמת, ולכן התמלול רץ כעת על המעבד (CPU) — לאט יותר אבל עובד. עדכנו את מנהל ההתקן ולאחר מכן הפעילו מחדש את ה-GPU דרך הגדרות ← תצורה ← מתקדם.",
-    "loadDirectory": "שגיאה בטעינת תיקייה: {{error}}",
     "micPermissionDeniedTitle": "הגישה למיקרופון נדחתה",
     "micPermissionDenied": {
       "generic": "מערכת ההפעלה חסמה את הגישה למיקרופון. תן הרשאת מיקרופון בהגדרות המערכת.",
@@ -825,15 +723,9 @@
     "microphoneNotFoundTitle": "המיקרופון לא נמצא",
     "microphoneNotFound": "\"{name}\" אינו זמין — נעשה שימוש במיקרופון ברירת המחדל."
   },
-  "appLanguage": {
-    "title": "שפת האפליקציה",
-    "description": "שנה את שפת הממשק של Nova"
-  },
   "theme": {
-    "title": "ערכת נושא של האפליקציה",
-    "description": "בחר אם Nova יעקוב אחר ערכת הנושא של המערכת או יישאר בהיר או כהה",
     "options": {
-      "system": "מערכת",
+      "system": "אוטומטי",
       "light": "בהיר",
       "dark": "כהה"
     }
@@ -858,12 +750,6 @@
     "transcriptionFailed": "התמלול נכשל: דבר לא הודבק.",
     "transcriptionFailedSaved": "התמלול נכשל. נסו שוב מההיסטוריה.",
     "dictationLimitShort": "עצירה בעוד {{seconds}} שנ׳"
-  },
-  "whatsNew": {
-    "updatedNotice": "Nova עודכנה",
-    "updatedVersion": "גרסה {{version}} מוכנה.",
-    "view": "הצגת החידושים",
-    "title": "חדש ב-Nova v{{version}}"
   },
   "voiceCommands": {
     "title": "פקודות קוליות",
@@ -983,109 +869,61 @@
       }
     },
     "account": {
-      "server": "שרת",
-      "email": "מחובר בתור",
       "role": "תפקיד",
       "access": "ניהול",
       "securityRoles": {
         "organization_admin": "מנהל הארגון",
         "it_admin": "מנהל IT"
       },
-      "cohort": "מחזור",
-      "groups": "הקבוצות שלך",
       "logout": "התנתקות",
       "logoutConfirmTitle": "להתנתק מהארגון שלך?",
       "logoutConfirmDescription": "יהיה צורך להתחבר שוב כדי להשתמש במה שהארגון שלך מספק. להמשיך?",
       "logoutConfirmButton": "התנתקות",
-      "refresh": "רענון",
       "checking": "בודק את החיבור…"
     },
     "errors": {
       "network": "לא ניתן להתחבר לשרת. בדקו את הכתובת ואת החיבור שלכם."
     },
     "settings": {
-      "aboutSubtitle": "מידע וכלי אבחון עבור Nova.",
-      "shortcuts": {
-        "title": "קיצורי מקלדת",
-        "description": "הגדירו איך מפעילים הכתבה"
-      },
-      "sound": {
-        "title": "צליל",
-        "description": "מיקרופון, משוב קולי ועוצמת שמע"
-      }
+      "aboutSubtitle": "מידע וכלי אבחון עבור Nova."
     },
     "styles": {
-      "subtitle": "בחרו או התאימו את סגנון הכתיבה שיוחל על ההכתבות שלכם.",
+      "subtitle": "אתה מדבר. Nova כותבת.",
       "descriptions": {
         "auto": "תנו ל-Nova לבחור אוטומטית את העיצוב הטוב ביותר להכתבה.",
         "default_improve_transcriptions": "נקו את הטקסט המוכתב: פיסוק, שגיאות הקלדה וניסוח זורם.",
-        "nova_style_everyday": "נקו את כל מה שאתם כותבים ביום־יום, כטקסט פשוט: איות ודקדוק מתוקנים, המילים שלכם נשמרות.",
-        "nova_style_course_notes": "סדרו את סיכומי השיעור לפי סדר ההכתבה: שום דבר לא נוסף, אף מספר לא שונה.",
-        "nova_style_email": "עצבו את ההכתבה כאימייל ברור ומנומס.",
-        "nova_style_messages": "הפכו את הקול שלכם להודעות קצרות ומוכנות לשליחה.",
-        "nova_style_prompt": "הפכו את ההכתבה להנחיה מובנית לכלי AI.",
-        "nova_style_todo": "חלצו מההכתבה משימות ורשימות תיוג לביצוע.",
-        "nova_style_notes": "ארגנו מחדש את ההכתבה כסיכומים ברורים ומסודרים.",
+        "nova_style_everyday": "טקסט נקי, במילים שלך.",
+        "nova_style_course_notes": "כותרות ונקודות, לפי הסדר שנאמר.",
+        "nova_style_email": "אימייל ברור ומנומס.",
+        "nova_style_messages": "קצר, מוכן לשליחה.",
+        "nova_style_prompt": "הנחיה ברורה לבינה מלאכותית.",
+        "nova_style_todo": "רשימת משימות לסימון.",
+        "nova_style_notes": "הרעיונות שלך, מסודרים בנקודות.",
         "nova_style_meeting": "סכמו ועצבו את סיכומי הפגישה ונקודות הדיון.",
-        "nova_style_voice_to_text": "ההכתבה שלכם מילה במילה: רק הפיסוק, האותיות הגדולות והאיות מתוקנים."
+        "nova_style_voice_to_text": "מילה במילה, עם פיסוק."
       },
       "title": "סגנונות כתיבה"
     },
     "dictionary": {
-      "title": "מילון",
-      "description": "אוצר מילים משותף של הארגון ולקסיקון אישי.",
-      "sharedTitle": "אוצר המילים של הארגון",
       "sharedDescription": "מונחים ואיותים שהארגון שלכם ממליץ עליהם (קריאה בלבד).",
-      "sharedEmpty": "הארגון לא שיתף אוצר מילים.",
-      "sharedBadge": "ארגון",
-      "personalTitle": "אוצר מילים אישי",
-      "personalDescription": "ראשי התיבות, שמות הפרטיים או הז׳רגון המקצועי שלכם.",
-      "personalEmpty": "עדיין אין מונחים אישיים. הוסיפו ביטויים משלכם למטה.",
-      "learnedBadge": "נלמד",
-      "manualBadge": "אישי",
-      "termLabel": "מונח",
-      "termPlaceholder": "לדוגמה NASA",
-      "replacementLabel": "תיקון / החלפה (אופציונלי)",
-      "replacementPlaceholder": "לדוגמה סוכנות החלל האמריקאית",
-      "addTerm": "הוספת מונח",
-      "exportCsv": "ייצוא CSV",
-      "importCsv": "ייבוא CSV",
       "importSuccess": "{{count}} מונחים יובאו בהצלחה.",
-      "analyzeDoc": "ניתוח מסמך",
-      "analyzeDocTitle": "ניתוח מסמך קיים",
-      "analyzeDocDescription": "שלחו מסמך טקסט לשרת המוסד כדי לחלץ אוצר מילים ושמות פרטיים. רק המונחים שחולצו נשמרים — לא המסמך עצמו.",
-      "analyzeDocPlaceholder": "הדביקו טקסט של מסמך או גררו קובץ טקסט...",
-      "analyzeDocButton": "התחלת ניתוח",
       "analyzeSuccess": "{{count}} מונחים חדשים חולצו ונוספו!",
       "analyzeEmpty": "לא נמצאו מונחים חדשים במסמך.",
       "analyzing": "מנתח את אוצר המילים באמצעות AI…",
-      "chooseDocument": "בחרו מסמך (PDF, Word, PowerPoint)",
       "foundTerms": "מונחים שנמצאו: בטלו את הסימון של אלה שלא תרצו",
-      "addKept": "הוסיפו את המונחים המסומנים ({{count}})",
-      "learnedHint": "נלמד מהתיקונים שלכם. הסירו אותו עם הפח."
+      "addKept": "הוסיפו את המונחים המסומנים ({{count}})"
     },
     "snippets": {
-      "title": "קטעים קוליים",
-      "description": "קשרו ביטוי קולי קצר לטקסט ארוך או חוזר.",
-      "empty": "לא הוגדרו קטעים קוליים.",
-      "triggerLabel": "ביטוי מדובר",
       "triggerPlaceholder": "לדוגמה הקישור לפגישה שלי",
       "aliases": "כמה דרכים לומר זאת? הפרידו ביניהן בפסיק: \"{{example}}\".",
       "contentLabel": "טקסט שיוכנס",
-      "contentPlaceholder": "לדוגמה https://meet.google.com/abc-def-ghi",
-      "add": "הוספת קטע",
-      "tip": "טיפ: אמרו „{{trigger}}” במהלך ההכתבה כדי להכניס את המידע שלכם מיד!",
-      "values": "בטקסט המוכנס, {{date}} ו-{{time}} הופכים לתאריך ולשעה של ההכתבה.",
-      "importFile": "ייבוא קובץ טקסט",
       "fileNotText": "הקובץ הזה אינו טקסט. בחרו קובץ ‎.txt או ‎.md.",
       "fileTooLong": "הקובץ הזה ארוך מ-{{max}} תווים.",
-      "importImage": "הוספת תמונה",
       "imageTooLarge": "התמונה הזו גדולה מ-{{max}} MB.",
       "imageFailed": "לא ניתן היה לשמור את התמונה. השתמשו בתמונת PNG,‏ JPEG,‏ GIF או WebP."
     },
     "studyMarkers": {
-      "title": "סימונים קוליים",
-      "description": "סמנו את מה שחשוב במהלך השיעור, פשוט באמירה.",
+      "title": "מילות סימון",
       "rule": "אמרו את הסימון ממש בתחילת ההכתבה ועצרו לרגע: \"{{example}}\" Nova מציב אותו בראש הפתק, בלי לנסח אותו מחדש.",
       "blocksTitle": "קטעי שיעור",
       "numbering": "דוגמאות ותרגילים ממוספרים מעצמם במהלך שיעור. אמרו \"{{example}}\" כדי לבחור את המספר.",
@@ -1099,23 +937,23 @@
       "title": "כללי עיצוב",
       "description": "כללים שמוחלים אוטומטית בעת ניסוח מחדש של ההכתבות שלכם.",
       "sharedTitle": "כללי הארגון",
-      "sharedDescription": "הנחיות סגנון ועיצוב שהארגון שלכם קבע (קריאה בלבד).",
       "sharedEmpty": "לא הוגדרו כללי ארגון.",
       "personalTitle": "כללים אישיים",
-      "personalDescription": "הנחיות העיצוב האישיות שלכם.",
       "personalEmpty": "לא הוגדרו כללי עיצוב אישיים.",
       "rulePlaceholder": "לדוגמה: לכתוב את כל האחוזים בספרות ואחריהן הסימן %",
       "addRule": "הוספת כלל"
     },
     "files": {
       "title": "תמלול קובץ",
-      "description": "גררו לכאן קובץ שמע כדי לתמלל אותו בעזרת השרת של הארגון שלך.",
-      "actionButton": "תמלול קובץ",
-      "dropzone": "גררו לכאן הקלטת שמע או לחצו כדי לבחור",
-      "supportedFormats": "פורמטים נתמכים: WAV, MP3, M4A, OGG",
+      "description": "שיעור מוקלט או תזכיר קולי.",
+      "dropzone": "גרור את הקובץ לכאן",
+      "supportedFormats": "או בחר אותו מהמחשב: WAV, MP3, M4A, OGG",
       "transcribing": "מתמלל את קובץ השמע בשרת…",
-      "copiedToClipboard": "התמלול הועתק ללוח ונשמר בהיסטוריה!",
-      "error": "תמלול קובץ השמע נכשל."
+      "error": "תמלול קובץ השמע נכשל.",
+      "choose": "בחירת קובץ",
+      "format": "עיצוב הטקסט",
+      "formatNone": "טקסט כפי שנאמר",
+      "formatFailed": "העיצוב נכשל. הנה הטקסט כפי שנאמר."
     },
     "sessionExpiredTitle": "תוקף החיבור פג",
     "sessionExpired": "יש להתחבר שוב כדי להמשיך להשתמש במה שהארגון שלך מספק.",
@@ -1146,19 +984,12 @@
       "connect": "המשך עם {{provider}}"
     },
     "personalization": {
-      "description": "התאם את המראה והאינטראקציה של Nova בלי לשנות את מדיניות הארגון שלך.",
-      "orb": "כדור Nova",
-      "orbColor": "צבע הכדור",
-      "orbDescription": "בחרו את צבע ההדגשה של סרגל Nova ושל מחוון ההקלטה.",
-      "alwaysVisible": "להציג תמיד את הבועה",
-      "alwaysVisibleDescription": "השאירו את מחוון המצב הקומפקטי של Nova גלוי. הוא קולט לחיצות רק כשהסמן מעליו."
+      "description": "התאם את המראה והאינטראקציה של Nova בלי לשנות את מדיניות הארגון שלך."
     },
     "organization": {
       "title": "ארגון",
       "subtitle": "הארגון שלך, מה הוא מספק ולאן הנתונים שלך הולכים.",
-      "connection": "חיבור",
-      "managedBy": "מנוהל על ידי {{organization}}",
-      "identityTitle": "זהות"
+      "managedBy": "מנוהל על ידי {{organization}}"
     },
     "provides": {
       "title": "מה הארגון שלך מספק",
@@ -1187,15 +1018,14 @@
     "data": {
       "title": "לאן הולכים הנתונים שלכם",
       "audio": "השמע של ההכתבה",
-      "text": "טקסט שנשלח לכתיבה מחדש",
+      "text": "טקסט לעריכה",
       "vocabulary": "אוצר מילים, קיצורים וכללים",
-      "history": "היסטוריה",
-      "recordings": "הקלטות",
-      "appName": "שם היישום שבחזית",
+      "history": "היסטוריה והקלטות",
+      "appName": "שם האפליקציה הפתוחה",
       "onDevice": "המכשיר הזה",
       "note": "השרת של הארגון שלך סופר כמה תמלולים וניסוחים מחדש אתה מבצע בכל יום. הוא לא שומר את התוכן שלהם.",
       "onServer": "שרת הארגון",
-      "thenOnlineAi": ", ולאחר מכן שירות בינה מלאכותית מקוון"
+      "thenOnlineAi": ", ואז בינה מלאכותית מקוונת"
     },
     "updates": {
       "title": "חדש מהארגון שלך",
@@ -1225,20 +1055,18 @@
       "failed": "לא ניתן היה לשלוח את הדוח. בדקו את החיבור לבית הספר ונסו שוב."
     },
     "diagnostic": {
-      "title": "דוח אבחון",
       "description": "קובץ למסירה למנהל המערכת. הוא מתאר את הגרסה, המחשב, החיבור לשרת והזמנים שנמדדו. הוא אינו מכיל הכתבה, היסטוריה, ערכים אישיים או אסימון התחברות.",
-      "save": "שמירת הדוח",
+      "save": "שמירת דוח אבחון",
       "saved": "הדוח נשמר.",
       "failed": "לא ניתן היה לשמור את הדוח."
     },
     "timetable": {
       "title": "מערכת שעות",
-      "description": "שייכו כל הכתבה לשיעור שבו נעשתה.",
-      "intro": "חברו את מערכת השעות: בהיסטוריה, כל הכתבה משויכת לשיעור שבמהלכו נעשתה, והייצוא נקרא על שם הקורס. גם הכתבות שכבר נעשו משויכות.",
+      "description": "כל הכתבה נשמרת תחת הקורס שלה.",
       "linkLabel": "קישור המינוי למערכת השעות שלכם",
       "connect": "חיבור",
       "linkHelp": "את הקישור הזה תמצאו במערכת השעות המקוונת (ADE, Hyperplanning, Outlook, יומן Google…), לרוב תחת „ייצוא”, „הרשמה” או „סנכרון”. הוא מתחיל ב-webcal://‏ או https://‏.",
-      "importFile": "ייבוא קובץ ‎.ics",
+      "importFile": "קובץ .ics",
       "importOther": "ייבוא קובץ אחר",
       "fileFilter": "יומן",
       "connected": "מערכת השעות חוברה.",
@@ -1260,8 +1088,14 @@
         "too_large": "היומן גדול מדי (יותר מ-5 MB).",
         "keyring": "לא ניתן היה לשמור את הקישור באחסון המאובטח של המערכת.",
         "storage": "לא ניתן היה לשמור את מערכת השעות במחשב הזה."
-      }
-    }
+      },
+      "linked": "מקושר",
+      "dialogTitle": "קישור מערכת השעות שלי",
+      "dialogIntro": "הדבק את קישור המנוי (ADE, Hyperplanning…)."
+    },
+    "connected": "מחובר",
+    "pageDescription": "החשבון שלך, ולאן הנתונים שלך עוברים.",
+    "accountTitle": "החשבון שלי"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1383,28 +1217,24 @@
       "organizationSignedOut": {
         "title": "התנתקת מהארגון שלך",
         "detail": "Nova ממשיך לפעול במחשב זה במצב Personal. חבר מחדש את הארגון מההגדרות."
-      }
+      },
+      "press": "לחץ על <shortcut/> ודבר",
+      "hold": "החזק את <shortcut/> לחוץ ודבר"
     },
     "active": {
-      "title": "פעיל",
       "style": "סגנון כתיבה",
       "styleAutomatic": "אוטומטי",
-      "engine": "מנוע",
       "microphone": "מיקרופון",
       "lastDictation": "ההכתבה האחרונה"
     },
     "engine": {
-      "local-fallback": "המחשב הזה",
-      "local": "המחשב הזה",
-      "organization": "השרת של הארגון שלך",
-      "organizationWithOnlineAi": "השרת של הארגון + בינה מלאכותית מקוונת"
+      "organization": "השרת של הארגון שלך"
     },
     "checklist": {
       "title": "צעדים ראשונים",
       "voice": "הקול מוכן",
       "firstDictation": "הכתבה ראשונה",
       "style": "לנסות סגנון כתיבה",
-      "aiSkill": "להשתמש ב־AI Skill הראשון",
       "done": "בוצע",
       "todo": "נותר",
       "organization": "חשבון הארגון מקושר"
@@ -1415,37 +1245,103 @@
       "later": "מאוחר יותר",
       "scale": "1 = בכלל לא, 5 = מאוד. אנונימי: המוסד רואה רק את הממוצע.",
       "thanks": "תודה."
+    },
+    "key": {
+      "title": "שינוי המקש",
+      "description": "לחץ על המקש הרצוי.",
+      "keep": "השאר את {{key}}",
+      "hold": "לחיצה ממושכת לדיבור",
+      "holdHint": "אחרת: לחיצה אחת להתחלה, לחיצה אחת לעצירה."
+    },
+    "style": {
+      "next": "סגנון ההכתבה הבאה",
+      "automaticHint": "לפי האפליקציה הפתוחה",
+      "create": "יצירת סגנון"
     }
   },
   "styles": {
-    "section": {
-      "automatic": "אוטומטי",
-      "builtin": "סגנונות",
-      "personal": "הסגנונות שלכם",
-      "organization": "מהארגון שלך"
-    },
-    "automaticHow": "‏Nova קוראת את שם היישום שבחזית ומחילה את הסגנון המתאים. יישומים שחסמתם אינם נבדקים לעולם.",
-    "active": "פעיל",
-    "emptyPersonal": "עדיין לא יצרתם סגנון.",
-    "rowActions": "פעולות סגנון",
+    "active": "הסגנון הפעיל",
     "error": {
       "save": "לא ניתן היה לשמור את הסגנון.",
-      "delete": "לא ניתן היה למחוק את הסגנון."
+      "delete": "לא ניתן היה למחוק את הסגנון.",
+      "rules": "לא ניתן היה לשמור את הכללים."
     },
     "organizationManaged": "סגנונות אלה מפורסמים על ידי הארגון שלך. לא ניתן לערוך אותם כאן.",
     "disabledByOrganization": "הושבת על ידי הארגון שלך",
     "disabledByOrganizationHint": "Nova משתמש בסגנון אחר להכתבות שלך.",
-    "personalClosed": "הארגון שלך אינו מאפשר ליצור סגנונות."
+    "personalClosed": "הארגון שלך אינו מאפשר ליצור סגנונות.",
+    "auto": {
+      "title": "בחירה אוטומטית",
+      "hint": "אימייל ב-Outlook, הערות ב-OneNote, הודעות ב-Teams."
+    },
+    "rules": {
+      "title": "הכללים שלי לפי אפליקציה",
+      "count": "כללים: {{count}}",
+      "menu": "באפליקציה הזו, להשתמש ב…",
+      "add": "הוספת אפליקציה",
+      "application": "אפליקציה"
+    },
+    "ignored": {
+      "title": "אפליקציות ש-Nova אף פעם לא בודקת",
+      "description": "Nova אף פעם לא קוראת את השם שלהן. מנהלי סיסמאות נפוצים כבר מוגנים.",
+      "label": "אפליקציות, מופרדות בפסיקים",
+      "placeholder": "בנק, מסים"
+    },
+    "said": "אתה אומר",
+    "written": "Nova כותבת",
+    "use": "שימוש בסגנון הזה",
+    "copyAndEdit": "העתקה ועריכה",
+    "create": {
+      "description": "הנחה את Nova איך לכתוב.",
+      "namePlaceholder": "דוח מעבדה",
+      "how": "איך Nova תכתוב",
+      "howPlaceholder": "משפטים קצרים. כותרת אחת לכל חלק. המדידות ברשימה.",
+      "where": "שימוש באפליקציות (אופציונלי)",
+      "wherePlaceholder": "Word, OneNote"
+    },
+    "examples": {
+      "nova_style_everyday": {
+        "said": "אממ פגישה ביום שלישי בספרייה כזה",
+        "written": "פגישה ביום שלישי בספרייה."
+      },
+      "nova_style_course_notes": {
+        "said": "אז ברנולי הלחץ יורד אם המהירות עולה",
+        "written": "**ברנולי**\n• הלחץ יורד אם המהירות עולה"
+      },
+      "nova_style_email": {
+        "said": "שלום הנה הדוח יום נעים",
+        "written": "שלום,\nהנה הדוח.\nיום נעים."
+      },
+      "nova_style_messages": {
+        "said": "היי ניפגש ביום שלישי בספרייה",
+        "written": "ניפגש ביום שלישי בספרייה?"
+      },
+      "nova_style_prompt": {
+        "said": "אני רוצה שזה יסביר את ברנולי בחמש שורות",
+        "written": "**מטרה**: להסביר את ברנולי\n**פורמט**: 5 שורות"
+      },
+      "nova_style_todo": {
+        "said": "צריך לסיים את המעבדה ולהחזיר את הספר",
+        "written": "• לסיים את המעבדה\n• להחזיר את הספר"
+      },
+      "nova_style_notes": {
+        "said": "רעיון להרצאה קודם הבעיה ואז הפתרון",
+        "written": "**הרצאה**\n• הבעיה\n• הפתרון"
+      },
+      "nova_style_voice_to_text": {
+        "said": "אז נפגשים ביום שלישי בסדר",
+        "written": "אז נפגשים ביום שלישי, בסדר?"
+      }
+    }
   },
   "history": {
-    "subtitle": "כל מה שהכתבתם ב־Nova.",
     "group": {
       "today": "היום",
       "yesterday": "אתמול",
       "week": "השבוע",
       "older": "קודם לכן"
     },
-    "searchPlaceholder": "חיפוש בהכתבות",
+    "searchPlaceholder": "חיפוש מילה, קורס, תאריך",
     "noMatch": "שום דבר לא תואם ל־«{{query}}».",
     "empty": "ההכתבות שלכם יופיעו כאן.",
     "copy": "העתק",
@@ -1467,12 +1363,27 @@
       "ankiTooOld": "התוסף AnkiConnect ישן מדי. עדכנו אותו ב-Anki ונסו שוב.",
       "ankiNoModel": "ב-Anki אין סוג הערה „בסיסי”. הוסיפו אותו בכלים › ניהול סוגי הערות ונסו שוב.",
       "ankiFailed": "Anki דחה את הכרטיסים. נסו שוב, או ייבאו אותם דרך „כרטיסיות (Anki)”."
+    },
+    "filter": {
+      "title": "סינון ההיסטוריה",
+      "all": "הכול",
+      "saved": "מועדפים",
+      "courses": "לפי קורס"
+    },
+    "results": "תוצאות: {{count}}",
+    "nothingHere": "עדיין אין כאן כלום.",
+    "noTimetable": "חברו את מערכת השעות באפליקציות: ההכתבות שלכם ימוינו לפי קורס.",
+    "showMore": "הצגת הכתבות ישנות יותר",
+    "said": "מה שאמרתם",
+    "audioGone": "ההקלטה נמחקת לאחר 7 ימים.",
+    "restyle": "שינוי סגנון",
+    "restyling": "סידור הטקסט…",
+    "restyleError": "לא ניתן היה להחיל את הסגנון. הטקסט שלכם לא השתנה.",
+    "exportOne": "ייצוא",
+    "delete": {
+      "title": "למחוק את ההכתבה הזו?",
+      "body": "הטקסט וההקלטה יימחקו מהמחשב הזה. לא ניתן לבטל פעולה זו."
     }
-  },
-  "prompts": {
-    "subtitle": "פרומפטים ש-Nova כתבה מההכתבות שלכם, מוכנים לשימוש חוזר.",
-    "empty": "הכתיבו עם סגנון הפרומפט והפרומפטים שלכם יופיעו כאן.",
-    "searchPlaceholder": "חיפוש בפרומפטים"
   },
   "structuredNotes": {
     "title": "הערות מובנות",
@@ -1523,12 +1434,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "קול"
-  },
   "personalization": {
-    "appearance": "מראה",
-    "orb": "ספירה"
+    "appearance": "מראה"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1454,8 @@
     "signedOut": "היכנסו כדי להשתמש ב-AI Skills."
   },
   "organizationConnection": {
-    "title": "ארגון",
     "description": "חברו את Nova לארגון שלכם כדי להשתמש בתוכן ובהגדרות שהוא מספק.",
-    "connect": "חיבור ארגון",
-    "connected": "מחובר",
-    "local": "לא מקוון, עם ההגדרות האחרונות הידועות",
-    "signedOut": "מנותק"
+    "connect": "חיבור ארגון"
   },
   "learn": {
     "title": "למידה",
@@ -1689,7 +1592,9 @@
     "aiSkillsPrivacyOffline": "‏Nova Commands פועלות על שרת המוסד שלכם, שאינו זמין כרגע.",
     "notInOrganization": "חשבון Microsoft זה אינו שייך למוסד שלך.",
     "codeForbidden": "Seats or devices exhausted. Contact your institution administrator.",
-    "engineServer": "השרת של מוסד הלימודים שלכם"
+    "engineServer": "השרת של מוסד הלימודים שלכם",
+    "mine": "בית הספר שלי",
+    "sharedWords": "מילים מבית הספר שלי"
   },
   "revisionSheet": {
     "button": "דף חזרה",
@@ -1720,18 +1625,47 @@
   },
   "connections": {
     "local": {
-      "title": "Antidote ו-Lexibar",
-      "description": "אם בית הספר התקין אותם, Nova פותחת אותם בלחיצה: הגהה, מילונים וסרגל עזרה בכתיבה.",
       "antidote": "פתח את Antidote",
       "lexibar": "פתח את Lexibar",
       "missing": "{{app}} אינו מותקן במחשב זה."
     },
     "windows": {
       "title": "הצעות מילים של Windows",
-      "description": "Windows מציע את המילה הבאה בזמן ההקלדה, בכל היישומים. הפעילו את „הצג הצעות טקסט” בהגדרות ההקלדה.",
-      "open": "פתיחת הגדרות ההקלדה"
+      "description": "Windows מציע את המילה הבאה בזמן ההקלדה, בכל היישומים. הפעילו את „הצג הצעות טקסט” בהגדרות ההקלדה."
     },
-    "description": "האפליקציות המקושרות ל-Nova: בועת הבחירה שולחת אליהן טקסט, ומערכת השעות ממיינת את ההכתבות לפי שיעור."
+    "description": "סמנו טקסט: הבועה שולחת אותו לאן שתרצו.",
+    "use": {
+      "ai": "לשאול AI",
+      "translate": "לתרגם",
+      "notes": "לשמור בהערות שלי",
+      "agenda": "להוסיף ליומן שלי"
+    },
+    "change": "שינוי",
+    "changeFor": "שינוי: {{use}}",
+    "recommended": "מומלץ",
+    "others": "אחרות",
+    "schoolAccount": "עם חשבון Microsoft",
+    "linkedTo": "מחובר ל-{{app}}",
+    "link": {
+      "title": "חיבור {{app}}",
+      "body": "התחברו פעם אחת, בדפדפן.",
+      "later": "אחר כך",
+      "signIn": "התחברות"
+    },
+    "learn": {
+      "title": "חיפוש ולמידה",
+      "hint": "{{number}} אפליקציות, מוצגות כשהן שימושיות",
+      "intro": "Nova מציגה אותן כשהטקסט מתאים"
+    },
+    "shareHint": "{{number}} אפליקציות",
+    "shareIntro": "בחרו אילו אפליקציות הבועה תציג",
+    "when": {
+      "always": "תמיד",
+      "foreign": "מילה זרה",
+      "formula": "נוסחה",
+      "word": "מילה או שתיים",
+      "topic": "נושא בקורס"
+    }
   },
   "bubble": {
     "action": {
@@ -1770,7 +1704,7 @@
     "pasted": "הטקסט הועתק: הדבק אותו ב-{{app}} עם Ctrl+V",
     "group": {
       "ai": "שאל בינה מלאכותית",
-      "translate": "תרגום",
+      "translate": "תרגום, יומן",
       "search": "חיפוש",
       "words": "מילונים",
       "math": "מתמטיקה",
@@ -1779,28 +1713,32 @@
       "share": "שיתוף"
     },
     "settings": {
-      "title": "בועת בחירה",
-      "description": "בחרו טקסט בכל מקום: Nova מציע להסביר אותו, להקריא אותו או לשלוח אותו לאפליקציה.",
-      "enabled": "הצג את הבועה כשאני בוחר טקסט",
-      "enabledDescription": "הבועה מופיעה ליד הטקסט שנבחר ונעלמת בלחיצה הראשונה במקום אחר.",
       "blocked": "אפליקציות בלי בועה",
-      "blockedDescription": "הבועה לא מופיעה באפליקציות האלה. לחצו על אחת כדי להחזיר אותה.",
       "unblock": "להציג שוב את הבועה ב-{{app}}"
     },
-    "apps": {
-      "title": "אפליקציות מקושרות",
-      "description": "לחצו על אפליקציה כדי לפתוח אותה ולהתחבר פעם אחת. לאחר מכן הבועה תשלח אליה את הטקסט שנבחר בלחיצה אחת."
-    },
-    "blockApp": "לא להציג את הבועה באפליקציה הזו",
+    "blockApp": "לא להציג את הבועה כאן",
     "setup": {
       "title": "האפליקציות שלך",
       "description": "בחרו אפליקציה לכל שימוש והתחברו אליה פעם אחת. אחר כך הבועה תשלח אליה טקסט בלחיצה אחת.",
       "signIn": "התחברות ל-{{app}}",
-      "connected": "בוצע",
       "demoText": "כוח העילוי של כנף תלוי בזווית ההתקפה.",
       "demoCaption": "בחרו טקסט בכל מקום: הבועה הזו תופיע לצידו.",
-      "later": "אפשר לשנות הכול אחר כך בחיבורים."
-    }
+      "later": "אפשר לשנות את הכול אחר כך באפליקציות."
+    },
+    "askNova": "לבקש מ-Nova משהו אחר…",
+    "send": "שליחה",
+    "dictate": "הכתבת ההנחיה",
+    "ideas": "רעיונות לטקסט הזה",
+    "idea": {
+      "polite": "להפוך למנומס יותר",
+      "points": "להפוך לשלוש נקודות",
+      "answer": "לכתוב את התשובה"
+    },
+    "sendTo": "שליחה אל",
+    "moreApps": "עוד",
+    "allApps": "כל האפליקציות",
+    "translateTo": "תרגום אל",
+    "otherLanguage": "שפה אחרת"
   },
   "reader": {
     "description": "פתחו PDF של שיעור או הדביקו טקסט: Nova מקריא אותו בקולות של Windows ומדגיש את המילה הנקראת. שום דבר לא יוצא מהמחשב הזה.",
@@ -1823,8 +1761,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {
@@ -1841,7 +1777,7 @@
         "text": "Nova rewrites what you say: email, message, clear text. Pick the Style that suits you."
       },
       "commands": {
-        "title": "Nova Commands",
+        "title": "בועת Nova",
         "text": "Select some text: Nova explains it, summarizes it, fixes it or translates it."
       },
       "aiSkills": {
@@ -1853,7 +1789,7 @@
         "text": "Open a PDF or paste a text. Nova reads it aloud and highlights the word being read."
       },
       "dictionary": {
-        "title": "Dictionary and shortcuts",
+        "title": "המילים שלי",
         "text": "Add your hard words. Link a short phrase to a long text."
       },
       "courseNotes": {
@@ -1881,9 +1817,121 @@
         "text": "Find everything you dictated, to copy or reread."
       },
       "connections": {
-        "title": "Connections",
+        "title": "אפליקציות",
         "text": "Link Nova to your other apps, like your timetable."
       }
+    }
+  },
+  "words": {
+    "shared": "מילים מהארגון שלי",
+    "title": "המילים שלי",
+    "subtitle": "מה שאתם אומרים, ומה ש-Nova כותבת.",
+    "add": "הוספה",
+    "empty": "עדיין אין מילים.",
+    "learned": "נלמד",
+    "sharedCount": "מילים: {{count}}",
+    "filter": {
+      "label": "סוג",
+      "all": "הכול",
+      "word": "אוצר מילים",
+      "snippet": "קיצורים"
+    },
+    "dialog": {
+      "title": "הוספת מילה",
+      "description": "שם, ראשי תיבות או טקסט שאתם חוזרים עליו.",
+      "word": "מילה",
+      "snippet": "טקסט חוזר",
+      "said": "אומרים",
+      "saidWord": "נאוויה סטוקס",
+      "saidSnippet": "קישור הווידאו שלי",
+      "written": "Nova כותבת",
+      "writtenWord": "נאוויה-סטוקס",
+      "writtenSnippet": "הטקסט להוספה",
+      "ways": "דרכים נוספות לומר זאת",
+      "wayPlaceholder": "הוספת דרך לומר זאת",
+      "removeWay": "הסרת \"{{way}}\"",
+      "date": "התאריך של היום",
+      "file": "תמונה או קובץ",
+      "say": "אמירת המילה",
+      "add": "הוספת המילה",
+      "save": "שמירה"
+    },
+    "import": {
+      "open": "ייבוא",
+      "title": "ייבוא מילים",
+      "description": "Nova מוצאת את המילים הקשות במסמכים שלך.",
+      "document": "קורס ב-PDF או Word",
+      "documentHint": "Nova מציעה את ראשי התיבות והשמות שכדאי לשמור. המסמך אינו נשמר.",
+      "csv": "רשימת CSV",
+      "csvHint": "שתי עמודות: אומרים, Nova כותבת.",
+      "export": "ייצוא המילים שלי"
+    }
+  },
+  "microphone": {
+    "automatic": "אוטומטי",
+    "automaticHint": "Nova משתמשת במיקרופון המחובר",
+    "choose": "בחירת מיקרופון",
+    "level": "עוצמה",
+    "test": "בדיקת המיקרופון"
+  },
+  "settingsPage": {
+    "groups": {
+      "dictate": "הכתבה",
+      "read": "קריאה ותצוגה",
+      "nova": "Nova"
+    },
+    "key": {
+      "title": "מקש הכתבה",
+      "cancel": "מקש ביטול",
+      "hint": "לחצו על מקש אחר כדי לשנות",
+      "reset": "חזרה ל-{{key}}"
+    },
+    "sound": {
+      "title": "צלילים",
+      "on": "פעילים",
+      "off": "כבויים",
+      "signal": "צליל בהתחלה ובסיום",
+      "mute": "השתקת המחשב בזמן הכתבה",
+      "output": "השמעת הצליל דרך",
+      "outputHint": "הפלט שנבחר ב-Windows"
+    },
+    "voice": {
+      "title": "הקול שלי",
+      "set": "מוגדר",
+      "menu": "Nova מתאימה את עצמה לקול שלך",
+      "calibrate": "הגדרת הקול שלי",
+      "calibrateHint": "קראו כמה משפטים, כמו בכיתה",
+      "markers": "מילות סימון",
+      "markersHint": "\"חשוב\", \"לחזרה\", \"הגדרה\"…",
+      "moreMarkers": "הצגת בלוקים ונוסחאות"
+    },
+    "reading": {
+      "title": "הקראה",
+      "example": "דוגמה",
+      "sample": "פוטוסינתזה הופכת אור לאנרגיה. היא מתרחשת בעלים.",
+      "listen": "האזנה לדוגמה"
+    },
+    "theme": "ערכת נושא",
+    "bubble": {
+      "title": "בועת Nova",
+      "hidden": "מוסתרת",
+      "dictation": "בועת הכתבה",
+      "shown": "הצגה בזמן הכתבה",
+      "persistent": "גלויה תמיד",
+      "live": "טקסט בזמן אמת",
+      "position": "מיקום",
+      "color": "צבע",
+      "selection": "בועת בחירה",
+      "onSelection": "בעת בחירת טקסט"
+    },
+    "language": {
+      "title": "שפה"
+    },
+    "about": {
+      "title": "עזרה וגרסה",
+      "version": "גרסה {{version}}",
+      "data": "תיקיית הנתונים",
+      "logs": "תיקיית היומנים"
     }
   }
 }

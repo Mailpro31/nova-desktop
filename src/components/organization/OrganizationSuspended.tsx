@@ -34,7 +34,7 @@ export const OrganizationSuspended: React.FC = () => {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col items-center justify-center bg-background text-text px-6 py-8 gap-5 overflow-y-auto">
+    <div className="h-screen w-screen flex flex-col items-center justify-center nova-sky text-text px-6 py-8 gap-5 overflow-y-auto">
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-500">
         <Ban width={24} height={24} aria-hidden="true" />
       </div>

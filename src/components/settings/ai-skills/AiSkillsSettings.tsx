@@ -64,7 +64,7 @@ export const AiSkillsSettings: React.FC = () => {
       <section aria-labelledby="ai-skills-essentials">
         <h2
           id="ai-skills-essentials"
-          className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-secondary"
+          className="mb-3 text-[13px] font-semibold text-text-secondary"
         >
           {t("aiSkills.essentials")}
         </h2>
@@ -84,7 +84,7 @@ export const AiSkillsSettings: React.FC = () => {
       </section>
 
       <section className="mt-[32px] border-t border-hairline pt-[24px]">
-        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+        <h2 className="mb-3 text-[13px] font-semibold text-text-secondary">
           {t("aiSkills.howItWorks")}
         </h2>
         <ol className="flex flex-col gap-2">

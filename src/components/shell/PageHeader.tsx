@@ -15,7 +15,7 @@ interface PageHeaderProps {
  * qui donne la stabilité verticale demandée par la planche de fondation :
  * l'œil n'a jamais à retrouver le titre en changeant de destination.
  *
- * Échelle : titre de page 26 px / 600, sous-titre en corps 14 px sur le texte
+ * Échelle : titre de page 32 px / 640, sous-titre 15,5 px sur le texte
  * secondaire. Les deux valeurs viennent de la planche.
  */
 export const PageHeader: React.FC<PageHeaderProps> = ({
@@ -25,11 +25,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 }) => (
   <header className="flex items-start justify-between gap-4 mb-[24px]">
     <div className="min-w-0">
-      <h1 className="text-[26px] font-semibold tracking-[-0.015em] text-text leading-tight">
+      <h1 className="text-[32px] font-[640] leading-[1.15] tracking-[-0.03em] text-text">
         {title}
       </h1>
       {description && (
-        <p className="mt-1 text-sm text-text-secondary leading-relaxed">
+        <p className="mt-1.5 text-[15.5px] leading-relaxed text-text-secondary">
           {description}
         </p>
       )}

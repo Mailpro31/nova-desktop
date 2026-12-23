@@ -1,6 +1,7 @@
-import React, { lazy } from "react";
+import React, { lazy, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  BookA,
   BookOpen,
   BookOpenText,
   Building2,
@@ -22,11 +23,18 @@ import { useSettings } from "../hooks/useSettings";
 import { useOrganizationStatus } from "../hooks/useOrganizationStatus";
 import { useOrganization } from "../hooks/useOrganization";
 import { useOrganizationContext } from "../hooks/useOrganizationContext";
+import { useOrganizationWording } from "../hooks/useOrganizationWording";
 import { sectionOpen } from "../lib/sectionVisibility";
+import UpdateChecker from "./update-checker";
 
 const ConnectionsSettings = lazy(() =>
   import("./settings/connections/ConnectionsSettings").then((module) => ({
     default: module.ConnectionsSettings,
+  })),
+);
+const WordsSettings = lazy(() =>
+  import("./settings/words/WordsSettings").then((module) => ({
+    default: module.WordsSettings,
   })),
 );
 const ReaderSettings = lazy(() =>
@@ -54,11 +62,6 @@ const PostProcessingSettings = lazy(() =>
 const HistorySettings = lazy(() =>
   import("./settings/history/HistorySettings").then((module) => ({
     default: module.HistorySettings,
-  })),
-);
-const PromptsSettings = lazy(() =>
-  import("./settings/history/PromptsSettings").then((module) => ({
-    default: module.PromptsSettings,
   })),
 );
 const StructuredNotesSettings = lazy(() =>
@@ -185,7 +188,7 @@ export const SECTIONS_CONFIG = {
     labelKey: "sidebar.prompts",
     campusLabelKey: undefined,
     icon: MessageSquareText,
-    component: PromptsSettings,
+    component: HistorySettings,
     enabled: always,
   },
   notes: {
@@ -217,6 +220,13 @@ export const SECTIONS_CONFIG = {
     // principale — l'établissement est accessible sans être une destination
     // de premier plan.
     enabled: () => false,
+  },
+  words: {
+    labelKey: "sidebar.words",
+    campusLabelKey: undefined,
+    icon: BookA,
+    component: WordsSettings,
+    enabled: always,
   },
   connections: {
     // Les applications reliées à Nova : l'emploi du temps d'abord (n° 25, 33).
@@ -256,56 +266,49 @@ export const SECTIONS_CONFIG = {
 // L'ordre est fixe ; la visibilite de chaque entree reste decidee par son
 // `enabled`, ce qui retire « Learn » a une organisation qui n'est pas un
 // etablissement sans qu'une seconde liste ait a etre tenue a jour.
-// Accueil, Historique, Styles, Connexions : une tâche, un endroit (n° 96).
-// Les fonctions optionnelles suivent, quand l'école les ouvre.
+// Cinq pages, une tâche par page (menu choisi par Sash le 23/12). Lecteur,
+// Apprendre, AI Skills, Nova Commands, Prompts, Notes et Réunion restent
+// déclarés plus haut, mais ne sont plus proposés : les remettre dans cette
+// liste suffit à les rouvrir.
 const ORGANIZATION_PRIMARY: SidebarSection[] = [
   "home",
   "history",
   "postprocessing",
+  "words",
   "connections",
-  "reader",
-  "learn",
-  "aiskilltools",
-  "aiskills",
-  "prompts",
-  "notes",
-  // « meeting » : suspendu dans Nova Organisation (décision du 01/10). La
-  // section reste déclarée, et le poste refuse de démarrer une réunion.
 ];
-
-/** Taille et graisse d'icône uniques dans toute la navigation. */
-const ICON_SIZE = 18;
-const ICON_STROKE = 1.75;
 
 interface NavItemProps {
   label: string;
+  icon: React.ComponentType<IconProps>;
   active: boolean;
+  title?: string;
+  className?: string;
   onClick: () => void;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
-/**
- * Rangée de navigation. État actif volontairement sobre : fond neutre léger
- * et texte plein, jamais un aplat bleu — l'accent reste la couleur d'action.
- */
 const NavItem: React.FC<NavItemProps> = ({
   label,
+  icon: Icon,
   active,
+  title,
+  className = "",
   onClick,
   children,
 }) => (
   <button
     type="button"
     onClick={onClick}
+    title={title}
     aria-current={active ? "page" : undefined}
-    className={`flex w-full items-center gap-2.5 h-[34px] px-2.5 rounded-chip text-left text-sm transition-colors duration-[120ms] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-      active
-        ? "bg-mid-gray/12 text-text font-medium"
-        : "text-text-secondary hover:bg-mid-gray/8 hover:text-text"
-    }`}
+    className={`relative flex h-10 w-full shrink-0 cursor-pointer items-center gap-[11px] rounded-chip px-3 text-start text-[15px] transition-colors duration-[120ms] focus-visible:outline-2 focus-visible:outline-accent ${
+      active ? "font-[640] text-text" : "text-text-secondary hover:bg-hover"
+    } ${className}`}
   >
-    {children}
+    <Icon size={20} aria-hidden="true" className="shrink-0" />
     <span className="truncate">{label}</span>
+    {children}
   </button>
 );
 
@@ -334,106 +337,99 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const { t } = useTranslation();
   const isVisible = useIsSectionVisible();
-  // La barre latérale gérée vaut pour toute organisation — école comme
-  // entreprise. Ce qui reste propre à l'une ou l'autre se décide entrée par
-  // entrée, dans `SECTIONS_CONFIG.enabled`.
   const organization = useOrganization();
+  const wording = useOrganizationWording();
   const { connection } = useOrganizationStatus();
+
+  // La pastille glisse jusqu'à la page ouverte : un seul élément se déplace.
+  const nav = useRef<HTMLElement>(null);
+  const [pillY, setPillY] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const element = nav.current;
+    if (!element) return;
+    const place = () =>
+      setPillY(
+        element.querySelector<HTMLElement>("[aria-current=page]")?.offsetTop ??
+          null,
+      );
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [activeSection, organization]);
+
   return (
-    <nav className="flex flex-col w-[208px] shrink-0 h-full bg-sidebar border-e border-hairline px-3 py-4 gap-1">
-      <div className="flex items-center gap-2.5 px-2.5 pb-4">
+    <nav
+      ref={nav}
+      className="relative flex h-full w-[212px] shrink-0 flex-col gap-[3px] overflow-y-auto border-e border-edge bg-sidebar px-[11px] pb-3.5 pt-[18px]"
+    >
+      <div className="flex items-center gap-2.5 px-2.5 pb-5">
         <HandyHand width={24} height={24} />
         {/* eslint-disable-next-line i18next/no-literal-string */}
-        <span className="text-[15px] font-semibold tracking-[-0.01em] text-text">
+        <span className="text-[16.5px] font-[650] tracking-[-0.02em] text-text">
           Nova
         </span>
       </div>
 
-      {/* Deux filtres, deux questions distinctes. `enabled` dit si l'entree
-            existe pour ce poste — une ecole, une entreprise, toute
-            organisation ; `visible` dit si la capacite qui la porte est
-            ouverte. Learn passe le premier partout et se ferme sur le second
-            quand la policy le decide. */}
+      {pillY !== null && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-[11px] top-0 h-10 rounded-chip bg-inset shadow-[inset_0_1px_0_var(--color-edge),0_6px_16px_-8px_var(--color-shade)] transition-transform duration-[460ms] ease-spring"
+          style={{ transform: `translateY(${pillY}px)` }}
+        />
+      )}
+
       {ORGANIZATION_PRIMARY.filter(isVisible).map((id) => {
         const config = SECTIONS_CONFIG[id];
-        const Icon = config.icon;
         return (
           <NavItem
             key={id}
+            icon={config.icon}
             label={t(config.campusLabelKey ?? config.labelKey)}
             active={activeSection === id}
             onClick={() => onSectionChange(id)}
-          >
-            <Icon
-              size={ICON_SIZE}
-              strokeWidth={ICON_STROKE}
-              className="shrink-0"
-            />
-          </NavItem>
+            className={id === "postprocessing" ? "mt-3.5" : ""}
+          />
         );
       })}
 
       <div className="flex-1" />
 
-      {/* Bloc bas : établissement puis réglages, séparés des destinations
-            produit par un filet. Deux lignes compactes, jamais une carte. */}
-      <div className="pt-3 mt-1 border-t border-hairline flex flex-col gap-1">
-        {organization && (
-          <button
-            type="button"
-            onClick={() => onSectionChange("organization")}
-            aria-current={activeSection === "organization" ? "page" : undefined}
-            className={`flex w-full items-start gap-2.5 px-2.5 py-2 rounded-chip text-left transition-colors duration-[120ms] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-              activeSection === "organization"
-                ? "bg-mid-gray/12"
-                : "hover:bg-mid-gray/8"
-            }`}
-          >
-            <Building2
-              size={ICON_SIZE}
-              strokeWidth={ICON_STROKE}
-              className="shrink-0 mt-0.5 text-text-secondary"
-            />
-            <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5">
-                <span className="truncate text-[13px] font-medium text-text">
-                  {organization.name}
-                </span>
-                {/* Représentation unique du statut dans toute l'app. */}
-                <span
-                  aria-hidden="true"
-                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                    connection === "connected"
-                      ? "bg-success"
-                      : connection === "local"
-                        ? "bg-warning"
-                        : "bg-mid-gray/50"
-                  }`}
-                />
-              </span>
-              <span className="block truncate text-[11px] text-text-secondary mt-0.5">
-                {connection === "local"
-                  ? t("organization.status.localActive")
-                  : t("organization.organization.managedBy", {
-                      organization: organization.shortName,
-                    })}
-              </span>
-            </span>
-          </button>
-        )}
+      <UpdateChecker />
 
+      {organization && (
         <NavItem
-          label={t("sidebar.settings")}
-          active={activeSection === "configuration"}
-          onClick={() => onSectionChange("configuration")}
+          icon={Building2}
+          label={wording("mine")}
+          title={organization.name}
+          active={activeSection === "organization"}
+          onClick={() => onSectionChange("organization")}
         >
-          <Settings
-            size={ICON_SIZE}
-            strokeWidth={ICON_STROKE}
-            className="shrink-0"
+          <span
+            aria-hidden="true"
+            className={`ms-auto size-2 shrink-0 rounded-full ${
+              connection === "connected"
+                ? "bg-success"
+                : connection === "local"
+                  ? "bg-warning"
+                  : "bg-mid-gray"
+            }`}
           />
+          <span className="sr-only">
+            {connection === "local"
+              ? t("organization.status.localActive")
+              : t("organization.organization.managedBy", {
+                  organization: organization.shortName,
+                })}
+          </span>
         </NavItem>
-      </div>
+      )}
+      <NavItem
+        icon={Settings}
+        label={t("sidebar.settings")}
+        active={activeSection === "configuration"}
+        onClick={() => onSectionChange("configuration")}
+      />
     </nav>
   );
 };

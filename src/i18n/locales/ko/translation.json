@@ -7,27 +7,25 @@
     "cancel": "취소"
   },
   "sidebar": {
-    "general": "일반",
     "models": "성능",
-    "advanced": "고급",
     "postProcessing": "스타일",
+    "styles": "스타일",
     "meeting": "회의",
+    "personalization": "개인 설정",
     "history": "히스토리",
     "prompts": "프롬프트",
     "structuredNotes": "구조화된 노트",
-    "about": "정보",
-    "personalization": "개인 설정",
     "home": "홈",
     "configuration": "설정",
     "account": "계정",
-    "styles": "스타일",
     "aiSkills": "AI Skills",
     "settings": "설정",
     "organization": "조직",
     "learn": "학습",
     "novaCommands": "Nova Commands",
-    "connections": "연결",
-    "reader": "리더"
+    "connections": "앱",
+    "reader": "리더",
+    "words": "내 단어"
   },
   "onboarding": {
     "subtitle": "시작하려면 음성 인식 모델을 선택하세요",
@@ -264,72 +262,24 @@
       "title": "{{model}} 설정"
     },
     "general": {
-      "title": "일반",
       "shortcut": {
-        "title": "Nova 단축키",
-        "description": "음성-텍스트 녹음을 시작하는 키보드 단축키를 설정하세요",
-        "loading": "단축키 로딩 중...",
-        "none": "설정된 단축키 없음",
-        "notFound": "단축키를 찾을 수 없음",
         "pressKeys": "키를 눌러주세요...",
-        "bindings": {
-          "transcribe": {
-            "name": "음성 텍스트 변환 단축키",
-            "description": "음성을 녹음하고 테스트로 변환하는 키보드 단축키입니다."
-          },
-          "cancel": {
-            "name": "취소 단축키",
-            "description": "현재 녹음을 취소하는 키보드 단축키입니다."
-          },
-          "transcribe_with_post_process": {
-            "name": "스타일 적용 받아쓰기",
-            "description": "리포뮬레이션이 꺼져 있어도 선택한 스타일을 적용해 녹음합니다."
-          }
-        },
         "errors": {
-          "restore": "원래 단축키 복원에 실패했습니다",
           "set": "단축키 설정 실패: {{error}}",
           "reset": "단축키를 원래 값으로 재설정하는데 실패했습니다"
         }
       },
       "language": {
         "title": "언어",
-        "description": "음성 인식 언어를 선택하세요. 자동은 언어를 자동으로 감지하며, 특정 언어를 선택하면 해당 언어의 정확도가 향상될 수 있습니다.",
         "searchPlaceholder": "언어 검색...",
         "noResults": "언어를 찾을 수 없습니다",
         "auto": "자동"
-      },
-      "pushToTalk": {
-        "label": "녹음 중 단축키 홀딩",
-        "description": "누르고 있으면 녹음, 놓으면 정지"
-      }
-    },
-    "sound": {
-      "title": "사운드",
-      "microphone": {
-        "title": "마이크",
-        "description": "선호하는 마이크 장치를 선택하세요",
-        "placeholder": "마이크 선택...",
-        "loading": "로딩 중..."
-      },
-      "audioFeedback": {
-        "label": "오디오 피드백",
-        "description": "녹음 시작 및 정지 시 소리 재생"
-      },
-      "outputDevice": {
-        "title": "출력 장치",
-        "description": "피드백 사운드를 위한 오디오 출력 장치를 선택하세요",
-        "placeholder": "출력 장치 선택...",
-        "loading": "로딩 중..."
-      },
-      "volume": {
-        "title": "볼륨",
-        "description": "오디오 피드백 사운드의 볼륨 조절"
       }
     },
     "models": {
       "title": "음성 인식 모델",
       "description": "음성 인식 모델을 선택하거나 추가 모델을 다운로드하세요. 모델마다 정확도와 속도가 다릅니다.",
+      "searchPlaceholder": "이름으로 모델 검색…",
       "yourModels": "다운로드된 모델",
       "availableModels": "다운로드 가능",
       "deleteConfirm": "{{modelName}}을(를) 삭제하시겠습니까? 다시 사용하려면 다운로드해야 합니다.",
@@ -338,11 +288,15 @@
       "filters": {
         "allLanguages": "모든 언어"
       },
-      "noModelsMatch": "이 필터에 맞는 모델이 없습니다.",
-      "searchPlaceholder": "이름으로 모델 검색…",
       "rescan": {
         "label": "다시 스캔",
         "tooltip": "Nova 외부에서 모델 폴더 또는 Hugging Face 캐시에 추가된 모델을 다시 스캔합니다"
+      },
+      "noModelsMatch": "이 필터에 맞는 모델이 없습니다."
+    },
+    "sound": {
+      "volume": {
+        "title": "볼륨"
       }
     },
     "advanced": {
@@ -393,18 +347,7 @@
         "description": "시스템 트레이에 Nova 아이콘을 표시합니다."
       },
       "overlay": {
-        "style": {
-          "title": "녹음 오버레이",
-          "description": "녹음 오버레이를 선택하세요. ‘없음’은 숨기고, ‘최소’는 작은 알약 모양 표시를, ‘실시간’은 말하는 동안 받아쓰기를 실시간으로 보여 줍니다(스트리밍 지원 모델만 해당 — 모델 선택기에서 ‘스트리밍’ 배지를 찾으세요). Linux에서는 ‘없음’을 권장합니다.",
-          "options": {
-            "none": "없음",
-            "minimal": "최소",
-            "live": "실시간"
-          }
-        },
         "position": {
-          "title": "오버레이 위치",
-          "description": "녹음 및 전사 중 시각적 피드백 오버레이를 표시합니다. Linux에서는 '없음'을 권장합니다.",
           "options": {
             "bottom": "하단",
             "top": "상단"
@@ -472,7 +415,6 @@
         "title": "사용자 정의 단어",
         "description": "녹음 중 자주 잘못 들리거나 철자가 틀리는 단어를 추가하세요. 시스템이 유사한 소리의 단어를 목록과 일치하도록 자동으로 수정합니다.",
         "placeholder": "단어 추가",
-        "add": "추가",
         "remove": "{{word}} 제거",
         "duplicate": "\"{{word}}\"이(가) 이미 존재합니다"
       },
@@ -482,6 +424,9 @@
       }
     },
     "postProcessing": {
+      "enable": {
+        "title": "다시 쓰기"
+      },
       "hotkey": {
         "title": "단축키"
       },
@@ -493,6 +438,13 @@
         },
         "appleIntelligence": {
           "unavailable": "이 기기에서는 Apple Intelligence를 사용할 수 없습니다. macOS Tahoe (26.0) 이상을 실행하고 시스템 설정에서 Apple Intelligence가 활성화된 Apple Silicon Mac이 필요합니다."
+        },
+        "turbo": {
+          "managed": "Turbo는 Nova가 관리합니다. 라이선스가 키 역할을 하므로 설정이 필요 없습니다.",
+          "confirmTitle": "Turbo를 활성화할까요?",
+          "confirmDescription": "Turbo는 받아쓰기를 온라인으로 다시 작성하기 위해 Nova로 전송합니다 — 완전히 로컬로 유지되는 Intelligence privée보다 프라이버시가 약간 낮습니다. 언제든지 Intelligence privée로 다시 전환할 수 있습니다.",
+          "confirmEnable": "Turbo 활성화",
+          "cancel": "취소"
         },
         "baseUrl": {
           "title": "기본 URL",
@@ -511,14 +463,13 @@
           "placeholderWithOptions": "모델 검색 또는 선택",
           "placeholderNoOptions": "모델 이름 입력",
           "refreshModels": "모델 새로고침"
-        },
-        "turbo": {
-          "managed": "Turbo는 Nova가 관리합니다. 라이선스가 키 역할을 하므로 설정이 필요 없습니다.",
-          "confirmTitle": "Turbo를 활성화할까요?",
-          "confirmDescription": "Turbo는 받아쓰기를 온라인으로 다시 작성하기 위해 Nova로 전송합니다 — 완전히 로컬로 유지되는 Intelligence privée보다 프라이버시가 약간 낮습니다. 언제든지 Intelligence privée로 다시 전환할 수 있습니다.",
-          "confirmEnable": "Turbo 활성화",
-          "cancel": "취소"
         }
+      },
+      "autoStyle": {
+        "option": "자동",
+        "description": "Nova가 앞에 있는 앱에 맞춰 스타일을 골라 줍니다(예: 메일 앱에서는 이메일 스타일, ChatGPT에서는 프롬프트 스타일). 활성 창은 받아쓰는 순간에만 읽고 잊어버리며, 아무것도 저장되지 않습니다.",
+        "keywordPlaceholder": "키워드(앱 또는 탭 이름)",
+        "save": "저장"
       },
       "prompts": {
         "title": "스타일",
@@ -530,14 +481,9 @@
         "selectPrompt": "프롬프트 선택",
         "createNew": "새 프롬프트 만들기",
         "promptLabel": "프롬프트 레이블",
-        "promptLabelPlaceholder": "프롬프트 이름 입력",
-        "promptInstructions": "프롬프트 지시사항",
-        "promptInstructionsPlaceholder": "텍스트 변환 후 실행할 지시사항을 작성하세요. 예: 다음 텍스트의 문법과 명확성을 개선하세요: ${output}",
         "promptTip": "팁: 프롬프트에서 변환된 텍스트를 삽입하려면 <code>${output}</code>을 사용하세요.",
-        "updatePrompt": "프롬프트 업데이트",
         "deletePrompt": "프롬프트 삭제",
         "createPrompt": "프롬프트 만들기",
-        "cancel": "취소",
         "selectToEdit": "세부 정보를 보고 편집하려면 위에서 프롬프트를 선택하세요.",
         "createFirst": "첫 번째 후처리 프롬프트를 만들려면 위의 '새 프롬프트 만들기'를 클릭하세요.",
         "badgeAuto": "자동",
@@ -546,19 +492,6 @@
         "duplicate": "복제",
         "edit": "편집",
         "copySuffix": "사본"
-      },
-      "autoStyle": {
-        "addRule": "규칙 추가",
-        "blocklistLabel": "무시할 앱(개인정보 보호)",
-        "blocklistTip": "쉼표로 구분합니다. 이 앱들은 절대 읽지 않습니다(예: 뱅킹, 비밀번호 관리자). 일반적인 비밀번호 관리자는 기본적으로 이미 제외되어 있습니다.",
-        "description": "Nova가 앞에 있는 앱에 맞춰 스타일을 골라 줍니다(예: 메일 앱에서는 이메일 스타일, ChatGPT에서는 프롬프트 스타일). 활성 창은 받아쓰는 순간에만 읽고 잊어버리며, 아무것도 저장되지 않습니다.",
-        "keywordPlaceholder": "키워드(앱 또는 탭 이름)",
-        "option": "자동",
-        "rulesLabel": "사용자 지정 규칙",
-        "save": "저장"
-      },
-      "enable": {
-        "title": "다시 쓰기"
       },
       "powerProfile": {
         "label": "성능 프로필",
@@ -586,26 +519,25 @@
       "openFolder": "녹음 폴더 열기",
       "loading": "히스토리 로딩 중...",
       "empty": "아직 변환된 내용이 없습니다. 녹음을 시작하여 히스토리를 만드세요!",
-      "copyToClipboard": "녹음 내용을 클립보드에 복사",
       "copyError": "클립보드에 복사하지 못했습니다.",
       "save": "변환된 텍스트 저장",
       "unsave": "저장에서 제거",
-      "delete": "항목 삭제",
       "deleteError": "항목 삭제에 실패했습니다. 다시 시도해주세요.",
       "retranscribe": "다시 전사",
       "retranscribeError": "다시 전사에 실패했습니다. 다시 시도해주세요.",
       "transcribing": "전사 중...",
       "transcriptionFailed": "전사에 실패했습니다. 재시도 아이콘을 사용하여 다시 전사할 수 있습니다.",
       "correction": {
-        "start": "텍스트 수정",
+        "start": "텍스트 편집",
         "field": "수정한 텍스트",
-        "save": "수정 내용 저장",
+        "save": "저장",
         "error": "수정 내용을 저장할 수 없습니다.",
         "proposal": "Nova가 이 용어를 잘못 들었을 수 있습니다. 선택한 용어는 다음 받아쓰기부터 더 잘 인식됩니다:",
         "term": "“{{expected}}” (Nova에게는 “{{heard}}”로 들렸습니다)",
         "learn": "내 어휘에 추가",
         "skip": "나중에",
-        "learned": "어휘에 추가했습니다."
+        "learned": "어휘에 추가했습니다.",
+        "learnTitle": "이 단어들을 학습할까요?"
       },
       "readAloud": "소리 내어 읽기",
       "stopReading": "읽기 중지",
@@ -617,19 +549,10 @@
         "saved": "스니펫을 저장했습니다: \"{{trigger}}\"라고 말하세요.",
         "error": "스니펫을 저장할 수 없습니다."
       },
-      "pastedVersion": "Nova가 붙여 넣은 버전",
       "doubtfulWords": "확인할 단어(검토에서 변경됨): {{words}}",
       "replayVoice": "내 목소리 다시 듣기"
     },
     "debug": {
-      "logDirectory": {
-        "title": "로그 디렉토리",
-        "description": "로그 파일이 저장되는 위치"
-      },
-      "updateChecks": {
-        "label": "업데이트 확인",
-        "description": "Nova의 새 버전을 자동으로 확인합니다"
-      },
       "historyLimit": {
         "title": "히스토리 제한",
         "description": "보관할 최대 히스토리 항목 수",
@@ -645,21 +568,9 @@
         "months3": "3개월 후",
         "placeholder": "보관 기간 선택..."
       },
-      "alwaysOnMicrophone": {
-        "label": "항상 켜진 마이크",
-        "description": "더 빠른 응답을 위해 마이크를 활성 상태로 유지"
-      },
-      "clamshellMicrophone": {
-        "title": "클램셸 마이크",
-        "description": "노트북 덮개가 닫혀 있을 때 사용할 마이크"
-      },
       "postProcessingToggle": {
         "label": "후처리",
         "description": "텍스트 변환 후 AI 기반 텍스트 개선 활성화"
-      },
-      "muteWhileRecording": {
-        "label": "녹음 중 음소거",
-        "description": "녹음 중 시스템 오디오 음소거"
       },
       "appendTrailingSpace": {
         "label": "끝 공백 추가",
@@ -679,15 +590,13 @@
     "about": {
       "title": "정보",
       "version": {
-        "title": "버전",
         "description": "Nova의 현재 버전"
       },
-      "appDataDirectory": {
-        "title": "앱 데이터 디렉토리",
-        "description": "Nova가 데이터를 저장하는 위치"
+      "whatsNewUpdates": {
+        "label": "새 소식 표시",
+        "description": "Nova 업데이트 후 릴리스 노트를 표시합니다"
       },
       "sourceCode": {
-        "title": "소스 코드",
         "description": "소스 코드 보기 및 기여",
         "button": "GitHub에서 보기"
       },
@@ -704,14 +613,8 @@
           "details": "Nova는 빠르고 로컬 음성-텍스트 처리를 위해 ggml를 사용합니다. Georgi Gerganov와 기여자들의 놀라운 작업에 감사드립니다."
         }
       },
-      "whatsNewUpdates": {
-        "label": "새 소식 표시",
-        "description": "Nova 업데이트 후 릴리스 노트를 표시합니다"
-      },
       "restart": {
-        "title": "Nova 다시 시작",
-        "description": "애플리케이션을 닫았다가 다시 엽니다. 조직이 새 콘텐츠를 게시한 후에 유용합니다.",
-        "button": "다시 시작"
+        "title": "Nova 다시 시작"
       },
       "credits": {
         "title": "크레딧",
@@ -723,8 +626,6 @@
       "subtitle": "Nova 사용 현황을 한눈에 볼 수 있습니다."
     },
     "readingComfort": {
-      "title": "읽기 편의",
-      "description": "Nova의 텍스트를 더 읽기 쉽게 만들고 노트를 소리 내어 들어 보세요.",
       "textSize": {
         "title": "텍스트 크기",
         "normal": "보통",
@@ -753,13 +654,6 @@
         "try": "들어 보기",
         "sample": "Nova는 이렇게 노트를 읽어 줍니다."
       }
-    },
-    "voiceCalibration": {
-      "title": "내 목소리",
-      "descriptionGain": "Nova가 목소리를 {{db}}dB 높입니다.",
-      "descriptionNone": "조정 없음: 목소리가 그대로 들어옵니다.",
-      "recalibrate": "목소리 다시 보정",
-      "reset": "초기화"
     }
   },
   "footer": {
@@ -779,17 +673,22 @@
     "updateNotificationTitle": "Nova 업데이트 사용 가능",
     "updateNotificationBody": "버전 {{version}}이(가) 준비되었습니다. Nova를 열고 '업데이트 사용 가능'을 클릭하세요."
   },
+  "whatsNew": {
+    "updatedNotice": "Nova가 업데이트되었습니다",
+    "updatedVersion": "버전 {{version}}을 사용할 수 있습니다.",
+    "view": "새로운 기능 보기",
+    "title": "Nova v{{version}}의 새 소식"
+  },
   "common": {
     "loading": "로딩 중...",
     "delete": "삭제",
     "close": "닫기",
-    "open": "열기",
     "copy": "복사",
-    "noOptionsFound": "옵션을 찾을 수 없습니다",
     "cancel": "취소",
-    "remove": "제거",
-    "selectOption": "옵션을 선택하세요…",
-    "back": "뒤로"
+    "back": "뒤로",
+    "play": "재생",
+    "pause": "일시 중지",
+    "audioPosition": "녹음 위치"
   },
   "accessibility": {
     "permissionsDescription": "Nova는 녹음된 텍스트를 입력하기 위해 접근성 권한이 필요합니다.",
@@ -804,7 +703,6 @@
     "postProcessFallback": "원본 텍스트를 붙여넣었습니다.",
     "cpuOnlyModeTitle": "GPU 가속이 비활성화됨",
     "cpuOnlyMode": "이전 실행에서 그래픽 드라이버가 Nova 엔진을 멈추게 해 현재 전사가 CPU에서 실행됩니다(느리지만 작동함). 그래픽 드라이버를 업데이트한 후 설정 → 구성 → 고급에서 GPU를 다시 활성화하세요.",
-    "loadDirectory": "디렉토리 로딩 오류: {{error}}",
     "micPermissionDeniedTitle": "마이크 접근이 거부되었습니다",
     "micPermissionDenied": {
       "generic": "운영 체제에서 마이크 접근을 거부했습니다. 시스템 설정에서 마이크 권한을 허용해 주세요.",
@@ -825,15 +723,9 @@
     "microphoneNotFoundTitle": "마이크를 찾을 수 없음",
     "microphoneNotFound": "\"{name}\"을(를) 사용할 수 없습니다 — 기본 마이크가 사용됩니다."
   },
-  "appLanguage": {
-    "title": "애플리케이션 언어",
-    "description": "Nova 인터페이스의 언어를 변경하세요"
-  },
   "theme": {
-    "title": "앱 테마",
-    "description": "Nova가 시스템 테마를 따를지, 밝게 또는 어둡게 유지할지 선택하세요",
     "options": {
-      "system": "시스템",
+      "system": "자동",
       "light": "밝게",
       "dark": "어둡게"
     }
@@ -858,12 +750,6 @@
     "transcriptionFailed": "받아쓰기에 실패해 아무것도 붙여넣지 않았습니다.",
     "transcriptionFailedSaved": "받아쓰기에 실패했습니다. 기록에서 다시 시도하세요.",
     "dictationLimitShort": "{{seconds}}초 후 중지"
-  },
-  "whatsNew": {
-    "updatedNotice": "Nova가 업데이트되었습니다",
-    "updatedVersion": "버전 {{version}}을 사용할 수 있습니다.",
-    "view": "새로운 기능 보기",
-    "title": "Nova v{{version}}의 새 소식"
   },
   "voiceCommands": {
     "title": "음성 명령",
@@ -983,109 +869,61 @@
       }
     },
     "account": {
-      "server": "서버",
-      "email": "로그인 계정",
       "role": "역할",
       "access": "관리",
       "securityRoles": {
         "organization_admin": "조직 관리자",
         "it_admin": "IT 관리자"
       },
-      "cohort": "기수",
-      "groups": "내 그룹",
       "logout": "로그아웃",
       "logoutConfirmTitle": "조직에서 로그아웃할까요?",
       "logoutConfirmDescription": "조직이 제공하는 기능을 사용하려면 다시 로그인해야 합니다. 계속할까요?",
       "logoutConfirmButton": "로그아웃",
-      "refresh": "새로 고침",
       "checking": "연결 확인 중…"
     },
     "errors": {
       "network": "서버에 연결할 수 없습니다. 주소와 연결 상태를 확인하세요."
     },
     "settings": {
-      "aboutSubtitle": "Nova 정보 및 문제 해결 도구.",
-      "shortcuts": {
-        "title": "키보드 단축키",
-        "description": "받아쓰기를 시작하는 방법을 설정합니다"
-      },
-      "sound": {
-        "title": "사운드",
-        "description": "마이크, 효과음, 음량"
-      }
+      "aboutSubtitle": "Nova 정보 및 문제 해결 도구."
     },
     "styles": {
-      "subtitle": "받아쓰기에 적용할 글쓰기 스타일을 선택하거나 맞춤 설정하세요.",
+      "subtitle": "말만 하세요. Nova가 글로 정리합니다.",
       "descriptions": {
         "auto": "받아쓰기에 가장 알맞은 서식을 Nova가 자동으로 고릅니다.",
         "default_improve_transcriptions": "받아쓴 텍스트를 다듬습니다: 문장 부호, 오타, 자연스러운 문장.",
-        "nova_style_everyday": "매일 쓰는 모든 글을 일반 텍스트로 다듬습니다. 맞춤법과 문법은 고치고, 당신의 말은 그대로 둡니다.",
-        "nova_style_course_notes": "강의 노트를 받아쓴 순서대로 정리합니다. 아무것도 더하지 않고 숫자도 바꾸지 않습니다.",
-        "nova_style_email": "받아쓰기를 명확하고 정중한 이메일로 정리합니다.",
-        "nova_style_messages": "음성을 바로 보낼 수 있는 간결한 메시지로 바꿉니다.",
-        "nova_style_prompt": "받아쓰기를 AI 도구용 구조화된 프롬프트로 바꿉니다.",
-        "nova_style_todo": "받아쓰기에서 실행할 작업과 체크리스트를 뽑아냅니다.",
-        "nova_style_notes": "받아쓰기를 깔끔하게 정리된 노트로 재구성합니다.",
+        "nova_style_everyday": "말한 표현을 살린 깔끔한 텍스트.",
+        "nova_style_course_notes": "말한 순서대로 정리한 제목과 요점.",
+        "nova_style_email": "명확하고 정중한 이메일.",
+        "nova_style_messages": "짧고 바로 보낼 수 있는 메시지.",
+        "nova_style_prompt": "AI를 위한 명확한 지시문.",
+        "nova_style_todo": "체크할 수 있는 할 일 목록.",
+        "nova_style_notes": "요점별로 정리한 아이디어.",
         "nova_style_meeting": "회의 메모와 논의 사항을 요약하고 정리합니다.",
-        "nova_style_voice_to_text": "받아쓴 그대로: 문장 부호, 대문자, 맞춤법만 고칩니다."
+        "nova_style_voice_to_text": "말한 그대로, 문장부호 포함."
       },
       "title": "글쓰기 스타일"
     },
     "dictionary": {
-      "title": "사전",
-      "description": "조직이 공유하는 어휘와 개인 용어집입니다.",
-      "sharedTitle": "조직 어휘",
       "sharedDescription": "조직에서 권장하는 용어와 표기(읽기 전용).",
-      "sharedEmpty": "조직이 공유한 어휘가 없습니다.",
-      "sharedBadge": "조직",
-      "personalTitle": "개인 어휘",
-      "personalDescription": "약어, 고유명사, 전문 용어 등.",
-      "personalEmpty": "아직 개인 용어가 없습니다. 아래에서 나만의 표현을 추가하세요.",
-      "learnedBadge": "학습됨",
-      "manualBadge": "개인",
-      "termLabel": "용어",
-      "termPlaceholder": "예: NASA",
-      "replacementLabel": "수정 / 대체어(선택)",
-      "replacementPlaceholder": "예: 미국 항공우주국",
-      "addTerm": "용어 추가",
-      "exportCsv": "CSV 내보내기",
-      "importCsv": "CSV 가져오기",
       "importSuccess": "용어 {{count}}개를 가져왔습니다.",
-      "analyzeDoc": "문서 분석",
-      "analyzeDocTitle": "기존 문서 분석",
-      "analyzeDocDescription": "텍스트 문서를 기관 서버로 보내 어휘와 고유명사를 뽑아냅니다. 추출된 용어만 저장되며 문서 자체는 저장하지 않습니다.",
-      "analyzeDocPlaceholder": "문서 텍스트를 붙여 넣거나 텍스트 파일을 끌어다 놓으세요...",
-      "analyzeDocButton": "분석 시작",
       "analyzeSuccess": "새 용어 {{count}}개를 추출해 추가했습니다!",
       "analyzeEmpty": "문서에서 새 용어를 찾지 못했습니다.",
       "analyzing": "AI로 어휘를 분석하는 중…",
-      "chooseDocument": "문서 선택(PDF, Word, PowerPoint)",
       "foundTerms": "찾은 용어: 제외할 항목의 선택을 해제하세요",
-      "addKept": "선택한 용어 추가({{count}})",
-      "learnedHint": "수정 내용에서 학습했습니다. 휴지통으로 삭제하세요."
+      "addKept": "선택한 용어 추가({{count}})"
     },
     "snippets": {
-      "title": "음성 스니펫",
-      "description": "짧은 음성 문구를 긴 텍스트나 자주 쓰는 텍스트와 연결합니다.",
-      "empty": "설정된 음성 스니펫이 없습니다.",
-      "triggerLabel": "말할 문구",
       "triggerPlaceholder": "예: 내 회의 링크",
       "aliases": "말하는 방법이 여러 가지인가요? 쉼표로 구분하세요: \"{{example}}\".",
       "contentLabel": "삽입할 텍스트",
-      "contentPlaceholder": "예: https://meet.google.com/abc-def-ghi",
-      "add": "스니펫 추가",
-      "tip": "팁: 받아쓰기 중에 “{{trigger}}”라고 말하면 정보가 바로 삽입됩니다!",
-      "values": "삽입되는 텍스트에서 {{date}}와 {{time}}은 받아쓰기한 날짜와 시간이 됩니다.",
-      "importFile": "텍스트 파일 가져오기",
       "fileNotText": "이 파일은 텍스트가 아닙니다. .txt 또는 .md 파일을 선택하세요.",
       "fileTooLong": "이 파일은 {{max}}자를 넘습니다.",
-      "importImage": "이미지 추가",
       "imageTooLarge": "이 이미지는 {{max}}MB를 넘습니다.",
       "imageFailed": "이미지를 저장하지 못했습니다. PNG, JPEG, GIF 또는 WebP 이미지를 사용하세요."
     },
     "studyMarkers": {
-      "title": "음성 표시",
-      "description": "수업 중 중요한 내용을 말로만 표시하세요.",
+      "title": "표시 단어",
       "rule": "받아쓰기를 시작할 때 표시를 말하고 잠시 멈추세요: \"{{example}}\" Nova는 이를 바꿔 말하지 않고 노트 맨 앞에 넣습니다.",
       "blocksTitle": "수업 블록",
       "numbering": "예제와 연습 문제는 수업 중에 자동으로 번호가 매겨집니다. 번호를 정하려면 \"{{example}}\"라고 말하세요.",
@@ -1099,23 +937,23 @@
       "title": "서식 규칙",
       "description": "받아쓰기를 다시 쓸 때 자동으로 적용되는 규칙입니다.",
       "sharedTitle": "조직 규칙",
-      "sharedDescription": "조직에서 정한 스타일 및 서식 지침(읽기 전용).",
       "sharedEmpty": "설정된 조직 규칙이 없습니다.",
       "personalTitle": "개인 규칙",
-      "personalDescription": "나만의 서식 지침입니다.",
       "personalEmpty": "설정된 개인 서식 규칙이 없습니다.",
       "rulePlaceholder": "예: 모든 백분율은 숫자 뒤에 % 기호를 붙여 쓰기",
       "addRule": "규칙 추가"
     },
     "files": {
       "title": "파일 받아쓰기",
-      "description": "오디오 파일을 놓으면 조직 서버로 전사합니다.",
-      "actionButton": "파일 받아쓰기",
-      "dropzone": "녹음 파일을 여기에 끌어다 놓거나 클릭해 선택하세요",
-      "supportedFormats": "지원 형식: WAV, MP3, M4A, OGG",
+      "description": "녹음한 수업이나 음성 메모.",
+      "dropzone": "파일을 여기에 놓으세요",
+      "supportedFormats": "또는 PC에서 선택: WAV, MP3, M4A, OGG",
       "transcribing": "서버에서 오디오 파일을 받아쓰는 중…",
-      "copiedToClipboard": "받아쓴 텍스트를 클립보드에 복사하고 기록에 저장했습니다!",
-      "error": "오디오 파일을 받아쓰지 못했습니다."
+      "error": "오디오 파일을 받아쓰지 못했습니다.",
+      "choose": "파일 선택",
+      "format": "정리 형식",
+      "formatNone": "말한 그대로",
+      "formatFailed": "정리에 실패했습니다. 말한 그대로의 텍스트입니다."
     },
     "sessionExpiredTitle": "세션 만료",
     "sessionExpired": "조직이 제공하는 기능을 계속 사용하려면 다시 로그인하세요.",
@@ -1146,19 +984,12 @@
       "connect": "{{provider}} 계정으로 계속"
     },
     "personalization": {
-      "description": "조직의 정책을 바꾸지 않고 Nova의 모양과 상호작용을 조정하세요.",
-      "orb": "Nova 오브",
-      "orbColor": "오브 색상",
-      "orbDescription": "Nova 독과 녹음 표시기에 쓰일 강조 색을 고르세요.",
-      "alwaysVisible": "버블 항상 표시",
-      "alwaysVisibleDescription": "Nova의 작은 상태 표시기를 계속 보이게 합니다. 포인터를 올렸을 때만 클릭을 받습니다."
+      "description": "조직의 정책을 바꾸지 않고 Nova의 모양과 상호작용을 조정하세요."
     },
     "organization": {
       "title": "조직",
       "subtitle": "조직, 조직이 제공하는 것, 데이터가 가는 곳.",
-      "connection": "연결",
-      "managedBy": "{{organization}}에서 관리",
-      "identityTitle": "신원"
+      "managedBy": "{{organization}}에서 관리"
     },
     "provides": {
       "title": "조직이 제공하는 것",
@@ -1187,15 +1018,14 @@
     "data": {
       "title": "데이터가 가는 곳",
       "audio": "받아쓰기 음성",
-      "text": "다시 쓰기로 보내는 글",
+      "text": "정리할 텍스트",
       "vocabulary": "어휘, 단축어, 규칙",
-      "history": "기록",
-      "recordings": "녹음 파일",
-      "appName": "앞에 있는 앱 이름",
+      "history": "기록 및 녹음",
+      "appName": "열려 있는 앱 이름",
       "onDevice": "이 기기",
       "note": "조직 서버는 하루에 실행하는 전사 및 다시 쓰기 횟수를 셉니다. 내용은 저장하지 않습니다.",
       "onServer": "조직 서버",
-      "thenOnlineAi": ", 그다음 온라인 AI 서비스"
+      "thenOnlineAi": ", 이후 온라인 AI"
     },
     "updates": {
       "title": "조직의 새 소식",
@@ -1225,20 +1055,18 @@
       "failed": "보고서를 보내지 못했습니다. 학교와의 연결을 확인한 후 다시 시도하세요."
     },
     "diagnostic": {
-      "title": "진단 보고서",
       "description": "관리자에게 전달할 파일입니다. 버전, 기기, 서버 연결, 측정된 시간을 설명합니다. 받아쓴 내용, 기록, 개인 정보, 세션 토큰은 전햘 포함되지 않습니다.",
-      "save": "보고서 저장",
+      "save": "진단 보고서 저장",
       "saved": "보고서를 저장했습니다.",
       "failed": "보고서를 저장하지 못했습니다."
     },
     "timetable": {
       "title": "시간표",
-      "description": "각 받아쓰기를 진행한 수업 아래에 정리합니다.",
-      "intro": "시간표를 연결하면 기록에서 각 받아쓰기가 진행한 수업 아래에 정리되고, 내보내기 파일에 수업 이름이 붙습니다. 이미 한 받아쓰기도 정리됩니다.",
+      "description": "각 받아쓰기가 해당 수업 아래에 정리됩니다.",
       "linkLabel": "시간표 구독 링크",
       "connect": "연결",
       "linkHelp": "이 링크는 온라인 시간표(ADE, Hyperplanning, Outlook, Google 캘린더 등)의 '내보내기', '구독' 또는 '동기화' 메뉴에 있습니다. webcal:// 또는 https://로 시작합니다.",
-      "importFile": ".ics 파일 가져오기",
+      "importFile": ".ics 파일",
       "importOther": "다른 파일 가져오기",
       "fileFilter": "캘린더",
       "connected": "시간표가 연결되었습니다.",
@@ -1260,8 +1088,14 @@
         "too_large": "이 캘린더는 너무 큽니다(5MB 초과).",
         "keyring": "링크를 시스템의 보안 저장소에 저장할 수 없습니다.",
         "storage": "시간표를 이 컴퓨터에 저장할 수 없습니다."
-      }
-    }
+      },
+      "linked": "연동됨",
+      "dialogTitle": "시간표 연결",
+      "dialogIntro": "구독 링크를 붙여넣으세요 (ADE, Hyperplanning…)."
+    },
+    "connected": "연결됨",
+    "pageDescription": "내 계정과 데이터가 처리되는 곳.",
+    "accountTitle": "내 계정"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1383,28 +1217,24 @@
       "organizationSignedOut": {
         "title": "조직에서 로그아웃됨",
         "detail": "이 컴퓨터에서는 Personal로 Nova를 계속 사용할 수 있습니다. 설정에서 조직을 다시 연결하세요."
-      }
+      },
+      "press": "<shortcut/> 키를 누르고 말하세요",
+      "hold": "<shortcut/> 키를 누른 채 말하세요"
     },
     "active": {
-      "title": "사용 중",
       "style": "글쓰기 스타일",
       "styleAutomatic": "자동",
-      "engine": "엔진",
       "microphone": "마이크",
       "lastDictation": "최근 받아쓰기"
     },
     "engine": {
-      "local-fallback": "이 컴퓨터",
-      "local": "이 컴퓨터",
-      "organization": "조직의 서버",
-      "organizationWithOnlineAi": "조직 서버 + 온라인 AI"
+      "organization": "조직의 서버"
     },
     "checklist": {
       "title": "시작하기",
       "voice": "음성 준비됨",
       "firstDictation": "첫 받아쓰기",
       "style": "글쓰기 스타일 써보기",
-      "aiSkill": "첫 AI Skill 사용하기",
       "done": "완료",
       "todo": "할 일",
       "organization": "조직 계정 연결됨"
@@ -1415,37 +1245,103 @@
       "later": "나중에",
       "scale": "1 = 전혀, 5 = 매우. 익명: 기관에는 평균만 보입니다.",
       "thanks": "감사합니다."
+    },
+    "key": {
+      "title": "키 변경",
+      "description": "원하는 키를 누르세요.",
+      "keep": "{{key}} 유지",
+      "hold": "누른 채로 말하기",
+      "holdHint": "끄면 한 번 눌러 시작하고, 다시 눌러 중지합니다."
+    },
+    "style": {
+      "next": "다음 받아쓰기 스타일",
+      "automaticHint": "열려 있는 앱 기준",
+      "create": "스타일 만들기"
     }
   },
   "styles": {
-    "section": {
-      "automatic": "자동",
-      "builtin": "스타일",
-      "personal": "내 스타일",
-      "organization": "조직에서 제공"
-    },
-    "automaticHow": "Nova는 앞에 있는 앱 이름을 읽고 알맞은 스타일을 적용합니다. 차단한 앱은 절대 확인하지 않습니다.",
-    "active": "사용 중",
-    "emptyPersonal": "아직 만든 스타일이 없습니다.",
-    "rowActions": "스타일 작업",
+    "active": "사용 중인 스타일",
     "error": {
       "save": "스타일을 저장하지 못했습니다.",
-      "delete": "스타일을 삭제하지 못했습니다."
+      "delete": "스타일을 삭제하지 못했습니다.",
+      "rules": "규칙을 저장할 수 없습니다."
     },
     "organizationManaged": "이 스타일은 조직에서 게시합니다. 여기서는 편집할 수 없습니다.",
     "disabledByOrganization": "조직에서 비활성화함",
     "disabledByOrganizationHint": "Nova가 받아쓰기에 다른 스타일을 사용합니다.",
-    "personalClosed": "조직에서 스타일 만들기를 허용하지 않습니다."
+    "personalClosed": "조직에서 스타일 만들기를 허용하지 않습니다.",
+    "auto": {
+      "title": "자동 선택",
+      "hint": "Outlook에서는 이메일, OneNote에서는 노트, Teams에서는 메시지."
+    },
+    "rules": {
+      "title": "앱별 내 규칙",
+      "count": "규칙: {{count}}개",
+      "menu": "이 앱에서 사용…",
+      "add": "앱 추가",
+      "application": "앱"
+    },
+    "ignored": {
+      "title": "Nova가 확인하지 않는 앱",
+      "description": "Nova가 앱 이름을 읽지 않습니다. 주요 비밀번호 관리자는 이미 보호됩니다.",
+      "label": "앱 이름(쉼표로 구분)",
+      "placeholder": "내은행, 세금"
+    },
+    "said": "말한 내용",
+    "written": "Nova가 쓴 내용",
+    "use": "이 스타일 사용",
+    "copyAndEdit": "복사 후 편집",
+    "create": {
+      "description": "Nova에게 글쓰기 방식을 알려주세요.",
+      "namePlaceholder": "실험 보고서",
+      "how": "Nova의 작성 방식",
+      "howPlaceholder": "짧은 문장으로 작성. 항목마다 제목 추가. 측정값은 목록으로 정리.",
+      "where": "사용할 앱(선택 사항)",
+      "wherePlaceholder": "Word, OneNote"
+    },
+    "examples": {
+      "nova_style_everyday": {
+        "said": "음 화요일에 도서관에서 모임 어",
+        "written": "화요일에 도서관에서 모임."
+      },
+      "nova_style_course_notes": {
+        "said": "그러니까 베르누이는 속도가 빨라지면 압력이 낮아지는 거고",
+        "written": "**베르누이**\n• 속도가 빨라지면 압력이 낮아짐"
+      },
+      "nova_style_email": {
+        "said": "안녕하세요 보고서 보내드립니다 좋은 하루 보내세요",
+        "written": "안녕하세요.\n보고서 보내드립니다.\n좋은 하루 보내세요."
+      },
+      "nova_style_messages": {
+        "said": "저기 화요일에 도서관에서 볼까",
+        "written": "화요일에 도서관에서 볼까?"
+      },
+      "nova_style_prompt": {
+        "said": "베르누이를 다섯 줄로 설명해 줬으면 좋겠어",
+        "written": "**목표**: 베르누이 설명\n**형식**: 5줄"
+      },
+      "nova_style_todo": {
+        "said": "실습 끝내고 책 반납해야 해",
+        "written": "• 실습 끝내기\n• 책 반납하기"
+      },
+      "nova_style_notes": {
+        "said": "발표 아이디어 먼저 문제 그다음 해결책",
+        "written": "**발표**\n• 문제\n• 해결책"
+      },
+      "nova_style_voice_to_text": {
+        "said": "그럼 화요일에 만나자 괜찮지",
+        "written": "그럼, 화요일에 만나자, 괜찮지?"
+      }
+    }
   },
   "history": {
-    "subtitle": "Nova로 받아쓴 모든 내용.",
     "group": {
       "today": "오늘",
       "yesterday": "어제",
       "week": "이번 주",
       "older": "그 이전"
     },
-    "searchPlaceholder": "받아쓰기 검색",
+    "searchPlaceholder": "단어, 수업, 날짜 검색",
     "noMatch": "“{{query}}”와 일치하는 것이 없습니다.",
     "empty": "받아쓴 내용이 여기에 나타납니다.",
     "copy": "복사",
@@ -1467,12 +1363,27 @@
       "ankiTooOld": "AnkiConnect 부가 기능이 너무 오래되었습니다. Anki에서 업데이트한 뒤 다시 시도하세요.",
       "ankiNoModel": "Anki에 “기본” 노트 유형이 없습니다. 도구 › 노트 유형 관리에서 추가한 뒤 다시 시도하세요.",
       "ankiFailed": "Anki가 카드를 거부했습니다. 다시 시도하거나 “복습 카드 (Anki)”로 가져오세요."
+    },
+    "filter": {
+      "title": "기록 필터링",
+      "all": "전체",
+      "saved": "즐겨찾기",
+      "courses": "수업별"
+    },
+    "results": "결과: {{count}}",
+    "nothingHere": "아직 항목이 없어요.",
+    "noTimetable": "앱에서 시간표를 연결하세요. 받아쓰기가 수업별로 정리돼요.",
+    "showMore": "이전 받아쓰기 보기",
+    "said": "말한 내용",
+    "audioGone": "녹음은 7일 후 삭제돼요.",
+    "restyle": "스타일 변경",
+    "restyling": "정리하는 중…",
+    "restyleError": "스타일을 적용하지 못했어요. 텍스트는 변경되지 않았어요.",
+    "exportOne": "내보내기",
+    "delete": {
+      "title": "이 받아쓰기를 삭제할까요?",
+      "body": "텍스트와 녹음이 이 PC에서 삭제돼요. 되돌릴 수 없어요."
     }
-  },
-  "prompts": {
-    "subtitle": "Nova가 받아쓰기로 작성한, 다시 쓸 수 있는 프롬프트입니다.",
-    "empty": "프롬프트 스타일로 받아쓰면 프롬프트가 여기에 표시됩니다.",
-    "searchPlaceholder": "프롬프트 검색"
   },
   "structuredNotes": {
     "title": "구조화된 노트",
@@ -1523,12 +1434,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "음성"
-  },
   "personalization": {
-    "appearance": "모양",
-    "orb": "오브"
+    "appearance": "모양"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1454,8 @@
     "signedOut": "AI Skills를 사용하려면 로그인하세요."
   },
   "organizationConnection": {
-    "title": "조직",
     "description": "조직이 제공하는 콘텐츠와 설정을 사용하려면 Nova를 조직에 연결하세요.",
-    "connect": "조직 연결",
-    "connected": "연결됨",
-    "local": "오프라인 - 마지막으로 알려진 설정 사용",
-    "signedOut": "로그아웃됨"
+    "connect": "조직 연결"
   },
   "learn": {
     "title": "학습",
@@ -1689,7 +1592,9 @@
     "aiSkillsPrivacyOffline": "Nova Commands는 소속 기관 서버에서 동작하며 지금은 연결되지 않습니다.",
     "notInOrganization": "이 Microsoft 계정은 소속 기관의 계정이 아닙니다.",
     "codeForbidden": "Seats or devices exhausted. Contact your institution administrator.",
-    "engineServer": "학교 서버"
+    "engineServer": "학교 서버",
+    "mine": "내 학교",
+    "sharedWords": "내 학교 단어"
   },
   "revisionSheet": {
     "button": "복습 시트",
@@ -1720,18 +1625,47 @@
   },
   "connections": {
     "local": {
-      "title": "Antidote 및 Lexibar",
-      "description": "학교에서 설치했다면 Nova가 한 번의 클릭으로 엽니다: 교정, 사전, 글쓰기 도움 막대.",
       "antidote": "Antidote 열기",
       "lexibar": "Lexibar 열기",
       "missing": "{{app}}이(가) 이 컴퓨터에 설치되어 있지 않습니다."
     },
     "windows": {
       "title": "Windows 단어 제안",
-      "description": "Windows가 모든 앱에서 입력하는 동안 다음 단어를 제안합니다. 입력 설정에서 '텍스트 제안 표시'를 켜세요.",
-      "open": "입력 설정 열기"
+      "description": "Windows가 모든 앱에서 입력하는 동안 다음 단어를 제안합니다. 입력 설정에서 '텍스트 제안 표시'를 켜세요."
     },
-    "description": "Nova와 연결된 앱: 선택 말풍선이 텍스트를 보내고, 시간표가 받아쓰기를 수업별로 정리합니다."
+    "description": "텍스트를 선택하면 버블이 원하는 곳으로 보내줘요.",
+    "use": {
+      "ai": "AI에게 물어보기",
+      "translate": "번역",
+      "notes": "노트에 저장",
+      "agenda": "캘린더에 추가"
+    },
+    "change": "변경",
+    "changeFor": "변경: {{use}}",
+    "recommended": "추천",
+    "others": "기타",
+    "schoolAccount": "Microsoft 계정으로",
+    "linkedTo": "{{app}}에 로그인됨",
+    "link": {
+      "title": "{{app}} 연결",
+      "body": "브라우저에서 한 번만 로그인하세요.",
+      "later": "나중에",
+      "signIn": "로그인"
+    },
+    "learn": {
+      "title": "검색 및 학습",
+      "hint": "앱 {{number}}개, 필요할 때 표시",
+      "intro": "텍스트에 맞을 때 Nova가 표시해요"
+    },
+    "shareHint": "앱 {{number}}개",
+    "shareIntro": "버블에 표시할 앱을 선택하세요",
+    "when": {
+      "always": "항상",
+      "foreign": "외국어 단어",
+      "formula": "수식",
+      "word": "단어 한두 개",
+      "topic": "수업 주제"
+    }
   },
   "bubble": {
     "action": {
@@ -1770,7 +1704,7 @@
     "pasted": "텍스트가 복사되었습니다: Ctrl+V로 {{app}}에 붙여 넣으세요",
     "group": {
       "ai": "AI에게 묻기",
-      "translate": "번역",
+      "translate": "번역, 캘린더",
       "search": "검색",
       "words": "사전",
       "math": "수학",
@@ -1779,28 +1713,32 @@
       "share": "공유"
     },
     "settings": {
-      "title": "선택 말풍선",
-      "description": "어디서든 텍스트를 선택하면 Nova가 설명, 읽어 주기, 앱으로 보내기를 제안합니다.",
-      "enabled": "텍스트를 선택하면 말풍선 표시",
-      "enabledDescription": "말풍선은 선택한 텍스트 옆에 나타나고 다른 곳을 처음 클릭하면 사라집니다.",
       "blocked": "말풍선 없는 앱",
-      "blockedDescription": "이 앱들에서는 말풍선이 나타나지 않습니다. 클릭하면 다시 켜집니다.",
       "unblock": "{{app}}에서 말풍선 다시 표시"
     },
-    "apps": {
-      "title": "연결된 앱",
-      "description": "앱을 클릭해 열고 한 번 로그인하세요. 그다음부터 말풍선이 선택한 텍스트를 한 번의 클릭으로 보냅니다."
-    },
-    "blockApp": "이 앱에서는 말풍선 표시 안 함",
+    "blockApp": "여기서는 버블 표시 안 함",
     "setup": {
       "title": "내 앱",
       "description": "용도마다 앱을 하나 고르고 한 번 로그인하세요. 그다음부터 말풍선이 한 번의 클릭으로 텍스트를 보냅니다.",
       "signIn": "{{app}}에 로그인",
-      "connected": "완료",
       "demoText": "날개의 양력은 받음각에 따라 달라집니다.",
       "demoCaption": "어디서든 텍스트를 선택하면 옆에 이 말풍선이 나타납니다.",
-      "later": "나중에 연결에서 모두 바꿀 수 있습니다."
-    }
+      "later": "나중에 앱에서 언제든 바꿀 수 있어요."
+    },
+    "askNova": "Nova에게 다른 요청하기…",
+    "send": "보내기",
+    "dictate": "지시 사항 말하기",
+    "ideas": "이 텍스트에 대한 제안",
+    "idea": {
+      "polite": "더 정중하게 바꾸기",
+      "points": "세 가지 요점으로 정리하기",
+      "answer": "답장 작성하기"
+    },
+    "sendTo": "보낼 곳",
+    "moreApps": "더 보기",
+    "allApps": "모든 앱",
+    "translateTo": "번역할 언어",
+    "otherLanguage": "다른 언어"
   },
   "reader": {
     "description": "수업 PDF를 열거나 텍스트를 붙여 넣으세요. Nova가 Windows 음성으로 읽고 읽는 단어를 강조합니다. 아무것도 이 컴퓨터 밖으로 나가지 않습니다.",
@@ -1823,8 +1761,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {
@@ -1841,7 +1777,7 @@
         "text": "Nova rewrites what you say: email, message, clear text. Pick the Style that suits you."
       },
       "commands": {
-        "title": "Nova Commands",
+        "title": "Nova 버블",
         "text": "Select some text: Nova explains it, summarizes it, fixes it or translates it."
       },
       "aiSkills": {
@@ -1853,7 +1789,7 @@
         "text": "Open a PDF or paste a text. Nova reads it aloud and highlights the word being read."
       },
       "dictionary": {
-        "title": "Dictionary and shortcuts",
+        "title": "내 단어",
         "text": "Add your hard words. Link a short phrase to a long text."
       },
       "courseNotes": {
@@ -1881,9 +1817,121 @@
         "text": "Find everything you dictated, to copy or reread."
       },
       "connections": {
-        "title": "Connections",
+        "title": "앱",
         "text": "Link Nova to your other apps, like your timetable."
       }
+    }
+  },
+  "words": {
+    "shared": "내 조직 단어",
+    "title": "내 단어",
+    "subtitle": "말한 내용과 Nova가 쓰는 내용이에요.",
+    "add": "추가",
+    "empty": "아직 단어가 없어요.",
+    "learned": "학습됨",
+    "sharedCount": "단어: {{count}}",
+    "filter": {
+      "label": "유형",
+      "all": "전체",
+      "word": "어휘",
+      "snippet": "단축어"
+    },
+    "dialog": {
+      "title": "단어 추가",
+      "description": "이름, 약어 또는 자주 쓰는 문구.",
+      "word": "단어",
+      "snippet": "반복 텍스트",
+      "said": "말하는 내용",
+      "saidWord": "나비에 스토크스",
+      "saidSnippet": "내 화상 회의 링크",
+      "written": "Nova가 입력하는 내용",
+      "writtenWord": "Navier-Stokes",
+      "writtenSnippet": "삽입할 텍스트",
+      "ways": "다르게 말하는 방법",
+      "wayPlaceholder": "말하는 방법 추가",
+      "removeWay": "“{{way}}” 제거",
+      "date": "오늘 날짜",
+      "file": "이미지 또는 파일",
+      "say": "단어 말하기",
+      "add": "단어 추가",
+      "save": "저장"
+    },
+    "import": {
+      "open": "가져오기",
+      "title": "단어 가져오기",
+      "description": "Nova가 문서에서 어려운 단어를 찾아줍니다.",
+      "document": "PDF 또는 Word 강의 자료",
+      "documentHint": "Nova가 등록할 약어와 고유명사를 추천합니다. 문서는 저장되지 않습니다.",
+      "csv": "CSV 목록",
+      "csvHint": "두 개의 열: 말하는 내용, Nova가 입력하는 내용.",
+      "export": "내 단어 내보내기"
+    }
+  },
+  "microphone": {
+    "automatic": "자동",
+    "automaticHint": "Nova가 연결된 마이크를 사용합니다",
+    "choose": "마이크 선택",
+    "level": "레벨",
+    "test": "마이크 테스트"
+  },
+  "settingsPage": {
+    "groups": {
+      "dictate": "받아쓰기",
+      "read": "읽기 및 보기",
+      "nova": "Nova"
+    },
+    "key": {
+      "title": "받아쓰기 키",
+      "cancel": "취소 키",
+      "hint": "변경하려면 다른 키를 누르세요",
+      "reset": "{{key}} 키로 되돌리기"
+    },
+    "sound": {
+      "title": "소리",
+      "on": "켜짐",
+      "off": "꺼짐",
+      "signal": "시작 및 종료 알림음",
+      "mute": "받아쓰기 중 PC 음소거",
+      "output": "소리 출력 장치",
+      "outputHint": "Windows에서 선택한 출력 장치"
+    },
+    "voice": {
+      "title": "내 목소리",
+      "set": "설정됨",
+      "menu": "Nova가 내 목소리에 맞춥니다",
+      "calibrate": "내 목소리 설정",
+      "calibrateHint": "수업 시간처럼 몇 문장을 읽어주세요",
+      "markers": "표시 단어",
+      "markersHint": "“중요”, “복습”, “정의”…",
+      "moreMarkers": "블록 및 수식 보기"
+    },
+    "reading": {
+      "title": "읽기",
+      "example": "예시",
+      "sample": "광합성은 빛을 에너지로 바꿉니다. 이 과정은 잎에서 일어납니다.",
+      "listen": "예시 듣기"
+    },
+    "theme": "테마",
+    "bubble": {
+      "title": "Nova 버블",
+      "hidden": "숨김",
+      "dictation": "받아쓰기 버블",
+      "shown": "받아쓰기 중에 표시",
+      "persistent": "항상 표시",
+      "live": "실시간 텍스트",
+      "position": "위치",
+      "color": "색상",
+      "selection": "선택 버블",
+      "onSelection": "텍스트를 선택할 때"
+    },
+    "language": {
+      "title": "언어"
+    },
+    "about": {
+      "title": "도움말 및 버전",
+      "version": "버전 {{version}}",
+      "data": "데이터 폴더",
+      "logs": "로그 폴더"
     }
   }
 }

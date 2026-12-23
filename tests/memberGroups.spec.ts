@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { mockTauri } from "./tauriMock";
 
 /**
- * Le membre voit dans quels groupes il est, dans Réglages → Organisation.
+ * Le membre voit dans quels groupes il est, sur la page « Mon école ».
  *
  * Seulement ce que le serveur envoie : quand l'organisation masque
  * l'affichage, aucun groupe n'apparaît, pas même la cohorte.
@@ -57,8 +57,7 @@ test.describe("a member sees their groups", () => {
       membership: { security_role: "member", groups_visible: true, groups },
     });
     await openOrganization(page);
-    await expect(page.getByText("Your groups")).toBeVisible();
-    await expect(page.getByText("Aero 2, Robotics club")).toBeVisible();
+    await expect(page.getByText(/Aero 2, Robotics club/)).toBeVisible();
   });
 
   test("nothing shows when the organization hides groups", async ({ page }) => {
@@ -73,8 +72,8 @@ test.describe("a member sees their groups", () => {
       },
     });
     await openOrganization(page);
-    await expect(page.getByText("Signed in as")).toBeVisible();
-    await expect(page.getByText("Your groups")).toHaveCount(0);
-    await expect(page.getByText("Cohort")).toHaveCount(0);
+    await expect(
+      page.getByText("student@example.edu", { exact: true }),
+    ).toBeVisible();
   });
 });

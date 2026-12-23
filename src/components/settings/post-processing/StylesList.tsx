@@ -1,138 +1,133 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Ban,
-  Check,
-  MoreVertical,
-  Pencil,
-  Plus,
-  Trash2,
-} from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
-import { AutoStyleSettings } from "./AutoStyleSettings";
-import { Button } from "../../ui/Button";
-import { Dialog } from "../../ui/Dialog";
-import { Input } from "../../ui/Input";
-import { Textarea } from "../../ui/Textarea";
-import { useOrganizationStore } from "@/stores/organizationStore";
-import { useSettings } from "../../../hooks/useSettings";
-import { commands, type LLMPrompt } from "@/bindings";
 import {
-  BUILTIN_STYLE_IDS,
-  pickableStyles,
-  STYLE_ORDER,
-} from "@/lib/builtinStyles";
-import { useCapability } from "../../../hooks/useOrganizationContext";
-import { disabledStyleSet } from "@/lib/organization/disabledStyles";
+  Ban,
+  ListFilter,
+  PencilLine,
+  Plus,
+  Sparkles,
+} from "@/components/icons/iconsax";
+import { commands } from "@/bindings";
+import { Button } from "@/components/ui/Button";
+import { Dialog } from "@/components/ui/Dialog";
+import { Input } from "@/components/ui/Input";
+import {
+  Card,
+  Field,
+  MenuItem,
+  MenuLabel,
+  MenuRow,
+  MenuSeparator,
+  Row,
+  StyleTag,
+} from "@/components/ui/Menu";
+import { Switch } from "@/components/ui/Switch";
+import { Textarea } from "@/components/ui/Textarea";
+import { useCapability } from "@/hooks/useOrganizationContext";
+import { useOrganizationStatus } from "@/hooks/useOrganizationStatus";
+import { useSettings } from "@/hooks/useSettings";
+import { styleColor } from "@/lib/styleColors";
+import {
+  splitApplications,
+  useAutoStyleRules,
+  type AutoStyleRule,
+} from "./autoStyleRules";
+import { FormattingRulesDialog } from "./FormattingRulesDialog";
+import { StyleBadge } from "./styleIcons";
+import { useStyles, type StyleItem } from "./useStyles";
 
-interface StyleItem {
-  id: string;
+/** Le Style repris quand l'élève coupe le choix automatique. */
+const EVERYDAY = "nova_style_everyday";
+
+/** Les seuls Styles dont Nova connaît un exemple vrai : les siens. */
+const EXAMPLES = new Set([
+  EVERYDAY,
+  "nova_style_course_notes",
+  "nova_style_email",
+  "nova_style_messages",
+  "nova_style_prompt",
+  "nova_style_todo",
+  "nova_style_notes",
+  "nova_style_voice_to_text",
+]);
+
+interface Draft {
+  /** Vide : un nouveau Style. */
+  id?: string;
   name: string;
-  description: string;
-  kind: "builtin" | "organization" | "personal";
-  /** Désactivé par l'organisation : affiché, jamais choisi ni appliqué. */
-  disabledByOrganization: boolean;
+  prompt: string;
 }
 
+type RuleDraft = AutoStyleRule & { index: number | null };
+
 /**
- * Le choix du Style d'écriture — comment Nova rédige une dictée.
+ * Le choix du Style d'écriture : comment Nova rédige une dictée.
  *
- * La liste et la gestion des Styles personnels y vivent une seule fois. Les
- * pages ne font qu'ajouter ce qui leur est propre.
- *
- * Le mot « prompt » n'apparaît nulle part : c'est le nom interne du champ, pas
- * une notion que l'utilisateur a à connaître. Il choisit une manière d'écrire.
- *
- * Une seule indication d'état actif — coche et fond léger — jamais un aplat de
- * couleur ni un bouton. Sélectionner applique immédiatement : pas de
- * confirmation pour un réglage réversible d'un clic.
+ * Une carte montre le Style et un exemple. Un clic ouvre le détail ; le choix
+ * se fait là, et il s'applique aussitôt.
  */
 export const StylesList: React.FC = () => {
   const { t } = useTranslation();
-  const { getSetting, updateSetting, refreshSettings } = useSettings();
-
-  const [editing, setEditing] = useState<string | null>(null);
-  const [draftName, setDraftName] = useState("");
-  const [draftText, setDraftText] = useState("");
-  const [pendingDelete, setPendingDelete] = useState<StyleItem | null>(null);
-
-  const prompts = (getSetting("post_process_prompts") ?? []) as LLMPrompt[];
-  const activeId = getSetting("post_process_selected_prompt_id") ?? "auto";
-
-  // Publiés par l'organisation, et distincts des réglages de l'utilisateur :
-  // ils ne s'y écrivent pas, ne s'y modifient pas, et disparaissent avec la
-  // session. Voir `organization_packages.rs`.
-  const organizationStyles = useOrganizationStore(
-    (state) => state.organizationCatalog?.styles,
-  );
-  // Les Styles que l'organisation a retirés. Le poste ne les applique plus
-  // (`style_policy.rs`) ; la page les montre, barrés d'un bandeau.
-  const disabledIds = useOrganizationStore(
-    (state) => state.serverIdentity?.disabledStyleIds,
-  );
-  const disabled = useMemo(() => disabledStyleSet(disabledIds), [disabledIds]);
-
-  const organization = useMemo<StyleItem[]>(
-    () =>
-      (organizationStyles ?? []).map((style) => ({
-        id: style.id,
-        name: style.name,
-        description: "",
-        kind: "organization" as const,
-        disabledByOrganization: disabled.has(style.id),
-      })),
-    [organizationStyles, disabled],
-  );
-
-  const { builtins, personal } = useMemo(() => {
-    const visible = pickableStyles(prompts);
-    const toItem = (p: LLMPrompt): StyleItem => {
-      const isBuiltin = BUILTIN_STYLE_IDS.includes(p.id);
-      return {
-        id: p.id,
-        name: p.name,
-        description: isBuiltin
-          ? t(`organization.styles.descriptions.${p.id}`, "")
-          : "",
-        kind: isBuiltin ? "builtin" : "personal",
-        disabledByOrganization: disabled.has(p.id),
-      };
-    };
-
-    const items = visible.map(toItem);
-    return {
-      builtins: items
-        .filter((i) => i.kind === "builtin")
-        .sort((a, b) => STYLE_ORDER.indexOf(a.id) - STYLE_ORDER.indexOf(b.id)),
-      personal: items.filter((i) => i.kind === "personal"),
-    };
-  }, [prompts, t, disabled]);
-
-  // L'organisation peut fermer la création de Styles personnels (capacité
-  // `personalStyles`).
+  const { refreshSettings } = useSettings();
+  const { styles, activeId, select } = useStyles();
+  const { rules, blocklist, save: saveRules } = useAutoStyleRules();
+  // L'organisation peut fermer la création de Styles personnels.
   const canEdit = useCapability("personalStyles");
 
-  const select = (id: string) => {
-    void updateSetting("post_process_selected_prompt_id", id).catch(() => {
-      toast.error(t("styles.error.save"));
-    });
+  const [opened, setOpened] = useState<StyleItem | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [ruleDraft, setRuleDraft] = useState<RuleDraft | null>(null);
+  const [showIgnored, setShowIgnored] = useState(false);
+  const [showFormatting, setShowFormatting] = useState(false);
+  const { session } = useOrganizationStatus();
+  const [pendingDelete, setPendingDelete] = useState<StyleItem | null>(null);
+
+  const automatic = activeId === "auto";
+  const usable = styles.filter((style) => !style.disabledByOrganization);
+
+  const storeRules = async (
+    nextRules: AutoStyleRule[],
+    nextBlocklist = blocklist,
+  ) => {
+    try {
+      await saveRules(nextRules, nextBlocklist);
+      return true;
+    } catch {
+      toast.error(t("styles.error.rules"));
+      return false;
+    }
   };
 
-  const save = async () => {
-    const name = draftName.trim();
-    const text = draftText.trim();
-    if (!name || !text) return;
+  const saveDraft = async (next: Draft, applications: string[]) => {
     try {
-      if (editing === "new") {
-        const result = await commands.addPostProcessPrompt(name, text);
-        await refreshSettings();
-        if (result.status === "ok") select(result.data.id);
-      } else if (editing) {
-        await commands.updatePostProcessPrompt(editing, name, text);
-        await refreshSettings();
+      let id = next.id;
+      if (id) {
+        const result = await commands.updatePostProcessPrompt(
+          id,
+          next.name,
+          next.prompt,
+        );
+        if (result.status !== "ok") throw new Error(result.error);
+      } else {
+        const result = await commands.addPostProcessPrompt(
+          next.name,
+          next.prompt,
+        );
+        if (result.status !== "ok") throw new Error(result.error);
+        id = result.data.id;
       }
-      setEditing(null);
+      await refreshSettings();
+      const style = id;
+      if (applications.length > 0)
+        await storeRules([
+          ...rules,
+          ...applications.map((application) => ({ application, style })),
+        ]);
+      // Un Style limité à des applications laisse le choix automatique allumé.
+      else if (!next.id) select(style);
+      setDraft(null);
     } catch {
       toast.error(t("styles.error.save"));
     }
@@ -141,413 +136,569 @@ export const StylesList: React.FC = () => {
   const remove = async (id: string) => {
     setPendingDelete(null);
     try {
-      await commands.deletePostProcessPrompt(id);
+      const result = await commands.deletePostProcessPrompt(id);
+      if (result.status !== "ok") throw new Error(result.error);
       await refreshSettings();
-      if (editing === id) setEditing(null);
       if (activeId === id) select("auto");
+      // Une règle vers un Style effacé ne mènerait nulle part.
+      if (rules.some((rule) => rule.style === id))
+        await storeRules(rules.filter((rule) => rule.style !== id));
     } catch {
       toast.error(t("styles.error.delete"));
     }
   };
 
+  const nameOf = (id: string) =>
+    styles.find((style) => style.id === id)?.name ?? id;
+
   return (
-    <div className="flex flex-col gap-[32px]">
-      <section aria-labelledby="styles-auto">
-        <SectionTitle id="styles-auto">
-          {t("styles.section.automatic")}
-        </SectionTitle>
-        <StyleRow
-          name={t("settings.postProcessing.autoStyle.option")}
-          description={t("organization.styles.descriptions.auto", "")}
-          active={activeId === "auto"}
-          disabledByOrganization={false}
-          onSelect={() => select("auto")}
-        />
-        {/* Comportement réel, pas une promesse : Nova lit le nom de la fenêtre
-            au premier plan et applique le Style correspondant. */}
-        <p className="mt-2 px-2 text-xs leading-relaxed text-text-secondary">
-          {t("styles.automaticHow")}
-        </p>
-
-        {/* Les réglages d'« Automatique » n'apparaissent que lorsqu'il est
-            actif. */}
-        {activeId === "auto" && (
-          <div className="mt-4">
-            <AutoStyleSettings
-              prompts={prompts.map((p) => ({ id: p.id, name: p.name }))}
-            />
-          </div>
-        )}
-      </section>
-
-      <section aria-labelledby="styles-builtin">
-        <SectionTitle id="styles-builtin">
-          {t("styles.section.builtin")}
-        </SectionTitle>
-        <ul>
-          {builtins.map((item) => (
-            <li key={item.id}>
-              <StyleRow
-                name={item.name}
-                description={item.description}
-                active={activeId === item.id}
-                disabledByOrganization={item.disabledByOrganization}
-                onSelect={() => select(item.id)}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {organization.length > 0 && (
-        <section aria-labelledby="styles-organization">
-          <SectionTitle id="styles-organization">
-            {t("styles.section.organization")}
-          </SectionTitle>
-          <ul>
-            {organization.map((item) => (
-              <li key={item.id}>
-                <StyleRow
-                  name={item.name}
-                  description={item.description}
-                  active={activeId === item.id}
-                  disabledByOrganization={item.disabledByOrganization}
-                  onSelect={() => select(item.id)}
-                />
-              </li>
-            ))}
-          </ul>
-          {/* Ni modification ni suppression : ce contenu appartient à
-              l'organisation. Un bouton « supprimer » ne pourrait signifier que
-              « jusqu'à la prochaine synchronisation », ce qui n'est ni une
-              suppression ni un refus. */}
-          <p className="px-2 py-2 text-sm text-text-secondary">
-            {t("styles.organizationManaged")}
-          </p>
-        </section>
-      )}
-
-      {(personal.length > 0 || canEdit) && (
-        <section aria-labelledby="styles-personal">
-          <SectionTitle id="styles-personal">
-            {t("styles.section.personal")}
-          </SectionTitle>
-
-          {personal.length === 0 ? (
-            <p className="px-2 py-2 text-sm text-text-secondary">
-              {t("styles.emptyPersonal")}
-            </p>
-          ) : (
-            <ul>
-              {personal.map((item) => (
-                <li key={item.id}>
-                  <StyleRow
-                    name={item.name}
-                    description={item.description}
-                    active={activeId === item.id}
-                    disabledByOrganization={item.disabledByOrganization}
-                    onSelect={() => select(item.id)}
-                    onEdit={
-                      canEdit
-                        ? () => {
-                            const p = prompts.find((x) => x.id === item.id);
-                            if (!p) return;
-                            setDraftName(p.name);
-                            setDraftText(p.prompt);
-                            setEditing(p.id);
-                          }
-                        : undefined
-                    }
-                    onDelete={
-                      canEdit ? () => setPendingDelete(item) : undefined
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {canEdit && editing === null && (
-            <Button
-              variant="secondary"
-              size="sm"
-              className="mt-3"
-              onClick={() => {
-                setDraftName("");
-                setDraftText("");
-                setEditing("new");
-              }}
-            >
-              <Plus size={14} strokeWidth={2} aria-hidden="true" />
-              {t("settings.postProcessing.prompts.createNew")}
-            </Button>
-          )}
-
-          {!canEdit && personal.length === 0 && (
-            <p className="mt-2 px-2 text-xs text-text-secondary">
-              {t("styles.personalClosed")}
-            </p>
-          )}
-
-          {/* Un Style personnel est une instruction rédigée par l'utilisateur :
-              rien ne permet de la retrouver après suppression. */}
-          <Dialog
-            open={pendingDelete !== null}
-            onOpenChange={(open) => !open && setPendingDelete(null)}
-            title={t("settings.postProcessing.prompts.deletePrompt")}
-            description={pendingDelete?.name ?? ""}
-            closeLabel={t("common.close")}
-            footer={
-              <div className="flex items-center justify-end gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setPendingDelete(null)}
-                >
-                  {t("settings.postProcessing.prompts.cancel")}
-                </Button>
-                <Button
-                  variant="danger"
-                  size="sm"
-                  onClick={() => pendingDelete && void remove(pendingDelete.id)}
-                >
-                  {t("common.delete")}
-                </Button>
-              </div>
+    <>
+      <Card>
+        <Row
+          icon={Sparkles}
+          title={t("styles.auto.title")}
+          hint={t("styles.auto.hint")}
+        >
+          <Switch
+            label={t("styles.auto.title")}
+            checked={automatic}
+            onChange={(on) =>
+              select(
+                on
+                  ? "auto"
+                  : ((usable.find((s) => s.id === EVERYDAY) ?? usable[0])?.id ??
+                      "auto"),
+              )
             }
+          />
+        </Row>
+        {automatic && (
+          <MenuRow
+            icon={ListFilter}
+            title={t("styles.rules.title")}
+            value={t("styles.rules.count", { count: rules.length })}
           >
-            <></>
-          </Dialog>
+            {(close) => (
+              <>
+                <MenuLabel>{t("styles.rules.menu")}</MenuLabel>
+                {rules.map((rule, index) => (
+                  <MenuItem
+                    key={`${rule.application}-${index}`}
+                    title={rule.application}
+                    end={
+                      <StyleTag color={styleColor(rule.style)}>
+                        {nameOf(rule.style)}
+                      </StyleTag>
+                    }
+                    onClick={() => {
+                      close();
+                      setRuleDraft({ ...rule, index });
+                    }}
+                  />
+                ))}
+                <MenuItem
+                  icon={Plus}
+                  title={t("styles.rules.add")}
+                  onClick={() => {
+                    close();
+                    setRuleDraft({
+                      application: "",
+                      style: usable[0]?.id ?? EVERYDAY,
+                      index: null,
+                    });
+                  }}
+                />
+                <MenuSeparator />
+                <MenuItem
+                  icon={Ban}
+                  title={t("styles.ignored.title")}
+                  hint={blocklist.join(", ") || undefined}
+                  onClick={() => {
+                    close();
+                    setShowIgnored(true);
+                  }}
+                />
+              </>
+            )}
+          </MenuRow>
+        )}
+        {session && (
+          <Row
+            icon={PencilLine}
+            title={t("organization.formatting.title")}
+            hint={t("organization.formatting.description")}
+            onClick={() => setShowFormatting(true)}
+          />
+        )}
+      </Card>
 
-          {editing !== null && (
-            // Deux champs, rien de plus : un nom et la consigne. Un éditeur
-            // complet par défaut ferait passer la création pour une tâche
-            // technique.
-            <div className="mt-3 flex flex-col gap-3 rounded-card border border-hairline p-3.5">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-text">
-                  {t("settings.postProcessing.prompts.promptLabel")}
-                </span>
-                <Input
-                  value={draftName}
-                  onChange={(e) => setDraftName(e.target.value)}
-                  variant="compact"
-                  placeholder={t(
-                    "settings.postProcessing.prompts.promptLabelPlaceholder",
-                  )}
-                />
-              </label>
-              <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-text">
-                  {t("settings.postProcessing.prompts.promptInstructions")}
-                </span>
-                <Textarea
-                  value={draftText}
-                  onChange={(e) => setDraftText(e.target.value)}
-                  variant="compact"
-                  placeholder={t(
-                    "settings.postProcessing.prompts.promptInstructionsPlaceholder",
-                  )}
-                />
-              </label>
-              <div className="flex justify-end gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setEditing(null)}
-                >
-                  {t("settings.postProcessing.prompts.cancel")}
-                </Button>
-                <Button
-                  size="sm"
-                  disabled={!draftName.trim() || !draftText.trim()}
-                  onClick={() => void save()}
-                >
-                  {editing === "new"
-                    ? t("settings.postProcessing.prompts.createPrompt")
-                    : t("settings.postProcessing.prompts.updatePrompt")}
-                </Button>
-              </div>
-            </div>
-          )}
-        </section>
+      <ul className="mt-[18px] grid grid-cols-2 gap-3.5 min-[860px]:grid-cols-3">
+        {styles.map((style, index) => (
+          <li
+            key={style.id}
+            className="nova-rise flex"
+            style={{ "--i": Math.min(index, 8) } as React.CSSProperties}
+          >
+            <StyleCard
+              style={style}
+              active={activeId === style.id}
+              onOpen={() => setOpened(style)}
+            />
+          </li>
+        ))}
+        {canEdit && (
+          <li
+            className="nova-rise flex"
+            style={{ "--i": 8 } as React.CSSProperties}
+          >
+            <button
+              type="button"
+              onClick={() => setDraft({ name: "", prompt: "" })}
+              className="nova-press flex min-h-[150px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-card border-[1.5px] border-dashed border-hairline-strong text-[15px] font-[610] text-text hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Plus size={24} aria-hidden="true" />
+              {t("settings.postProcessing.prompts.createNew")}
+            </button>
+          </li>
+        )}
+      </ul>
+      {!canEdit && (
+        <p className="mt-4 text-[13px] text-text-secondary">
+          {t("styles.personalClosed")}
+        </p>
       )}
-    </div>
+
+      {opened && (
+        <StyleDialog
+          style={opened}
+          active={activeId === opened.id}
+          canEdit={canEdit}
+          onClose={() => setOpened(null)}
+          onUse={() => {
+            select(opened.id);
+            setOpened(null);
+          }}
+          onEdit={(next) => {
+            setOpened(null);
+            setDraft(next);
+          }}
+          onDelete={() => {
+            setPendingDelete(opened);
+            setOpened(null);
+          }}
+        />
+      )}
+      {draft && (
+        <DraftDialog
+          draft={draft}
+          onClose={() => setDraft(null)}
+          onSave={saveDraft}
+        />
+      )}
+      {ruleDraft && (
+        <RuleDialog
+          draft={ruleDraft}
+          styles={usable}
+          onClose={() => setRuleDraft(null)}
+          onSave={(next) => {
+            const others = rules.filter((_, i) => i !== ruleDraft.index);
+            void storeRules(next ? [...others, next] : others).then(
+              (done) => done && setRuleDraft(null),
+            );
+          }}
+        />
+      )}
+      {showIgnored && (
+        <IgnoredDialog
+          names={blocklist}
+          onClose={() => setShowIgnored(false)}
+          onSave={(names) =>
+            void storeRules(rules, names).then(
+              (done) => done && setShowIgnored(false),
+            )
+          }
+        />
+      )}
+      {showFormatting && (
+        <FormattingRulesDialog onClose={() => setShowFormatting(false)} />
+      )}
+      {/* Un Style personnel est une consigne rédigée par l'élève : rien ne
+          permet de la retrouver après suppression. */}
+      <Dialog
+        open={pendingDelete !== null}
+        onOpenChange={(open) => !open && setPendingDelete(null)}
+        title={t("settings.postProcessing.prompts.deletePrompt")}
+        description={pendingDelete?.name}
+        closeLabel={t("common.close")}
+        size="sm"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setPendingDelete(null)}>
+              {t("common.cancel")}
+            </Button>
+            <Button
+              variant="danger"
+              onClick={() => pendingDelete && void remove(pendingDelete.id)}
+            >
+              {t("common.delete")}
+            </Button>
+          </>
+        }
+      />
+    </>
   );
 };
 
-const SectionTitle: React.FC<{ id: string; children: React.ReactNode }> = ({
-  id,
-  children,
-}) => (
-  <h2
-    id={id}
-    className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-secondary"
-  >
-    {children}
-  </h2>
-);
-
-interface StyleRowProps {
-  name: string;
-  description: string;
+const StyleCard: React.FC<{
+  style: StyleItem;
   active: boolean;
-  /** Désactivé par l'organisation : bandeau rouge, et le choix est refusé. */
-  disabledByOrganization: boolean;
-  onSelect: () => void;
-  onEdit?: () => void;
-  onDelete?: () => void;
-}
-
-/**
- * Une rangée, pas une carte. Huit Styles en huit rectangles ombrés
- * transformeraient un choix simple en catalogue.
- */
-const StyleRow: React.FC<StyleRowProps> = ({
-  name,
-  description,
-  active,
-  disabledByOrganization,
-  onSelect,
-  onEdit,
-  onDelete,
-}) => {
+  onOpen: () => void;
+}> = ({ style, active, onOpen }) => {
   const { t } = useTranslation();
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <div
-      className={`flex items-start gap-3 border-b border-hairline transition-colors duration-[140ms] last:border-b-0 ${
-        active ? "bg-accent/6" : ""
+    <button
+      type="button"
+      aria-pressed={active}
+      aria-haspopup="dialog"
+      onClick={onOpen}
+      className={`nova-glass nova-press flex min-h-[150px] w-full cursor-pointer flex-col rounded-card p-4 text-start hover:-translate-y-[3px] active:scale-[.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+        active ? "outline-2 outline-accent" : ""
       }`}
     >
-      <button
-        type="button"
-        onClick={disabledByOrganization ? undefined : onSelect}
-        disabled={disabledByOrganization}
-        aria-pressed={active}
-        className={`flex min-w-0 flex-1 items-start gap-3 px-2 py-2.5 text-start focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${
-          disabledByOrganization ? "cursor-not-allowed" : "cursor-pointer"
-        }`}
-      >
-        {/* L'état actif ne repose pas sur la couleur seule : une coche le
-            double, et l'emplacement reste réservé pour que rien ne bouge. */}
-        <span className="mt-0.5 flex h-[16px] w-[16px] shrink-0 items-center justify-center">
-          {active && (
-            <Check
-              size={15}
-              strokeWidth={2.5}
-              className="text-accent"
-              aria-label={t("styles.active")}
-            />
-          )}
+      <span className="flex items-center gap-2.5">
+        <StyleBadge id={style.id} />
+        <span className="min-w-0 break-words text-[15.5px] font-[640] leading-tight text-text">
+          {style.name}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-baseline gap-x-2">
-            <span
-              className={`text-sm text-text ${active ? "font-medium" : ""}`}
-            >
-              {name}
+      </span>
+      {style.description && (
+        <span className="mt-2.5 text-[13px] leading-snug text-text-secondary">
+          {style.description}
+        </span>
+      )}
+      {style.disabledByOrganization ? (
+        <DisabledNotice active={active} />
+      ) : (
+        EXAMPLES.has(style.id) && (
+          <span className="mt-auto block pt-3">
+            <span className="block rounded-[13px] bg-inset px-3 py-2 text-[13px] leading-snug text-text">
+              <Example text={t(`styles.examples.${style.id}.written`)} />
             </span>
           </span>
-          {description && (
-            <span className="mt-0.5 block text-xs leading-relaxed text-text-secondary">
-              {description}
-            </span>
-          )}
-          {/* Qui a retiré le Style, et ce que devient une dictée : Nova en
-              applique un autre, rien n'est perdu. */}
-          {disabledByOrganization && (
-            <span
-              role="status"
-              className="mt-1.5 flex items-start gap-1.5 rounded-chip border border-danger/35 bg-danger/10 px-2 py-1 text-xs font-medium text-danger"
-            >
-              <Ban
-                size={13}
-                strokeWidth={2}
-                className="mt-px shrink-0"
-                aria-hidden="true"
-              />
-              <span>
-                {t("styles.disabledByOrganization")}
-                {active && (
-                  <span className="block font-normal">
-                    {t("styles.disabledByOrganizationHint")}
-                  </span>
-                )}
-              </span>
-            </span>
-          )}
-        </span>
-      </button>
-
-      {(onEdit || onDelete) && (
-        <div className="relative shrink-0 self-center pe-1">
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={t("styles.rowActions")}
-            aria-expanded={menuOpen}
-            className="cursor-pointer rounded-chip p-1.5 text-text-secondary transition-colors duration-[140ms] hover:bg-mid-gray/10 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <MoreVertical size={15} strokeWidth={2} aria-hidden="true" />
-          </button>
-          {menuOpen && (
-            <>
-              {/* Zone de sortie : un clic n'importe où referme le menu, sans
-                  piéger le focus pour trois entrées. */}
-              <div
-                className="fixed inset-0 z-20"
-                onClick={() => setMenuOpen(false)}
-                aria-hidden="true"
-              />
-              <div className="absolute end-0 z-30 mt-1 w-40 rounded-card border border-hairline bg-surface py-1 shadow-floating">
-                {onEdit && (
-                  <MenuItem
-                    onClick={() => {
-                      setMenuOpen(false);
-                      onEdit();
-                    }}
-                  >
-                    <Pencil size={14} aria-hidden="true" />
-                    {t("settings.postProcessing.prompts.edit")}
-                  </MenuItem>
-                )}
-                {onDelete && (
-                  <MenuItem
-                    danger
-                    onClick={() => {
-                      setMenuOpen(false);
-                      onDelete();
-                    }}
-                  >
-                    <Trash2 size={14} aria-hidden="true" />
-                    {t("common.delete")}
-                  </MenuItem>
-                )}
-              </div>
-            </>
-          )}
-        </div>
+        )
       )}
-    </div>
+    </button>
   );
 };
 
-const MenuItem: React.FC<{
-  onClick: () => void;
-  danger?: boolean;
-  children: React.ReactNode;
-}> = ({ onClick, danger, children }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className={`flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-start text-sm transition-colors duration-[140ms] hover:bg-mid-gray/10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${
-      danger ? "text-danger" : "text-text"
-    }`}
-  >
-    {children}
-  </button>
+/** Qui a retiré le Style, et ce que devient une dictée. */
+const DisabledNotice: React.FC<{ active: boolean }> = ({ active }) => {
+  const { t } = useTranslation();
+  return (
+    <span
+      role="status"
+      className="mt-auto flex items-start gap-1.5 rounded-[13px] bg-danger/10 px-3 py-2 text-[13px] font-[560] text-danger"
+    >
+      <Ban size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+      <span>
+        {t("styles.disabledByOrganization")}
+        {active && (
+          <span className="block font-normal">
+            {t("styles.disabledByOrganizationHint")}
+          </span>
+        )}
+      </span>
+    </span>
+  );
+};
+
+/** Un exemple court : une ligne par ligne, et le gras entre `**`. */
+const Example: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {text.split("\n").map((line, index) => (
+      <span key={index} className="block min-h-[1em]">
+        {line
+          .split("**")
+          .map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part))}
+      </span>
+    ))}
+  </>
 );
+
+const StyleDialog: React.FC<{
+  style: StyleItem;
+  active: boolean;
+  canEdit: boolean;
+  onClose: () => void;
+  onUse: () => void;
+  onEdit: (draft: Draft) => void;
+  onDelete: () => void;
+}> = ({ style, active, canEdit, onClose, onUse, onEdit, onDelete }) => {
+  const { t } = useTranslation();
+  const personal = style.kind === "personal";
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={
+        <span className="flex items-center gap-3">
+          <StyleBadge id={style.id} />
+          {style.name}
+        </span>
+      }
+      description={style.description || undefined}
+      closeLabel={t("common.close")}
+      footer={
+        <>
+          {personal && canEdit && (
+            <Button
+              variant="danger-ghost"
+              className="me-auto"
+              onClick={onDelete}
+            >
+              {t("common.delete")}
+            </Button>
+          )}
+          {canEdit && style.prompt && (
+            <Button
+              variant="secondary"
+              onClick={() =>
+                onEdit(
+                  personal
+                    ? { id: style.id, name: style.name, prompt: style.prompt! }
+                    : {
+                        name: `${style.name} (${t("settings.postProcessing.prompts.copySuffix")})`,
+                        prompt: style.prompt!,
+                      },
+                )
+              }
+            >
+              {personal
+                ? t("settings.postProcessing.prompts.edit")
+                : t("styles.copyAndEdit")}
+            </Button>
+          )}
+          <Button
+            disabled={active || style.disabledByOrganization}
+            onClick={onUse}
+          >
+            {active ? t("styles.active") : t("styles.use")}
+          </Button>
+        </>
+      }
+    >
+      {style.disabledByOrganization ? (
+        <DisabledNotice active={active} />
+      ) : EXAMPLES.has(style.id) ? (
+        <div className="flex flex-col gap-4">
+          <div>
+            <h3 className="mb-1.5 text-[13px] font-[610] text-text-secondary">
+              {t("styles.said")}
+            </h3>
+            <p className="rounded-control bg-inset px-3.5 py-3 text-sm italic leading-relaxed text-text">
+              {t(`styles.examples.${style.id}.said`)}
+            </p>
+          </div>
+          <div>
+            <h3 className="mb-1.5 text-[13px] font-[610] text-text-secondary">
+              {t("styles.written")}
+            </h3>
+            <p className="rounded-control bg-inset px-3.5 py-3 text-sm leading-relaxed text-text">
+              <Example text={t(`styles.examples.${style.id}.written`)} />
+            </p>
+          </div>
+        </div>
+      ) : (
+        personal && (
+          <p className="whitespace-pre-wrap rounded-control bg-inset px-3.5 py-3 text-sm leading-relaxed text-text">
+            {style.prompt}
+          </p>
+        )
+      )}
+    </Dialog>
+  );
+};
+
+const DraftDialog: React.FC<{
+  draft: Draft;
+  onClose: () => void;
+  onSave: (draft: Draft, applications: string[]) => Promise<void>;
+}> = ({ draft, onClose, onSave }) => {
+  const { t } = useTranslation();
+  const [name, setName] = useState(draft.name);
+  const [prompt, setPrompt] = useState(draft.prompt);
+  const [applications, setApplications] = useState("");
+  const [saving, setSaving] = useState(false);
+  const ready = name.trim() !== "" && prompt.trim() !== "" && !saving;
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={
+        draft.id ? draft.name : t("settings.postProcessing.prompts.createNew")
+      }
+      description={t("styles.create.description")}
+      closeLabel={t("common.close")}
+      closeOnBackdrop={false}
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            {t("common.cancel")}
+          </Button>
+          <Button type="submit" form="nova-style" disabled={!ready}>
+            {draft.id
+              ? t("settings.postProcessing.autoStyle.save")
+              : t("settings.postProcessing.prompts.createPrompt")}
+          </Button>
+        </>
+      }
+    >
+      <form
+        id="nova-style"
+        className="flex flex-col gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!ready) return;
+          setSaving(true);
+          void onSave(
+            { id: draft.id, name: name.trim(), prompt: prompt.trim() },
+            splitApplications(applications),
+          ).finally(() => setSaving(false));
+        }}
+      >
+        <Field label={t("settings.postProcessing.prompts.promptLabel")}>
+          <Input
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder={t("styles.create.namePlaceholder")}
+          />
+        </Field>
+        <Field label={t("styles.create.how")}>
+          <Textarea
+            value={prompt}
+            onChange={(event) => setPrompt(event.target.value)}
+            placeholder={t("styles.create.howPlaceholder")}
+          />
+        </Field>
+        <Field label={t("styles.create.where")}>
+          <Input
+            value={applications}
+            onChange={(event) => setApplications(event.target.value)}
+            placeholder={t("styles.create.wherePlaceholder")}
+          />
+        </Field>
+      </form>
+    </Dialog>
+  );
+};
+
+const RuleDialog: React.FC<{
+  draft: RuleDraft;
+  styles: StyleItem[];
+  onClose: () => void;
+  /** `null` : retirer la règle. */
+  onSave: (rule: AutoStyleRule | null) => void;
+}> = ({ draft, styles, onClose, onSave }) => {
+  const { t } = useTranslation();
+  const [application, setApplication] = useState(draft.application);
+  const [style, setStyle] = useState(draft.style);
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("styles.rules.menu")}
+      closeLabel={t("common.close")}
+      footer={
+        <>
+          {draft.index !== null && (
+            <Button
+              variant="danger-ghost"
+              className="me-auto"
+              onClick={() => onSave(null)}
+            >
+              {t("common.delete")}
+            </Button>
+          )}
+          <Button variant="secondary" onClick={onClose}>
+            {t("common.cancel")}
+          </Button>
+          <Button type="submit" form="nova-rule" disabled={!application.trim()}>
+            {t("settings.postProcessing.autoStyle.save")}
+          </Button>
+        </>
+      }
+    >
+      <form
+        id="nova-rule"
+        className="flex flex-col gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (application.trim())
+            onSave({ application: application.trim(), style });
+        }}
+      >
+        <Field label={t("styles.rules.application")}>
+          <Input
+            value={application}
+            onChange={(event) => setApplication(event.target.value)}
+            placeholder={t(
+              "settings.postProcessing.autoStyle.keywordPlaceholder",
+            )}
+          />
+        </Field>
+        <div className="flex flex-wrap gap-2">
+          {styles.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item.id === style}
+              onClick={() => setStyle(item.id)}
+              className="nova-press cursor-pointer rounded-[11px] p-[3px] aria-pressed:outline-2 aria-pressed:outline-accent focus-visible:outline-2 focus-visible:outline-text"
+            >
+              <StyleTag color={styleColor(item.id)}>{item.name}</StyleTag>
+            </button>
+          ))}
+        </div>
+      </form>
+    </Dialog>
+  );
+};
+
+const IgnoredDialog: React.FC<{
+  names: string[];
+  onClose: () => void;
+  onSave: (names: string[]) => void;
+}> = ({ names, onClose, onSave }) => {
+  const { t } = useTranslation();
+  const [text, setText] = useState(names.join(", "));
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("styles.ignored.title")}
+      description={t("styles.ignored.description")}
+      closeLabel={t("common.close")}
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            {t("common.cancel")}
+          </Button>
+          <Button onClick={() => onSave(splitApplications(text))}>
+            {t("settings.postProcessing.autoStyle.save")}
+          </Button>
+        </>
+      }
+    >
+      <Field label={t("styles.ignored.label")}>
+        <Textarea
+          variant="compact"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          placeholder={t("styles.ignored.placeholder")}
+        />
+      </Field>
+    </Dialog>
+  );
+};
 
 export default StylesList;
