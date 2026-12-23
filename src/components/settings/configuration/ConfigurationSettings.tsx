@@ -51,7 +51,8 @@ export const ConfigurationSettings: React.FC = () => {
 const LanguageRow: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { settings, updateSetting } = useSettings();
-  const current = settings?.app_language || i18n.language;
+  // La langue réellement affichée : le réglage peut dire « fr-FR ».
+  const current = i18n.language;
   return (
     <MenuRow
       icon={Languages}
