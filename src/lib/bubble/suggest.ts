@@ -66,11 +66,22 @@ export function suggest(
   t: TextTraits,
   habits: Record<string, number> = {},
   agenda = "outlook-calendar",
+  hidden: string[] = [],
 ): string[] {
-  const base = baseSuggestions(t, agenda);
+  const visible = (id: string) => !hidden.includes(id.slice(5));
+  // Une application coupée laisse sa place à une action de Nova.
+  const base = [
+    ...new Set([
+      ...baseSuggestions(t, agenda).filter(visible),
+      "explain",
+      "simplify",
+      "words",
+    ]),
+  ].slice(0, 3);
   const favourite = Object.entries(habits)
     .filter(
-      ([id, count]) => count >= 3 && !base.includes(id) && applies(id, text),
+      ([id, count]) =>
+        count >= 3 && visible(id) && !base.includes(id) && applies(id, text),
     )
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
   return favourite ? [base[0], base[1], favourite[0]] : base;

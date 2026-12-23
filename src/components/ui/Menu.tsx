@@ -293,6 +293,39 @@ export const MenuRow: React.FC<
   </Popover>
 );
 
+/** Un geste discret : une icône, son nom pour le lecteur d'écran. */
+export const IconButton: React.FC<
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
+    icon: IconType;
+    label: string;
+    active?: boolean;
+    danger?: boolean;
+  }
+> = ({ icon: Icon, label, active, danger, className = "", ...props }) => (
+  <button
+    type="button"
+    aria-label={label}
+    title={label}
+    {...props}
+    className={`nova-press flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent aria-expanded:bg-hover disabled:pointer-events-none disabled:opacity-40 ${
+      active ? "text-accent" : "text-text-secondary"
+    } ${danger ? "hover:text-danger" : "hover:text-text"} ${className}`}
+  >
+    <Icon size={18} aria-hidden="true" />
+  </button>
+);
+
+/** Un champ et son nom au-dessus. */
+export const Field: React.FC<{
+  label: string;
+  children: React.ReactNode;
+}> = ({ label, children }) => (
+  <label className="flex flex-col gap-1.5 text-[13px] font-[610] text-text">
+    {label}
+    {children}
+  </label>
+);
+
 interface SegmentProps<T extends string> {
   label: string;
   options: Array<{ value: T; label: string }>;

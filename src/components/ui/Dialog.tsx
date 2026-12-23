@@ -14,7 +14,7 @@ const FOCUSABLE_SELECTOR = [
 interface DialogProps {
   open: boolean;
   title: React.ReactNode;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   onOpenChange: (open: boolean) => void;
   description?: React.ReactNode;
   footer?: React.ReactNode;
@@ -208,12 +208,16 @@ export const Dialog: React.FC<DialogProps> = ({
             </button>
           )}
         </div>
-        <div
-          className={`min-h-0 overflow-y-auto px-7 py-4 ${contentClassName}`}
-          style={contentStyle}
-        >
-          {children}
-        </div>
+        {children ? (
+          <div
+            className={`min-h-0 overflow-y-auto px-7 py-4 ${contentClassName}`}
+            style={contentStyle}
+          >
+            {children}
+          </div>
+        ) : (
+          <div className="h-4 shrink-0" />
+        )}
         {footer && (
           <div className="flex shrink-0 flex-wrap justify-end gap-2.5 px-7 pb-6 pt-2">
             {footer}

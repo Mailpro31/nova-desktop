@@ -822,6 +822,8 @@ fn build_specta_builder() -> Builder<tauri::Wry> {
                 commands::history::delete_history_entry,
                 commands::history::retry_history_entry_transcription,
                 commands::history::correct_history_entry,
+                commands::history::restyle_history_entry,
+                commands::history::format_text_in_style,
                 commands::history::update_history_limit,
                 commands::history::update_recording_retention_period,
                 helpers::clamshell::is_laptop,

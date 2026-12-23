@@ -10,7 +10,10 @@ import {
   sendNotification,
 } from "@tauri-apps/plugin-notification";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { ProgressBar } from "../shared";
+import { toast } from "sonner";
+import { Download } from "@/components/icons/iconsax";
+import { Button } from "../ui/Button";
+import { Dialog } from "../ui/Dialog";
 import { useSettings } from "../../hooks/useSettings";
 import { commands } from "../../bindings";
 import {
@@ -21,18 +24,20 @@ import {
 
 const NOTIFIED_VERSION_KEY = "nova.update.notifiedVersion";
 
-interface UpdateCheckerProps {
-  className?: string;
-}
+const CHECK_TOAST = "update-check";
 
-const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
+/**
+ * Les mises à jour. Monté une seule fois, au bas du menu : la ligne n'apparaît
+ * que s'il y a quelque chose à faire. Une vérification demandée (réglages,
+ * zone de notification) répond par une notification.
+ */
+const UpdateChecker: React.FC = () => {
   const { t } = useTranslation();
   // Update checking state
   const [isChecking, setIsChecking] = useState(false);
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState(0);
-  const [showUpToDate, setShowUpToDate] = useState(false);
   // Un échec de vérification ou d'installation doit rester visible (et
   // réessayable) plutôt que de retomber silencieusement sur l'état de repos —
   // sinon une mise à jour ratée est indiscernable d'un « rien à faire ».
@@ -57,7 +62,6 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
   const updateChecksEnabled =
     (settings?.update_checks_enabled ?? false) && policyAllows === true;
 
-  const upToDateTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
   const isManualCheckRef = useRef(false);
   const downloadedBytesRef = useRef(0);
   const contentLengthRef = useRef(0);
@@ -67,14 +71,23 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
     if (!settingsLoaded) return;
 
     if (!updateChecksEnabled) {
-      if (upToDateTimeoutRef.current) {
-        clearTimeout(upToDateTimeoutRef.current);
-      }
       setIsChecking(false);
       setUpdateAvailable(false);
-      setShowUpToDate(false);
       setShowError(false);
-      return;
+      // Une demande reçoit toujours une réponse, même « c'est l'école ».
+      const refused = listen("check-for-updates", () => {
+        toast.info(
+          t(
+            policyAllows
+              ? "footer.updateCheckingDisabled"
+              : "footer.updatesManaged",
+          ),
+          { id: CHECK_TOAST },
+        );
+      });
+      return () => {
+        refused.then((fn) => fn());
+      };
     }
 
     checkForUpdates();
@@ -90,9 +103,6 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
 
     return () => {
       clearInterval(periodic);
-      if (upToDateTimeoutRef.current) {
-        clearTimeout(upToDateTimeoutRef.current);
-      }
       updateUnlisten.then((fn) => fn());
     };
   }, [settingsLoaded, updateChecksEnabled]);
@@ -128,20 +138,14 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
 
       if (update) {
         setUpdateAvailable(true);
-        setShowUpToDate(false);
-        if (!isManualCheckRef.current) void announceUpdate(update.version);
+        if (isManualCheckRef.current)
+          toast.success(t("footer.updateAvailableShort"), { id: CHECK_TOAST });
+        else void announceUpdate(update.version);
       } else {
         setUpdateAvailable(false);
 
-        if (isManualCheckRef.current) {
-          setShowUpToDate(true);
-          if (upToDateTimeoutRef.current) {
-            clearTimeout(upToDateTimeoutRef.current);
-          }
-          upToDateTimeoutRef.current = setTimeout(() => {
-            setShowUpToDate(false);
-          }, 3000);
-        }
+        if (isManualCheckRef.current)
+          toast.success(t("footer.upToDate"), { id: CHECK_TOAST });
       }
     } catch (error) {
       console.error("Failed to check for updates:", error);
@@ -149,6 +153,7 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
       // l'utilisateur : la vérification automatique au lancement peut échouer
       // simplement parce que la machine est hors ligne, inutile d'alarmer.
       if (isManualCheckRef.current) {
+        toast.dismiss(CHECK_TOAST);
         setShowError(true);
       }
     } finally {
@@ -189,6 +194,7 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
   const handleManualUpdateCheck = () => {
     if (!updateChecksEnabled) return;
     isManualCheckRef.current = true;
+    toast.loading(t("footer.checkingUpdates"), { id: CHECK_TOAST });
     checkForUpdates();
   };
 
@@ -259,114 +265,60 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
     }
   };
 
-  // Update status functions
-  const getUpdateStatusText = () => {
-    if (policyAllows === false) return t("footer.updatesManaged");
-    if (!updateChecksEnabled) {
-      return t("footer.updateCheckingDisabled");
-    }
-    if (isInstalling) {
-      return downloadProgress > 0 && downloadProgress < 100
-        ? t("footer.downloading", {
-            progress: downloadProgress.toString().padStart(3),
-          })
-        : downloadProgress === 100
-          ? t("footer.installing")
-          : t("footer.preparing");
-    }
-    if (isChecking) return t("footer.checkingUpdates");
-    if (showUpToDate) return t("footer.upToDate");
-    // L'erreur prime sur « mise à jour disponible » : après un échec
-    // d'installation, `updateAvailable` reste vrai mais on veut montrer l'échec.
-    if (showError) return t("footer.updateFailed");
-    if (updateAvailable) return t("footer.updateAvailableShort");
-    return t("footer.checkForUpdates");
-  };
-
-  const getUpdateStatusAction = () => {
-    if (!updateChecksEnabled) return undefined;
-    if (showError && !isChecking && !isInstalling) return handleRetryAfterError;
-    if (updateAvailable && !isInstalling) return installUpdate;
-    if (!isChecking && !isInstalling && !updateAvailable)
-      return handleManualUpdateCheck;
-    return undefined;
-  };
-
-  const isUpdateDisabled = !updateChecksEnabled || isChecking || isInstalling;
-  const isUpdateClickable =
-    !isUpdateDisabled &&
-    (updateAvailable || showError || (!isChecking && !showUpToDate));
+  // L'échec prime sur « mise à jour disponible » : après une installation
+  // ratée, la mise à jour existe toujours, mais c'est l'échec qu'il faut voir.
+  const label = isInstalling
+    ? downloadProgress === 100
+      ? t("footer.installing")
+      : downloadProgress > 0
+        ? t("footer.downloading", { progress: downloadProgress })
+        : t("footer.preparing")
+    : showError
+      ? t("footer.updateFailed")
+      : t("footer.updateAvailableShort");
 
   return (
     <>
-      {showPortableUpdateDialog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-bg border border-border rounded-lg p-6 max-w-md w-full mx-4 space-y-4">
-            <h2 className="text-base font-semibold">
-              {t("footer.portableUpdateTitle")}
-            </h2>
-            <p className="text-sm text-text/70">
-              {t("footer.portableUpdateMessage")}
-            </p>
-            <div className="flex gap-2 justify-end">
-              <button
-                className="px-3 py-1.5 text-sm rounded border border-border hover:bg-border/50 transition-colors"
-                onClick={() => setShowPortableUpdateDialog(false)}
-              >
-                {t("common.close")}
-              </button>
-              <button
-                className="px-3 py-1.5 text-sm rounded bg-logo-primary text-on-accent hover:bg-logo-primary/80 transition-colors"
-                onClick={() => {
-                  openUrl(
-                    "https://github.com/Mailpro31/nova-desktop/releases/latest",
-                  );
-                  setShowPortableUpdateDialog(false);
-                }}
-              >
-                {t("footer.portableUpdateButton")}
-              </button>
-            </div>
-          </div>
-        </div>
+      <Dialog
+        open={showPortableUpdateDialog}
+        onOpenChange={setShowPortableUpdateDialog}
+        title={t("footer.portableUpdateTitle")}
+        description={t("footer.portableUpdateMessage")}
+        closeLabel={t("common.close")}
+        footer={
+          <Button
+            variant="primary"
+            onClick={() => {
+              openUrl(
+                "https://github.com/Mailpro31/nova-desktop/releases/latest",
+              );
+              setShowPortableUpdateDialog(false);
+            }}
+          >
+            {t("footer.portableUpdateButton")}
+          </Button>
+        }
+      />
+      {(updateAvailable || isInstalling || showError) && (
+        <button
+          type="button"
+          onClick={showError ? handleRetryAfterError : installUpdate}
+          disabled={isInstalling || isChecking}
+          className={`nova-pop-in relative mb-1.5 flex min-h-10 w-full shrink-0 cursor-pointer items-center gap-[11px] overflow-hidden rounded-chip bg-hover px-3 py-2 text-start text-[13px] font-[610] leading-snug tabular-nums disabled:cursor-default ${
+            showError ? "text-danger" : "text-accent"
+          }`}
+        >
+          <Download size={19} aria-hidden="true" className="shrink-0" />
+          <span className="min-w-0">{label}</span>
+          {isInstalling && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-accent transition-transform rtl:origin-right"
+              style={{ transform: `scaleX(${downloadProgress / 100})` }}
+            />
+          )}
+        </button>
       )}
-      <div className={`flex items-center gap-3 ${className}`}>
-        {isUpdateClickable ? (
-          <button
-            onClick={getUpdateStatusAction()}
-            disabled={isUpdateDisabled}
-            className={`transition-colors disabled:opacity-50 tabular-nums ${
-              showError
-                ? "text-red-400 hover:text-red-300 font-medium"
-                : updateAvailable
-                  ? "text-logo-primary hover:text-logo-primary/80 font-medium"
-                  : "text-text/60 hover:text-text/80"
-            }`}
-          >
-            {getUpdateStatusText()}
-          </button>
-        ) : (
-          <span
-            className={`tabular-nums ${
-              showError ? "text-red-400 font-medium" : "text-text/60"
-            }`}
-          >
-            {getUpdateStatusText()}
-          </span>
-        )}
-
-        {isInstalling && downloadProgress > 0 && downloadProgress < 100 && (
-          <ProgressBar
-            progress={[
-              {
-                id: "update",
-                percentage: downloadProgress,
-              },
-            ]}
-            size="large"
-          />
-        )}
-      </div>
     </>
   );
 };

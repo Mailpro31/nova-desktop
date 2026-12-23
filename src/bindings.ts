@@ -1812,6 +1812,29 @@ async retryHistoryEntryTranscription(id: number) : Promise<Result<null, string>>
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Réécrit une dictée passée dans un autre Style. Le texte transcrit reste : seule
+ * la version mise au propre change.
+ */
+async restyleHistoryEntry(id: number, styleId: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("restyle_history_entry", { id, styleId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Met un texte dans un Style, pour la transcription d'un fichier.
+ */
+async formatTextInStyle(text: string, styleId: string) : Promise<Result<string, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("format_text_in_style", { text, styleId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async correctHistoryEntry(id: number, correctedText: string) : Promise<Result<LearnableTerm[], string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("correct_history_entry", { id, correctedText }) };

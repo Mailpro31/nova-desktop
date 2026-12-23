@@ -1,38 +1,136 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Blocks,
-  Keyboard,
-  SpellCheck,
-  Star,
-  TextSelect,
-} from "@/components/icons/iconsax";
+import { toast } from "sonner";
 
 import { commands } from "@/bindings";
-
-import { PageHeader } from "../../shell/PageHeader";
 import {
-  OrganizationPersonalizationSection,
-  SectionCard,
-} from "../general/OrganizationGeneralSettings";
-import { SelectionBubbleSettings } from "../general/SelectionBubbleSettings";
+  ArrowUpRight,
+  Keyboard,
+  Search,
+  SpellCheck,
+  type IconType,
+} from "@/components/icons/iconsax";
+import { AppLogo } from "@/components/shared/AppLogo";
+import { PageHeader } from "@/components/shell/PageHeader";
+import { Card, MenuLabel, MenuRow, Row } from "@/components/ui/Menu";
+import { Switch } from "@/components/ui/Switch";
+import { CONNECTIONS, type ConnectionGroup } from "@/lib/bubble/connections";
+import {
+  loadBubblePreferences,
+  saveBubblePreferences,
+} from "@/lib/bubble/preferences";
 import { AppsSetup } from "./AppsSetup";
-import { ConnectedApps } from "./ConnectedApps";
+import { TimetableRow } from "./TimetableRow";
+
+const LEARN: ConnectionGroup[] = ["math", "words", "search"];
+const SHARE: ConnectionGroup[] = ["share"];
+
+/** Quand la bulle montre cette application : dit sous son nom. */
+function whenKey(id: string, group: ConnectionGroup): string | undefined {
+  if (id === "google") return "connections.when.always";
+  if (id === "wiktionary") return "connections.when.foreign";
+  if (group === "math") return "connections.when.formula";
+  if (group === "words") return "connections.when.word";
+  if (group === "search") return "connections.when.topic";
+  return undefined;
+}
+
+/** Une famille d'applications : chacune se coupe d'un interrupteur. */
+const FamilyRow: React.FC<{
+  icon: IconType;
+  title: string;
+  hint: (number: number) => string;
+  intro: string;
+  groups: ConnectionGroup[];
+}> = ({ icon, title, hint, intro, groups }) => {
+  const { t } = useTranslation();
+  const [hidden, setHidden] = useState(() => loadBubblePreferences().hidden);
+  const apps = groups.flatMap((group) =>
+    CONNECTIONS.filter((connection) => connection.group === group),
+  );
+  const shown = apps.filter(({ id }) => !hidden.includes(id));
+
+  const toggle = (id: string, on: boolean) => {
+    const now = loadBubblePreferences();
+    const next = [
+      ...now.hidden.filter((other) => other !== id),
+      ...(on ? [] : [id]),
+    ];
+    saveBubblePreferences({ ...now, hidden: next });
+    setHidden(next);
+  };
+
+  return (
+    <MenuRow
+      icon={icon}
+      title={title}
+      hint={shown.length > 1 ? hint(shown.length) : intro}
+      width={520}
+      value={
+        <span className="flex -space-x-1.5" aria-hidden="true">
+          {shown.slice(0, 4).map((connection) => (
+            <span
+              key={connection.id}
+              className="flex h-7 w-7 items-center justify-center rounded-[9px] bg-pop-solid shadow-[0_0_0_1px_var(--color-hairline)]"
+            >
+              <AppLogo connection={connection} size={18} />
+            </span>
+          ))}
+        </span>
+      }
+    >
+      {() => (
+        <>
+          <MenuLabel>{intro}</MenuLabel>
+          <div className="grid grid-cols-2 gap-x-3">
+            {apps.map((connection) => {
+              const when = whenKey(connection.id, connection.group);
+              return (
+                <div
+                  key={connection.id}
+                  className="flex min-h-[52px] items-center gap-2.5 px-2.5"
+                >
+                  <AppLogo connection={connection} size={26} />
+                  <span className="min-w-0 flex-1 text-sm font-[560]">
+                    <span className="block truncate">{connection.name}</span>
+                    {when && (
+                      <span className="block text-[12.5px] text-text-secondary">
+                        {t(when)}
+                      </span>
+                    )}
+                  </span>
+                  <Switch
+                    label={connection.name}
+                    checked={!hidden.includes(connection.id)}
+                    onChange={(on) => toggle(connection.id, on)}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </MenuRow>
+  );
+};
+
+const LOCAL_APPS = ["antidote", "lexibar"] as const;
 
 /**
- * Ce que Nova relie à d'autres applications, en un seul endroit (n° 25, 33) :
- * la bulle de sélection, les applications choisies pour chaque usage, toutes
- * celles qu'elle atteint, et l'emploi du temps.
+ * Applications : une par usage pour ce qu'on choisit, le reste rangé derrière
+ * deux lignes, puis l'emploi du temps et les outils déjà sur ce PC (n° 25, 33).
  */
-const LOCAL_APPS = ["antidote", "lexibar"] as const;
-type LocalApp = (typeof LOCAL_APPS)[number];
-
 export const ConnectionsSettings: React.FC = () => {
   const { t } = useTranslation();
-  const [missing, setMissing] = React.useState<LocalApp | null>(null);
-  const openLocal = async (app: LocalApp) => {
+  const openLocal = async (app: (typeof LOCAL_APPS)[number]) => {
     const result = await commands.openInstalledApp(app);
-    setMissing(result.status === "ok" && !result.data ? app : null);
+    if (result.status === "ok" && !result.data) {
+      toast.info(
+        t("connections.local.missing", {
+          app: app === "antidote" ? "Antidote" : "Lexibar",
+        }),
+      );
+    }
   };
   return (
     <>
@@ -40,67 +138,43 @@ export const ConnectionsSettings: React.FC = () => {
         title={t("sidebar.connections")}
         description={t("connections.description")}
       />
-      <div className="space-y-5">
-        <SectionCard
-          icon={TextSelect}
-          title={t("bubble.settings.title")}
-          description={t("bubble.settings.description")}
-        >
-          <SelectionBubbleSettings />
-        </SectionCard>
-        <SectionCard
-          icon={Star}
-          title={t("bubble.setup.title")}
-          description={t("bubble.setup.description")}
-        >
-          <AppsSetup />
-        </SectionCard>
-        <SectionCard
-          icon={Blocks}
-          title={t("bubble.apps.title")}
-          description={t("bubble.apps.description")}
-        >
-          <ConnectedApps />
-        </SectionCard>
-        <SectionCard
-          icon={Keyboard}
-          title={t("connections.windows.title")}
-          description={t("connections.windows.description")}
-        >
-          <button
-            type="button"
+      <div className="space-y-4">
+        <AppsSetup />
+        <Card>
+          <FamilyRow
+            icon={Search}
+            title={t("connections.learn.title")}
+            hint={(number) => t("connections.learn.hint", { number })}
+            intro={t("connections.learn.intro")}
+            groups={LEARN}
+          />
+          <FamilyRow
+            icon={ArrowUpRight}
+            title={t("bubble.group.share")}
+            hint={(number) => t("connections.shareHint", { number })}
+            intro={t("connections.shareIntro")}
+            groups={SHARE}
+          />
+        </Card>
+        <Card>
+          <TimetableRow />
+        </Card>
+        <Card>
+          <Row
+            icon={Keyboard}
+            title={t("connections.windows.title")}
+            hint={t("connections.windows.description")}
             onClick={() => void commands.openWindowsTypingSettings()}
-            className="rounded-control border border-hairline px-3 py-1.5 text-sm text-text transition-colors duration-[120ms] hover:bg-mid-gray/10 cursor-pointer"
-          >
-            {t("connections.windows.open")}
-          </button>
-        </SectionCard>
-        <SectionCard
-          icon={SpellCheck}
-          title={t("connections.local.title")}
-          description={t("connections.local.description")}
-        >
-          <div className="flex flex-wrap items-center gap-2">
-            {LOCAL_APPS.map((app) => (
-              <button
-                key={app}
-                type="button"
-                onClick={() => void openLocal(app)}
-                className="rounded-control border border-hairline px-3 py-1.5 text-sm text-text transition-colors duration-[120ms] hover:bg-mid-gray/10 cursor-pointer"
-              >
-                {t(`connections.local.${app}`)}
-              </button>
-            ))}
-          </div>
-          {missing && (
-            <p role="status" className="mt-2 text-sm text-mid-gray">
-              {t("connections.local.missing", {
-                app: t(`connections.local.${missing}`),
-              })}
-            </p>
-          )}
-        </SectionCard>
-        <OrganizationPersonalizationSection section="timetable" />
+          />
+          {LOCAL_APPS.map((app) => (
+            <Row
+              key={app}
+              icon={SpellCheck}
+              title={t(`connections.local.${app}`)}
+              onClick={() => void openLocal(app)}
+            />
+          ))}
+        </Card>
       </div>
     </>
   );

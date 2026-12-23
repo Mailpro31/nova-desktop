@@ -2,10 +2,17 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { save } from "@tauri-apps/plugin-dialog";
 import { writeTextFile } from "@tauri-apps/plugin-fs";
-import { Download } from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
 import { commands, type HistoryEntry } from "@/bindings";
+import {
+  ClipboardList,
+  Download,
+  FileText,
+  GraduationCap,
+  ListCollapse,
+} from "@/components/icons/iconsax";
+import { MenuItem } from "@/components/ui/Menu";
 import {
   clockTime,
   exportFileName,
@@ -14,14 +21,15 @@ import {
   toMarkdown,
   toOpml,
 } from "@/lib/revisionExport";
+import { revisionSheet, SHEET_SECTIONS } from "@/lib/revisionSheet";
 
 type Format = "markdown" | "anki" | "mindmap";
 
-const EXTENSION: Record<Format, string> = {
-  markdown: "md",
-  anki: "csv",
-  mindmap: "opml",
-};
+const FORMATS = {
+  markdown: { extension: "md", icon: FileText },
+  anki: { extension: "csv", icon: Download },
+  mindmap: { extension: "opml", icon: ListCollapse },
+} as const;
 
 const ANKI_ERRORS: Record<string, string> = {
   anki_not_running: "history.export.ankiNotRunning",
@@ -30,34 +38,87 @@ const ANKI_ERRORS: Record<string, string> = {
   anki_error: "history.export.ankiFailed",
 };
 
-interface RevisionExportProps {
-  /** Les dictées de la section, telles que l'historique les montre. */
+interface RevisionProps {
+  /** Les dictées à réviser : une seule, une journée ou un cours. */
   entries: HistoryEntry[];
-  /** Le nom de la section : « Aujourd'hui », « Hier », ou le cours. */
+  /** Le nom de l'ensemble : « Aujourd'hui », « Hier », ou le cours. */
   section: string;
-  /** Le jour à nommer, en secondes : celui du cours. Aujourd'hui sinon. */
+  /** Le jour à nommer, en secondes. Aujourd'hui sinon. */
   date?: number;
+  onDone: () => void;
 }
 
+const longDate = (language: string, date?: number) =>
+  new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(
+    date === undefined ? new Date() : new Date(date * 1000),
+  );
+
 /**
- * Exporter une section de l'historique pour réviser : des notes, des cartes
- * Anki, une carte mentale. Le fichier est écrit là où l'élève le choisit ;
- * rien ne quitte le poste.
+ * Copier la fiche de révision, mise en forme, pour la coller dans Word ou
+ * OneNote. Elle ne contient que ce que l'élève a dit et marqué
+ * (`revisionSheet`) : rien n'est rédigé par un modèle, rien ne quitte le poste.
  */
-export const RevisionExport: React.FC<RevisionExportProps> = ({
+export const RevisionSheetItem: React.FC<RevisionProps> = ({
   entries,
   section,
   date,
+  onDone,
 }) => {
   const { t, i18n } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
 
+  const copy = async () => {
+    onDone();
+    const sections = Object.fromEntries(
+      SHEET_SECTIONS.map(({ key }) => [
+        key,
+        t(`revisionSheet.sections.${key}`),
+      ]),
+    ) as Record<(typeof SHEET_SECTIONS)[number]["key"], string>;
+    const text = revisionSheet(
+      entries,
+      {
+        title: t("revisionSheet.title", {
+          name: `${section} — ${longDate(i18n.language, date)}`,
+        }),
+        sections,
+        slide: (label) => label,
+        empty: t("revisionSheet.empty"),
+      },
+      (at) => clockTime(at, i18n.language),
+    );
+    try {
+      const result = await commands.copyFormattedText(text);
+      if (result.status === "error") throw new Error(result.error);
+      toast.success(t("revisionSheet.copied"));
+    } catch {
+      toast.error(t("revisionSheet.failed"));
+    }
+  };
+
+  return (
+    <MenuItem
+      icon={ClipboardList}
+      title={t("revisionSheet.button")}
+      onClick={() => void copy()}
+    />
+  );
+};
+
+/**
+ * Exporter pour réviser : des notes, des cartes Anki, une carte mentale. Le
+ * fichier est écrit là où l'élève le choisit ; rien ne quitte le poste.
+ */
+export const RevisionExportItems: React.FC<RevisionProps> = ({
+  entries,
+  section,
+  date,
+  onDone,
+}) => {
+  const { t, i18n } = useTranslation();
+  const [busy, setBusy] = useState(false);
   const title = t("history.export.title", {
     section,
-    date: new Intl.DateTimeFormat(i18n.language, { dateStyle: "long" }).format(
-      date === undefined ? new Date() : new Date(date * 1000),
-    ),
+    date: longDate(i18n.language, date),
   });
 
   // Envoyer directement dans Anki : quatre étapes d'import en moins pour un
@@ -83,7 +144,7 @@ export const RevisionExport: React.FC<RevisionExportProps> = ({
           ? t("history.export.ankiSentSkipped", { count: added, skipped, deck })
           : t("history.export.ankiSent", { count: added, deck }),
       );
-      setOpen(false);
+      onDone();
     } catch {
       toast.error(t("history.export.ankiFailed"));
     } finally {
@@ -105,13 +166,13 @@ export const RevisionExport: React.FC<RevisionExportProps> = ({
     setBusy(true);
     try {
       const path = await save({
-        defaultPath: exportFileName(title, EXTENSION[format]),
+        defaultPath: exportFileName(title, FORMATS[format].extension),
       });
       // Fenêtre fermée : il n'y a rien à dire.
       if (!path) return;
       await writeTextFile(path, content);
       toast.success(t("history.export.saved"));
-      setOpen(false);
+      onDone();
     } catch {
       toast.error(t("history.export.failed"));
     } finally {
@@ -120,46 +181,22 @@ export const RevisionExport: React.FC<RevisionExportProps> = ({
   };
 
   return (
-    <div className="flex flex-col items-start gap-1">
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        className="inline-flex cursor-pointer items-center gap-1 rounded-chip px-1.5 py-0.5 text-xs text-text-secondary transition-colors duration-[140ms] hover:bg-mid-gray/10 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <Download size={13} aria-hidden="true" />
-        {t("history.export.button")}
-      </button>
-      {/* Un choix par ligne, dans une carte : une rangée de boutons en vrac
-          était illisible (n° 24). */}
-      {open && (
-        <div className="flex w-full max-w-xs flex-col rounded-card border border-hairline p-1">
-          {(["markdown", "anki", "mindmap"] as Format[]).map((format) => (
-            <button
-              key={format}
-              type="button"
-              disabled={busy}
-              onClick={() => void exportAs(format)}
-              className={EXPORT_OPTION}
-            >
-              {t(`history.export.${format}`)}
-            </button>
-          ))}
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void sendToAnki()}
-            className={EXPORT_OPTION}
-          >
-            {t("history.export.ankiSend")}
-          </button>
-        </div>
-      )}
-    </div>
+    <>
+      {(Object.keys(FORMATS) as Format[]).map((format) => (
+        <MenuItem
+          key={format}
+          icon={FORMATS[format].icon}
+          title={t(`history.export.${format}`)}
+          disabled={busy}
+          onClick={() => void exportAs(format)}
+        />
+      ))}
+      <MenuItem
+        icon={GraduationCap}
+        title={t("history.export.ankiSend")}
+        disabled={busy}
+        onClick={() => void sendToAnki()}
+      />
+    </>
   );
 };
-
-const EXPORT_OPTION =
-  "cursor-pointer rounded-chip px-2 py-1.5 text-left text-sm text-text transition-colors duration-[140ms] hover:bg-mid-gray/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-35";
-
-export default RevisionExport;

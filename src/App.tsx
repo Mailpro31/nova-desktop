@@ -709,7 +709,10 @@ function App() {
             </div>
           }
         >
-          {renderSettingsContent(currentSection, setCurrentSection)}
+          {/* Une page nouvelle se pose : la clé rejoue le mouvement. */}
+          <div key={currentSection} className="nova-rise">
+            {renderSettingsContent(currentSection, setCurrentSection)}
+          </div>
         </Suspense>
       </AppShell>
     );

@@ -55,9 +55,15 @@ export function groupByRecency(
   }));
 }
 
+/** Le texte rendu à l'élève : mis au propre s'il l'a été, sinon transcrit. */
+export const dictationText = (
+  entry: Pick<HistoryEntry, "post_processed_text" | "transcription_text">,
+): string =>
+  entry.post_processed_text?.trim() || entry.transcription_text.trim();
+
 /**
- * Filtre local sur le texte transcrit, et sur le nom du cours quand
- * l'emploi du temps est relié : chercher « fluides » retrouve tout le cours.
+ * Filtre local sur le texte, et sur ce que `extraOf` ajoute (le cours, le
+ * Style, la date) : chercher « fluides » retrouve tout le cours.
  *
  * Local par nécessité autant que par principe : l'historique est une base
  * SQLite sur la machine, aucun serveur n'a à connaître ce qui y est cherché.
@@ -67,14 +73,15 @@ export function groupByRecency(
 export function filterEntries(
   entries: HistoryEntry[],
   query: string,
-  courseOf: (entry: HistoryEntry) => string | null = () => null,
+  extraOf: (entry: HistoryEntry) => string | null = () => null,
 ): HistoryEntry[] {
   const needle = normalize(query);
   if (!needle) return entries;
   return entries.filter(
     (entry) =>
+      normalize(dictationText(entry)).includes(needle) ||
       normalize(entry.transcription_text).includes(needle) ||
-      normalize(courseOf(entry) ?? "").includes(needle),
+      normalize(extraOf(entry) ?? "").includes(needle),
   );
 }
 
@@ -124,14 +131,51 @@ export function entriesForStyle(
   });
 }
 
+/**
+ * Découpe un texte autour de ce qui est cherché, pour le surligner. Même
+ * comparaison que `filterEntries` : « reunion » surligne « réunion ».
+ */
+export function splitMatches(
+  text: string,
+  query: string,
+): Array<{ text: string; match: boolean }> {
+  const needle = normalize(query);
+  if (!needle) return [{ text, match: false }];
+  // La place, dans le texte d'origine, de chaque lettre du texte comparé.
+  const at: number[] = [];
+  let plain = "";
+  let position = 0;
+  for (const letter of text) {
+    const bare = strip(letter);
+    for (let i = 0; i < bare.length; i += 1) at.push(position);
+    plain += bare;
+    position += letter.length;
+  }
+  at.push(text.length);
+  const parts: Array<{ text: string; match: boolean }> = [];
+  let done = 0;
+  let found = plain.indexOf(needle);
+  while (found !== -1) {
+    const start = at[found];
+    const end = at[found + needle.length];
+    if (start > done)
+      parts.push({ text: text.slice(done, start), match: false });
+    parts.push({ text: text.slice(start, end), match: true });
+    done = end;
+    found = plain.indexOf(needle, found + needle.length);
+  }
+  if (done < text.length) parts.push({ text: text.slice(done), match: false });
+  return parts;
+}
+
 function normalize(value: string): string {
-  return (
-    value
-      .trim()
-      .toLowerCase()
-      .normalize("NFD")
-      // Le découplage accent/lettre de NFD permet de retirer les diacritiques
-      // sans table de correspondance.
-      .replace(/\p{Diacritic}/gu, "")
-  );
+  return strip(value.trim());
+}
+
+/** Sans casse ni accents : NFD sépare la lettre de son accent. */
+function strip(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "");
 }

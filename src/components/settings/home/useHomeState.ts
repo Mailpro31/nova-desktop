@@ -1,19 +1,17 @@
 import { useEffect, useState } from "react";
 
 import {
+  commands,
   events,
   type DictationErrorKind,
   type DictationState,
-  type LLMPrompt,
+  type HistoryEntry,
 } from "@/bindings";
-import { hasMilestone } from "@/lib/milestones";
 import { useOrganizationStatus } from "../../../hooks/useOrganizationStatus";
 import { useDictationState } from "../../../hooks/useDictationState";
-import { useSettings } from "../../../hooks/useSettings";
 import { useSystemReadiness } from "../../../hooks/useSystemReadiness";
 import type { OrbState } from "./NovaOrb";
 import type { SidebarSection } from "../../Sidebar";
-import type { HomeEngineKey } from "./engineLabel";
 
 /**
  * Situation du héros, dérivée de l'état système réel.
@@ -54,16 +52,11 @@ export interface HomeState {
   orb: OrbState;
   /** Raccourci de dictée, `null` s'il n'en existe aucun. */
   shortcut: string | null;
-  /** Nom du style actif, déjà résolu (« Automatique » inclus). */
-  styleName: string | null;
-  /** Libellé du moteur actif, ou `null` s'il n'est pas déterminé. */
-  engineKey: HomeEngineKey | null;
-  microphoneName: string | null;
   /** Hôte du serveur d'organisation, `null` hors mode Organization. */
   serverName: string | null;
   /** L'organisation a suspendu ce membre : Nova Local le dit, sans accuser le réseau. */
   organizationSuspended: boolean;
-  lastDictationAt: number | null;
+  lastEntry: HistoryEntry | null;
   checklist: ChecklistItem[];
   /** `true` tant que la liste apporte encore quelque chose. */
   showChecklist: boolean;
@@ -77,38 +70,22 @@ const CHECKLIST_HIDE_WHEN_REMAINING = 0;
 export function useHomeState(): HomeState {
   const readiness = useSystemReadiness();
   const dictation = useDictationState();
-  const { getSetting } = useSettings();
   const { session, connection, serverName } = useOrganizationStatus();
 
-  // L'horodatage est réactualisé par les événements d'historique plutôt que
-  // par un sondage : l'accueil est affiché souvent et longtemps.
-  const [lastDictationAt, setLastDictationAt] = useState<number | null>(null);
+  const [lastEntry, setLastEntry] = useState<HistoryEntry | null>(null);
   useEffect(() => {
-    setLastDictationAt(readiness.lastDictationAt);
-  }, [readiness.lastDictationAt]);
-
-  useEffect(() => {
-    const unlisten = events.historyUpdatePayload.listen((event) => {
-      if (event.payload.action === "added") {
-        setLastDictationAt(event.payload.entry.timestamp);
-      }
+    const load = async () => {
+      const result = await commands.getHistoryEntries(null, 1);
+      if (result.status === "ok") setLastEntry(result.data.entries[0] ?? null);
+    };
+    void load().catch(console.error);
+    const unlisten = events.historyUpdatePayload.listen(() => {
+      void load().catch(console.error);
     });
     return () => {
       void unlisten.then((fn) => fn());
     };
   }, []);
-
-  const prompts = (getSetting("post_process_prompts") ?? []) as LLMPrompt[];
-  const selectedPromptId =
-    getSetting("post_process_selected_prompt_id") ?? "auto";
-  const styleName =
-    selectedPromptId === "auto"
-      ? null
-      : (prompts.find((p) => p.id === selectedPromptId)?.name ?? null);
-
-  // Nova Commands doit être réellement utilisable pour figurer dans la liste :
-  // sinon on proposerait à un étudiant une étape qu'il ne peut pas franchir.
-  const commandsAvailable = getSetting("nova_commands_enabled") ?? false;
 
   const situation = deriveSituation({
     dictation: dictation.state,
@@ -144,14 +121,6 @@ export function useHomeState(): HomeState {
       done: readiness.hasDictated,
     },
   );
-  if (commandsAvailable) {
-    checklist.push({
-      id: "first_ai_skill_used",
-      labelKey: "home.checklist.aiSkill",
-      done: hasMilestone("first_ai_skill_used"),
-      target: "aiskills",
-    });
-  }
 
   const remaining = checklist.filter((item) => !item.done).length;
   const showChecklist =
@@ -162,14 +131,11 @@ export function useHomeState(): HomeState {
     situation,
     orb: ORB_BY_SITUATION[situation],
     shortcut: readiness.shortcut,
-    styleName,
-    engineKey: readiness.engineLabel as HomeState["engineKey"],
-    microphoneName: readiness.microphoneName,
     // Nommé pour que le repli local cesse d'être muet : « Nova Local est actif »
     // ne dit pas quel serveur ne répond pas, et laisse croire à un choix.
     serverName,
     organizationSuspended: readiness.organizationSuspended,
-    lastDictationAt,
+    lastEntry,
     checklist,
     showChecklist,
     // « Nouveau » se lit dans l'usage, pas dans un drapeau : quelqu'un qui a

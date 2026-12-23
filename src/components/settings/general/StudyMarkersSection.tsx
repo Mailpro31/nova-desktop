@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Lightbulb } from "@/components/icons/iconsax";
+
+import { Button } from "@/components/ui/Button";
+import { Dialog } from "@/components/ui/Dialog";
 
 /**
  * Ce que l'élève peut dire, et ce que Nova écrit. Les déclencheurs sont ceux
@@ -82,87 +84,100 @@ export const ENGLISH_MARKERS: ReadonlyArray<string> = [
   "New paragraph",
 ];
 
-export const StudyMarkersSection: React.FC = () => {
-  const { t } = useTranslation();
-  return (
-    <div className="space-y-4 px-4 py-3">
-      <div className="flex items-start gap-2.5 border-s-2 border-accent bg-accent/5 px-3 py-2.5">
-        <Lightbulb size={16} className="text-accent shrink-0 mt-0.5" />
-        <p className="text-xs text-text-secondary leading-relaxed">
-          {t("organization.studyMarkers.rule", {
-            example: "Important, la dérivée d'une constante est nulle.",
-          })}
-        </p>
-      </div>
+const Said: React.FC<{ said: string; written: string }> = ({
+  said,
+  written,
+}) => (
+  <div className="flex min-h-11 items-center justify-between gap-3 py-1.5 text-sm">
+    <dt className="font-[610] text-text">« {said} »</dt>
+    <dd className="text-end text-text-secondary">{written}</dd>
+  </div>
+);
 
-      <dl className="divide-y divide-hairline border-y border-hairline">
-        {STUDY_MARKERS.map(({ said, written }) => (
-          <div
-            key={said}
-            className="flex min-h-11 items-center justify-between gap-3 px-2 py-2"
-          >
-            <dt className="text-sm font-semibold text-text">« {said} »</dt>
-            <dd className="text-sm text-text-secondary">{written}</dd>
-          </div>
+/** « Mots repères » : ce qu'on dit, et ce que Nova écrit. */
+export const StudyMarkersDialog: React.FC<{ onClose: () => void }> = ({
+  onClose,
+}) => {
+  const { t } = useTranslation();
+  const [more, setMore] = useState(false);
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("organization.studyMarkers.title")}
+      description={t("organization.studyMarkers.rule", {
+        example: "Important, la dérivée d'une constante est nulle.",
+      })}
+      closeLabel={t("common.close")}
+      footer={
+        <>
+          {!more && (
+            <Button variant="secondary" onClick={() => setMore(true)}>
+              {t("settingsPage.voice.moreMarkers")}
+            </Button>
+          )}
+          <Button onClick={onClose}>{t("common.close")}</Button>
+        </>
+      }
+    >
+      <dl className="divide-y divide-hairline">
+        {STUDY_MARKERS.map((marker) => (
+          <Said key={marker.said} {...marker} />
         ))}
       </dl>
-
-      <div className="space-y-2">
-        <h4 className="text-xs font-medium text-text">
-          {t("organization.studyMarkers.blocksTitle")}
-        </h4>
-        <dl className="divide-y divide-hairline border-y border-hairline">
-          {COURSE_BLOCKS.map(({ said, written, numbered }) => (
-            <div
-              key={said}
-              className="flex min-h-11 items-center justify-between gap-3 px-2 py-2"
-            >
-              <dt className="text-sm font-semibold text-text">« {said} »</dt>
-              <dd className="text-sm text-text-secondary">
-                {numbered ? written + NUMBERING_HINT : written}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="text-xs text-text-secondary leading-relaxed">
-          {t("organization.studyMarkers.numbering", { example: "Exemple 3" })}
-        </p>
-      </div>
-
-      <div className="space-y-2">
-        <h4 className="text-xs font-medium text-text">
-          {t("organization.studyMarkers.formulaTitle")}
-        </h4>
-        <p className="text-xs text-text-secondary leading-relaxed">
-          {t("organization.studyMarkers.formula", {
-            said: FORMULA_EXAMPLE.said,
-            written: FORMULA_EXAMPLE.written,
-          })}
-        </p>
-        <p className="text-xs text-text-secondary leading-relaxed">
-          {FORMULA_WORDS.map(
-            ({ said, written }) => `« ${said} » ${written}`,
-          ).join(" · ")}
-        </p>
-      </div>
-
-      <div className="space-y-1">
-        <h4 className="text-xs font-medium text-text">
-          {t("organization.studyMarkers.layoutTitle")}
-        </h4>
-        <p className="text-xs text-text-secondary leading-relaxed">
-          {LAYOUT_COMMANDS.map((command) => `« ${command} »`).join(" · ")}
-        </p>
-      </div>
-
-      <p className="text-xs text-text-secondary leading-relaxed">
-        {t("organization.studyMarkers.search", { marker: "À revoir" })}
-      </p>
-      <p className="text-xs text-text-secondary leading-relaxed">
-        {t("organization.studyMarkers.english", {
-          phrases: ENGLISH_MARKERS.join(", "),
-        })}
-      </p>
-    </div>
+      {more && (
+        <div className="nova-rise flex flex-col gap-4 pt-5 text-sm leading-relaxed text-text-secondary">
+          <div>
+            <h3 className="text-[15px] font-[640] text-text">
+              {t("organization.studyMarkers.blocksTitle")}
+            </h3>
+            <dl className="divide-y divide-hairline">
+              {COURSE_BLOCKS.map(({ said, written, numbered }) => (
+                <Said
+                  key={said}
+                  said={said}
+                  written={numbered ? written + NUMBERING_HINT : written}
+                />
+              ))}
+            </dl>
+            <p className="mt-1.5">
+              {t("organization.studyMarkers.numbering", {
+                example: "Exemple 3",
+              })}
+            </p>
+          </div>
+          <div>
+            <h3 className="text-[15px] font-[640] text-text">
+              {t("organization.studyMarkers.formulaTitle")}
+            </h3>
+            <p className="mt-1">
+              {t("organization.studyMarkers.formula", {
+                said: FORMULA_EXAMPLE.said,
+                written: FORMULA_EXAMPLE.written,
+              })}
+            </p>
+            <p className="mt-1">
+              {FORMULA_WORDS.map(
+                ({ said, written }) => `« ${said} » ${written}`,
+              ).join(" · ")}
+            </p>
+          </div>
+          <div>
+            <h3 className="text-[15px] font-[640] text-text">
+              {t("organization.studyMarkers.layoutTitle")}
+            </h3>
+            <p className="mt-1">
+              {LAYOUT_COMMANDS.map((command) => `« ${command} »`).join(" · ")}
+            </p>
+          </div>
+          <p>{t("organization.studyMarkers.search", { marker: "À revoir" })}</p>
+          <p>
+            {t("organization.studyMarkers.english", {
+              phrases: ENGLISH_MARKERS.join(", "),
+            })}
+          </p>
+        </div>
+      )}
+    </Dialog>
   );
 };

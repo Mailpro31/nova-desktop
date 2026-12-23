@@ -1,137 +1,84 @@
-import React, { useState } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
+
+import { Languages } from "@/components/icons/iconsax";
+import { PageHeader } from "@/components/shell/PageHeader";
+import { Card, MenuRow, SectionLabel } from "@/components/ui/Menu";
+import { SearchList } from "@/components/ui/SearchList";
+import { useSettings } from "@/hooks/useSettings";
+import { changeAppLanguage, SUPPORTED_LANGUAGES } from "@/i18n";
+import { MicrophoneRow } from "../MicrophoneRow";
 import { OrganizationConnectionSettings } from "../organization/OrganizationConnectionSettings";
-import {
-  OrganizationGeneralSettings,
-  OrganizationPersonalizationSection,
-  OrganizationAdvancedSections,
-  PERSONALIZATION_SECTIONS,
-  type PersonalizationSection,
-} from "../general/OrganizationGeneralSettings";
-import { AppLanguageSelector } from "../AppLanguageSelector";
-import { ThemeSelector } from "../ThemeSelector";
-import { ReadingComfortSettings } from "../ReadingComfortSettings";
-import { SettingsGroup } from "../../ui/SettingsGroup";
-import { PageHeader } from "../../shell/PageHeader";
-import { PersonalizationSettings } from "../personalization/PersonalizationSettings";
-
-type ConfigTab = "general" | "voice" | "advanced" | PersonalizationSection;
+import { AboutRow } from "./AboutRow";
+import { ShortcutRow, SoundRow, VoiceRow } from "./DictationRows";
+import { BubbleRow, ReadingRow, ThemeRow } from "./ReadingRows";
 
 /**
- * Des catégories nommées d'après ce que l'utilisateur cherche, pas d'après
- * l'architecture : Général (l'application et la bulle), Voix (le micro, les
- * raccourcis, et ce qui sert pendant la dictée : repères vocaux, emploi du
- * temps), puis le dictionnaire, les snippets vocaux et les règles de
- * formatage, chacun à un clic, et Avancé (ce qu'on n'ouvre qu'en cas de
- * problème). Six onglets : ils tiennent sur une ligne dans une fenêtre large.
- *
- * Retour de Sash (12/10) : rangés ensemble sous « Personnalisation », les
- * snippets et les règles de formatage n'apparaissaient qu'après un long
- * défilement, sous la bulle et le dictionnaire.
- *
- * L'identité campus et la déconnexion n'y figurent pas : elles ont leur
- * destination propre, atteinte par le bloc bas de la barre latérale.
- */
-const CAMPUS_TABS: { id: ConfigTab; labelKey: string }[] = [
-  { id: "general", labelKey: "sidebar.general" },
-  { id: "voice", labelKey: "settingsNav.voice" },
-  ...(["dictionary", "snippets", "formatting"] as const).map((id) => ({
-    id,
-    labelKey: PERSONALIZATION_SECTIONS[id].titleKey,
-  })),
-  { id: "advanced", labelKey: "sidebar.advanced" },
-];
-
-/**
- * « Configuration » regroupe les anciennes sections Général / Modèles /
- * Avancé sous une seule entrée de barre latérale, avec un sélecteur segmenté
- * compact pour naviguer entre les trois. Aucun réglage ni clé de
- * configuration n'a bougé — seule la présentation change.
+ * Tous les réglages sur une page : une ligne dit ce qui est réglé, et s'ouvre
+ * sur place. Ce que l'élève apporte à la dictée vit dans « Mes mots » et
+ * « Styles », pas ici.
  */
 export const ConfigurationSettings: React.FC = () => {
   const { t } = useTranslation();
-  const tabs = CAMPUS_TABS;
-  const [selectedTab, setTab] = useState<ConfigTab>("general");
-  // Une fonction que l'organisation referme pendant qu'on la consulte ne reste
-  // pas affichée : on revient sur Général.
-  const tab = tabs.some(({ id }) => id === selectedTab)
-    ? selectedTab
-    : "general";
-
   return (
-    // La largeur vient de l'app shell ; la répéter contraignait la colonne
-    // deux fois, comme sur Styles avant l'étape 7.
-    <div className="space-y-6">
+    <>
       <PageHeader title={t("sidebar.settings")} />
-      {tabs.length > 1 && (
-        // Les onglets passent à la ligne quand la fenêtre est étroite plutôt
-        // que de défiler et de couper le dernier. Rayon de 18 px : une pilule
-        // sur une ligne (36 px de haut), un rectangle arrondi sur plusieurs.
-        <div
-          className="inline-flex max-w-full flex-wrap items-center gap-0.5 p-0.5 rounded-[18px]"
-          style={{ background: "var(--color-inset)" }}
-          role="tablist"
-        >
-          {tabs.map((item) => {
-            const active = tab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setTab(item.id)}
-                className={`shrink-0 px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors cursor-pointer ${
-                  active
-                    ? "bg-accent text-on-accent"
-                    : "text-text-secondary hover:text-text"
-                }`}
-              >
-                {t(item.labelKey)}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {tab === "general" && <OrganizationGeneralTab />}
-      {tab === "voice" && (
-        <div className="space-y-5">
-          <OrganizationGeneralSettings />
-          <OrganizationPersonalizationSection section="studyMarkers" />
-        </div>
-      )}
-      {tab === "advanced" && <OrganizationAdvancedSections />}
-      {tab in PERSONALIZATION_SECTIONS && (
-        <OrganizationPersonalizationSection
-          section={tab as PersonalizationSection}
-        />
-      )}
-    </div>
+      <SectionLabel>{t("settingsPage.groups.dictate")}</SectionLabel>
+      <Card>
+        <ShortcutRow />
+        <MicrophoneRow title={t("home.active.microphone")} />
+        <SoundRow />
+        <VoiceRow />
+      </Card>
+      <SectionLabel>{t("settingsPage.groups.read")}</SectionLabel>
+      <Card>
+        <ReadingRow />
+        <ThemeRow />
+        <BubbleRow />
+      </Card>
+      <SectionLabel>{t("settingsPage.groups.nova")}</SectionLabel>
+      <Card>
+        <LanguageRow />
+        <AboutRow />
+        {/* La seule surface d'où l'on peut rattacher un compte quand aucune
+            organisation n'est liée. */}
+        <OrganizationConnectionSettings />
+      </Card>
+    </>
   );
 };
 
-/**
- * « Général » en campus : ce qui concerne l'application elle-même. La langue
- * et le thème vivaient dans Personnalisation, aux côtés de l'orbe et des
- * variables — deux registres différents sous un même onglet.
- */
-const OrganizationGeneralTab: React.FC = () => {
-  const { t } = useTranslation();
+const LanguageRow: React.FC = () => {
+  const { t, i18n } = useTranslation();
+  const { settings, updateSetting } = useSettings();
+  const current = settings?.app_language || i18n.language;
   return (
-    <div className="space-y-5">
-      <SettingsGroup title={t("settings.general.title")}>
-        <AppLanguageSelector descriptionMode="tooltip" grouped={true} />
-        <ThemeSelector descriptionMode="tooltip" grouped={true} />
-      </SettingsGroup>
-      <ReadingComfortSettings />
-      {/* La bulle : son apparence et quand elle s'affiche. */}
-      <PersonalizationSettings />
-      {/* Toujours rendu, lié ou non : c'est la seule surface d'où l'on peut
-          rattacher un compte, et la cacher tant qu'aucune organisation
-          n'existe la rendait inatteignable au moment où elle sert. */}
-      <OrganizationConnectionSettings />
-    </div>
+    <MenuRow
+      icon={Languages}
+      title={t("settingsPage.language.title")}
+      value={
+        SUPPORTED_LANGUAGES.find(({ code }) => code === current)?.nativeName
+      }
+    >
+      {(close) => (
+        <SearchList
+          placeholder={t("settings.general.language.searchPlaceholder")}
+          emptyLabel={t("settings.general.language.noResults")}
+          options={SUPPORTED_LANGUAGES.map(({ code, nativeName, name }) => ({
+            value: code,
+            label: nativeName,
+            hint: name === nativeName ? undefined : name,
+          }))}
+          selected={current}
+          onSelect={(code) => {
+            close();
+            void changeAppLanguage(code).then(() =>
+              updateSetting("app_language", code),
+            );
+          }}
+        />
+      )}
+    </MenuRow>
   );
 };
 

@@ -940,6 +940,27 @@ pub(crate) fn checked_organization_rewrite(
     validate_rewrite(transcription, &cleaned, style_id).map(|()| cleaned)
 }
 
+/// Met un texte déjà transcrit dans un Style, par le serveur de l'école : une
+/// dictée passée, ou un fichier. Rend le texte et le nom du Style appliqué.
+pub(crate) async fn write_in_style(
+    app: &AppHandle,
+    text: &str,
+    style_id: &str,
+) -> Result<(String, String), String> {
+    let session = organization::should_use_organization(app)
+        .await
+        .ok_or("the school server is not available")?;
+    let style =
+        resolve_effective_style(app, Some(style_id)).ok_or("this Style is not available")?;
+    let rewritten =
+        organization::reformulate_organization(text, &style.id, &style.prompt, &session)
+            .await
+            .map_err(|e| e.to_string())?;
+    let checked = checked_organization_rewrite(text, &rewritten, &style.id)?;
+    let name = style_name(app, &style.id).unwrap_or(style.id);
+    Ok((checked, name))
+}
+
 fn accept_rewrite(
     app: &AppHandle,
     provider_id: &str,
@@ -2770,7 +2791,10 @@ impl ShortcutAction for TranscribeAction {
                                     transcription,
                                     post_process,
                                     processed.post_processed_text.clone(),
-                                    processed.post_process_prompt.clone(),
+                                    // Mis au propre par l'école : le nom du Style.
+                                    processed.post_process_prompt.clone().or_else(|| {
+                                        style_label.clone().filter(|_| organization_rewritten)
+                                    }),
                                     organization_doubtful.clone(),
                                 ) {
                                     error!("Failed to save history entry: {}", err);
