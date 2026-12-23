@@ -6,10 +6,12 @@
 // posées comme variables CSS sur la racine du document ; les SVG de l'orbe et
 // l'overlay lisent ces variables avec repli sur le bleu Nova par défaut.
 //
-// 100 % frontend : le choix est mémorisé dans localStorage (partagé entre les
-// fenêtres de même origine — dock et overlay), sans aucun aller-retour backend.
+// Le choix est mémorisé dans localStorage (partagé entre les fenêtres de même
+// origine — dock et overlay). Rust n'en reçoit que les couleurs, pour les icônes.
 // La personnalisation est réservée à Nova Ultra ; le gating est appliqué par
 // l'écran de réglages (le module lui-même reste neutre).
+
+import { commands } from "@/bindings";
 
 export type OrbTheme = {
   id: string;
@@ -85,6 +87,13 @@ export function applyOrbTheme(id: string): void {
   root.style.setProperty("--orb-glow", theme.glow);
 }
 
+/** Met l'orbe choisie dans les icônes de Windows (fenêtre, barre des tâches). */
+export function syncOrbIcon(id = getOrbThemeId()): void {
+  commands
+    .changeOrbIcon(getOrbTheme(id).stops)
+    .catch((e) => console.warn("Failed to sync the orb icon:", e));
+}
+
 /**
  * Enregistre et applique un thème. `localStorage` déclenche un événement
  * `storage` dans les AUTRES fenêtres de même origine (l'overlay se met donc à
@@ -98,6 +107,7 @@ export function setOrbThemeId(id: string): void {
     // localStorage indisponible : on applique quand même pour la session.
   }
   applyOrbTheme(id);
+  syncOrbIcon(id);
 }
 
 /**

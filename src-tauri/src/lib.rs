@@ -38,6 +38,7 @@ mod meeting_segmenter;
 mod meeting_session;
 mod meeting_transcript;
 mod nova_commands;
+mod orb_icon;
 /// Modèle d'organisation partagé (éditions, membres, groupes). Voir
 /// `docs/architecture/organization-foundation.md`.
 pub mod organization;
@@ -621,6 +622,7 @@ fn build_specta_builder() -> Builder<tauri::Wry> {
                 shortcut::change_audio_feedback_volume_setting,
                 shortcut::change_sound_theme_setting,
                 shortcut::change_theme_setting,
+                orb_icon::change_orb_icon,
                 shortcut::change_start_hidden_setting,
                 shortcut::change_autostart_setting,
                 shortcut::change_translate_to_english_setting,
@@ -1257,7 +1259,10 @@ pub fn run(cli_args: CliArgs) {
             // of the wrong theme. On macOS/Linux, Tauri themes are app-wide and
             // would also affect windows that intentionally keep the system theme.
             #[cfg(target_os = "windows")]
-            shortcut::apply_window_theme(app.handle(), settings.theme);
+            {
+                shortcut::apply_window_theme(app.handle(), settings.theme);
+                orb_icon::apply_to_window(app.handle());
+            }
 
             // CLI --debug flag overrides debug_mode and log level (runtime-only, not persisted)
             if cli_args.debug {
@@ -1390,6 +1395,10 @@ pub fn run(cli_args: CliArgs) {
                     }
                     // No tray: keep the dock icon visible so the user can reopen
                 }
+            }
+            #[cfg(target_os = "windows")]
+            tauri::WindowEvent::ScaleFactorChanged { .. } if window.label() == "main" => {
+                orb_icon::apply_to_window(window.app_handle());
             }
             tauri::WindowEvent::ThemeChanged(theme) => {
                 log::info!("Theme changed to: {:?}", theme);

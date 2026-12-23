@@ -8,7 +8,7 @@ import {
   getStoredTheme,
   syncThemeFromSettings,
 } from "./lib/utils/theme";
-import { initOrbTheme } from "./lib/orbTheme";
+import { initOrbTheme, syncOrbIcon } from "./lib/orbTheme";
 import { initReadingComfort } from "./lib/readingComfort";
 import { reportUiError } from "./lib/reportUiError";
 
@@ -23,6 +23,7 @@ syncThemeFromSettings();
 // Applique la teinte d'orbe choisie (personnalisation Nova Ultra) et se
 // réabonne aux changements provenant des autres fenêtres.
 initOrbTheme();
+syncOrbIcon();
 
 // Réglages de lecture (taille, espacement, police) avant le premier rendu : un
 // élève qui a choisi un texte espacé ne doit pas voir l'interface sauter.

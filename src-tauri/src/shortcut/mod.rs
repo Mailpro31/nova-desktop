@@ -577,8 +577,15 @@ pub fn apply_window_theme(app: &AppHandle, theme: Theme) {
     }
 }
 
-/// Peint la barre de titre dans la couleur de fond de Nova (`--nova-window` et
-/// `--nova-light-window`, theme.css), pour que la fenêtre soit d'un seul bloc.
+/// Couleurs de la barre de titre, en 0xRRVVBB : `--nova-caption` et
+/// `--nova-light-caption` de theme.css. Un test vérifie qu'elles sont égales.
+#[cfg(target_os = "windows")]
+const CAPTION_DARK: u32 = 0x10_23_74;
+#[cfg(target_os = "windows")]
+const CAPTION_LIGHT: u32 = 0x9f_da_ff;
+
+/// Peint la barre de titre dans la couleur du haut du ciel de Nova, pour que la
+/// fenêtre soit d'un seul bloc.
 /// En contraste élevé, Windows garde ses couleurs. Windows 10 ignore l'appel.
 #[cfg(target_os = "windows")]
 pub fn tint_title_bar(window: &tauri::WebviewWindow) {
@@ -606,10 +613,11 @@ pub fn tint_title_bar(window: &tauri::WebviewWindow) {
     .is_ok()
         && contrast.dwFlags.contains(HCF_HIGHCONTRASTON);
     // COLORREF s'écrit 0x00BBVVRR.
+    let colorref = |rgb: u32| COLORREF(rgb.swap_bytes() >> 8);
     let color = match window.theme() {
         _ if high_contrast => DEFAULT,
-        Ok(tauri::Theme::Dark) => COLORREF(0x0022_1F1F),
-        Ok(_) => COLORREF(0x00F7_F5F5),
+        Ok(tauri::Theme::Dark) => colorref(CAPTION_DARK),
+        Ok(_) => colorref(CAPTION_LIGHT),
         Err(_) => DEFAULT,
     };
     // SAFETY: fenêtre vivante, et un COLORREF de la taille annoncée.
@@ -1562,5 +1570,21 @@ mod organization_style_selection_tests {
                 "unprefixed-organization-style"
             ))
         ));
+    }
+}
+
+#[cfg(all(test, target_os = "windows"))]
+mod tests {
+    use super::{CAPTION_DARK, CAPTION_LIGHT};
+
+    #[test]
+    fn the_title_bar_matches_the_theme() {
+        let css = include_str!("../../../src/styles/theme.css");
+        for (token, rgb) in [
+            ("--nova-caption", CAPTION_DARK),
+            ("--nova-light-caption", CAPTION_LIGHT),
+        ] {
+            assert!(css.contains(&format!("{token}: #{rgb:06x};")), "{token}");
+        }
     }
 }

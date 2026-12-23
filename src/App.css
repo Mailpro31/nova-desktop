@@ -142,6 +142,7 @@ body {
     --color-text: var(--nova-text);
     --color-background: var(--nova-window);
     --nova-window-sky: var(--nova-sky);
+    --nova-window-caption: var(--nova-caption);
     --color-logo-primary: var(--nova-accent);
     --color-logo-stroke: var(--nova-text);
     --color-surface: var(--nova-surface);
@@ -171,6 +172,7 @@ body {
     --color-text: var(--nova-light-text);
     --color-background: var(--nova-light-window);
     --nova-window-sky: var(--nova-light-sky);
+    --nova-window-caption: var(--nova-light-caption);
     --color-logo-primary: var(--nova-light-accent);
     --color-logo-stroke: var(--nova-light-text);
     --color-surface: var(--nova-light-surface);
@@ -201,6 +203,7 @@ body {
   --color-text: var(--nova-light-text);
   --color-background: var(--nova-light-window);
   --nova-window-sky: var(--nova-light-sky);
+  --nova-window-caption: var(--nova-light-caption);
   --color-logo-primary: var(--nova-light-accent);
   --color-logo-stroke: var(--nova-light-text);
   --color-surface: var(--nova-light-surface);
@@ -229,6 +232,7 @@ body {
   --color-text: var(--nova-text);
   --color-background: var(--nova-window);
   --nova-window-sky: var(--nova-sky);
+  --nova-window-caption: var(--nova-caption);
   --color-logo-primary: var(--nova-accent);
   --color-logo-stroke: var(--nova-text);
   --color-surface: var(--nova-surface);
@@ -329,8 +333,22 @@ body {
 }
 
 /* ---- Verre --------------------------------------------------------------- */
+/* Le haut du ciel part de la couleur de la barre de titre de Windows. */
 @utility nova-sky {
-  background: var(--nova-window-sky);
+  background:
+    linear-gradient(
+      var(--nova-window-caption),
+      color-mix(in srgb, var(--nova-window-caption) 74%, transparent) 20px,
+      color-mix(in srgb, var(--nova-window-caption) 26%, transparent) 52px,
+      transparent 84px
+    ),
+    var(--nova-window-sky);
+}
+
+/* Le voile du menu commence sous la barre de titre, sans arête. */
+@utility nova-veil {
+  background: linear-gradient(transparent, var(--color-sidebar) 84px);
+  border-image: linear-gradient(transparent, var(--color-edge) 84px) 1;
 }
 
 @utility nova-glass {

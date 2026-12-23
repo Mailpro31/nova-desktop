@@ -653,7 +653,7 @@ const RuleDialog: React.FC<{
               type="button"
               aria-pressed={item.id === style}
               onClick={() => setStyle(item.id)}
-              className="nova-press cursor-pointer rounded-[11px] p-[3px] aria-pressed:outline-2 aria-pressed:outline-accent focus-visible:outline-2 focus-visible:outline-text"
+              className="nova-press flex max-w-full cursor-pointer rounded-[10px] *:rounded-[10px] *:px-2.5 *:py-[5px] aria-pressed:outline-2 aria-pressed:outline-accent focus-visible:outline-2 focus-visible:outline-text"
             >
               <StyleTag color={styleColor(item.id)}>{item.name}</StyleTag>
             </button>
