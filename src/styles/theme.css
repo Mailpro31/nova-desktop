@@ -22,6 +22,7 @@
     radial-gradient(50% 65% at 94% 4%, #22208a 0, transparent 72%),
     radial-gradient(50% 60% at 34% 102%, #3c2088 0, transparent 75%),
     radial-gradient(45% 60% at 100% 98%, #054684 0, transparent 75%), #0b1450;
+  --nova-caption: #102374; /* barre de titre : la même dans shortcut/mod.rs */
   --nova-sidebar: rgba(255, 255, 255, 0.05);
   --nova-surface: rgba(255, 255, 255, 0.09); /* carte de verre */
   --nova-inset: rgba(255, 255, 255, 0.13); /* champ */
@@ -50,6 +51,7 @@
     radial-gradient(50% 70% at 94% 4%, #a4c4ff 0, transparent 75%),
     radial-gradient(48% 58% at 34% 102%, #d8bcff 0, transparent 78%),
     radial-gradient(45% 60% at 100% 96%, #6ef7ff 0, transparent 78%), #b0dcff;
+  --nova-light-caption: #9fdaff; /* la même dans shortcut/mod.rs */
   --nova-light-sidebar: rgba(255, 255, 255, 0.24);
   --nova-light-surface: rgba(255, 255, 255, 0.4);
   --nova-light-inset: rgba(255, 255, 255, 0.55);
@@ -109,6 +111,7 @@
   --color-hover: var(--nova-light-hover);
   --color-shade: var(--nova-light-shade);
   --nova-window-sky: var(--nova-light-sky);
+  --nova-window-caption: var(--nova-light-caption);
   --color-accent-hover: var(--nova-light-accent-hover);
   --color-success: var(--nova-light-success);
   --color-warning: var(--nova-light-warning);

@@ -52,6 +52,44 @@ async function recordSpeech(page: Page) {
 }
 
 test.describe("reading comfort", () => {
+  test("a Style choice stays fully coloured with the widest spacing", async ({
+    page,
+  }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        "nova.readingComfort",
+        JSON.stringify({ spacing: "wider", font: "readable" }),
+      ),
+    );
+    await mockTauri(page, {
+      onboardingCompleted: true,
+      prompts: [
+        { id: "nova_style_email", name: "E-mail", prompt: "E-mail" },
+        { id: "nova_style_notes", name: "Notes", prompt: "Notes" },
+      ],
+    });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Styles", exact: true }).click();
+    await page.getByRole("button", { name: /My rules by app/ }).click();
+    await page.getByRole("button", { name: "Add an app" }).click();
+
+    const choices = page.getByRole("dialog").locator("button[aria-pressed]");
+    await expect(choices.first()).toBeVisible();
+    // La couleur couvre le bouton : aucun vide entre elle et le contour.
+    const gaps = await choices.evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const outer = button.getBoundingClientRect();
+        const colour = button.firstElementChild!.getBoundingClientRect();
+        return Math.max(
+          outer.height - colour.height,
+          outer.width - colour.width,
+        );
+      }),
+    );
+    expect(gaps.length).toBeGreaterThan(1);
+    expect(Math.max(...gaps)).toBeLessThan(0.5);
+  });
+
   test("wider spacing applies to the whole app and survives a restart", async ({
     page,
   }) => {

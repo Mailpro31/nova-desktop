@@ -184,12 +184,17 @@ pub fn change_tray_icon(app: &AppHandle, icon: TrayIconState) {
     let icon_path = get_icon_path(theme, icon);
 
     let icon_started = std::time::Instant::now();
-    if let Err(err) = load_tray_icon(
-        app.path()
-            .resolve(icon_path, tauri::path::BaseDirectory::Resource),
-    )
-    .map(|image| decorate_tray_icon(image, icon))
-    .and_then(|image| tray.set_icon(Some(image)))
+    let orb = if cfg!(target_os = "windows") {
+        Ok(crate::orb_icon::image(64))
+    } else {
+        load_tray_icon(
+            app.path()
+                .resolve(icon_path, tauri::path::BaseDirectory::Resource),
+        )
+    };
+    if let Err(err) = orb
+        .map(|image| decorate_tray_icon(image, icon))
+        .and_then(|image| tray.set_icon(Some(image)))
     {
         error!("Failed to update tray icon '{icon_path}': {err}");
     }

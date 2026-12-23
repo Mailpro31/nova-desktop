@@ -361,7 +361,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <nav
       ref={nav}
-      className="relative flex h-full w-[212px] shrink-0 flex-col gap-[3px] overflow-y-auto border-e border-edge bg-sidebar px-[11px] pb-3.5 pt-[18px]"
+      className="relative flex h-full w-[212px] shrink-0 flex-col gap-[3px] overflow-y-auto border-e nova-veil px-[11px] pb-3.5 pt-[18px]"
     >
       <div className="flex items-center gap-2.5 px-2.5 pb-5">
         <HandyHand width={24} height={24} />
