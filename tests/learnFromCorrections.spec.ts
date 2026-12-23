@@ -57,10 +57,10 @@ test.describe("learning from corrections", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "History", exact: true }).click();
 
-    await page.getByText(HEARD).click();
-    await page.getByRole("button", { name: "Correct the text" }).click();
+    await page.getByRole("button", { name: "More actions" }).click();
+    await page.getByRole("button", { name: "Edit the text" }).click();
     await page.getByRole("textbox", { name: "Corrected text" }).fill(CORRECTED);
-    await page.getByRole("button", { name: "Save the correction" }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
 
     const sent = await page.evaluate(() =>
       JSON.parse(localStorage.getItem("nova.test.correction") ?? "null"),
@@ -69,7 +69,7 @@ test.describe("learning from corrections", () => {
 
     // Proposé, pas encore appris.
     await expect(
-      page.getByText("“l'IPSA” (Nova heard “l'ipsa”)"),
+      page.getByRole("checkbox", { name: "“l'IPSA” (Nova heard “l'ipsa”)" }),
     ).toBeVisible();
     expect(
       await page.evaluate(() => localStorage.getItem("nova.test.learned")),

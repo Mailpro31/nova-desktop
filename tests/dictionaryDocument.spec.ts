@@ -35,14 +35,13 @@ test("only the ticked terms of a document reach the dictionary", async ({
     documentTerms: ["NACA", "Reynolds"],
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "Settings" }).click();
-  await page.getByRole("tab", { name: "Dictionary" }).click();
-
-  await page.getByRole("button", { name: "Analyze document" }).click();
-  await page
-    .getByPlaceholder(/Paste document text/)
-    .fill("Le profil NACA et le nombre de Reynolds");
-  await page.getByRole("button", { name: "Start analysis" }).click();
+  await page.getByRole("button", { name: "My words", exact: true }).click();
+  await page.getByRole("button", { name: "Import", exact: true }).click();
+  await page.getByTestId("words-document").setInputFiles({
+    name: "cours.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("Le profil NACA et le nombre de Reynolds"),
+  });
 
   await expect(page.getByRole("checkbox", { name: "NACA" })).toBeChecked();
   await page.getByRole("checkbox", { name: "Reynolds" }).uncheck();

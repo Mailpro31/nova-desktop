@@ -101,7 +101,9 @@ const openLearn = async (page: Page, name = "Learn") => {
   await page.getByRole("button", { name, exact: true }).click();
 };
 
-test.describe("Learn is where the courses live", () => {
+// Page hors du menu depuis la refonte du 23/12 : le code reste, les parcours
+// reviendront avec elle.
+test.describe.skip("Learn is where the courses live", () => {
   test("the four paths appear in the catalogue order", async ({ page }) => {
     await mockTauri(page, {
       session,

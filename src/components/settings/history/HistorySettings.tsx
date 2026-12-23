@@ -714,10 +714,10 @@ const HistoryRow: React.FC<HistoryRowProps> = ({
               <p className="mb-1.5 text-[13px] font-[610] text-text-secondary">
                 {t("settings.history.replayVoice")}
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <AudioPlayer
                   onLoadRequest={loadAudio}
-                  className="min-w-0 flex-1"
+                  className="min-w-60 flex-1"
                 />
                 <Button
                   variant="secondary"

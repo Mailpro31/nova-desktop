@@ -241,7 +241,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
         disabled={isLoading}
       />
 
-      <div className="flex-1 flex items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         <span className="text-xs text-text-secondary min-w-[30px] tabular-nums">
           {formatTime(currentTime)}
         </span>
@@ -256,7 +256,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
           onChange={handleSeek}
           onMouseDown={handleSliderMouseDown}
           onTouchStart={handleSliderTouchStart}
-          className={`flex-1 h-1.5 rounded-full appearance-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${progressPercent >= 99.5 ? "[&::-webkit-slider-thumb]:translate-x-0.5 [&::-moz-range-thumb]:translate-x-0.5" : ""}`}
+          className={`min-w-0 flex-1 h-1.5 rounded-full appearance-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${progressPercent >= 99.5 ? "[&::-webkit-slider-thumb]:translate-x-0.5 [&::-moz-range-thumb]:translate-x-0.5" : ""}`}
           style={{
             background: `linear-gradient(to right, var(--color-accent) 0%, var(--color-accent) ${progressPercent}%, var(--color-hairline-strong) ${progressPercent}%, var(--color-hairline-strong) 100%)`,
           }}

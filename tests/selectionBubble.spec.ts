@@ -99,3 +99,32 @@ test("« Remplacer » refusé : le résultat reste là, et se copie", async ({
   await expect(page.getByText("Bernoulli")).toBeVisible();
   await expect(page.getByRole("button", { name: "Copier" })).toBeVisible();
 });
+
+test("une consigne libre et une langue choisie partent vers l'IA", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const w = window as Calls;
+    const original = w.__TAURI_INTERNALS__.invoke;
+    w.__TAURI_INTERNALS__.invoke = (cmd, args, options) => {
+      if (cmd === "execute_organization_command") w.__CALLS__.push([cmd, args]);
+      return original(cmd, args, options);
+    };
+  });
+  const sent = async () =>
+    JSON.stringify(await page.evaluate(() => (window as Calls).__CALLS__));
+
+  await select(page, "je pence que sa marche pas du tout", true);
+  await page.getByRole("button", { name: "Plus d'actions" }).click();
+  await page.getByRole("button", { name: "Demander autre chose" }).click();
+  await page.getByRole("textbox").fill("Écris-le pour un professeur");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Bernoulli")).toBeVisible();
+  expect(await sent()).toContain("Écris-le pour un professeur");
+
+  await select(page, "je pence que sa marche pas du tout", true);
+  await page.getByRole("button", { name: "Traduire" }).click();
+  await page.getByRole("button", { name: /^Anglais/i }).click();
+  await expect(page.getByText("Bernoulli")).toBeVisible();
+  expect((await sent()).toLowerCase()).toContain("english");
+});

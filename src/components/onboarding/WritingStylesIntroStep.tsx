@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { Card, Row } from "../ui/Menu";
+import { Row } from "../ui/Menu";
 import OnboardingStepShell from "./OnboardingStepShell";
 import { useSettings } from "../../hooks/useSettings";
 import type { LLMPrompt } from "@/bindings";
@@ -93,20 +93,19 @@ export const WritingStylesIntroStep: React.FC<WritingStylesIntroStepProps> = ({
             {t("onboarding.writingStyles.unavailable")}
           </p>
         ) : (
-          <div
-            role="group"
+          <ul
             aria-label={t("onboarding.writingStyles.stylesLabel")}
+            className="nova-rows nova-glass rounded-card px-[18px] py-0.5"
           >
-            <Card>
-              {featured.map((prompt) => (
+            {featured.map((prompt) => (
+              <li key={prompt.id}>
                 <Row
-                  key={prompt.id}
                   title={prompt.name}
                   hint={t(`organization.styles.descriptions.${prompt.id}`, "")}
                 />
-              ))}
-            </Card>
-          </div>
+              </li>
+            ))}
+          </ul>
         )}
 
         <p className="text-xs text-text-secondary text-center">

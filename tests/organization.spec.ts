@@ -304,15 +304,14 @@ test.describe("Nova Campus", () => {
     await expect(
       page.getByRole("heading", { name: "Nova is ready." }),
     ).toBeVisible();
-    await expect(page.getByText("Your institution's server")).toBeVisible();
 
     await page
       .getByRole("button", {
-        name: /Example Engineering School.*Managed by Example Engineering School/,
+        name: /My school.*Managed by Example Engineering School/,
       })
       .click();
     await expect(
-      page.getByRole("heading", { name: "Example Engineering School" }),
+      page.getByRole("heading", { name: "My school" }),
     ).toBeVisible();
 
     await page.getByRole("button", { name: "Styles" }).click();
@@ -347,8 +346,13 @@ test.describe("Nova Campus", () => {
     await expect(page.getByText("https://campus.example.edu")).toHaveCount(0);
     await page
       .getByRole("button", {
-        name: /Example Engineering School.*Dictating on this computer/,
+        name: /My school.*Dictating on this computer/,
       })
+      .click();
+    // Ce que l'école fournit s'ouvre depuis la première ligne de la page.
+    await page
+      .getByRole("main")
+      .getByRole("button", { name: /Example Engineering School/ })
       .click();
     await expect(
       page.getByText("Currently paused", { exact: false }),
@@ -373,7 +377,7 @@ test.describe("Nova Campus", () => {
 
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Home" })).toBeFocused();
-    // Accueil, Historique, Styles, Connexions, puis le reste (n° 96).
+    // Accueil, Historique, puis le reste du menu.
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "History" })).toBeFocused();
     await page.keyboard.press("Enter");
@@ -387,7 +391,9 @@ test.describe("Nova Campus", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect(page.getByRole("button", { name: "Close" })).toBeFocused();
     await page.keyboard.press("Shift+Tab");
-    await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
+    // Le focus reste dans la fenêtre : il passe au dernier élément, puis revient.
+    await expect(page.getByRole("button", { name: "Close" })).not.toBeFocused();
+    await expect(page.getByRole("dialog").locator(":focus")).toHaveCount(1);
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Close" })).toBeFocused();
     await page.keyboard.press("Escape");

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { mockTauri } from "./tauriMock";
 
 /**
- * « Prompts » réunit les prompts que Nova a écrits à partir des dictées.
+ * Le filtre « Prompt IA » de l'historique réunit les prompts écrits par Nova.
  *
  * Le Style « Prompt IA » transforme une dictée en prompt structuré. Ces prompts
  * n'existaient que dans l'historique, mélangés à toutes les autres dictées :
@@ -67,8 +67,10 @@ const open = async (
   await page.goto("/");
 };
 
-test.describe("the Prompts page", () => {
-  test("lists the prompts Nova wrote, and nothing else", async ({ page }) => {
+test.describe("prompts in the history", () => {
+  test("the filter shows the prompts Nova wrote, and nothing else", async ({
+    page,
+  }) => {
     await open(page, [
       dictation(
         1,
@@ -82,9 +84,10 @@ test.describe("the Prompts page", () => {
       ),
       dictation(3, "Buy bread", null),
     ]);
-    await page.getByRole("button", { name: "Prompts", exact: true }).click();
+    await page.getByRole("button", { name: "History", exact: true }).click();
+    await page.getByRole("button", { name: "All", exact: true }).click();
+    await page.getByRole("button", { name: "AI prompt", exact: true }).click();
 
-    await expect(page.getByRole("heading", { name: "Prompts" })).toBeVisible();
     await expect(
       page.getByText("Objective: plan the product launch"),
     ).toBeVisible();
@@ -92,19 +95,6 @@ test.describe("the Prompts page", () => {
       page.getByText("Hello Stephanie, see you tomorrow"),
     ).toHaveCount(0);
     await expect(page.getByText("Buy bread")).toHaveCount(0);
-  });
-
-  test("says how to get prompts when there are none yet", async ({ page }) => {
-    await open(page, [
-      dictation(2, "Hello Stephanie", "EMAIL STYLE INSTRUCTION"),
-    ]);
-    await page.getByRole("button", { name: "Prompts", exact: true }).click();
-
-    await expect(
-      page.getByText(
-        "Dictate with the prompt Style and your prompts will appear here.",
-      ),
-    ).toBeVisible();
   });
 
   test("History still lists every dictation", async ({ page }) => {
