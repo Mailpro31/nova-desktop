@@ -1164,6 +1164,8 @@
       "emptyResultTitle": "Niets te tonen",
       "refusedTitle": "Resultaat terzijde gelegd",
       "refused": "Het resultaat veranderde je tekst (een getal, een datum, de taal of de betekenis), dus Nova stelt het niet voor.",
+      "tooLongTitle": "Deze tekst is te lang",
+      "tooLong": "Nova leest ongeveer twee pagina's tegelijk. Selecteer een korter stuk of ga verder in je eigen AI.",
       "notUnderstoodTitle": "Dat begreep ik niet",
       "notUnderstood": "Nova kon niets met deze tekst. Selecteer een hele zin of schrijf wat je wilt.",
       "refusedFormulaTitle": "Lees de formule na in de cursus",

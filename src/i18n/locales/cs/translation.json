@@ -1164,6 +1164,8 @@
       "emptyResultTitle": "Není co zobrazit",
       "refusedTitle": "Výsledek odložen",
       "refused": "Výsledek měnil váš text (číslo, datum, jazyk nebo smysl), proto ho Nova nenabízí.",
+      "tooLongTitle": "Tento text je příliš dlouhý",
+      "tooLong": "Nova čte asi dvě stránky najednou. Vyberte kratší úsek, nebo pokračujte ve své AI.",
       "notUnderstoodTitle": "Nerozuměl jsem",
       "notUnderstood": "Nova tomuto textu neporozuměla. Vyberte celou větu, nebo napište, co chcete.",
       "refusedFormulaTitle": "Formuli si přečtěte v kurzu",

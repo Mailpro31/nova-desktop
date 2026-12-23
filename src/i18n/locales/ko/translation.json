@@ -1164,6 +1164,8 @@
       "emptyResultTitle": "보여줄 것이 없음",
       "refusedTitle": "결과를 제외했습니다",
       "refused": "결과가 텍스트(숫자, 날짜, 언어 또는 의미)를 바꾸어 Nova가 제안하지 않습니다.",
+      "tooLongTitle": "텍스트가 너무 깁니다",
+      "tooLong": "Nova는 한 번에 약 두 페이지를 읽습니다. 더 짧은 부분을 선택하거나 사용 중인 AI에서 계속하세요.",
       "notUnderstoodTitle": "이해하지 못했습니다",
       "notUnderstood": "Nova가 이 텍스트를 이해하지 못했습니다. 문장 전체를 선택하거나 원하는 것을 적어 주세요.",
       "refusedFormulaTitle": "수식은 강의 자료에서 확인하세요",

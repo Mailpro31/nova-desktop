@@ -1164,6 +1164,8 @@
       "emptyResultTitle": "Rien à afficher",
       "refusedTitle": "Résultat écarté",
       "refused": "Le résultat changeait votre texte (un nombre, une date, la langue ou le sens) : Nova ne le propose pas.",
+      "tooLongTitle": "Ce texte est trop long",
+      "tooLong": "Nova lit environ deux pages à la fois. Sélectionnez un passage plus court, ou continuez dans votre IA.",
       "notUnderstoodTitle": "Je n’ai pas compris",
       "notUnderstood": "Nova n’a pas su quoi faire de ce texte. Sélectionnez une phrase complète, ou écrivez ce que vous voulez.",
       "refusedFormulaTitle": "Formule à relire dans le cours",

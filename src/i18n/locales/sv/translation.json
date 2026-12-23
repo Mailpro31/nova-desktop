@@ -1164,6 +1164,8 @@
       "emptyResultTitle": "Inget att visa",
       "refusedTitle": "Resultatet lades åt sidan",
       "refused": "Resultatet ändrade din text (ett tal, ett datum, språket eller innebörden), så Nova föreslår det inte.",
+      "tooLongTitle": "Texten är för lång",
+      "tooLong": "Nova läser ungefär två sidor åt gången. Markera ett kortare stycke eller fortsätt i din egen AI.",
       "notUnderstoodTitle": "Jag förstod inte",
       "notUnderstood": "Nova kunde inte tolka texten. Markera en hel mening eller skriv vad du vill.",
       "refusedFormulaTitle": "Läs formeln i kursen",

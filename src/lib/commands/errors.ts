@@ -27,6 +27,7 @@ export type ClientCommandError =
   | "refused"
   | "refusedFormula"
   | "notUnderstood"
+  | "tooLong"
   | "paused"
   | "budgetPaused";
 
@@ -54,6 +55,10 @@ const CLIENT_MESSAGES: Record<ClientCommandError, CommandMessage> = {
   notUnderstood: {
     titleKey: "novaCommands.error.notUnderstoodTitle",
     bodyKey: "novaCommands.error.notUnderstood",
+  },
+  tooLong: {
+    titleKey: "novaCommands.error.tooLongTitle",
+    bodyKey: "novaCommands.error.tooLong",
   },
   paused: {
     titleKey: "novaCommands.error.pausedTitle",

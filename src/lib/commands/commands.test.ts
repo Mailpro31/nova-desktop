@@ -43,6 +43,7 @@ const ALL_CLIENT_ERRORS: ClientCommandError[] = [
   "refused",
   "refusedFormula",
   "notUnderstood",
+  "tooLong",
 ];
 
 function lookup(key: string): unknown {

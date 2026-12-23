@@ -196,6 +196,25 @@ test("texte que l'IA n'a pas compris : la bulle le dit simplement", async ({
   await expect(page.getByText("Je n’ai pas compris")).toBeVisible();
 });
 
+test("texte trop long : rien n'est envoyé, la bulle propose l'IA de l'élève", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const w = window as Calls & { sent?: number };
+    const original = w.__TAURI_INTERNALS__.invoke;
+    w.sent = 0;
+    w.__TAURI_INTERNALS__.invoke = (cmd, args, options) => {
+      if (cmd === "execute_organization_command") w.sent = (w.sent ?? 0) + 1;
+      return original(cmd, args, options);
+    };
+  });
+  await select(page, "La portance. ".repeat(500), true);
+  await page.getByRole("button", { name: "Corriger" }).click();
+  await expect(page.getByText("Ce texte est trop long")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Demander à/ })).toBeVisible();
+  expect(await page.evaluate(() => (window as { sent?: number }).sent)).toBe(0);
+});
+
 test("« Agrandir » montre toute la réponse, et tient dans l'écran", async ({
   page,
 }) => {
