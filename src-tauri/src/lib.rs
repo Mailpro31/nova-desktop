@@ -1199,6 +1199,20 @@ pub fn run(cli_args: CliArgs) {
                 return Ok(());
             }
 
+            // La même identité que les raccourcis de l'installateur : lancée au
+            // démarrage de Windows (sans raccourci), Nova avait une seconde icône
+            // dans la barre des tâches, à côté de celle épinglée.
+            #[cfg(target_os = "windows")]
+            {
+                let id = windows::core::HSTRING::from(app.config().identifier.as_str());
+                // SAFETY: `id` vit pendant l'appel, et aucune fenêtre n'existe encore.
+                if let Err(e) = unsafe {
+                    windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID(&id)
+                } {
+                    log::warn!("Identité Windows non posée : {e}");
+                }
+            }
+
             // Create main window programmatically so we can set data_directory
             // for portable mode (redirects WebView2 cache to portable Data dir)
             let mut win_builder =
@@ -1378,6 +1392,10 @@ pub fn run(cli_args: CliArgs) {
                 log::info!("Theme changed to: {:?}", theme);
                 // Re-apply the current tray state with the new theme's icon set
                 utils::refresh_tray_icon(window.app_handle());
+                #[cfg(target_os = "windows")]
+                if let Some(main) = window.app_handle().get_webview_window("main") {
+                    shortcut::tint_title_bar(&main);
+                }
             }
             _ => {}
         })

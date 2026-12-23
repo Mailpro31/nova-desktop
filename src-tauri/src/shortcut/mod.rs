@@ -573,7 +573,54 @@ pub fn apply_window_theme(app: &AppHandle, theme: Theme) {
         if let Err(e) = window.set_theme(window_theme) {
             warn!("Failed to apply window theme: {}", e);
         }
+        tint_title_bar(&window);
     }
+}
+
+/// Peint la barre de titre dans la couleur de fond de Nova (`--nova-window` et
+/// `--nova-light-window`, theme.css), pour que la fenêtre soit d'un seul bloc.
+/// En contraste élevé, Windows garde ses couleurs. Windows 10 ignore l'appel.
+#[cfg(target_os = "windows")]
+pub fn tint_title_bar(window: &tauri::WebviewWindow) {
+    use windows::Win32::Foundation::COLORREF;
+    use windows::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CAPTION_COLOR};
+    use windows::Win32::UI::Accessibility::{HCF_HIGHCONTRASTON, HIGHCONTRASTW};
+    use windows::Win32::UI::WindowsAndMessaging::{SystemParametersInfoW, SPI_GETHIGHCONTRAST};
+
+    const DEFAULT: COLORREF = COLORREF(0xFFFF_FFFF); // DWMWA_COLOR_DEFAULT
+    let Ok(hwnd) = window.hwnd() else { return };
+    let size = std::mem::size_of::<HIGHCONTRASTW>() as u32;
+    let mut contrast = HIGHCONTRASTW {
+        cbSize: size,
+        ..Default::default()
+    };
+    // SAFETY: `contrast` est à nous et porte sa taille, comme Windows le demande.
+    let high_contrast = unsafe {
+        SystemParametersInfoW(
+            SPI_GETHIGHCONTRAST,
+            size,
+            Some(std::ptr::from_mut(&mut contrast).cast()),
+            Default::default(),
+        )
+    }
+    .is_ok()
+        && contrast.dwFlags.contains(HCF_HIGHCONTRASTON);
+    // COLORREF s'écrit 0x00BBVVRR.
+    let color = match window.theme() {
+        _ if high_contrast => DEFAULT,
+        Ok(tauri::Theme::Dark) => COLORREF(0x0022_1F1F),
+        Ok(_) => COLORREF(0x00F7_F5F5),
+        Err(_) => DEFAULT,
+    };
+    // SAFETY: fenêtre vivante, et un COLORREF de la taille annoncée.
+    let _ = unsafe {
+        DwmSetWindowAttribute(
+            hwnd,
+            DWMWA_CAPTION_COLOR,
+            std::ptr::from_ref(&color).cast(),
+            std::mem::size_of::<COLORREF>() as u32,
+        )
+    };
 }
 
 #[tauri::command]

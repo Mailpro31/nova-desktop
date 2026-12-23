@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronRight, FileAudio } from "lucide-react";
+import { Check, ChevronRight, FileAudio } from "@/components/icons/iconsax";
 
 import NovaOrb from "./NovaOrb";
 import { useHomeState, type HeroSituation } from "./useHomeState";

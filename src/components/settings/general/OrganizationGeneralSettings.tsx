@@ -11,7 +11,7 @@ import {
   CalendarDays,
   Bug,
   Compass,
-} from "lucide-react";
+} from "@/components/icons/iconsax";
 import { getVersion } from "@tauri-apps/api/app";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { MicrophoneSelector } from "../MicrophoneSelector";

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "@/components/icons/iconsax";
 import { Button } from "../../ui/Button";
 import { Input } from "../../ui/Input";
 import { Dropdown } from "../../ui/Dropdown";

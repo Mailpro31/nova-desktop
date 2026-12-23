@@ -1,9 +1,15 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, {
+  Suspense,
+  lazy,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
-import ReactMarkdown from "react-markdown";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -15,7 +21,7 @@ import {
   Volume2,
   X,
   BookOpenText,
-} from "lucide-react";
+} from "@/components/icons/iconsax";
 
 import { commands, type TargetWindow } from "@/bindings";
 import { AppLogo } from "@/components/shared/AppLogo";
@@ -44,6 +50,11 @@ import {
 import { OrganizationApi } from "@/lib/organizationApi";
 import { loadReadingComfort } from "@/lib/readingComfort";
 import { speak, stopSpeaking } from "@/lib/speech";
+
+// La pastille n'affiche aucune réponse : le moteur Markdown n'arrive qu'à la
+// première action, pendant que le serveur travaille.
+const loadMarkdown = () => import("react-markdown");
+const ReactMarkdown = lazy(loadMarkdown);
 
 interface Selection {
   text: string;
@@ -109,8 +120,13 @@ export const SelectionBubble: React.FC = () => {
     const element = box.current;
     if (!selection || !element) return;
     const pinned = PINNED.includes(view.name);
+    let last = "";
     const layout = () => {
       const rect = element.getBoundingClientRect();
+      // L'observateur se déclenche aussi à l'abonnement : même taille, rien à déplacer.
+      const size = `${Math.ceil(rect.width)}x${Math.ceil(rect.height)}`;
+      if (size === last) return;
+      last = size;
       void commands.selectionBubbleLayout(
         Math.ceil(rect.width),
         Math.ceil(rect.height),
@@ -121,7 +137,7 @@ export const SelectionBubble: React.FC = () => {
     const observer = new ResizeObserver(layout);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [selection, view, speaking, copied]);
+  }, [selection, view]);
 
   useEffect(() => {
     if (view.name !== "pasted") return;
@@ -138,6 +154,7 @@ export const SelectionBubble: React.FC = () => {
 
   const runNova = async (action: NovaActionId) => {
     countHabit(action);
+    void loadMarkdown();
     const id = ++request.current;
     setView({ name: "running", action });
     try {
@@ -291,13 +308,9 @@ export const SelectionBubble: React.FC = () => {
                       key={action}
                       type="button"
                       onClick={() => void runNova(action)}
-                      className="flex flex-col items-center gap-1 rounded-chip px-1 py-2 text-[12px] leading-tight text-text transition-colors duration-[120ms] hover:bg-accent/10 cursor-pointer"
+                      className={TILE}
                     >
-                      <Icon
-                        size={18}
-                        strokeWidth={1.75}
-                        className="text-accent"
-                      />
+                      <Icon size={18} className="text-accent" />
                       <span className="text-center">{t(labelKey)}</span>
                     </button>
                   );
@@ -305,16 +318,12 @@ export const SelectionBubble: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => toggleSpeech(text)}
-                  className="flex flex-col items-center gap-1 rounded-chip px-1 py-2 text-[12px] leading-tight text-text transition-colors duration-[120ms] hover:bg-accent/10 cursor-pointer"
+                  className={TILE}
                 >
                   {speaking ? (
                     <Square size={18} className="text-accent" />
                   ) : (
-                    <Volume2
-                      size={18}
-                      strokeWidth={1.75}
-                      className="text-accent"
-                    />
+                    <Volume2 size={18} className="text-accent" />
                   )}
                   <span>{speaking ? t("bubble.stop") : t("bubble.read")}</span>
                 </button>
@@ -324,13 +333,9 @@ export const SelectionBubble: React.FC = () => {
                     void commands.readInEdge(text, t("bubble.readInEdgeHint"));
                     void commands.selectionBubbleHide();
                   }}
-                  className="flex flex-col items-center gap-1 rounded-chip px-1 py-2 text-[12px] leading-tight text-text transition-colors duration-[120ms] hover:bg-accent/10 cursor-pointer"
+                  className={TILE}
                 >
-                  <BookOpenText
-                    size={18}
-                    strokeWidth={1.75}
-                    className="text-accent"
-                  />
+                  <BookOpenText size={18} className="text-accent" />
                   <span>{t("bubble.readInEdge")}</span>
                 </button>
               </div>
@@ -352,7 +357,7 @@ export const SelectionBubble: React.FC = () => {
                           key={connection.id}
                           type="button"
                           onClick={() => void openApp(connection)}
-                          className="flex items-center gap-1.5 rounded-full border border-hairline py-1 pe-2.5 ps-1.5 text-[12px] text-text transition-colors duration-[120ms] hover:border-accent/40 hover:bg-accent/5 cursor-pointer"
+                          className="flex items-center gap-1.5 rounded-chip border border-hairline py-1 pe-2.5 ps-1.5 text-[12px] text-text transition-colors duration-[120ms] hover:border-accent/40 hover:bg-accent/5 active:bg-accent/15 cursor-pointer"
                         >
                           <AppLogo connection={connection} size={16} />
                           {connection.name}
@@ -403,21 +408,27 @@ export const SelectionBubble: React.FC = () => {
             <div className="max-h-[min(300px,var(--bubble-max-h))] overflow-y-auto px-4 py-3">
               {/* Les modèles répondent en markdown : afficher le gras et les listes, pas les ** (tournage 10/11). */}
               <div className="text-[15px] leading-relaxed text-text [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+*]:mt-2 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5">
-                <ReactMarkdown
-                  allowedElements={[
-                    "p",
-                    "strong",
-                    "em",
-                    "ul",
-                    "ol",
-                    "li",
-                    "br",
-                    "code",
-                  ]}
-                  unwrapDisallowed
+                <Suspense
+                  fallback={
+                    <p className="whitespace-pre-wrap">{view.result}</p>
+                  }
                 >
-                  {view.result}
-                </ReactMarkdown>
+                  <ReactMarkdown
+                    allowedElements={[
+                      "p",
+                      "strong",
+                      "em",
+                      "ul",
+                      "ol",
+                      "li",
+                      "br",
+                      "code",
+                    ]}
+                    unwrapDisallowed
+                  >
+                    {view.result}
+                  </ReactMarkdown>
+                </Suspense>
               </div>
               <p className="mt-3 text-xs text-text-secondary">
                 {t("novaCommands.generatedNote")}
@@ -533,12 +544,12 @@ export const SelectionBubble: React.FC = () => {
       <button
         type="button"
         onClick={() => run(id)}
-        className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-medium text-text transition-colors duration-[120ms] hover:bg-accent/10 cursor-pointer"
+        className="flex items-center h-8 gap-1.5 rounded-chip px-2.5 text-[13px] font-medium text-text transition-colors duration-[120ms] hover:bg-accent/10 active:bg-accent/20 cursor-pointer"
       >
         {connection ? (
           <AppLogo connection={connection} size={16} />
         ) : (
-          Icon && <Icon size={16} strokeWidth={1.9} className="text-accent" />
+          Icon && <Icon size={17} className="text-accent" />
         )}
         {connection ? connection.name : t(action!.labelKey)}
       </button>
@@ -549,7 +560,7 @@ export const SelectionBubble: React.FC = () => {
     const { icon: Icon, labelKey } = NOVA_ACTION_DEFS[action];
     return (
       <header className="flex items-center gap-2 border-b border-hairline py-1.5 pe-1.5 ps-3.5">
-        <Icon size={16} strokeWidth={1.9} className="text-accent" />
+        <Icon size={17} className="text-accent" />
         <h2 className="flex-1 text-sm font-medium text-text">{t(labelKey)}</h2>
         <IconButton
           label={t("bubble.close")}
@@ -580,8 +591,14 @@ function fitToScreen(): void {
   );
 }
 
+/** Une action de la grille « Plus ». */
+const TILE =
+  "flex flex-col items-center gap-1 rounded-chip px-1 py-2 text-[12px] leading-tight text-text transition-colors duration-[120ms] hover:bg-accent/10 active:bg-accent/20 cursor-pointer";
+
+// Pastille et carte ont la même forme, celle des menus de Windows 11 : l'une
+// s'agrandit en l'autre. Rayon extérieur 12 = rayon des boutons 8 + marge 4.
 const Pill: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="bubble-in flex items-center gap-0.5 rounded-full border border-hairline bg-surface p-1 shadow-floating">
+  <div className="bubble-in flex items-center gap-0.5 rounded-card border border-hairline-strong bg-surface p-1 shadow-bubble">
     {children}
   </div>
 );
@@ -591,7 +608,7 @@ const Card: React.FC<{ children: React.ReactNode; wide?: boolean }> = ({
   wide,
 }) => (
   <div
-    className={`bubble-in flex max-w-[var(--bubble-max-w)] flex-col overflow-hidden rounded-panel border border-hairline bg-surface shadow-floating ${
+    className={`bubble-in flex max-w-[var(--bubble-max-w)] flex-col overflow-hidden rounded-card border border-hairline-strong bg-surface shadow-bubble ${
       wide ? "w-[400px]" : "w-[360px]"
     }`}
   >
@@ -619,7 +636,7 @@ const IconButton: React.FC<{
     aria-label={label}
     title={label}
     onClick={onClick}
-    className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition-colors duration-[120ms] hover:bg-mid-gray/10 hover:text-text cursor-pointer"
+    className="flex h-8 w-8 items-center justify-center rounded-chip text-text-secondary transition-colors duration-[120ms] hover:bg-mid-gray/10 active:bg-mid-gray/20 hover:text-text cursor-pointer"
   >
     {children}
   </button>
@@ -636,7 +653,7 @@ const FooterButton: React.FC<{
     onClick={onClick}
     aria-label={label}
     title={label}
-    className="flex items-center gap-1.5 whitespace-nowrap rounded-chip px-2 py-1.5 text-[13px] text-text transition-colors duration-[120ms] hover:bg-mid-gray/10 cursor-pointer"
+    className="flex items-center gap-1.5 whitespace-nowrap rounded-chip px-2 py-1.5 text-[13px] text-text transition-colors duration-[120ms] hover:bg-mid-gray/10 active:bg-mid-gray/20 cursor-pointer"
   >
     {children}
   </button>

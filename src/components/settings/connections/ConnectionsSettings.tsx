@@ -1,6 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Blocks, Keyboard, SpellCheck, Star, TextSelect } from "lucide-react";
+import {
+  Blocks,
+  Keyboard,
+  SpellCheck,
+  Star,
+  TextSelect,
+} from "@/components/icons/iconsax";
 
 import { commands } from "@/bindings";
 

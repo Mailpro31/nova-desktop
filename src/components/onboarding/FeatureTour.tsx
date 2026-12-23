@@ -14,8 +14,8 @@ import {
   Sparkles,
   Users,
   Wand2,
-  type LucideIcon,
-} from "lucide-react";
+  type IconType,
+} from "@/components/icons/iconsax";
 import { Button, Dialog } from "@/components/ui";
 import { useIsSectionVisible, type SidebarSection } from "@/components/Sidebar";
 import {
@@ -25,7 +25,7 @@ import {
   markTourSeen,
 } from "@/lib/featureTour";
 
-const ICONS: Record<string, LucideIcon> = {
+const ICONS: Record<string, IconType> = {
   dictation: House,
   voiceCommands: Mic,
   styles: Sparkles,

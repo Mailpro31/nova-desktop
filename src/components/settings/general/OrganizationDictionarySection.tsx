@@ -11,7 +11,7 @@ import {
   Sparkles,
   Building,
   User,
-} from "lucide-react";
+} from "@/components/icons/iconsax";
 import { toast } from "sonner";
 import { Button } from "../../ui/Button";
 import { Input } from "../../ui/Input";

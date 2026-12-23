@@ -1076,8 +1076,18 @@ fn read_focused_context_impl(
     Some(trimmed.chars().take(max_chars).collect())
 }
 
-/// Le texte sélectionné, et si le champ qui le contient est modifiable (le
-/// texte de l'élève), pour la bulle de sélection. Sans presse-papiers : rien
+/// Une sélection lue par l'accessibilité.
+#[cfg(target_os = "windows")]
+pub struct ReadSelection {
+    pub text: String,
+    /// Le champ est modifiable : c'est le texte de l'élève.
+    pub editable: bool,
+    /// Un rectangle par ligne visible (gauche, haut, largeur, hauteur), en
+    /// pixels physiques. Vide quand l'application ne les donne pas.
+    pub lines: Vec<[f64; 4]>,
+}
+
+/// Le texte sélectionné et sa place à l'écran, pour la bulle de sélection. Sans presse-papiers : rien
 /// n'est copié, rien n'est simulé. Même barrière de confidentialité que la
 /// lecture de contexte ; jamais un champ de mot de passe ; `None` au moindre
 /// doute.
@@ -1087,9 +1097,10 @@ pub fn read_selection(
     max_chars: usize,
     x: i32,
     y: i32,
-) -> Option<(String, bool)> {
+) -> Option<ReadSelection> {
     use uiautomation::patterns::{UITextPattern, UIValuePattern};
     use uiautomation::types::Point;
+    use uiautomation::variants::SafeArray;
     use uiautomation::UIAutomation;
 
     let (_title, process) = current_foreground(user_blocklist);
@@ -1141,7 +1152,27 @@ pub fn read_selection(
             .and_then(|value| value.is_readonly())
             .map(|readonly| !readonly)
             .unwrap_or(false);
-        return Some((text.chars().take(max_chars).collect(), editable));
+        let lines = ranges
+            .iter()
+            .filter_map(|range| {
+                // SAFETY: appel COM sur une plage vivante ; `SafeArray` libère le tableau reçu.
+                let array: SafeArray = unsafe { range.as_ref().GetBoundingRectangles() }
+                    .ok()?
+                    .into();
+                TryInto::<Vec<f64>>::try_into(array).ok()
+            })
+            .flat_map(|values| {
+                values
+                    .chunks_exact(4)
+                    .map(|v| [v[0], v[1], v[2], v[3]])
+                    .collect::<Vec<_>>()
+            })
+            .collect();
+        return Some(ReadSelection {
+            text: text.chars().take(max_chars).collect(),
+            editable,
+            lines,
+        });
     }
     None
 }

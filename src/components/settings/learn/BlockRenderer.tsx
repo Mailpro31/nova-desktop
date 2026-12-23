@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, Lightbulb, Sparkles } from "lucide-react";
+import { AlertTriangle, Lightbulb, Sparkles } from "@/components/icons/iconsax";
 
 import type { LearningBlock } from "@/lib/learning/model";
 import { isKnownBlockType } from "@/lib/learning/model";

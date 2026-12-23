@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { save } from "@tauri-apps/plugin-dialog";
 import { writeTextFile } from "@tauri-apps/plugin-fs";
-import { Download } from "lucide-react";
+import { Download } from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
 import { commands, type HistoryEntry } from "@/bindings";

@@ -1,7 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
-import { Check, Loader2, Sparkles, TriangleAlert } from "lucide-react";
+import {
+  Check,
+  Loader2,
+  Sparkles,
+  TriangleAlert,
+} from "@/components/icons/iconsax";
 import { events, type HistoryUpdatePayload } from "@/bindings";
 import { useSettings } from "../../hooks/useSettings";
 import { useOsType } from "../../hooks/useOsType";

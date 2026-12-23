@@ -104,8 +104,13 @@ const OVERLAY_TOP_OFFSET: f64 = 4.0;
 #[cfg(target_os = "macos")]
 const OVERLAY_BOTTOM_OFFSET: f64 = 15.0;
 
-#[cfg(any(target_os = "windows", target_os = "linux"))]
+#[cfg(target_os = "linux")]
 const OVERLAY_BOTTOM_OFFSET: f64 = 40.0;
+
+// Compté depuis la barre des tâches, pas depuis le bord de l'écran : 40 px
+// laissaient la bulle à cheval sur celle de Windows 11 (48 px).
+#[cfg(target_os = "windows")]
+const OVERLAY_BOTTOM_OFFSET: f64 = 10.0;
 
 #[cfg(target_os = "linux")]
 fn update_gtk_layer_shell_anchors(overlay_window: &tauri::webview::WebviewWindow) {
@@ -254,10 +259,10 @@ fn is_mouse_within_monitor(
 
 /// Returns overlay position in logical coordinates (points on macOS).
 ///
-/// Uses monitor position/size directly rather than work_area(), which can
-/// return incorrect coordinates on macOS for monitors with negative positions.
-/// The per-platform OVERLAY_TOP_OFFSET / OVERLAY_BOTTOM_OFFSET constants
-/// already account for system chrome (menu bar, taskbar).
+/// Windows anchors to work_area(), which follows the real taskbar (size, side,
+/// auto-hide). Elsewhere we use monitor position/size directly: work_area() can
+/// return incorrect coordinates on macOS for monitors with negative positions,
+/// and OVERLAY_TOP_OFFSET / OVERLAY_BOTTOM_OFFSET account for system chrome.
 ///
 /// We must use LogicalPosition (not PhysicalPosition) because Tauri/tao
 /// converts PhysicalPosition using the scale factor of the monitor the window
@@ -269,10 +274,14 @@ fn calculate_overlay_position(
 ) -> Option<(f64, f64)> {
     let monitor = get_monitor_with_cursor(app_handle)?;
     let scale = monitor.scale_factor();
-    let monitor_x = monitor.position().x as f64 / scale;
-    let monitor_y = monitor.position().y as f64 / scale;
-    let monitor_width = monitor.size().width as f64 / scale;
-    let monitor_height = monitor.size().height as f64 / scale;
+    #[cfg(target_os = "windows")]
+    let (position, size) = (monitor.work_area().position, monitor.work_area().size);
+    #[cfg(not(target_os = "windows"))]
+    let (position, size) = (*monitor.position(), *monitor.size());
+    let monitor_x = position.x as f64 / scale;
+    let monitor_y = position.y as f64 / scale;
+    let monitor_width = size.width as f64 / scale;
+    let monitor_height = size.height as f64 / scale;
 
     let settings = settings::get_settings(app_handle);
 

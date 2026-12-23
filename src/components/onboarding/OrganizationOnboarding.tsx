@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { hostname } from "@tauri-apps/plugin-os";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { invoke } from "@tauri-apps/api/core";
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons/iconsax";
 import HandyTextLogo from "../icons/HandyTextLogo";
 import OnboardingStepShell from "./OnboardingStepShell";
 import {

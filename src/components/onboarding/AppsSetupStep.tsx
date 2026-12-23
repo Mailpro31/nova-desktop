@@ -1,6 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Ellipsis, MessageCircleQuestion, Volume2 } from "lucide-react";
+import {
+  Ellipsis,
+  MessageCircleQuestion,
+  Volume2,
+} from "@/components/icons/iconsax";
 
 import OnboardingStepShell from "./OnboardingStepShell";
 import { AppsSetup } from "../settings/connections/AppsSetup";

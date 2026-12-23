@@ -11,7 +11,7 @@ import {
   Trash2,
   Square,
   Volume2,
-} from "lucide-react";
+} from "@/components/icons/iconsax";
 import { speak, stopSpeaking } from "@/lib/speech";
 import { loadReadingComfort } from "@/lib/readingComfort";
 import { splitDoubtful } from "@/lib/doubtfulWords";

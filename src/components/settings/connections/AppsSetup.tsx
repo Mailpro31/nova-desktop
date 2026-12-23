@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "@/components/icons/iconsax";
 
 import { AppLogo } from "@/components/shared/AppLogo";
 import { CONNECTIONS, connectionById } from "@/lib/bubble/connections";

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Clipboard } from "lucide-react";
+import { Clipboard } from "@/components/icons/iconsax";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 

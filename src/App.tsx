@@ -8,7 +8,12 @@ import {
 } from "react";
 import { toast, Toaster } from "sonner";
 import { NOTICE_DURATION_MS } from "@/lib/notifications";
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
+import {
+  CircleAlert,
+  CircleCheck,
+  Info,
+  TriangleAlert,
+} from "@/components/icons/iconsax";
 import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";

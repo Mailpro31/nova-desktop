@@ -15,7 +15,8 @@ import {
   Sparkles,
   Palette,
   Users,
-} from "lucide-react";
+  Wand2,
+} from "@/components/icons/iconsax";
 import HandyHand from "./icons/HandyHand";
 import { useSettings } from "../hooks/useSettings";
 import { useOrganizationStatus } from "../hooks/useOrganizationStatus";
@@ -158,7 +159,7 @@ export const SECTIONS_CONFIG = {
     // cherchent pas au même moment.
     labelKey: "sidebar.aiSkills",
     campusLabelKey: undefined,
-    icon: Sparkles,
+    icon: Wand2,
     component: OrganizationAiSkills,
     // Toute organisation : le catalogue vient des Organization Packages, qu'une
     // école et une entreprise publient de la même façon.

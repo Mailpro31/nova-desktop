@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check } from "@/components/icons/iconsax";
 
 import BlockRenderer from "./BlockRenderer";
 import { catalogLanguageDiffers, languageName } from "@/lib/learning/language";

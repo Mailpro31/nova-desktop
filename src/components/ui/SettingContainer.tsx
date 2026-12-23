@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { CircleHelp } from "lucide-react";
+import { CircleHelp } from "@/components/icons/iconsax";
 import { Tooltip } from "./Tooltip";
 
 interface SettingContainerProps {

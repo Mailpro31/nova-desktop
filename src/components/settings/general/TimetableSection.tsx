@@ -1,6 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FileUp, Link2, RefreshCw, Trash2, Lightbulb } from "lucide-react";
+import {
+  FileUp,
+  Link2,
+  RefreshCw,
+  Trash2,
+  Lightbulb,
+} from "@/components/icons/iconsax";
 import { open } from "@tauri-apps/plugin-dialog";
 import { toast } from "sonner";
 import { Button } from "../../ui/Button";

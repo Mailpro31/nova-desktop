@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { CircleAlert, Info, TriangleAlert } from "lucide-react";
+import { CircleAlert, Info, TriangleAlert } from "@/components/icons/iconsax";
 import { emit } from "@tauri-apps/api/event";
 import { toast, type ToastT } from "sonner";
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FileText, Square, Volume2, X } from "lucide-react";
+import { FileText, Square, Volume2, X } from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
 import { loadReadingComfort } from "@/lib/readingComfort";

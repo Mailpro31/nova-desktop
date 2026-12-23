@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
-import { CornerDownLeft } from "lucide-react";
+import { CornerDownLeft } from "@/components/icons/iconsax";
 
 import CommandPaletteSurface from "./CommandPaletteSurface";
 import { Button } from "../ui/Button";

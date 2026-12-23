@@ -1,11 +1,11 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconType } from "@/components/icons/iconsax";
 import {
   Languages,
   ListCollapse,
   MessageCircleQuestion,
   Sparkles,
   WandSparkles,
-} from "lucide-react";
+} from "@/components/icons/iconsax";
 
 /**
  * Catalogue des AI Skills — les actions que Nova exécute sur du contenu
@@ -64,7 +64,7 @@ export interface NovaCommandSkillInfo {
   id: string;
   nameKey: string;
   descriptionKey: string;
-  icon: LucideIcon;
+  icon: IconType;
   category: CommandCategory;
   source: CommandSource;
   availability: CommandAvailability;
