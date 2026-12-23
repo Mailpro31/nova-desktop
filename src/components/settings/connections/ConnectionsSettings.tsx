@@ -86,7 +86,7 @@ const FamilyRow: React.FC<{
       {() => (
         <>
           <MenuLabel>{intro}</MenuLabel>
-          <div className="grid grid-cols-2 gap-x-3">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-x-3">
             {apps.map((connection) => {
               const when = whenKey(connection.id, connection.group);
               return (
@@ -96,9 +96,9 @@ const FamilyRow: React.FC<{
                 >
                   <AppLogo connection={connection} size={26} />
                   <span className="min-w-0 flex-1 text-sm font-[560]">
-                    <span className="block truncate">{connection.name}</span>
+                    <span className="block break-words">{connection.name}</span>
                     {when && (
-                      <span className="block text-[12.5px] text-text-secondary">
+                      <span className="block text-[12.5px] font-normal text-text-secondary">
                         {t(when)}
                       </span>
                     )}

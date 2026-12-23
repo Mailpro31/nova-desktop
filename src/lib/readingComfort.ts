@@ -54,11 +54,19 @@ export const READING_COMFORT_STORAGE_KEY = "nova.readingComfort";
 /** Prévient la fenêtre courante : `storage` ne se déclenche que dans les autres. */
 export const READING_COMFORT_EVENT = "nova-reading-comfort";
 
-const FONT_SIZE: Record<TextSize, string> = {
-  normal: "15px",
-  large: "17px",
-  larger: "19px",
+/**
+ * La taille agrandit toute la fenêtre, comme le zoom d'un navigateur : textes,
+ * icônes et boutons grandissent ensemble. Ne grossir que les textes laissait
+ * des légendes minuscules et des boutons trop petits pour leur nom.
+ */
+const TEXT_ZOOM: Record<TextSize, number> = {
+  normal: 1,
+  large: 17 / 15,
+  larger: 19 / 15,
 };
+
+export const textZoom = (comfort: ReadingComfort): number =>
+  TEXT_ZOOM[comfort.textSize];
 
 const SPACING: Record<
   Spacing,
@@ -109,7 +117,6 @@ export function parseReadingComfort(raw: unknown): ReadingComfort {
 }
 
 export interface ReadingComfortStyle {
-  fontSize: string;
   letterSpacing: string | null;
   wordSpacing: string | null;
   lineHeight: string | null;
@@ -121,7 +128,6 @@ export function readingComfortStyle(
 ): ReadingComfortStyle {
   const spacing = SPACING[comfort.spacing];
   return {
-    fontSize: FONT_SIZE[comfort.textSize],
     letterSpacing: spacing?.letter ?? null,
     wordSpacing: spacing?.word ?? null,
     lineHeight: spacing?.line ?? null,
@@ -144,7 +150,6 @@ export function applyReadingComfort(
   const style = readingComfortStyle(comfort);
   root.dataset.readingSpacing = comfort.spacing;
   root.dataset.readingFont = comfort.font;
-  root.style.setProperty("--reading-font-size", style.fontSize);
   const optional: Array<[string, string | null]> = [
     ["--reading-letter-spacing", style.letterSpacing],
     ["--reading-word-spacing", style.wordSpacing],

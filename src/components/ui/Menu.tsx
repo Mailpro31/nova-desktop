@@ -179,7 +179,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
     <span className="min-w-0 flex-1">
       <span className="block break-words">{title}</span>
       {hint && (
-        <span className="block text-[12.5px] leading-snug text-text-secondary">
+        <span className="block text-[12.5px] font-normal leading-snug text-text-secondary">
           {hint}
         </span>
       )}
@@ -236,20 +236,23 @@ export const Row: React.FC<RowProps> = ({
     <>
       {media}
       {Icon && <Icon size={20} aria-hidden="true" className="shrink-0" />}
-      <span className="min-w-0 flex-1 py-2">
-        <span className="block">{title}</span>
-        {hint && (
-          <span className="mt-0.5 block text-[13px] leading-snug text-text-secondary">
-            {hint}
+      {/* Fenêtre étroite ou très grand texte : la valeur passe sous le titre. */}
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3">
+        <span className="min-w-0 flex-[1_1_160px] py-2">
+          <span className="block">{title}</span>
+          {hint && (
+            <span className="mt-0.5 block text-[13px] leading-snug text-text-secondary">
+              {hint}
+            </span>
+          )}
+        </span>
+        {value != null && (
+          <span className="max-w-[max(55%,180px)] truncate py-1 text-end text-text-secondary">
+            {value}
           </span>
         )}
+        {children}
       </span>
-      {value != null && (
-        <span className="max-w-[55%] truncate py-1 text-end text-text-secondary">
-          {value}
-        </span>
-      )}
-      {children}
     </>
   );
   const layout = `relative isolate flex min-h-[52px] w-full items-center gap-3 text-start text-[15px] ${
@@ -363,7 +366,7 @@ export function Segment<T extends string>({
       ref={group}
       role="radiogroup"
       aria-label={label}
-      className="relative inline-flex rounded-full bg-hairline p-[3px]"
+      className="relative inline-flex w-fit max-w-full rounded-full bg-hairline p-[3px]"
     >
       {pill && (
         <span

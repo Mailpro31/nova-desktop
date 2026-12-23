@@ -1,11 +1,4 @@
-import React, {
-  Suspense,
-  lazy,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
@@ -20,8 +13,10 @@ import {
   Ellipsis,
   ListCollapse,
   Loader2,
+  Maximize,
   MessageSquareText,
   Mic,
+  Minimize,
   PencilLine,
   Plus,
   Replace,
@@ -73,13 +68,16 @@ import {
   type CommandMessage,
 } from "@/lib/commands/errors";
 import { OrganizationApi } from "@/lib/organizationApi";
-import { loadReadingComfort } from "@/lib/readingComfort";
+import { loadReadingComfort, textZoom } from "@/lib/readingComfort";
 import { speak, stopSpeaking } from "@/lib/speech";
 
 // La pastille n'affiche aucune réponse : le moteur Markdown n'arrive qu'à la
-// première action, pendant que le serveur travaille.
-const loadMarkdown = () => import("react-markdown");
-const ReactMarkdown = lazy(loadMarkdown);
+// première action, pendant que le serveur travaille. Il est prêt avant la
+// réponse : l'afficher en deux temps changeait la taille en pleine animation.
+let ReactMarkdown: typeof import("react-markdown").default | undefined;
+const loadMarkdown = async () => {
+  ReactMarkdown ??= (await import("react-markdown")).default;
+};
 
 interface Selection {
   text: string;
@@ -141,6 +139,8 @@ export const SelectionBubble: React.FC = () => {
   const [speaking, setSpeaking] = useState(false);
   const [copied, setCopied] = useState(false);
   const [question, setQuestion] = useState("");
+  // Gardé d'une réponse à l'autre : qui lit en grand veut lire en grand.
+  const [large, setLarge] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   // Une réponse arrivée après une nouvelle sélection ne doit pas s'afficher.
   const request = useRef(0);
@@ -182,17 +182,25 @@ export const SelectionBubble: React.FC = () => {
       const size = `${Math.ceil(rect.width)}x${Math.ceil(rect.height)}`;
       if (size === last) return;
       last = size;
-      void commands.selectionBubbleLayout(
+      return commands.selectionBubbleLayout(
         Math.ceil(rect.width),
         Math.ceil(rect.height),
         pinned,
       );
     };
-    layout();
-    const observer = new ResizeObserver(layout);
+    // Windows redimensionne la fenêtre pendant plusieurs images : le mouvement
+    // attend qu'elle soit prête, sinon il saute son début.
+    const moves = element.getAnimations({ subtree: true });
+    moves.forEach((move) => move.pause());
+    const play = () =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => moves.forEach((move) => move.play())),
+      );
+    void Promise.resolve(layout()).then(play, play);
+    const observer = new ResizeObserver(() => void layout());
     observer.observe(element);
     return () => observer.disconnect();
-  }, [selection, view]);
+  }, [selection, view, large]);
 
   // La consigne se tape : la bulle prend le clavier, puis le rend à
   // l'application de l'élève. Cliquer ailleurs pendant ce temps la ferme.
@@ -235,7 +243,9 @@ export const SelectionBubble: React.FC = () => {
     !!c && !preferences.hidden.includes(c.id) && fits(c, text);
 
   const runNova = async (job: Job) => {
-    void loadMarkdown();
+    const markdown = loadMarkdown().catch((error) =>
+      console.error("Failed to load the Markdown view:", error),
+    );
     const id = ++request.current;
     setCopied(false);
     setView({ name: "running", job });
@@ -245,6 +255,7 @@ export const SelectionBubble: React.FC = () => {
         job.instruction,
         text,
       );
+      await markdown;
       if (id !== request.current) return;
       const result = response.text?.trim() ?? "";
       setView(
@@ -412,7 +423,7 @@ export const SelectionBubble: React.FC = () => {
             <Mic size={18} className="shrink-0" />
           </button>
           <MenuLabel>{t("bubble.withNova")}</MenuLabel>
-          <div className="grid grid-cols-4 gap-[3px]">
+          <div className="flex flex-wrap gap-[3px]">
             {NOVA_ACTIONS.map((action) => {
               const { icon: Icon, labelKey } = NOVA_ACTION_DEFS[action];
               return (
@@ -420,7 +431,7 @@ export const SelectionBubble: React.FC = () => {
                   key={action}
                   type="button"
                   onClick={() => act(action, "more")}
-                  className={TILE}
+                  className={`${TILE} min-w-min grow basis-[23%]`}
                 >
                   <Icon size={20} />
                   {t(labelKey)}
@@ -430,14 +441,14 @@ export const SelectionBubble: React.FC = () => {
             <button
               type="button"
               onClick={() => toggleSpeech(text)}
-              className={TILE}
+              className={`${TILE} min-w-min grow basis-[23%]`}
             >
               {speaking ? <Square size={20} /> : <Volume2 size={20} />}
               {speaking ? t("bubble.stop") : t("bubble.read")}
             </button>
           </div>
           <MenuLabel>{t("bubble.sendTo")}</MenuLabel>
-          <div className="grid grid-cols-5 gap-[3px]">
+          <div className="grid grid-cols-5 gap-[3px] *:min-w-0">
             {CHOSEN_GROUPS.map((group) =>
               connectionById(preferences.apps[group]),
             )
@@ -613,14 +624,16 @@ export const SelectionBubble: React.FC = () => {
       )}
 
       {view.name === "result" && (
-        <Shell key="result" width={430}>
+        <Shell key={large ? "large" : "result"} width={large ? 760 : 430}>
           {jobHeader(view.job)}
-          <div className="max-h-[min(320px,var(--bubble-max-h))] overflow-y-auto px-2 pb-1">
+          <div
+            className={`overflow-y-auto px-2 pb-1 ${large ? "max-h-[var(--bubble-large-h)]" : "max-h-[min(320px,var(--bubble-max-h))]"}`}
+          >
             {/* Les modèles répondent en markdown : afficher le gras et les listes, pas les ** (tournage 10/11). */}
-            <div className="bubble-sharpen text-[16.5px] leading-normal [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+*]:mt-2 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5">
-              <Suspense
-                fallback={<p className="whitespace-pre-wrap">{view.result}</p>}
-              >
+            <div
+              className={`bubble-sharpen ${large ? "text-[19px] leading-relaxed" : "text-[16.5px] leading-normal"} [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+*]:mt-2 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5`}
+            >
+              {ReactMarkdown ? (
                 <ReactMarkdown
                   allowedElements={[
                     "p",
@@ -636,7 +649,9 @@ export const SelectionBubble: React.FC = () => {
                 >
                   {view.result}
                 </ReactMarkdown>
-              </Suspense>
+              ) : (
+                <p className="whitespace-pre-wrap">{view.result}</p>
+              )}
             </div>
             <p className="mt-3 text-[13px] text-text-secondary">
               {t("novaCommands.generatedNote")}
@@ -647,7 +662,7 @@ export const SelectionBubble: React.FC = () => {
               {t(view.replaceError.bodyKey)}
             </p>
           )}
-          <footer className="mt-2.5 flex items-center gap-1.5 px-1 pb-0.5">
+          <footer className="mt-2.5 flex flex-wrap items-center gap-1.5 px-1 pb-0.5">
             {selection.editable && view.job.rewrites && (
               <button
                 type="button"
@@ -685,18 +700,19 @@ export const SelectionBubble: React.FC = () => {
               {copied ? <Check size={16} /> : <Copy size={16} />}
               {copied ? t("bubble.copied") : t("bubble.copy")}
             </button>
-            <span className="flex-1" />
-            <IconButton {...speechButton(view.result)} />
-            {logoButton(
-              preferredNotes,
-              t("bubble.saveTo", { app: preferredNotes.name }),
-              () => void openApp(preferredNotes, "", view.result),
-            )}
-            {logoButton(
-              preferredAi,
-              t("bubble.continueIn", { app: preferredAi.name }),
-              () => void openApp(preferredAi, view.job.prompt),
-            )}
+            <span className="ms-auto flex gap-1.5">
+              <IconButton {...speechButton(view.result)} />
+              {logoButton(
+                preferredNotes,
+                t("bubble.saveTo", { app: preferredNotes.name }),
+                () => void openApp(preferredNotes, "", view.result),
+              )}
+              {logoButton(
+                preferredAi,
+                t("bubble.continueIn", { app: preferredAi.name }),
+                () => void openApp(preferredAi, view.job.prompt),
+              )}
+            </span>
           </footer>
         </Shell>
       )}
@@ -779,7 +795,7 @@ export const SelectionBubble: React.FC = () => {
         aria-label={label}
         title={label}
         onClick={onClick}
-        className="nova-press flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full hover:bg-hover"
+        className="nova-press flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-hover"
       >
         <AppLogo connection={connection} size={24} />
       </button>
@@ -808,6 +824,13 @@ export const SelectionBubble: React.FC = () => {
         <h2 className="min-w-0 flex-1 truncate text-[15px] font-[640]">
           {title}
         </h2>
+        {view.name === "result" && (
+          <IconButton
+            icon={large ? Minimize : Maximize}
+            label={t(large ? "bubble.shrink" : "bubble.enlarge")}
+            onClick={() => setLarge(!large)}
+          />
+        )}
         <IconButton
           icon={X}
           label={t("bubble.close")}
@@ -824,7 +847,9 @@ export const SelectionBubble: React.FC = () => {
  */
 function fitToScreen(): void {
   const root = document.documentElement;
-  const zoom = Math.min(1.25, Math.max(1, screen.availWidth / 1600));
+  const zoom =
+    Math.min(1.25, Math.max(1, screen.availWidth / 1600)) *
+    textZoom(loadReadingComfort());
   root.style.zoom = String(zoom);
   root.style.setProperty(
     "--bubble-max-w",
@@ -834,10 +859,15 @@ function fitToScreen(): void {
     "--bubble-max-h",
     `${(screen.availHeight / zoom) * 0.45}px`,
   );
+  // Agrandie, la réponse prend tout l'écran moins l'en-tête et les boutons.
+  root.style.setProperty(
+    "--bubble-large-h",
+    `${Math.max(160, screen.availHeight / zoom - 230)}px`,
+  );
 }
 
 const TILE =
-  "nova-press flex min-w-0 cursor-pointer flex-col items-center gap-1.5 rounded-[13px] px-0.5 py-[9px] text-center text-[13px] font-[530] leading-tight hover:bg-hover";
+  "nova-press flex cursor-pointer flex-col items-center gap-1.5 rounded-[13px] px-0.5 py-[9px] text-center text-[13px] font-[530] leading-tight hover:bg-hover";
 const FIELD =
   "flex min-h-10 items-center gap-2.5 rounded-control border border-hairline bg-inset px-3 text-[14.5px]";
 const BUTTON =

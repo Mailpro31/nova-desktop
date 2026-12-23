@@ -5,6 +5,7 @@ import {
   DEFAULT_READING_COMFORT,
   parseReadingComfort,
   readingComfortStyle,
+  textZoom,
 } from "./readingComfort";
 
 /**
@@ -52,18 +53,13 @@ describe("lecture des réglages enregistrés", () => {
 });
 
 describe("ce que les réglages changent à l'écran", () => {
-  test("la taille du texte agrandit toute l'interface", () => {
-    expect(readingComfortStyle({ ...DEFAULT_READING_COMFORT }).fontSize).toBe(
-      "15px",
-    );
-    expect(
-      readingComfortStyle({ ...DEFAULT_READING_COMFORT, textSize: "large" })
-        .fontSize,
-    ).toBe("17px");
-    expect(
-      readingComfortStyle({ ...DEFAULT_READING_COMFORT, textSize: "larger" })
-        .fontSize,
-    ).toBe("19px");
+  test("la taille du texte agrandit toute la fenêtre", () => {
+    const zoom = (textSize: "normal" | "large" | "larger") =>
+      textZoom({ ...DEFAULT_READING_COMFORT, textSize });
+    // Un texte de 15 px passe à 17, puis à 19.
+    expect(zoom("normal") * 15).toBe(15);
+    expect(zoom("large") * 15).toBeCloseTo(17);
+    expect(zoom("larger") * 15).toBeCloseTo(19);
   });
 
   test("l'espacement le plus large reprend les valeurs WCAG 1.4.12", () => {
@@ -109,7 +105,6 @@ describe("ce que les réglages changent à l'écran", () => {
 
     expect(root.dataset.readingSpacing).toBe("wide");
     expect(root.dataset.readingFont).toBe("readable");
-    expect(set.get("--reading-font-size")).toBe("17px");
     expect(set.get("--reading-letter-spacing")).toBe("0.05em");
   });
 });

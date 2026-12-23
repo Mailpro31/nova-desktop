@@ -9,7 +9,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     // Planche de fondation : creux + filet de contour, rayon 14 px, hauteur de
     // contrôle fixe. Le texte d'un champ est du corps, pas du gras.
     const baseClasses =
-      "text-sm text-text bg-inset border border-hairline rounded-control text-start " +
+      "text-sm font-normal text-text bg-inset border border-hairline rounded-control text-start text-ellipsis " +
       "placeholder:text-text-secondary transition-colors duration-[120ms]";
 
     const interactiveClasses = disabled

@@ -35,6 +35,9 @@ const icon = (...strokes: Stroke[]): IconType =>
     );
   };
 
+export const Maximize = /* @__PURE__ */ icon(
+  "M21 9V3h-6M3 15v6h6M21 3l-7.5 7.5M10.5 13.5 3 21",
+);
 export const TriangleAlert = /* @__PURE__ */ icon(
   "M12 9v5M12 21.41H5.94c-3.47 0-4.92-2.48-3.24-5.51l3.12-5.62L8.76 5c1.78-3.21 4.7-3.21 6.48 0l2.94 5.29 3.12 5.62c1.68 3.03.22 5.51-3.24 5.51H12v-.01Z",
   ["M11.995 17h.009", 2],
@@ -299,4 +302,7 @@ export const CircleHelp = /* @__PURE__ */ icon(
   "M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z",
   "M9.7 9.6a2.3 2.3 0 1 1 3.7 1.8c-.8.6-1.4 1.1-1.4 2.1",
   ["M12 16.5h.01", 2],
+);
+export const Minimize = /* @__PURE__ */ icon(
+  "M13.5 4.5v6h6M13.5 10.5 21 3M10.5 19.5v-6h-6M10.5 13.5 3 21",
 );

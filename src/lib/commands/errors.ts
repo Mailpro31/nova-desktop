@@ -26,6 +26,7 @@ export type ClientCommandError =
   | "emptyResult"
   | "refused"
   | "refusedFormula"
+  | "notUnderstood"
   | "paused"
   | "budgetPaused";
 
@@ -49,6 +50,10 @@ const CLIENT_MESSAGES: Record<ClientCommandError, CommandMessage> = {
   refusedFormula: {
     titleKey: "novaCommands.error.refusedFormulaTitle",
     bodyKey: "novaCommands.error.refusedFormula",
+  },
+  notUnderstood: {
+    titleKey: "novaCommands.error.notUnderstoodTitle",
+    bodyKey: "novaCommands.error.notUnderstood",
   },
   paused: {
     titleKey: "novaCommands.error.pausedTitle",
@@ -87,11 +92,19 @@ export function isCommandRefusal(error: unknown): boolean {
  * sien : sur le RTX (06/10), le petit modèle n'a jamais recopié « rho fois V
  * fois L divisé par mu », même quand la consigne citait la phrase. L'élève
  * doit savoir que c'est la formule, et où la retrouver.
+ *
+ * Un nombre, une date, une unité ou une personne changés : c'est dit. Tous les
+ * autres motifs (réponse vide, bavarde, dans une autre langue…) veulent dire
+ * que Nova n'a pas su quoi faire du texte, le cas d'une suite de lettres.
  */
 export function refusalMessage(error: unknown): ClientCommandError {
-  return /"reason"\s*:\s*"formula-changed"/u.test(errorText(error))
-    ? "refusedFormula"
-    : "refused";
+  const reason = /"reason"\s*:\s*"([a-z]+)-/u.exec(errorText(error))?.[1];
+  if (reason === "formula") return "refusedFormula";
+  return ["number", "date", "unit", "exam", "person", "negation"].includes(
+    reason ?? "",
+  )
+    ? "refused"
+    : "notUnderstood";
 }
 
 function errorText(error: unknown): string {

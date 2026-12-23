@@ -513,6 +513,8 @@ function App() {
   const toaster = (
     <Toaster
       duration={NOTICE_DURATION_MS}
+      // En bas à droite, il couvrait le bouton principal des dialogues.
+      position="top-center"
       theme="system"
       icons={{
         success: <CircleCheck size={18} strokeWidth={2} aria-hidden="true" />,

@@ -13,7 +13,7 @@ export const Textarea: React.FC<TextareaProps> = ({
   // Même grammaire que Input : creux, filet de contour, rayon 14 px, focus
   // visible. Seule la hauteur minimale change entre les variantes.
   const baseClasses =
-    "text-sm text-text leading-relaxed bg-inset border border-hairline rounded-control text-start resize-y " +
+    "text-sm font-normal text-text leading-relaxed bg-inset border border-hairline rounded-control text-start resize-y " +
     "placeholder:text-text-secondary transition-colors duration-[120ms] hover:border-hairline-strong " +
     "focus:outline-2 focus:outline-offset-0 focus:outline-accent " +
     "disabled:opacity-40 disabled:cursor-not-allowed";

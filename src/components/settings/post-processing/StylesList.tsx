@@ -232,7 +232,7 @@ export const StylesList: React.FC = () => {
         )}
       </Card>
 
-      <ul className="mt-[18px] grid grid-cols-2 gap-3.5 min-[860px]:grid-cols-3">
+      <ul className="mt-[18px] grid grid-cols-[repeat(auto-fill,minmax(min(100%,210px),1fr))] gap-3.5 min-[860px]:grid-cols-3">
         {styles.map((style, index) => (
           <li
             key={style.id}
