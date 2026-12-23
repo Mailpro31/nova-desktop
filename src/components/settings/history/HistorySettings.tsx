@@ -231,7 +231,6 @@ export const HistorySettings: React.FC = () => {
       name: t(BUCKET_LABEL[bucket]),
       entries: list,
     }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [found, limit, query, filter, courses, t, i18n.language]);
 
   const remove = async (id: number) => {

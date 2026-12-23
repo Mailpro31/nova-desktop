@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { isTextFile } from "./snippets";
+import { imageExtension, isTextFile, snippetPreview } from "./snippets";
 
 describe("snippet importé d'un fichier", () => {
   test("un fichier texte se lit, par son type ou son extension", () => {
@@ -22,8 +22,7 @@ describe("snippet importé d'un fichier", () => {
 });
 
 describe("snippet avec une image", () => {
-  test("une image se reconnaît par son type ou son extension", async () => {
-    const { imageExtension } = await import("./OrganizationSnippetsSection");
+  test("une image se reconnaît par son type ou son extension", () => {
     expect(imageExtension("schema.png", "image/png")).toBe("png");
     expect(imageExtension("photo.JPEG", "")).toBe("jpg");
     expect(imageExtension("anim", "image/gif")).toBe("gif");
@@ -31,8 +30,7 @@ describe("snippet avec une image", () => {
     expect(imageExtension("dessin.svg", "image/svg+xml")).toBeNull();
   });
 
-  test("dans la liste, une image se lit 🖼", async () => {
-    const { snippetPreview } = await import("./OrganizationSnippetsSection");
+  test("dans la liste, une image se lit 🖼", () => {
     expect(snippetPreview("Le schéma : {{image:0123456789abcdef.png}}")).toBe(
       "Le schéma : 🖼",
     );

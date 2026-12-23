@@ -139,7 +139,7 @@ fn place(
 
 #[cfg(target_os = "windows")]
 mod platform {
-    use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+    use std::sync::atomic::{AtomicBool, AtomicIsize, AtomicU32, Ordering};
     use std::sync::{mpsc, Mutex};
     use std::time::{Duration, Instant};
 
@@ -179,6 +179,11 @@ mod platform {
     static LAST_TEXT: Mutex<String> = Mutex::new(String::new());
     /// Le processus d'où vient la sélection affichée.
     static TARGET_PID: AtomicU32 = AtomicU32::new(0);
+    /// Sa fenêtre. Une consigne dictée dans la bulle change la cible du collage
+    /// (`input`) : la bulle garde la sienne pour y revenir.
+    static TARGET_WINDOW: AtomicIsize = AtomicIsize::new(0);
+    /// L'élève écrit une consigne : la bulle a le clavier.
+    static FOCUSED: AtomicBool = AtomicBool::new(false);
 
     enum Signal {
         Press(i32, i32),
@@ -418,6 +423,7 @@ mod platform {
                     TARGET_PID.store(pid, Ordering::Relaxed);
                     // Retenue pour « Remplacer » : le clic dans la bulle peut lui donner le focus.
                     crate::input::remember_text_target();
+                    TARGET_WINDOW.store(crate::input::text_target(), Ordering::Relaxed);
                     let payload = ShowPayload {
                         text,
                         editable,
@@ -435,7 +441,7 @@ mod platform {
                     }
                     if escape || !PINNED.load(Ordering::Relaxed) {
                         hide(&app);
-                    } else {
+                    } else if !FOCUSED.load(Ordering::Relaxed) {
                         // Alt+Tab vers une autre application.
                         hide_if_app_changed(&app);
                     }
@@ -538,9 +544,32 @@ mod platform {
         VISIBLE.store(false, Ordering::Relaxed);
         PINNED.store(false, Ordering::Relaxed);
         if let Some(window) = app.get_webview_window(LABEL) {
+            if FOCUSED.swap(false, Ordering::Relaxed) {
+                let _ = window.set_focusable(false);
+            }
             let _ = window.hide();
             let _ = app.emit_to(LABEL, HIDE_EVENT, ());
         }
+    }
+
+    pub fn focus(app: &AppHandle, focused: bool) {
+        let Some(window) = app.get_webview_window(LABEL) else {
+            return;
+        };
+        if focused {
+            FOCUSED.store(true, Ordering::Relaxed);
+            let _ = window.set_focusable(true);
+            let _ = window.set_focus();
+        } else if FOCUSED.swap(false, Ordering::Relaxed) {
+            let _ = window.set_focusable(false);
+            restore_target();
+        }
+    }
+
+    /// Ramène devant la fenêtre d'où vient la sélection.
+    pub fn restore_target() {
+        crate::input::set_text_target(TARGET_WINDOW.load(Ordering::Relaxed));
+        crate::input::restore_text_target();
     }
 
     /// Place la bulle contre la ligne sélectionnée, dans la zone de travail de
@@ -622,6 +651,10 @@ mod platform {
 
     pub fn hide(_app: &AppHandle) {}
 
+    pub fn focus(_app: &AppHandle, _focused: bool) {}
+
+    pub fn restore_target() {}
+
     pub fn still_selected(_app: &AppHandle, _original: &str) -> bool {
         true
     }
@@ -656,10 +689,18 @@ pub fn selection_bubble_hide(app: AppHandle) {
     platform::hide(&app);
 }
 
+/// Donne le clavier à la bulle le temps d'écrire une consigne, puis le rend à
+/// l'application de l'élève.
+#[tauri::command(async)]
+#[specta::specta]
+pub fn selection_bubble_focus(app: AppHandle, focused: bool) {
+    platform::focus(&app, focused);
+}
+
 /// Remplace la sélection de l'élève par `result` (Corriger, Simplifier).
 ///
-/// La bulle n'a jamais pris le focus : la sélection est toujours active dans
-/// l'application, et le collage la remplace. Refusé si la fenêtre a changé.
+/// La sélection est toujours active dans l'application, même si la bulle a pris
+/// le clavier un moment : le collage la remplace. Refusé si la fenêtre a changé.
 ///
 /// `async` : sur le fil principal, COM est déjà en mode STA et relire la
 /// sélection échoue toujours ; « Remplacer » répondait « Fenêtre changée ».
@@ -673,7 +714,7 @@ pub fn selection_bubble_replace(
 ) -> Result<(), CommandError> {
     // Avant de relire la sélection : ramener la fenêtre de l'élève si la bulle a pris le
     // focus au clic (sinon on lisait la bulle et on affichait « Fenêtre changée »).
-    crate::input::restore_text_target();
+    platform::restore_target();
     if !platform::still_selected(&app, &original) {
         return Err(CommandError::TargetChanged);
     }

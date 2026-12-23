@@ -4,8 +4,18 @@ import { groupWords, saveWord } from "./wordList";
 const vocabulary = {
   shared: [],
   personal: [
-    { id: 1, term: "navier stokes", replacement: "Navier-Stokes", source: "personal" },
-    { id: 2, term: "navié stoque", replacement: "Navier-Stokes", source: "learned" },
+    {
+      id: 1,
+      term: "navier stokes",
+      replacement: "Navier-Stokes",
+      source: "personal",
+    },
+    {
+      id: 2,
+      term: "navié stoque",
+      replacement: "Navier-Stokes",
+      source: "learned",
+    },
     { id: 3, term: "NACA", replacement: "NACA", source: "learned" },
   ],
   snippets: [

@@ -15,12 +15,12 @@ export type NovaActionId =
   | "quiz";
 
 export const NOVA_ACTIONS: NovaActionId[] = [
-  "explain",
-  "summarize",
-  "simplify",
-  "words",
   "improve",
+  "simplify",
   "translate",
+  "summarize",
+  "explain",
+  "words",
   "quiz",
 ];
 

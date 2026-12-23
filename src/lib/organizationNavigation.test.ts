@@ -156,18 +156,9 @@ describe("Already linked", () => {
 
   test("the organization is shown instead of a second connect action", () => {
     const source = code(CONNECTION);
-    expect(source).toContain("const linked = Boolean(session)");
-    // L'action de connexion vit dans la branche non liée.
+    // Compte lié : la ligne disparaît, « Mon école » prend le relais.
+    expect(source).toContain("if (session) return null;");
     expect(source).toContain('t("organizationConnection.connect")');
-  });
-
-  test("the connection status is stated, not guessed", async () => {
-    const { default: fr } = await import("../i18n/locales/en/translation.json");
-    const connection = (fr as Record<string, Record<string, string>>)
-      .organizationConnection;
-    expect(connection.connected).toBeTruthy();
-    expect(connection.local.toLowerCase()).toContain("offline");
-    expect(connection.signedOut).toBeTruthy();
   });
 
   test("reconnecting after a sign-out needs no onboarding replay", () => {
@@ -179,15 +170,8 @@ describe("Already linked", () => {
 });
 
 describe("Personal is untouched", () => {
-  test("the surface is rendered in the General tab", () => {
-    const source = code(CONFIGURATION);
-    const organizationTab = source.slice(
-      source.indexOf("const OrganizationGeneralTab"),
-    );
-    expect(organizationTab).toContain("<OrganizationConnectionSettings />");
-    expect(source).toContain(
-      '{tab === "general" && <OrganizationGeneralTab />}',
-    );
+  test("the surface is rendered in Settings", () => {
+    expect(code(CONFIGURATION)).toContain("<OrganizationConnectionSettings />");
   });
 });
 
@@ -197,16 +181,15 @@ describe("Organization navigation", () => {
       .slice(code(SIDEBAR).indexOf("const ORGANIZATION_PRIMARY"))
       .slice(0, 200);
 
-  test("AI Skills is listed among the Organization destinations", () => {
-    // Déclarer une section ne suffit pas : la barre gérée suit une liste
-    // explicite, et c'est ce qui l'avait fait disparaître en recette.
-    expect(primaryList()).toContain('"aiskilltools"');
+  test("the menu holds the five pages chosen on 23/12", () => {
+    expect(primaryList().slice(0, primaryList().indexOf("];"))).toMatch(
+      /"home",\s+"history",\s+"postprocessing",\s+"words",\s+"connections",/,
+    );
   });
 
-  test("the learning screen keeps its own entry, renamed", () => {
-    // L'entree existe toujours et reste listee. Son libelle est desormais
+  test("the learning screen stays declared, renamed", () => {
+    // L'entree existe toujours, hors du menu. Son libelle est desormais
     // « Nova Commands » : « Learn » designe l'ecran Learn, qui a le sien.
-    expect(primaryList()).toContain('"aiskills"');
     const source = code(SIDEBAR).replace(/\s+/g, " ");
     expect(source).toContain(
       'labelKey: "sidebar.novaCommands", campusLabelKey: undefined, icon: BookOpen, component: AiSkillsSettings,',

@@ -7,15 +7,12 @@
     "cancel": "Cancelar"
   },
   "sidebar": {
-    "general": "Geral",
     "models": "Desempenho",
-    "advanced": "Avançado",
     "postProcessing": "Estilos",
     "meeting": "Reunião",
     "history": "Histórico",
     "prompts": "Prompts",
     "structuredNotes": "Notas estruturadas",
-    "about": "Sobre",
     "personalization": "Personalização",
     "home": "Início",
     "configuration": "Configuração",
@@ -264,44 +261,18 @@
       "title": "Configurações de {{model}}"
     },
     "general": {
-      "title": "Geral",
       "shortcut": {
-        "title": "Atalhos do Nova",
-        "description": "Configure atalhos de teclado para iniciar a gravação de voz para texto",
-        "loading": "Carregando atalhos...",
-        "none": "Nenhum atalho configurado",
-        "notFound": "Atalho não encontrado",
         "pressKeys": "Pressione as teclas...",
-        "bindings": {
-          "transcribe": {
-            "name": "Atalho de Transcrição",
-            "description": "O atalho de teclado para gravar e transcrever sua voz."
-          },
-          "cancel": {
-            "name": "Atalho de Cancelar",
-            "description": "O atalho de teclado para cancelar a gravação atual."
-          },
-          "transcribe_with_post_process": {
-            "name": "Ditado com Estilo",
-            "description": "Grava e aplica o Estilo escolhido, mesmo com a reformulação desativada."
-          }
-        },
         "errors": {
-          "restore": "Falha ao restaurar atalho original",
           "set": "Falha ao definir atalho: {{error}}",
           "reset": "Falha ao redefinir atalho para o valor original"
         }
       },
       "language": {
         "title": "Idioma",
-        "description": "Selecione o idioma para reconhecimento de fala. Auto detectará automaticamente o idioma, enquanto selecionar um idioma específico pode melhorar a precisão para esse idioma.",
         "searchPlaceholder": "Buscar idiomas...",
         "noResults": "Nenhum idioma encontrado",
         "auto": "Auto"
-      },
-      "pushToTalk": {
-        "label": "Pressionar para Falar",
-        "description": "Segure para gravar, solte para parar"
       }
     },
     "models": {
@@ -323,26 +294,8 @@
       }
     },
     "sound": {
-      "title": "Som",
-      "microphone": {
-        "title": "Microfone",
-        "description": "Selecione seu dispositivo de microfone preferido",
-        "placeholder": "Selecionar microfone...",
-        "loading": "Carregando..."
-      },
-      "audioFeedback": {
-        "label": "Feedback de Áudio",
-        "description": "Reproduzir som quando a gravação iniciar e parar"
-      },
-      "outputDevice": {
-        "title": "Dispositivo de Saída",
-        "description": "Selecione seu dispositivo de saída de áudio preferido para sons de feedback",
-        "placeholder": "Selecionar dispositivo de saída...",
-        "loading": "Carregando..."
-      },
       "volume": {
-        "title": "Volume",
-        "description": "Ajustar o volume dos sons de feedback de áudio"
+        "title": "Volume"
       }
     },
     "advanced": {
@@ -393,18 +346,7 @@
         "description": "Exibir o ícone do Nova na bandeja do sistema."
       },
       "overlay": {
-        "style": {
-          "title": "Indicador de gravação",
-          "description": "Escolha o indicador de gravação: «Nenhum» oculta-o, «Mínimo» mostra uma pastilha compacta e «Em direto» mostra a transcrição em tempo real enquanto fala (apenas modelos com streaming — procure o distintivo «Streaming» no seletor de modelos). No Linux recomenda-se «Nenhum».",
-          "options": {
-            "none": "Nenhum",
-            "minimal": "Mínimo",
-            "live": "Em direto"
-          }
-        },
         "position": {
-          "title": "Posição da Sobreposição",
-          "description": "Exibir sobreposição de feedback visual durante gravação e transcrição. No Linux, 'Nenhum' é recomendado.",
           "options": {
             "bottom": "Inferior",
             "top": "Superior"
@@ -472,7 +414,6 @@
         "title": "Palavras Personalizadas",
         "description": "Adicione palavras que são frequentemente mal ouvidas ou mal escritas durante a transcrição. O sistema irá automaticamente corrigir palavras semelhantes para corresponder à sua lista.",
         "placeholder": "Adicionar uma palavra",
-        "add": "Adicionar",
         "remove": "Remover {{word}}",
         "duplicate": "\"{{word}}\" já existe"
       },
@@ -530,14 +471,9 @@
         "selectPrompt": "Selecionar um prompt",
         "createNew": "Criar Novo Prompt",
         "promptLabel": "Rótulo do Prompt",
-        "promptLabelPlaceholder": "Digite o nome do prompt",
-        "promptInstructions": "Instruções do Prompt",
-        "promptInstructionsPlaceholder": "Escreva as instruções para executar após a transcrição. Exemplo: Melhore a gramática e clareza do seguinte texto: ${output}",
         "promptTip": "Dica: Use <code>${output}</code> para inserir o texto transcrito no seu prompt.",
-        "updatePrompt": "Atualizar Prompt",
         "deletePrompt": "Excluir Prompt",
         "createPrompt": "Criar Prompt",
-        "cancel": "Cancelar",
         "selectToEdit": "Selecione um prompt acima para visualizar e editar seus detalhes.",
         "createFirst": "Clique em 'Criar Novo Prompt' acima para criar seu primeiro prompt de pós-processamento.",
         "badgeAuto": "Automático",
@@ -548,13 +484,9 @@
         "copySuffix": "cópia"
       },
       "autoStyle": {
-        "addRule": "Adicionar regra",
-        "blocklistLabel": "Aplicações ignoradas (privacidade)",
-        "blocklistTip": "Separadas por vírgulas. Estas aplicações nunca são inspecionadas (p. ex., banca, gestor de palavras-passe). Os gestores de palavras-passe comuns já estão excluídos por predefinição.",
         "description": "O Nova escolhe o Estilo por si com base na aplicação em primeiro plano (por exemplo, um Estilo de e-mail numa aplicação de correio, um Estilo de prompt no ChatGPT). A janela ativa é lida no momento do ditado e depois esquecida — nada é guardado.",
         "keywordPlaceholder": "Palavra-chave (nome da aplicação ou separador)",
         "option": "Automático",
-        "rulesLabel": "Regras personalizadas",
         "save": "Guardar"
       },
       "enable": {
@@ -622,14 +554,6 @@
       "replayVoice": "Ouvir novamente a minha voz"
     },
     "debug": {
-      "logDirectory": {
-        "title": "Diretório de Logs",
-        "description": "Local onde os arquivos de log são armazenados"
-      },
-      "updateChecks": {
-        "label": "Verificar Atualizações",
-        "description": "Verificar automaticamente novas versões do Nova"
-      },
       "historyLimit": {
         "title": "Limite de Histórico",
         "description": "Número máximo de entradas de histórico a manter",
@@ -645,21 +569,9 @@
         "months3": "Após 3 meses",
         "placeholder": "Selecionar período de retenção..."
       },
-      "alwaysOnMicrophone": {
-        "label": "Microfone Sempre Ativo",
-        "description": "Manter microfone ativo para resposta mais rápida"
-      },
-      "clamshellMicrophone": {
-        "title": "Microfone em Modo Fechado",
-        "description": "Microfone a usar quando a tampa do laptop está fechada"
-      },
       "postProcessingToggle": {
         "label": "Pós-Processamento",
         "description": "Habilitar refinamento de texto com IA após a transcrição"
-      },
-      "muteWhileRecording": {
-        "label": "Silenciar Durante Gravação",
-        "description": "Silenciar áudio do sistema durante a gravação"
       },
       "appendTrailingSpace": {
         "label": "Adicionar Espaço Final",
@@ -679,15 +591,9 @@
     "about": {
       "title": "Sobre",
       "version": {
-        "title": "Versão",
         "description": "Versão atual do Nova"
       },
-      "appDataDirectory": {
-        "title": "Diretório de Dados do App",
-        "description": "Local onde o Nova armazena seus dados"
-      },
       "sourceCode": {
-        "title": "Código Fonte",
         "description": "Visualizar código fonte e contribuir",
         "button": "Ver no GitHub"
       },
@@ -709,9 +615,7 @@
         "description": "Mostrar notas de versão após atualizações do Nova"
       },
       "restart": {
-        "title": "Reiniciar o Nova",
-        "description": "Fecha e reabre a aplicação. Útil depois de a sua organização publicar novos conteúdos.",
-        "button": "Reiniciar"
+        "title": "Reiniciar o Nova"
       },
       "credits": {
         "title": "Créditos",
@@ -723,8 +627,6 @@
       "subtitle": "Uma visão geral do seu uso do Nova."
     },
     "readingComfort": {
-      "title": "Conforto de leitura",
-      "description": "Tornar o texto do Nova mais fácil de ler e ouvir as suas notas em voz alta.",
       "textSize": {
         "title": "Tamanho do texto",
         "normal": "Normal",
@@ -753,13 +655,6 @@
         "try": "Experimentar",
         "sample": "É assim que o Nova vai ler as suas notas em voz alta."
       }
-    },
-    "voiceCalibration": {
-      "title": "A minha voz",
-      "descriptionGain": "O Nova aumenta a sua voz em {{db}} dB.",
-      "descriptionNone": "Sem ajuste: a sua voz chega tal como é.",
-      "recalibrate": "Recalibrar a minha voz",
-      "reset": "Repor"
     }
   },
   "footer": {
@@ -783,12 +678,8 @@
     "loading": "Carregando...",
     "delete": "Excluir",
     "close": "Fechar",
-    "open": "Abrir",
     "copy": "Copiar",
-    "noOptionsFound": "Nenhuma opção encontrada",
     "cancel": "Cancelar",
-    "remove": "Remover",
-    "selectOption": "Escolher uma opção…",
     "back": "Voltar"
   },
   "accessibility": {
@@ -804,7 +695,6 @@
     "postProcessFallback": "O texto original foi colado.",
     "cpuOnlyModeTitle": "Aceleração de GPU desativada",
     "cpuOnlyMode": "O driver gráfico bloqueou o motor do Nova num arranque anterior, por isso a transcrição agora usa o CPU — mais lenta, mas funcional. Atualize o driver gráfico e reative a GPU em Definições → Configuração → Avançado.",
-    "loadDirectory": "Erro ao carregar diretório: {{error}}",
     "micPermissionDeniedTitle": "Acesso ao microfone negado",
     "micPermissionDenied": {
       "generic": "O acesso ao microfone foi negado pelo sistema operacional. Conceda a permissão do microfone nas configurações do sistema.",
@@ -825,13 +715,7 @@
     "microphoneNotFoundTitle": "Microfone não encontrado",
     "microphoneNotFound": "\"{name}\" não está disponível — o microfone padrão é usado."
   },
-  "appLanguage": {
-    "title": "Idioma da Aplicação",
-    "description": "Alterar o idioma da interface do Nova"
-  },
   "theme": {
-    "title": "Tema do aplicativo",
-    "description": "Escolha se o Nova segue o tema do sistema ou permanece claro ou escuro",
     "options": {
       "system": "Sistema",
       "light": "Claro",
@@ -983,36 +867,23 @@
       }
     },
     "account": {
-      "server": "Servidor",
-      "email": "Conectado como",
       "role": "Função",
       "access": "Administração",
       "securityRoles": {
         "organization_admin": "Administrador da organização",
         "it_admin": "Administrador de TI"
       },
-      "cohort": "Turma",
-      "groups": "Seus grupos",
       "logout": "Sair",
       "logoutConfirmTitle": "Terminar sessão na sua organização?",
       "logoutConfirmDescription": "Terá de iniciar sessão novamente para usar o que a sua organização disponibiliza. Tem a certeza?",
       "logoutConfirmButton": "Sair",
-      "refresh": "Atualizar",
       "checking": "Verificando a conexão…"
     },
     "errors": {
       "network": "Não foi possível acessar o servidor. Verifique o endereço e a sua conexão."
     },
     "settings": {
-      "aboutSubtitle": "Informações e ferramentas de diagnóstico do Nova.",
-      "shortcuts": {
-        "title": "Atalhos de teclado",
-        "description": "Configure como você inicia o ditado"
-      },
-      "sound": {
-        "title": "Som",
-        "description": "Microfone, sons de retorno e volume"
-      }
+      "aboutSubtitle": "Informações e ferramentas de diagnóstico do Nova."
     },
     "styles": {
       "subtitle": "Escolha ou personalize o estilo de escrita aplicado aos seus ditados.",
@@ -1032,60 +903,25 @@
       "title": "Estilos de escrita"
     },
     "dictionary": {
-      "title": "Dicionário",
-      "description": "Vocabulário compartilhado pela organização e léxico pessoal.",
-      "sharedTitle": "Vocabulário da organização",
       "sharedDescription": "Termos e grafias recomendados pela sua organização (somente leitura).",
-      "sharedEmpty": "Nenhum vocabulário compartilhado pela organização.",
-      "sharedBadge": "Organização",
-      "personalTitle": "Vocabulário pessoal",
-      "personalDescription": "Suas siglas, nomes próprios ou jargão da área.",
-      "personalEmpty": "Ainda não há termos pessoais. Adicione suas expressões abaixo.",
-      "learnedBadge": "Aprendido",
-      "manualBadge": "Pessoal",
-      "termLabel": "Termo",
-      "termPlaceholder": "Ex.: NASA",
-      "replacementLabel": "Correção / Substituição (opcional)",
-      "replacementPlaceholder": "Ex.: Administração Nacional da Aeronáutica e Espaço",
-      "addTerm": "Adicionar termo",
-      "exportCsv": "Exportar CSV",
-      "importCsv": "Importar CSV",
       "importSuccess": "{{count}} termo(s) importado(s) com sucesso.",
-      "analyzeDoc": "Analisar documento",
-      "analyzeDocTitle": "Analisar um documento existente",
-      "analyzeDocDescription": "Envie um documento de texto ao servidor da sua instituição para extrair vocabulário e nomes próprios. Só os termos extraídos são guardados — o documento não é conservado.",
-      "analyzeDocPlaceholder": "Cole o texto de um documento ou solte um arquivo de texto...",
-      "analyzeDocButton": "Iniciar análise",
       "analyzeSuccess": "{{count}} novo(s) termo(s) extraído(s) e adicionado(s)!",
       "analyzeEmpty": "Nenhum termo novo encontrado no documento.",
       "analyzing": "Analisando o vocabulário com IA…",
-      "chooseDocument": "Escolher um documento (PDF, Word, PowerPoint)",
       "foundTerms": "Termos encontrados: desmarque os que quer excluir",
-      "addKept": "Adicionar os termos marcados ({{count}})",
-      "learnedHint": "Aprendido com as suas correções. Remova-o com o caixote."
+      "addKept": "Adicionar os termos marcados ({{count}})"
     },
     "snippets": {
-      "title": "Trechos de voz",
-      "description": "Associe uma frase curta falada a um texto longo ou recorrente.",
-      "empty": "Nenhum trecho de voz configurado.",
-      "triggerLabel": "Frase falada",
       "triggerPlaceholder": "Ex.: meu link de reunião",
       "aliases": "Várias formas de o dizer? Separe-as com uma vírgula: «{{example}}».",
       "contentLabel": "Texto inserido",
-      "contentPlaceholder": "Ex.: https://meet.google.com/abc-def-ghi",
-      "add": "Adicionar trecho",
-      "tip": "Dica: diga “{{trigger}}” durante o ditado para inserir suas informações na hora!",
-      "values": "No texto inserido, {{date}} e {{time}} tornam-se a data e a hora do ditado.",
-      "importFile": "Importar um arquivo de texto",
       "fileNotText": "Este arquivo não é texto. Escolha um arquivo .txt ou .md.",
       "fileTooLong": "Este arquivo ultrapassa {{max}} caracteres.",
-      "importImage": "Adicionar uma imagem",
       "imageTooLarge": "Esta imagem ultrapassa {{max}} MB.",
       "imageFailed": "Não foi possível salvar a imagem. Use uma imagem PNG, JPEG, GIF ou WebP."
     },
     "studyMarkers": {
       "title": "Marcadores de voz",
-      "description": "Assinale o que importa durante a aula, apenas dizendo.",
       "rule": "Diga o marcador logo no início do ditado e faça uma pausa curta: «{{example}}» O Nova coloca-o no topo da nota, sem o reformular.",
       "blocksTitle": "Blocos de aula",
       "numbering": "Os exemplos e exercícios numeram-se sozinhos durante uma aula. Diga «{{example}}» para escolher o número.",
@@ -1099,10 +935,8 @@
       "title": "Regras de formatação",
       "description": "Regras aplicadas automaticamente ao reformular seus ditados.",
       "sharedTitle": "Regras da organização",
-      "sharedDescription": "Diretrizes de estilo e formatação definidas pela sua organização (somente leitura).",
       "sharedEmpty": "Nenhuma regra da organização configurada.",
       "personalTitle": "Regras pessoais",
-      "personalDescription": "Suas próprias diretrizes de formatação.",
       "personalEmpty": "Nenhuma regra de formatação pessoal configurada.",
       "rulePlaceholder": "Ex.: Escreva todas as porcentagens em algarismos seguidos do símbolo %",
       "addRule": "Adicionar regra"
@@ -1110,11 +944,9 @@
     "files": {
       "title": "Transcrever um arquivo",
       "description": "Largue um ficheiro de áudio para o transcrever com o servidor da sua organização.",
-      "actionButton": "Transcrever um arquivo",
       "dropzone": "Solte uma gravação de áudio aqui ou clique para procurar",
       "supportedFormats": "Formatos compatíveis: WAV, MP3, M4A, OGG",
       "transcribing": "Transcrevendo o arquivo de áudio no servidor…",
-      "copiedToClipboard": "Transcrição copiada para a área de transferência e salva no histórico!",
       "error": "Não foi possível transcrever o arquivo de áudio."
     },
     "sessionExpiredTitle": "Sessão expirada",
@@ -1146,19 +978,12 @@
       "connect": "Continuar com {{provider}}"
     },
     "personalization": {
-      "description": "Ajuste a aparência e a interação do Nova sem alterar as regras da sua organização.",
-      "orb": "Orbe do Nova",
-      "orbColor": "Cor do orbe",
-      "orbDescription": "Escolha a cor de destaque do dock do Nova e do indicador de gravação.",
-      "alwaysVisible": "Sempre mostrar a bolha",
-      "alwaysVisibleDescription": "Mantenha visível o indicador compacto do Nova. Ele só recebe cliques quando o ponteiro está sobre ele."
+      "description": "Ajuste a aparência e a interação do Nova sem alterar as regras da sua organização."
     },
     "organization": {
       "title": "Organização",
       "subtitle": "A sua organização, o que disponibiliza e para onde vão os seus dados.",
-      "connection": "Ligação",
-      "managedBy": "Gerido por {{organization}}",
-      "identityTitle": "Identidade"
+      "managedBy": "Gerido por {{organization}}"
     },
     "provides": {
       "title": "O que a sua organização disponibiliza",
@@ -1225,7 +1050,6 @@
       "failed": "Não foi possível enviar o relatório. Verifique a ligação à sua escola e tente novamente."
     },
     "diagnostic": {
-      "title": "Relatório de diagnóstico",
       "description": "Um ficheiro para entregar ao seu administrador. Descreve a versão, a máquina, a ligação ao servidor e os tempos medidos. Não contém qualquer ditado, histórico, valor pessoal nem token de sessão.",
       "save": "Guardar o relatório",
       "saved": "Relatório guardado.",
@@ -1386,25 +1210,19 @@
       }
     },
     "active": {
-      "title": "Ativo",
       "style": "Estilo de escrita",
       "styleAutomatic": "Automático",
-      "engine": "Motor",
       "microphone": "Microfone",
       "lastDictation": "Último ditado"
     },
     "engine": {
-      "local-fallback": "Este computador",
-      "local": "Este computador",
-      "organization": "O servidor da sua organização",
-      "organizationWithOnlineAi": "Servidor da sua organização + IA online"
+      "organization": "O servidor da sua organização"
     },
     "checklist": {
       "title": "Primeiros passos",
       "voice": "Voz pronta",
       "firstDictation": "Primeiro ditado",
       "style": "Experimentar um estilo de escrita",
-      "aiSkill": "Usar o primeiro AI Skill",
       "done": "Feito",
       "todo": "Por fazer",
       "organization": "Conta da organização associada"
@@ -1469,11 +1287,6 @@
       "ankiFailed": "O Anki recusou os cartões. Tente novamente ou use «Cartões de revisão (Anki)» para os importar."
     }
   },
-  "prompts": {
-    "subtitle": "Os prompts que o Nova escreveu a partir dos seus ditados, prontos a reutilizar.",
-    "empty": "Dite com o estilo prompt e os seus prompts aparecerão aqui.",
-    "searchPlaceholder": "Pesquisar nos seus prompts"
-  },
   "structuredNotes": {
     "title": "Notas estruturadas",
     "subtitle": "Cole ou dite anotações brutas. O Nova organiza-as por tipo e mantém cada dado.",
@@ -1523,12 +1336,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "Voz"
-  },
   "personalization": {
-    "appearance": "Aparência",
-    "orb": "Orbe"
+    "appearance": "Aparência"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1356,8 @@
     "signedOut": "Inicie sessão para usar AI Skills."
   },
   "organizationConnection": {
-    "title": "Organização",
     "description": "Ligue o Nova à sua organização para usar o conteúdo e as definições que fornece.",
-    "connect": "Ligar organização",
-    "connected": "Ligado",
-    "local": "Offline com as últimas definições conhecidas",
-    "signedOut": "Sessão terminada"
+    "connect": "Ligar organização"
   },
   "learn": {
     "title": "Aprender",
@@ -1779,12 +1584,7 @@
       "share": "Partilhar"
     },
     "settings": {
-      "title": "Bolha de seleção",
-      "description": "Selecione texto em qualquer lado: o Nova propõe explicá-lo, lê-lo ou enviá-lo para uma aplicação.",
-      "enabled": "Mostrar a bolha quando seleciono texto",
-      "enabledDescription": "A bolha aparece junto ao texto selecionado e desaparece ao primeiro clique noutro sítio.",
       "blocked": "Aplicações sem bolha",
-      "blockedDescription": "A bolha não aparece nestas aplicações. Clique numa para a repor.",
       "unblock": "Voltar a mostrar a bolha no {{app}}"
     },
     "apps": {
@@ -1823,8 +1623,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

@@ -7,15 +7,12 @@
     "cancel": "取消"
   },
   "sidebar": {
-    "general": "通用",
     "models": "性能",
-    "advanced": "高级",
     "postProcessing": "风格",
     "meeting": "会议",
     "history": "历史记录",
     "prompts": "提示词",
     "structuredNotes": "结构化笔记",
-    "about": "关于",
     "personalization": "个性化",
     "home": "首页",
     "configuration": "配置",
@@ -282,67 +279,23 @@
       }
     },
     "general": {
-      "title": "通用",
       "shortcut": {
-        "title": "Nova 快捷键",
-        "description": "配置启动语音转文字录制的键盘快捷键",
-        "loading": "加载快捷键中...",
-        "none": "未配置快捷键",
-        "notFound": "未找到快捷键",
         "pressKeys": "请按键...",
-        "bindings": {
-          "transcribe": {
-            "name": "转录快捷键",
-            "description": "用于录制和转录语音的键盘快捷键。"
-          },
-          "cancel": {
-            "name": "取消快捷键",
-            "description": "用于取消当前录制的键盘快捷键。"
-          },
-          "transcribe_with_post_process": {
-            "name": "带样式的听写",
-            "description": "即使改写已关闭，也会录音并应用所选样式。"
-          }
-        },
         "errors": {
-          "restore": "无法恢复原始快捷键",
           "set": "无法设置快捷键: {{error}}",
           "reset": "无法将快捷键重置为原始值"
         }
       },
       "language": {
         "title": "语言",
-        "description": "选择语音识别的语言。自动将自动确定语言，选择特定语言可以提高该语言的准确度。",
         "searchPlaceholder": "搜索语言...",
         "noResults": "未找到语言",
         "auto": "自动"
-      },
-      "pushToTalk": {
-        "label": "按住说话",
-        "description": "按住录制，松开停止"
       }
     },
     "sound": {
-      "title": "声音",
-      "microphone": {
-        "title": "麦克风",
-        "description": "选择您偏好的麦克风设备",
-        "placeholder": "选择麦克风...",
-        "loading": "加载中..."
-      },
-      "audioFeedback": {
-        "label": "音频反馈",
-        "description": "录制开始和停止时播放声音"
-      },
-      "outputDevice": {
-        "title": "输出设备",
-        "description": "选择用于反馈声音的音频输出设备",
-        "placeholder": "选择输出设备...",
-        "loading": "加载中..."
-      },
       "volume": {
-        "title": "音量",
-        "description": "调整音频反馈的音量"
+        "title": "音量"
       }
     },
     "advanced": {
@@ -393,18 +346,7 @@
         "description": "在系统托盘中显示 Nova 图标。"
       },
       "overlay": {
-        "style": {
-          "title": "录音浮层",
-          "description": "选择录音浮层：“无”会隐藏它，“简洁”显示紧凑的胶囊，“实时”会在你说话时实时显示转写（仅限支持流式的模型——在模型选择器中查找“流式”标记）。在 Linux 上建议选择“无”。",
-          "options": {
-            "none": "无",
-            "minimal": "简洁",
-            "live": "实时"
-          }
-        },
         "position": {
-          "title": "悬浮窗位置",
-          "description": "在录制和转录期间显示可视反馈悬浮窗。在 Linux 上建议选择「无」。",
           "options": {
             "bottom": "底部",
             "top": "顶部"
@@ -472,7 +414,6 @@
         "title": "自定义词汇",
         "description": "添加经常被误听或拼写错误的词汇。系统将自动将发音相似的词汇修正为您列表中的词汇。",
         "placeholder": "添加词汇",
-        "add": "添加",
         "remove": "删除 {{word}}",
         "duplicate": "\"{{word}}\" 已存在"
       },
@@ -530,14 +471,9 @@
         "selectPrompt": "选择提示词",
         "createNew": "创建新提示词",
         "promptLabel": "提示词名称",
-        "promptLabelPlaceholder": "输入提示词名称",
-        "promptInstructions": "提示词指令",
-        "promptInstructionsPlaceholder": "编写转录后要执行的指令。示例：改进以下文本的语法和清晰度: ${output}",
         "promptTip": "提示：使用 <code>${output}</code> 将转录文本插入到您的提示词中。",
-        "updatePrompt": "更新提示词",
         "deletePrompt": "删除提示词",
         "createPrompt": "创建提示词",
-        "cancel": "取消",
         "selectToEdit": "选择上方的提示词以查看和编辑其详细信息。",
         "createFirst": "点击上方的「创建新提示词」来创建您的第一个后处理提示词。",
         "badgeAuto": "自动",
@@ -548,13 +484,9 @@
         "copySuffix": "副本"
       },
       "autoStyle": {
-        "addRule": "添加规则",
-        "blocklistLabel": "忽略的应用（隐私）",
-        "blocklistTip": "用逗号分隔。这些应用永远不会被读取（例如网银、密码管理器）。常见的密码管理器默认已被排除。",
         "description": "Nova 会根据前台应用为你选择风格（例如邮件应用中使用邮件风格，ChatGPT 中使用提示词风格）。活动窗口只在你听写时读取，随后即被遗忘——不会保存任何内容。",
         "keywordPlaceholder": "关键词（应用或标签页名称）",
         "option": "自动",
-        "rulesLabel": "自定义规则",
         "save": "保存"
       },
       "enable": {
@@ -622,14 +554,6 @@
       "replayVoice": "重听我的声音"
     },
     "debug": {
-      "logDirectory": {
-        "title": "日志目录",
-        "description": "日志文件的存储位置"
-      },
-      "updateChecks": {
-        "label": "检查更新",
-        "description": "自动检查 Nova 的新版本"
-      },
       "historyLimit": {
         "title": "历史记录上限",
         "description": "保留的最大历史条目数",
@@ -645,21 +569,9 @@
         "months3": "3 个月后",
         "placeholder": "选择保留期限..."
       },
-      "alwaysOnMicrophone": {
-        "label": "麦克风常开",
-        "description": "保持麦克风活跃以获得更快的响应"
-      },
-      "clamshellMicrophone": {
-        "title": "合盖麦克风",
-        "description": "笔记本电脑盖子关闭时使用的麦克风"
-      },
       "postProcessingToggle": {
         "label": "后处理",
         "description": "启用转录后的 AI 文本优化"
-      },
-      "muteWhileRecording": {
-        "label": "录制时静音",
-        "description": "录制期间静音系统音频"
       },
       "appendTrailingSpace": {
         "label": "追加尾部空格",
@@ -679,15 +591,9 @@
     "about": {
       "title": "关于",
       "version": {
-        "title": "版本",
         "description": "Nova 的当前版本"
       },
-      "appDataDirectory": {
-        "title": "应用数据目录",
-        "description": "Nova 存储数据的位置"
-      },
       "sourceCode": {
-        "title": "源代码",
         "description": "查看源代码并贡献",
         "button": "在 GitHub 上查看"
       },
@@ -709,9 +615,7 @@
         "description": "Nova 更新后显示发行说明"
       },
       "restart": {
-        "title": "重启 Nova",
-        "description": "关闭并重新打开应用。在你的组织发布新内容后很有用。",
-        "button": "重启"
+        "title": "重启 Nova"
       },
       "credits": {
         "title": "致谢",
@@ -723,8 +627,6 @@
       "subtitle": "您使用 Nova 的情况概览。"
     },
     "readingComfort": {
-      "title": "阅读舒适度",
-      "description": "让 Nova 的文字更易阅读，并朗读你的笔记。",
       "textSize": {
         "title": "文字大小",
         "normal": "正常",
@@ -753,13 +655,6 @@
         "try": "试听",
         "sample": "Nova 将这样朗读你的笔记。"
       }
-    },
-    "voiceCalibration": {
-      "title": "我的声音",
-      "descriptionGain": "Nova 将你的声音提高 {{db}} dB。",
-      "descriptionNone": "未调整：你的声音按原样输入。",
-      "recalibrate": "重新校准我的声音",
-      "reset": "重置"
     }
   },
   "footer": {
@@ -783,12 +678,8 @@
     "loading": "加载中...",
     "delete": "删除",
     "close": "关闭",
-    "open": "打开",
     "copy": "复制",
-    "noOptionsFound": "未找到选项",
     "cancel": "取消",
-    "remove": "移除",
-    "selectOption": "请选择…",
     "back": "返回"
   },
   "accessibility": {
@@ -804,7 +695,6 @@
     "postProcessFallback": "已粘贴原始文本。",
     "cpuOnlyModeTitle": "GPU 加速已禁用",
     "cpuOnlyMode": "上次启动时显卡驱动程序导致 Nova 引擎卡死,因此转写现在使用 CPU 运行——速度较慢但可正常使用。请更新显卡驱动程序,然后在 设置 → 配置 → 高级 中重新启用 GPU。",
-    "loadDirectory": "加载目录时出错: {{error}}",
     "micPermissionDeniedTitle": "麦克风访问被拒绝",
     "micPermissionDenied": {
       "generic": "操作系统拒绝了麦克风访问。请在系统设置中授予麦克风权限。",
@@ -825,13 +715,7 @@
     "microphoneNotFoundTitle": "找不到麦克风",
     "microphoneNotFound": "“{name}”不可用——已改用默认麦克风。"
   },
-  "appLanguage": {
-    "title": "应用语言",
-    "description": "更改 Nova 界面的语言"
-  },
   "theme": {
-    "title": "应用主题",
-    "description": "选择 Nova 跟随系统主题，还是保持浅色或深色",
     "options": {
       "system": "跟随系统",
       "light": "浅色",
@@ -983,36 +867,23 @@
       }
     },
     "account": {
-      "server": "服务器",
-      "email": "当前登录账户",
       "role": "角色",
       "access": "管理",
       "securityRoles": {
         "organization_admin": "组织管理员",
         "it_admin": "IT 管理员"
       },
-      "cohort": "年级",
-      "groups": "您的群组",
       "logout": "退出登录",
       "logoutConfirmTitle": "要从组织注销吗？",
       "logoutConfirmDescription": "你需要重新登录才能使用组织提供的功能。确定吗？",
       "logoutConfirmButton": "退出登录",
-      "refresh": "刷新",
       "checking": "正在检查连接…"
     },
     "errors": {
       "network": "无法连接到服务器。请检查地址和网络连接。"
     },
     "settings": {
-      "aboutSubtitle": "Nova 的信息和故障排除工具。",
-      "shortcuts": {
-        "title": "键盘快捷键",
-        "description": "设置如何开始听写"
-      },
-      "sound": {
-        "title": "声音",
-        "description": "麦克风、提示音与音量"
-      }
+      "aboutSubtitle": "Nova 的信息和故障排除工具。"
     },
     "styles": {
       "subtitle": "选择或自定义应用于听写内容的写作风格。",
@@ -1032,60 +903,25 @@
       "title": "写作风格"
     },
     "dictionary": {
-      "title": "词典",
-      "description": "组织共享的词汇与个人词库。",
-      "sharedTitle": "组织词汇",
       "sharedDescription": "你的组织推荐的术语和写法（只读）。",
-      "sharedEmpty": "组织尚未共享词汇。",
-      "sharedBadge": "组织",
-      "personalTitle": "个人词汇",
-      "personalDescription": "你的缩写、专有名词或行业术语。",
-      "personalEmpty": "还没有个人词条。可在下方添加你的自定义表达。",
-      "learnedBadge": "已学习",
-      "manualBadge": "个人",
-      "termLabel": "词条",
-      "termPlaceholder": "例如：NASA",
-      "replacementLabel": "更正 / 替换（可选）",
-      "replacementPlaceholder": "例如：美国国家航空航天局",
-      "addTerm": "添加词条",
-      "exportCsv": "导出 CSV",
-      "importCsv": "导入 CSV",
       "importSuccess": "已成功导入 {{count}} 个词条。",
-      "analyzeDoc": "分析文档",
-      "analyzeDocTitle": "分析现有文档",
-      "analyzeDocDescription": "将文本文档发送到机构服务器，提取词汇和专有名词。只保存提取出的词条，不保存文档本身。",
-      "analyzeDocPlaceholder": "粘贴文档文本或拖入文本文件...",
-      "analyzeDocButton": "开始分析",
       "analyzeSuccess": "已提取并添加 {{count}} 个新词条！",
       "analyzeEmpty": "文档中未发现新词条。",
       "analyzing": "正在用 AI 分析词汇…",
-      "chooseDocument": "选择文档（PDF、Word、PowerPoint）",
       "foundTerms": "找到的术语：取消勾选不需要的",
-      "addKept": "添加已勾选的术语（{{count}}）",
-      "learnedHint": "从你的更正中学到。用回收站删除。"
+      "addKept": "添加已勾选的术语（{{count}}）"
     },
     "snippets": {
-      "title": "语音片段",
-      "description": "把一句简短的口语短语关联到较长或常用的文本。",
-      "empty": "尚未设置语音片段。",
-      "triggerLabel": "口述短语",
       "triggerPlaceholder": "例如：我的会议链接",
       "aliases": "有几种说法？用逗号分隔：“{{example}}”。",
       "contentLabel": "插入的文本",
-      "contentPlaceholder": "例如：https://meet.google.com/abc-def-ghi",
-      "add": "添加片段",
-      "tip": "提示：听写时说“{{trigger}}”，即可立即插入你的信息！",
-      "values": "插入的文本中，{{date}} 和 {{time}} 会变成口述时的日期和时间。",
-      "importFile": "导入文本文件",
       "fileNotText": "此文件不是文本。请选择 .txt 或 .md 文件。",
       "fileTooLong": "此文件超过 {{max}} 个字符。",
-      "importImage": "添加图片",
       "imageTooLarge": "此图片超过 {{max}} MB。",
       "imageFailed": "无法保存图片。请使用 PNG、JPEG、GIF 或 WebP 图片。"
     },
     "studyMarkers": {
       "title": "语音标记",
-      "description": "上课时只需说出来，就能标记重点。",
       "rule": "在口述的最开头说出标记，然后稍作停顿：“{{example}}” Nova 会把它放在笔记开头，不做改写。",
       "blocksTitle": "课堂区块",
       "numbering": "一节课中的例子和练习会自动编号。说“{{example}}”可指定编号。",
@@ -1099,10 +935,8 @@
       "title": "格式规则",
       "description": "改写听写内容时自动应用的规则。",
       "sharedTitle": "组织规则",
-      "sharedDescription": "你的组织规定的风格与格式要求（只读）。",
       "sharedEmpty": "尚未设置组织规则。",
       "personalTitle": "个人规则",
-      "personalDescription": "你自己的格式要求。",
       "personalEmpty": "尚未设置个人格式规则。",
       "rulePlaceholder": "例如：所有百分比都用数字加 % 符号表示",
       "addRule": "添加规则"
@@ -1110,11 +944,9 @@
     "files": {
       "title": "转写文件",
       "description": "拖入音频文件，使用您所在组织的服务器进行转写。",
-      "actionButton": "转写文件",
       "dropzone": "将录音拖到这里，或点击选择文件",
       "supportedFormats": "支持的格式：WAV、MP3、M4A、OGG",
       "transcribing": "正在服务器上转写音频文件…",
-      "copiedToClipboard": "转写内容已复制到剪贴板并保存到历史记录！",
       "error": "音频文件转写失败。"
     },
     "sessionExpiredTitle": "会话已过期",
@@ -1146,19 +978,12 @@
       "connect": "使用 {{provider}} 继续"
     },
     "personalization": {
-      "description": "在不更改组织政策的情况下，调整 Nova 的外观和交互。",
-      "orb": "Nova 光球",
-      "orbColor": "光球颜色",
-      "orbDescription": "选择 Nova 停靠栏和录音指示器使用的强调色。",
-      "alwaysVisible": "始终显示气泡",
-      "alwaysVisibleDescription": "让 Nova 的紧凑状态指示器保持可见。只有鼠标悬停在上面时才会接收点击。"
+      "description": "在不更改组织政策的情况下，调整 Nova 的外观和交互。"
     },
     "organization": {
       "title": "组织",
       "subtitle": "你的组织、它提供的内容，以及你的数据去向。",
-      "connection": "连接",
-      "managedBy": "由 {{organization}} 管理",
-      "identityTitle": "身份"
+      "managedBy": "由 {{organization}} 管理"
     },
     "provides": {
       "title": "你的组织提供的内容",
@@ -1225,7 +1050,6 @@
       "failed": "报告发送失败。请检查与学校的连接后重试。"
     },
     "diagnostic": {
-      "title": "诊断报告",
       "description": "一份交给管理员的文件。它说明版本、设备、与服务器的连接以及实测耗时。其中不包含任何听写内容、历史记录、个人信息或会话令牌。",
       "save": "保存报告",
       "saved": "报告已保存。",
@@ -1386,25 +1210,19 @@
       }
     },
     "active": {
-      "title": "正在使用",
       "style": "写作风格",
       "styleAutomatic": "自动",
-      "engine": "引擎",
       "microphone": "麦克风",
       "lastDictation": "最近一次语音输入"
     },
     "engine": {
-      "local-fallback": "此电脑",
-      "local": "此电脑",
-      "organization": "您所在组织的服务器",
-      "organizationWithOnlineAi": "组织服务器 + 在线 AI"
+      "organization": "您所在组织的服务器"
     },
     "checklist": {
       "title": "开始使用",
       "voice": "语音就绪",
       "firstDictation": "第一次语音输入",
       "style": "试用一种写作风格",
-      "aiSkill": "使用第一个 AI Skill",
       "done": "已完成",
       "todo": "待完成",
       "organization": "已关联组织账户"
@@ -1469,11 +1287,6 @@
       "ankiFailed": "Anki 拒绝了这些卡片。请重试，或使用“复习卡片 (Anki)”导入。"
     }
   },
-  "prompts": {
-    "subtitle": "Nova 根据你的听写生成的提示词，可直接再次使用。",
-    "empty": "使用提示词风格听写，你的提示词会显示在这里。",
-    "searchPlaceholder": "搜索提示词"
-  },
   "structuredNotes": {
     "title": "结构化笔记",
     "subtitle": "粘贴或口述原始笔记。Nova 按类型整理，保留每一个事实。",
@@ -1523,12 +1336,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "语音"
-  },
   "personalization": {
-    "appearance": "外观",
-    "orb": "光球"
+    "appearance": "外观"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1356,8 @@
     "signedOut": "请登录以使用 AI Skills。"
   },
   "organizationConnection": {
-    "title": "组织",
     "description": "将 Nova 连接到您的组织，以使用其提供的内容和设置。",
-    "connect": "连接组织",
-    "connected": "已连接",
-    "local": "离线，使用最后已知的设置",
-    "signedOut": "已退出"
+    "connect": "连接组织"
   },
   "learn": {
     "title": "学习",
@@ -1779,12 +1584,7 @@
       "share": "分享"
     },
     "settings": {
-      "title": "选区气泡",
-      "description": "在任何地方选中文字：Nova 会提供解释、朗读或发送到应用的选项。",
-      "enabled": "选中文字时显示气泡",
-      "enabledDescription": "气泡出现在选中文字旁边，在别处第一次点击时消失。",
       "blocked": "不显示气泡的应用",
-      "blockedDescription": "这些应用中不会出现气泡。点击某个应用即可恢复。",
       "unblock": "在 {{app}} 中重新显示气泡"
     },
     "apps": {
@@ -1823,8 +1623,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

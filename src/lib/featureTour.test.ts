@@ -86,8 +86,8 @@ describe("visite filtrée par les sections visibles", () => {
     "home",
     "history",
     "postprocessing",
+    "words",
     "connections",
-    "reader",
   ]);
   const ids = (open: (s: never) => boolean) =>
     tourCardsFor(open as never).map((c) => c.id);
@@ -98,7 +98,6 @@ describe("visite filtrée par les sections visibles", () => {
       "dictation",
       "voiceCommands",
       "styles",
-      "reader",
       "dictionary",
       "courseNotes",
       "history",

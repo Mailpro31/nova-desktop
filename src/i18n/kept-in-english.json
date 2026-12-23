@@ -29,7 +29,11 @@
     "sidebar.novaCommands",
     "settings.about.acknowledgments.ggml.title",
     "settings.readingComfort.font.system",
-    "history.export.title"
+    "history.export.title",
+    "styles.create.wherePlaceholder",
+    "words.dialog.saidWord",
+    "words.dialog.writtenWord",
+    "settingsPage.groups.nova"
   ],
   "byLanguage": {
     "cs": [
@@ -100,7 +104,11 @@
       "settings.readingComfort.spacing.normal",
       "history.export.markdown",
       "history.export.notes",
-      "revisionSheet.sections.important"
+      "revisionSheet.sections.important",
+      "theme.options.system",
+      "words.filter.label",
+      "settingsPage.bubble.position",
+      "settingsPage.about.version"
     ],
     "it": [
       "modelSelector.streaming",

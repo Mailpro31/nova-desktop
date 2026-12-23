@@ -7,15 +7,12 @@
     "cancel": "Anuluj"
   },
   "sidebar": {
-    "general": "Ogólne",
     "models": "Wydajność",
-    "advanced": "Zaawansowane",
     "postProcessing": "Style",
     "meeting": "Spotkanie",
     "history": "Historia",
     "prompts": "Prompty",
     "structuredNotes": "Uporządkowane notatki",
-    "about": "O programie",
     "personalization": "Personalizacja",
     "home": "Start",
     "configuration": "Konfiguracja",
@@ -282,67 +279,23 @@
       }
     },
     "general": {
-      "title": "Ogólne",
       "shortcut": {
-        "title": "Skróty Nova",
-        "description": "Skonfiguruj skróty klawiaturowe do uruchamiania nagrywania mowy",
-        "loading": "Wczytywanie skrótów...",
-        "none": "Brak skonfigurowanych skrótów",
-        "notFound": "Nie znaleziono skrótu",
         "pressKeys": "Naciśnij klawisze...",
-        "bindings": {
-          "transcribe": {
-            "name": "Skrót transkrypcji",
-            "description": "Skrót klawiaturowy do nagrywania i transkrypcji głosu."
-          },
-          "cancel": {
-            "name": "Skrót anulowania",
-            "description": "Skrót klawiaturowy do anulowania bieżącego nagrywania."
-          },
-          "transcribe_with_post_process": {
-            "name": "Dyktowanie ze stylem",
-            "description": "Nagrywa i stosuje wybrany styl, nawet gdy reformulacja jest wyłączona."
-          }
-        },
         "errors": {
-          "restore": "Nie udało się przywrócić oryginalnego skrótu",
           "set": "Nie udało się ustawić skrótu: {{error}}",
           "reset": "Nie udało się zresetować skrótu do wartości domyślnej"
         }
       },
       "language": {
         "title": "Język",
-        "description": "Wybierz język rozpoznawania mowy. Opcja Auto automatycznie określi język, a wybór konkretnego języka może poprawić dokładność.",
         "searchPlaceholder": "Szukaj języka...",
         "noResults": "Nie znaleziono języków",
         "auto": "Auto"
-      },
-      "pushToTalk": {
-        "label": "Naciśnij i mów",
-        "description": "Przytrzymaj, aby nagrywać, puść, aby zatrzymać"
       }
     },
     "sound": {
-      "title": "Dźwięk",
-      "microphone": {
-        "title": "Mikrofon",
-        "description": "Wybierz preferowane urządzenie mikrofonowe",
-        "placeholder": "Wybierz mikrofon...",
-        "loading": "Wczytywanie..."
-      },
-      "audioFeedback": {
-        "label": "Informacja dźwiękowa",
-        "description": "Odtwarzaj dźwięk przy rozpoczęciu i zakończeniu nagrywania"
-      },
-      "outputDevice": {
-        "title": "Urządzenie wyjściowe",
-        "description": "Wybierz preferowane urządzenie audio do odtwarzania dźwięków",
-        "placeholder": "Wybierz urządzenie wyjściowe...",
-        "loading": "Wczytywanie..."
-      },
       "volume": {
-        "title": "Głośność",
-        "description": "Dostosuj głośność dźwięków informacyjnych"
+        "title": "Głośność"
       }
     },
     "advanced": {
@@ -393,18 +346,7 @@
         "description": "Wyświetlaj ikonę Nova w zasobniku systemowym."
       },
       "overlay": {
-        "style": {
-          "title": "Wskaźnik nagrywania",
-          "description": "Wybierz wskaźnik nagrywania: „Brak” go ukrywa, „Minimalny” pokazuje kompaktowy pasek, „Na żywo” wyświetla transkrypcję w czasie rzeczywistym podczas mówienia (tylko modele obsługujące streaming — szukaj etykiety „Streaming” w wyborze modelu). W systemie Linux zalecane jest „Brak”.",
-          "options": {
-            "none": "Brak",
-            "minimal": "Minimalny",
-            "live": "Na żywo"
-          }
-        },
         "position": {
-          "title": "Pozycja nakładki",
-          "description": "Wyświetlaj wizualną nakładkę podczas nagrywania i transkrypcji. Na Linuxie zalecane 'Brak'.",
           "options": {
             "bottom": "Dół",
             "top": "Góra"
@@ -472,7 +414,6 @@
         "title": "Własne słowa",
         "description": "Dodaj słowa, które często są źle rozpoznawane lub zapisywane podczas transkrypcji. System automatycznie poprawi podobnie brzmiące słowa, aby pasowały do Twojej listy.",
         "placeholder": "Dodaj słowo",
-        "add": "Dodaj",
         "remove": "Usuń {{word}}",
         "duplicate": "\"{{word}}\" już istnieje"
       },
@@ -530,14 +471,9 @@
         "selectPrompt": "Wybierz prompt",
         "createNew": "Utwórz nowy prompt",
         "promptLabel": "Etykieta promptu",
-        "promptLabelPlaceholder": "Wpisz nazwę promptu",
-        "promptInstructions": "Instrukcje promptu",
-        "promptInstructionsPlaceholder": "Wpisz instrukcje do wykonania po transkrypcji. Przykład: Popraw gramatykę i jasność dla następującego tekstu: ${output}",
         "promptTip": "Wskazówka: użyj <code>${output}</code>, aby wstawić transkrybowany tekst do promptu.",
-        "updatePrompt": "Zaktualizuj prompt",
         "deletePrompt": "Usuń prompt",
         "createPrompt": "Utwórz prompt",
-        "cancel": "Anuluj",
         "selectToEdit": "Wybierz prompt powyżej, aby zobaczyć i edytować jego szczegóły.",
         "createFirst": "Kliknij 'Utwórz nowy prompt' powyżej, aby utworzyć pierwszy prompt postprocessingu.",
         "badgeAuto": "Automatyczny",
@@ -548,13 +484,9 @@
         "copySuffix": "kopia"
       },
       "autoStyle": {
-        "addRule": "Dodaj regułę",
-        "blocklistLabel": "Ignorowane aplikacje (prywatność)",
-        "blocklistTip": "Rozdzielone przecinkami. Te aplikacje nigdy nie są odczytywane (np. bankowość, menedżer haseł). Popularne menedżery haseł są domyślnie wykluczone.",
         "description": "Nova wybiera Styl za Ciebie na podstawie aplikacji na pierwszym planie (np. Styl e-mail w aplikacji pocztowej, Styl promptu w ChatGPT). Aktywne okno jest odczytywane w chwili dyktowania, a potem zapominane — nic nie jest zapisywane.",
         "keywordPlaceholder": "Słowo kluczowe (nazwa aplikacji lub karty)",
         "option": "Automatycznie",
-        "rulesLabel": "Własne reguły",
         "save": "Zapisz"
       },
       "enable": {
@@ -622,14 +554,6 @@
       "replayVoice": "Odsłuchaj mój głos"
     },
     "debug": {
-      "logDirectory": {
-        "title": "Katalog logów",
-        "description": "Miejsce przechowywania plików logów"
-      },
-      "updateChecks": {
-        "label": "Sprawdzaj aktualizacje",
-        "description": "Automatycznie sprawdzaj nowe wersje Nova"
-      },
       "historyLimit": {
         "title": "Limit historii",
         "description": "Maksymalna liczba wpisów w historii",
@@ -645,21 +569,9 @@
         "months3": "Po 3 miesiącach",
         "placeholder": "Wybierz okres retencji..."
       },
-      "alwaysOnMicrophone": {
-        "label": "Mikrofon zawsze aktywny",
-        "description": "Utrzymuj mikrofon aktywny dla szybszej reakcji"
-      },
-      "clamshellMicrophone": {
-        "title": "Mikrofon przy zamkniętej pokrywie",
-        "description": "Mikrofon używany, gdy pokrywa laptopa jest zamknięta"
-      },
       "postProcessingToggle": {
         "label": "Postprocess",
         "description": "Włącz AI do ulepszania tekstu po transkrypcji"
-      },
-      "muteWhileRecording": {
-        "label": "Wycisz podczas nagrywania",
-        "description": "Wycisz dźwięk systemu podczas nagrywania"
       },
       "appendTrailingSpace": {
         "label": "Dodaj spację na końcu",
@@ -679,15 +591,9 @@
     "about": {
       "title": "O programie",
       "version": {
-        "title": "Wersja",
         "description": "Aktualna wersja Nova"
       },
-      "appDataDirectory": {
-        "title": "Katalog danych aplikacji",
-        "description": "Miejsce, gdzie Nova przechowuje swoje dane"
-      },
       "sourceCode": {
-        "title": "Kod źródłowy",
         "description": "Zobacz kod źródłowy i współtwórz",
         "button": "Zobacz na GitHub"
       },
@@ -709,9 +615,7 @@
         "description": "Pokazuj informacje o wydaniu po aktualizacjach Nova"
       },
       "restart": {
-        "title": "Uruchom ponownie Nova",
-        "description": "Zamyka i ponownie otwiera aplikację. Przydatne po opublikowaniu nowych treści przez Twoją organizację.",
-        "button": "Uruchom ponownie"
+        "title": "Uruchom ponownie Nova"
       },
       "credits": {
         "title": "Podziękowania",
@@ -723,8 +627,6 @@
       "subtitle": "Przegląd korzystania z Nova."
     },
     "readingComfort": {
-      "title": "Komfort czytania",
-      "description": "Ułatw czytanie tekstu w Nova i słuchaj swoich notatek na głos.",
       "textSize": {
         "title": "Rozmiar tekstu",
         "normal": "Normalny",
@@ -753,13 +655,6 @@
         "try": "Wypróbuj",
         "sample": "Tak Nova przeczyta twoje notatki na głos."
       }
-    },
-    "voiceCalibration": {
-      "title": "Mój głos",
-      "descriptionGain": "Nova podnosi twój głos o {{db}} dB.",
-      "descriptionNone": "Bez zmian: twój głos trafia bez regulacji.",
-      "recalibrate": "Skalibruj ponownie mój głos",
-      "reset": "Resetuj"
     }
   },
   "footer": {
@@ -783,12 +678,8 @@
     "loading": "Wczytywanie...",
     "delete": "Usuń",
     "close": "Zamknij",
-    "open": "Otwórz",
     "copy": "Kopiuj",
-    "noOptionsFound": "Nie znaleziono opcji",
     "cancel": "Anuluj",
-    "remove": "Usuń",
-    "selectOption": "Wybierz opcję…",
     "back": "Wstecz"
   },
   "accessibility": {
@@ -804,7 +695,6 @@
     "postProcessFallback": "Wklejono oryginalny tekst.",
     "cpuOnlyModeTitle": "Akceleracja GPU wyłączona",
     "cpuOnlyMode": "Sterownik graficzny zablokował silnik Nova podczas poprzedniego uruchomienia, więc transkrypcja działa teraz na CPU — wolniej, ale działa. Zaktualizuj sterownik graficzny i ponownie włącz GPU w Ustawienia → Konfiguracja → Zaawansowane.",
-    "loadDirectory": "Błąd wczytywania katalogu: {{error}}",
     "micPermissionDeniedTitle": "Odmowa dostępu do mikrofonu",
     "micPermissionDenied": {
       "generic": "System operacyjny odmówił dostępu do mikrofonu. Przyznaj uprawnienia do mikrofonu w ustawieniach systemowych.",
@@ -825,13 +715,7 @@
     "microphoneNotFoundTitle": "Nie znaleziono mikrofonu",
     "microphoneNotFound": "„{name}” jest niedostępny — używany jest domyślny mikrofon."
   },
-  "appLanguage": {
-    "title": "Język aplikacji",
-    "description": "Zmień język interfejsu Nova"
-  },
   "theme": {
-    "title": "Motyw aplikacji",
-    "description": "Wybierz, czy Nova ma podążać za motywem systemu, czy pozostać jasny lub ciemny",
     "options": {
       "system": "System",
       "light": "Jasny",
@@ -983,36 +867,23 @@
       }
     },
     "account": {
-      "server": "Serwer",
-      "email": "Zalogowano jako",
       "role": "Rola",
       "access": "Administracja",
       "securityRoles": {
         "organization_admin": "Administrator organizacji",
         "it_admin": "Administrator IT"
       },
-      "cohort": "Rocznik",
-      "groups": "Twoje grupy",
       "logout": "Wyloguj się",
       "logoutConfirmTitle": "Wylogować się z organizacji?",
       "logoutConfirmDescription": "Aby korzystać z tego, co zapewnia Twoja organizacja, trzeba będzie zalogować się ponownie. Czy na pewno?",
       "logoutConfirmButton": "Wyloguj się",
-      "refresh": "Odśwież",
       "checking": "Sprawdzanie połączenia…"
     },
     "errors": {
       "network": "Nie można połączyć się z serwerem. Sprawdź adres i połączenie."
     },
     "settings": {
-      "aboutSubtitle": "Informacje i narzędzia diagnostyczne Nova.",
-      "shortcuts": {
-        "title": "Skróty klawiszowe",
-        "description": "Skonfiguruj, jak uruchamiasz dyktowanie"
-      },
-      "sound": {
-        "title": "Dźwięk",
-        "description": "Mikrofon, sygnały dźwiękowe i głośność"
-      }
+      "aboutSubtitle": "Informacje i narzędzia diagnostyczne Nova."
     },
     "styles": {
       "subtitle": "Wybierz lub dostosuj styl pisania stosowany do Twoich dyktowań.",
@@ -1032,60 +903,25 @@
       "title": "Style pisania"
     },
     "dictionary": {
-      "title": "Słownik",
-      "description": "Słownictwo udostępnione przez organizację i osobisty leksykon.",
-      "sharedTitle": "Słownictwo organizacji",
       "sharedDescription": "Terminy i pisownia zalecane przez Twoją organizację (tylko do odczytu).",
-      "sharedEmpty": "Organizacja nie udostępnia słownictwa.",
-      "sharedBadge": "Organizacja",
-      "personalTitle": "Słownictwo osobiste",
-      "personalDescription": "Twoje skróty, nazwy własne lub żargon branżowy.",
-      "personalEmpty": "Brak osobistych terminów. Dodaj własne wyrażenia poniżej.",
-      "learnedBadge": "Nauczone",
-      "manualBadge": "Osobiste",
-      "termLabel": "Termin",
-      "termPlaceholder": "Np. NASA",
-      "replacementLabel": "Poprawka / Zamiennik (opcjonalnie)",
-      "replacementPlaceholder": "Np. Narodowa Agencja Aeronautyki i Przestrzeni Kosmicznej",
-      "addTerm": "Dodaj termin",
-      "exportCsv": "Eksportuj CSV",
-      "importCsv": "Importuj CSV",
       "importSuccess": "Zaimportowano terminy: {{count}}.",
-      "analyzeDoc": "Analizuj dokument",
-      "analyzeDocTitle": "Analiza istniejącego dokumentu",
-      "analyzeDocDescription": "Wyślij dokument tekstowy na serwer uczelni, aby wydobyć słownictwo i nazwy własne. Zapisywane są tylko wydobyte terminy — nie sam dokument.",
-      "analyzeDocPlaceholder": "Wklej tekst dokumentu lub upuść plik tekstowy...",
-      "analyzeDocButton": "Rozpocznij analizę",
       "analyzeSuccess": "Wyodrębniono i dodano nowe terminy: {{count}}!",
       "analyzeEmpty": "W dokumencie nie znaleziono nowych terminów.",
       "analyzing": "Analizowanie słownictwa za pomocą AI…",
-      "chooseDocument": "Wybierz dokument (PDF, Word, PowerPoint)",
       "foundTerms": "Znalezione terminy: odznacz te, których nie chcesz",
-      "addKept": "Dodaj zaznaczone terminy ({{count}})",
-      "learnedHint": "Nauczone z Twoich poprawek. Usuń je koszem."
+      "addKept": "Dodaj zaznaczone terminy ({{count}})"
     },
     "snippets": {
-      "title": "Fragmenty głosowe",
-      "description": "Powiąż krótką wypowiadaną frazę z dłuższym lub powtarzającym się tekstem.",
-      "empty": "Nie skonfigurowano fragmentów głosowych.",
-      "triggerLabel": "Wypowiadana fraza",
       "triggerPlaceholder": "Np. mój link do spotkania",
       "aliases": "Kilka sposobów, by to powiedzieć? Oddziel je przecinkiem: „{{example}}”.",
       "contentLabel": "Wstawiany tekst",
-      "contentPlaceholder": "Np. https://meet.google.com/abc-def-ghi",
-      "add": "Dodaj fragment",
-      "tip": "Wskazówka: powiedz „{{trigger}}” podczas dyktowania, aby od razu wstawić swoje dane!",
-      "values": "We wstawianym tekście {{date}} i {{time}} zmieniają się w datę i godzinę dyktowania.",
-      "importFile": "Importuj plik tekstowy",
       "fileNotText": "Ten plik nie jest tekstem. Wybierz plik .txt lub .md.",
       "fileTooLong": "Ten plik ma więcej niż {{max}} znaków.",
-      "importImage": "Dodaj obraz",
       "imageTooLarge": "Ten obraz przekracza {{max}} MB.",
       "imageFailed": "Nie udało się zapisać obrazu. Użyj obrazu PNG, JPEG, GIF lub WebP."
     },
     "studyMarkers": {
       "title": "Znaczniki głosowe",
-      "description": "Zaznaczaj to, co ważne, podczas zajęć — wystarczy to powiedzieć.",
       "rule": "Powiedz znacznik na samym początku dyktowania, a potem zrób krótką pauzę: „{{example}}” Nova umieści go na początku notatki, bez przeredagowania.",
       "blocksTitle": "Bloki zajęć",
       "numbering": "Przykłady i ćwiczenia numerują się same podczas zajęć. Powiedz „{{example}}”, aby wybrać numer.",
@@ -1099,10 +935,8 @@
       "title": "Reguły formatowania",
       "description": "Reguły stosowane automatycznie przy przeredagowywaniu dyktowań.",
       "sharedTitle": "Reguły organizacji",
-      "sharedDescription": "Wytyczne dotyczące stylu i formatowania ustalone przez Twoją organizację (tylko do odczytu).",
       "sharedEmpty": "Nie skonfigurowano reguł organizacji.",
       "personalTitle": "Reguły osobiste",
-      "personalDescription": "Twoje własne wytyczne formatowania.",
       "personalEmpty": "Nie skonfigurowano osobistych reguł formatowania.",
       "rulePlaceholder": "Np. Wszystkie wartości procentowe zapisuj cyframi z symbolem %",
       "addRule": "Dodaj regułę"
@@ -1110,11 +944,9 @@
     "files": {
       "title": "Transkrybuj plik",
       "description": "Upuść plik audio, aby przepisać go za pomocą serwera Twojej organizacji.",
-      "actionButton": "Transkrybuj plik",
       "dropzone": "Upuść tutaj nagranie audio lub kliknij, aby wybrać",
       "supportedFormats": "Obsługiwane formaty: WAV, MP3, M4A, OGG",
       "transcribing": "Transkrypcja pliku audio na serwerze…",
-      "copiedToClipboard": "Transkrypcję skopiowano do schowka i zapisano w historii!",
       "error": "Nie udało się przepisać pliku audio."
     },
     "sessionExpiredTitle": "Sesja wygasła",
@@ -1146,19 +978,12 @@
       "connect": "Kontynuuj z {{provider}}"
     },
     "personalization": {
-      "description": "Dostosuj wygląd i obsługę Nova bez zmieniania zasad organizacji.",
-      "orb": "Kula Nova",
-      "orbColor": "Kolor kuli",
-      "orbDescription": "Wybierz kolor akcentu doku Novy i wskaźnika nagrywania.",
-      "alwaysVisible": "Zawsze pokazuj dymek",
-      "alwaysVisibleDescription": "Pozostaw widoczny kompaktowy wskaźnik stanu Novy. Przechwytuje kliknięcia tylko wtedy, gdy kursor jest nad nim."
+      "description": "Dostosuj wygląd i obsługę Nova bez zmieniania zasad organizacji."
     },
     "organization": {
       "title": "Organizacja",
       "subtitle": "Twoja organizacja, co zapewnia i dokąd trafiają Twoje dane.",
-      "connection": "Połączenie",
-      "managedBy": "Zarządzane przez {{organization}}",
-      "identityTitle": "Tożsamość"
+      "managedBy": "Zarządzane przez {{organization}}"
     },
     "provides": {
       "title": "Co zapewnia Twoja organizacja",
@@ -1225,7 +1050,6 @@
       "failed": "Nie udało się wysłać raportu. Sprawdź połączenie ze szkołą i spróbuj ponownie."
     },
     "diagnostic": {
-      "title": "Raport diagnostyczny",
       "description": "Plik do przekazania administratorowi. Opisuje wersję, komputer, połączenie z serwerem i zmierzone czasy. Nie zawiera żadnego dyktowania, historii, wartości osobistych ani tokenu sesji.",
       "save": "Zapisz raport",
       "saved": "Raport zapisany.",
@@ -1386,25 +1210,19 @@
       }
     },
     "active": {
-      "title": "Aktywne",
       "style": "Styl pisania",
       "styleAutomatic": "Automatyczny",
-      "engine": "Silnik",
       "microphone": "Mikrofon",
       "lastDictation": "Ostatnie dyktowanie"
     },
     "engine": {
-      "local-fallback": "Ten komputer",
-      "local": "Ten komputer",
-      "organization": "Serwer Twojej organizacji",
-      "organizationWithOnlineAi": "Serwer organizacji + AI online"
+      "organization": "Serwer Twojej organizacji"
     },
     "checklist": {
       "title": "Na początek",
       "voice": "Głos gotowy",
       "firstDictation": "Pierwsze dyktowanie",
       "style": "Wypróbuj styl pisania",
-      "aiSkill": "Użyj pierwszego AI Skill",
       "done": "Zrobione",
       "todo": "Do zrobienia",
       "organization": "Konto organizacji połączone"
@@ -1469,11 +1287,6 @@
       "ankiFailed": "Anki odrzuciło fiszki. Spróbuj ponownie lub zaimportuj je przez „Fiszki (Anki)”."
     }
   },
-  "prompts": {
-    "subtitle": "Prompty napisane przez Nova na podstawie Twoich dyktowań, gotowe do ponownego użycia.",
-    "empty": "Dyktuj ze stylem prompt, a Twoje prompty pojawią się tutaj.",
-    "searchPlaceholder": "Szukaj w promptach"
-  },
   "structuredNotes": {
     "title": "Uporządkowane notatki",
     "subtitle": "Wklej lub podyktuj surowe notatki. Nova porządkuje je według rodzaju i zachowuje każdy fakt.",
@@ -1523,12 +1336,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "Głos"
-  },
   "personalization": {
-    "appearance": "Wygląd",
-    "orb": "Kula"
+    "appearance": "Wygląd"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1356,8 @@
     "signedOut": "Zaloguj się, aby używać AI Skills."
   },
   "organizationConnection": {
-    "title": "Organizacja",
     "description": "Połącz Nova ze swoją organizacją, aby korzystać z udostępnianych treści i ustawień.",
-    "connect": "Połącz organizację",
-    "connected": "Połączono",
-    "local": "Offline z ostatnio znanymi ustawieniami",
-    "signedOut": "Wylogowano"
+    "connect": "Połącz organizację"
   },
   "learn": {
     "title": "Nauka",
@@ -1779,12 +1584,7 @@
       "share": "Udostępnij"
     },
     "settings": {
-      "title": "Dymek zaznaczenia",
-      "description": "Zaznacz tekst w dowolnym miejscu: Nova zaproponuje wyjaśnienie, odczytanie lub wysłanie go do aplikacji.",
-      "enabled": "Pokazuj dymek po zaznaczeniu tekstu",
-      "enabledDescription": "Dymek pojawia się obok zaznaczonego tekstu i znika po pierwszym kliknięciu w innym miejscu.",
       "blocked": "Aplikacje bez dymka",
-      "blockedDescription": "Dymek nie pojawia się w tych aplikacjach. Kliknij jedną, aby go przywrócić.",
       "unblock": "Przywróć dymek w {{app}}"
     },
     "apps": {
@@ -1823,8 +1623,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

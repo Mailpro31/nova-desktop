@@ -7,15 +7,12 @@
     "cancel": "Zrušit"
   },
   "sidebar": {
-    "general": "Obecné",
     "models": "Výkon",
-    "advanced": "Pokročilé",
     "postProcessing": "Styly",
     "meeting": "Schůzka",
     "history": "Historie",
     "prompts": "Prompty",
     "structuredNotes": "Strukturované poznámky",
-    "about": "O aplikaci",
     "personalization": "Přizpůsobení",
     "home": "Domů",
     "configuration": "Konfigurace",
@@ -282,67 +279,23 @@
       }
     },
     "general": {
-      "title": "Obecné",
       "shortcut": {
-        "title": "Zkratky Nova",
-        "description": "Nastavte klávesové zkratky pro spuštění nahrávání řeči na text",
-        "loading": "Načítám zkratky...",
-        "none": "Žádné zkratky nejsou nastavené",
-        "notFound": "Zkratka nenalezena",
         "pressKeys": "Stiskněte klávesy...",
-        "bindings": {
-          "transcribe": {
-            "name": "Zkratka přepisu",
-            "description": "Klávesová zkratka pro nahrávání a přepis vašeho hlasu."
-          },
-          "cancel": {
-            "name": "Zkratka zrušení",
-            "description": "Klávesová zkratka pro zrušení aktuálního nahrávání."
-          },
-          "transcribe_with_post_process": {
-            "name": "Diktování se stylem",
-            "description": "Nahraje a použije zvolený styl, i když je přeformulování vypnuté."
-          }
-        },
         "errors": {
-          "restore": "Nepodařilo se obnovit původní zkratku",
           "set": "Nepodařilo se nastavit zkratku: {{error}}",
           "reset": "Nepodařilo se vrátit zkratku na původní hodnotu"
         }
       },
       "language": {
         "title": "Jazyk",
-        "description": "Vyberte jazyk rozpoznávání řeči. Auto jazyk určí automaticky, zatímco výběr konkrétního jazyka může zlepšit přesnost.",
         "searchPlaceholder": "Hledat jazyky...",
         "noResults": "Žádné jazyky nenalezeny",
         "auto": "Auto"
-      },
-      "pushToTalk": {
-        "label": "Stisk a mluv",
-        "description": "Podržte pro nahrávání, uvolněte pro zastavení"
       }
     },
     "sound": {
-      "title": "Zvuk",
-      "microphone": {
-        "title": "Mikrofon",
-        "description": "Vyberte preferované zařízení mikrofonu",
-        "placeholder": "Vyberte mikrofon...",
-        "loading": "Načítání..."
-      },
-      "audioFeedback": {
-        "label": "Zvuková odezva",
-        "description": "Přehrát zvuk při zahájení a ukončení nahrávání"
-      },
-      "outputDevice": {
-        "title": "Výstupní zařízení",
-        "description": "Vyberte preferované výstupní zařízení pro zvuky odezvy",
-        "placeholder": "Vyberte výstupní zařízení...",
-        "loading": "Načítání..."
-      },
       "volume": {
-        "title": "Hlasitost",
-        "description": "Upravte hlasitost zvukové odezvy"
+        "title": "Hlasitost"
       }
     },
     "advanced": {
@@ -393,18 +346,7 @@
         "description": "Zobrazit ikonu Nova v systémové liště."
       },
       "overlay": {
-        "style": {
-          "title": "Indikátor nahrávání",
-          "description": "Vyberte indikátor nahrávání: „Žádné“ ho skryje, „Minimální“ zobrazí kompaktní panel, „Živě“ zobrazuje přepis v reálném čase během mluvení (jen u modelů podporujících streaming — hledejte štítek „Streaming“ ve výběru modelu). V Linuxu doporučujeme „Žádné“.",
-          "options": {
-            "none": "Žádné",
-            "minimal": "Minimální",
-            "live": "Živě"
-          }
-        },
         "position": {
-          "title": "Pozice překryvu",
-          "description": "Zobrazovat vizuální překryv během nahrávání a přepisu. Na Linuxu je doporučeno 'Žádné'.",
           "options": {
             "bottom": "Dole",
             "top": "Nahoře"
@@ -472,7 +414,6 @@
         "title": "Vlastní slova",
         "description": "Přidejte slova, která jsou při přepisu často špatně rozpoznána nebo napsána. Systém automaticky opraví podobně znějící slova podle vašeho seznamu.",
         "placeholder": "Přidat slovo",
-        "add": "Přidat",
         "remove": "Odebrat {{word}}",
         "duplicate": "\"{{word}}\" již existuje"
       },
@@ -530,14 +471,9 @@
         "selectPrompt": "Vyberte prompt",
         "createNew": "Vytvořit nový prompt",
         "promptLabel": "Název promptu",
-        "promptLabelPlaceholder": "Zadejte název promptu",
-        "promptInstructions": "Instrukce promptu",
-        "promptInstructionsPlaceholder": "Napište instrukce, které se mají spustit po přepisu. Příklad: Zlepšete gramatiku a srozumitelnost následujícího textu: ${output}",
         "promptTip": "Tip: Použijte <code>${output}</code> pro vložení přepsaného textu do promptu.",
-        "updatePrompt": "Aktualizovat prompt",
         "deletePrompt": "Smazat prompt",
         "createPrompt": "Vytvořit prompt",
-        "cancel": "Zrušit",
         "selectToEdit": "Vyberte výše prompt, abyste zobrazili a upravili jeho podrobnosti.",
         "createFirst": "Klikněte nahoře na 'Vytvořit nový prompt' a vytvořte svůj první prompt pro následné zpracování.",
         "badgeAuto": "Automatický",
@@ -548,13 +484,9 @@
         "copySuffix": "kopie"
       },
       "autoStyle": {
-        "addRule": "Přidat pravidlo",
-        "blocklistLabel": "Ignorované aplikace (soukromí)",
-        "blocklistTip": "Oddělte čárkami. Tyto aplikace se nikdy nekontrolují (např. bankovnictví, správce hesel). Běžní správci hesel jsou ve výchozím stavu vyloučeni.",
         "description": "Nova vybere Styl za vás podle aplikace v popředí (například e-mailový Styl v poštovní aplikaci, Styl pro prompty v ChatGPT). Aktivní okno se přečte ve chvíli diktování a pak se zapomene — nic se neukládá.",
         "keywordPlaceholder": "Klíčové slovo (název aplikace nebo karty)",
         "option": "Automaticky",
-        "rulesLabel": "Vlastní pravidla",
         "save": "Uložit"
       },
       "enable": {
@@ -622,14 +554,6 @@
       "replayVoice": "Přehrát můj hlas"
     },
     "debug": {
-      "logDirectory": {
-        "title": "Složka protokolů",
-        "description": "Umístění, kde jsou uloženy soubory protokolu"
-      },
-      "updateChecks": {
-        "label": "Kontrolovat aktualizace",
-        "description": "Automaticky kontrolovat nové verze Nova"
-      },
       "historyLimit": {
         "title": "Limit historie",
         "description": "Maximální počet záznamů historie k uchování",
@@ -645,21 +569,9 @@
         "months3": "Po 3 měsících",
         "placeholder": "Vyberte dobu uchování..."
       },
-      "alwaysOnMicrophone": {
-        "label": "Vždy zapnutý mikrofon",
-        "description": "Udržovat mikrofon aktivní pro rychlejší odezvu"
-      },
-      "clamshellMicrophone": {
-        "title": "Mikrofon při zavřeném víku",
-        "description": "Mikrofon, který se použije při zavřeném víku notebooku"
-      },
       "postProcessingToggle": {
         "label": "Následné zpracování",
         "description": "Povolit AI vylepšení textu po přepisu"
-      },
-      "muteWhileRecording": {
-        "label": "Ztlumit při nahrávání",
-        "description": "Ztlumit systémový zvuk během nahrávání"
       },
       "appendTrailingSpace": {
         "label": "Přidat koncovou mezeru",
@@ -679,15 +591,9 @@
     "about": {
       "title": "O aplikaci",
       "version": {
-        "title": "Verze",
         "description": "Aktuální verze Nova"
       },
-      "appDataDirectory": {
-        "title": "Adresář dat aplikace",
-        "description": "Umístění, kde Nova ukládá data"
-      },
       "sourceCode": {
-        "title": "Zdrojový kód",
         "description": "Zobrazit zdrojový kód a přispět",
         "button": "Zobrazit na GitHubu"
       },
@@ -709,9 +615,7 @@
         "description": "Zobrazovat poznámky k vydání po aktualizacích Nova"
       },
       "restart": {
-        "title": "Restartovat Nova",
-        "description": "Zavře a znovu otevře aplikaci. Užitečné poté, co vaše organizace zveřejní nový obsah.",
-        "button": "Restartovat"
+        "title": "Restartovat Nova"
       },
       "credits": {
         "title": "Poděkování",
@@ -723,8 +627,6 @@
       "subtitle": "Přehled vašeho používání Nova."
     },
     "readingComfort": {
-      "title": "Pohodlí při čtení",
-      "description": "Usnadněte si čtení textu v Nova a nechte si poznámky přečíst nahlas.",
       "textSize": {
         "title": "Velikost textu",
         "normal": "Normální",
@@ -753,13 +655,6 @@
         "try": "Vyzkoušet",
         "sample": "Takto vám Nova přečte poznámky nahlas."
       }
-    },
-    "voiceCalibration": {
-      "title": "Můj hlas",
-      "descriptionGain": "Nova zesiluje váš hlas o {{db}} dB.",
-      "descriptionNone": "Žádná úprava: váš hlas přichází beze změny.",
-      "recalibrate": "Znovu zkalibrovat hlas",
-      "reset": "Obnovit"
     }
   },
   "footer": {
@@ -783,12 +678,8 @@
     "loading": "Načítání...",
     "delete": "Smazat",
     "close": "Zavřít",
-    "open": "Otevřít",
     "copy": "Kopírovat",
-    "noOptionsFound": "Nenalezeny žádné možnosti",
     "cancel": "Zrušit",
-    "remove": "Odebrat",
-    "selectOption": "Vyberte možnost…",
     "back": "Zpět"
   },
   "accessibility": {
@@ -804,7 +695,6 @@
     "postProcessFallback": "Byl vložen původní text.",
     "cpuOnlyModeTitle": "Akcelerace GPU vypnuta",
     "cpuOnlyMode": "Ovladač grafiky zablokoval engine Novy při minulém spuštění, takže přepis nyní běží na CPU — pomaleji, ale funkčně. Aktualizujte grafický ovladač a pak GPU znovu povolte v Nastavení → Konfigurace → Pokročilé.",
-    "loadDirectory": "Chyba při načítání adresáře: {{error}}",
     "micPermissionDeniedTitle": "Přístup k mikrofonu byl odepřen",
     "micPermissionDenied": {
       "generic": "Přístup k mikrofonu byl odepřen operačním systémem. Povolte prosím přístup k mikrofonu v nastavení systému.",
@@ -825,13 +715,7 @@
     "microphoneNotFoundTitle": "Mikrofon nenalezen",
     "microphoneNotFound": "„{name}“ není dostupný — používá se výchozí mikrofon."
   },
-  "appLanguage": {
-    "title": "Jazyk aplikace",
-    "description": "Změňte jazyk rozhraní Nova"
-  },
   "theme": {
-    "title": "Motiv aplikace",
-    "description": "Zvolte, zda má Nova sledovat motiv systému, nebo zůstat světlý či tmavý",
     "options": {
       "system": "Systém",
       "light": "Světlý",
@@ -983,36 +867,23 @@
       }
     },
     "account": {
-      "server": "Adresa serveru",
-      "email": "Přihlášeno jako",
       "role": "Uživatelská role",
       "access": "Správa",
       "securityRoles": {
         "organization_admin": "Správce organizace",
         "it_admin": "Správce IT"
       },
-      "cohort": "Ročník",
-      "groups": "Vaše skupiny",
       "logout": "Odhlásit se",
       "logoutConfirmTitle": "Odhlásit se z organizace?",
       "logoutConfirmDescription": "Abyste mohli používat to, co vaše organizace poskytuje, budete se muset znovu přihlásit. Opravdu?",
       "logoutConfirmButton": "Odhlásit se",
-      "refresh": "Obnovit",
       "checking": "Kontrola připojení…"
     },
     "errors": {
       "network": "Server se nepodařilo kontaktovat. Zkontrolujte adresu a připojení."
     },
     "settings": {
-      "aboutSubtitle": "Informace a diagnostické nástroje pro Nova.",
-      "shortcuts": {
-        "title": "Klávesové zkratky",
-        "description": "Nastavte, jak spouštíte diktování"
-      },
-      "sound": {
-        "title": "Zvuk",
-        "description": "Mikrofon, zvuková odezva a hlasitost"
-      }
+      "aboutSubtitle": "Informace a diagnostické nástroje pro Nova."
     },
     "styles": {
       "subtitle": "Vyberte nebo upravte styl psaní, který se použije na vaše diktáty.",
@@ -1032,60 +903,25 @@
       "title": "Styly psaní"
     },
     "dictionary": {
-      "title": "Slovník",
-      "description": "Slovník sdílený organizací a osobní lexikon.",
-      "sharedTitle": "Slovník organizace",
       "sharedDescription": "Termíny a pravopis doporučené vaší organizací (jen pro čtení).",
-      "sharedEmpty": "Organizace nesdílí žádný slovník.",
-      "sharedBadge": "Organizace",
-      "personalTitle": "Osobní slovník",
-      "personalDescription": "Vaše zkratky, vlastní jména nebo oborový žargon.",
-      "personalEmpty": "Zatím žádné osobní termíny. Přidejte své výrazy níže.",
-      "learnedBadge": "Naučeno",
-      "manualBadge": "Osobní",
-      "termLabel": "Termín",
-      "termPlaceholder": "Např. NASA",
-      "replacementLabel": "Oprava / Náhrada (volitelné)",
-      "replacementPlaceholder": "Např. Národní úřad pro letectví a vesmír",
-      "addTerm": "Přidat termín",
-      "exportCsv": "Exportovat CSV",
-      "importCsv": "Importovat CSV",
       "importSuccess": "Úspěšně importované termíny: {{count}}.",
-      "analyzeDoc": "Analyzovat dokument",
-      "analyzeDocTitle": "Analýza existujícího dokumentu",
-      "analyzeDocDescription": "Odešlete textový dokument na server instituce a získejte z něj slovník a vlastní jména. Ukládají se jen nalezené termíny — dokument nikoli.",
-      "analyzeDocPlaceholder": "Vložte text dokumentu nebo přetáhněte textový soubor...",
-      "analyzeDocButton": "Spustit analýzu",
       "analyzeSuccess": "Nově vytěžené a přidané termíny: {{count}}!",
       "analyzeEmpty": "V dokumentu nebyly nalezeny žádné nové termíny.",
       "analyzing": "Analýza slovní zásoby pomocí AI…",
-      "chooseDocument": "Vyberte dokument (PDF, Word, PowerPoint)",
       "foundTerms": "Nalezené pojmy: zrušte zaškrtnutí těch, které nechcete",
-      "addKept": "Přidat zaškrtnuté pojmy ({{count}})",
-      "learnedHint": "Naučeno z vašich oprav. Odstraňte ho košem."
+      "addKept": "Přidat zaškrtnuté pojmy ({{count}})"
     },
     "snippets": {
-      "title": "Hlasové úryvky",
-      "description": "Přiřaďte krátké vyslovené frázi delší nebo opakovaný text.",
-      "empty": "Nejsou nastaveny žádné hlasové úryvky.",
-      "triggerLabel": "Vyslovená fráze",
       "triggerPlaceholder": "Např. můj odkaz na schůzku",
       "aliases": "Více způsobů, jak to říct? Oddělte je čárkou: „{{example}}“.",
       "contentLabel": "Vložený text",
-      "contentPlaceholder": "Např. https://meet.google.com/abc-def-ghi",
-      "add": "Přidat úryvek",
-      "tip": "Tip: během diktování řekněte „{{trigger}}“ a informace se hned vloží!",
-      "values": "Ve vloženém textu se {{date}} a {{time}} změní na datum a čas diktátu.",
-      "importFile": "Importovat textový soubor",
       "fileNotText": "Tento soubor není text. Vyberte soubor .txt nebo .md.",
       "fileTooLong": "Tento soubor má více než {{max}} znaků.",
-      "importImage": "Přidat obrázek",
       "imageTooLarge": "Tento obrázek je větší než {{max}} MB.",
       "imageFailed": "Obrázek se nepodařilo uložit. Použijte obrázek PNG, JPEG, GIF nebo WebP."
     },
     "studyMarkers": {
       "title": "Hlasové značky",
-      "description": "Označte během výuky, co je důležité – stačí to říct.",
       "rule": "Řekněte značku hned na začátku diktátu a krátce se odmlčte: „{{example}}“ Nova ji umístí na začátek poznámky, aniž by ji přeformulovala.",
       "blocksTitle": "Bloky výuky",
       "numbering": "Příklady a cvičení se během hodiny číslují samy. Řekněte „{{example}}“ a zvolíte číslo.",
@@ -1099,10 +935,8 @@
       "title": "Pravidla formátování",
       "description": "Pravidla, která se automaticky použijí při přeformulování diktátů.",
       "sharedTitle": "Pravidla organizace",
-      "sharedDescription": "Zásady stylu a formátování stanovené vaší organizací (jen pro čtení).",
       "sharedEmpty": "Nejsou nastavena žádná pravidla organizace.",
       "personalTitle": "Osobní pravidla",
-      "personalDescription": "Vaše osobní zásady formátování.",
       "personalEmpty": "Nejsou nastavena žádná osobní pravidla formátování.",
       "rulePlaceholder": "Např. Všechna procenta zapisuj číslicemi se znakem %",
       "addRule": "Přidat pravidlo"
@@ -1110,11 +944,9 @@
     "files": {
       "title": "Přepsat soubor",
       "description": "Přetáhněte sem zvukový soubor a přepište jej serverem vaší organizace.",
-      "actionButton": "Přepsat soubor",
       "dropzone": "Přetáhněte sem zvukovou nahrávku nebo klikněte a vyberte ji",
       "supportedFormats": "Podporované formáty: WAV, MP3, M4A, OGG",
       "transcribing": "Probíhá přepis zvukového souboru na serveru…",
-      "copiedToClipboard": "Přepis byl zkopírován do schránky a uložen do historie!",
       "error": "Zvukový soubor se nepodařilo přepsat."
     },
     "sessionExpiredTitle": "Relace vypršela",
@@ -1146,19 +978,12 @@
       "connect": "Pokračovat přes {{provider}}"
     },
     "personalization": {
-      "description": "Upravte vzhled a ovládání Nova, aniž byste měnili pravidla vaší organizace.",
-      "orb": "Koule Nova",
-      "orbColor": "Barva koule",
-      "orbDescription": "Vyberte barvu doku Novy a indikátoru nahrávání.",
-      "alwaysVisible": "Vždy zobrazovat bublinu",
-      "alwaysVisibleDescription": "Nechte kompaktní stavový indikátor Novy viditelný. Kliknutí zachytává, jen když je nad ním myš."
+      "description": "Upravte vzhled a ovládání Nova, aniž byste měnili pravidla vaší organizace."
     },
     "organization": {
       "title": "Organizace",
       "subtitle": "Vaše organizace, co poskytuje a kam putují vaše data.",
-      "connection": "Připojení",
-      "managedBy": "Spravuje {{organization}}",
-      "identityTitle": "Identita"
+      "managedBy": "Spravuje {{organization}}"
     },
     "provides": {
       "title": "Co vaše organizace poskytuje",
@@ -1225,7 +1050,6 @@
       "failed": "Zprávu se nepodařilo odeslat. Zkontrolujte připojení ke škole a zkuste to znovu."
     },
     "diagnostic": {
-      "title": "Diagnostická zpráva",
       "description": "Soubor, který předáte svému správci. Popisuje verzi, počítač, spojení se serverem a naměřené časy. Neobsahuje žádné diktování, žádnou historii, žádné osobní hodnoty ani token relační.",
       "save": "Uložit zprávu",
       "saved": "Zpráva uložena.",
@@ -1386,25 +1210,19 @@
       }
     },
     "active": {
-      "title": "Aktivní",
       "style": "Styl psaní",
       "styleAutomatic": "Automatický",
-      "engine": "Motor",
       "microphone": "Mikrofon",
       "lastDictation": "Poslední diktování"
     },
     "engine": {
-      "local-fallback": "Tento počítač",
-      "local": "Tento počítač",
-      "organization": "Server vaší organizace",
-      "organizationWithOnlineAi": "Server vaší organizace + online AI"
+      "organization": "Server vaší organizace"
     },
     "checklist": {
       "title": "Začínáme",
       "voice": "Hlas připraven",
       "firstDictation": "První diktování",
       "style": "Vyzkoušet styl psaní",
-      "aiSkill": "Použít první AI Skill",
       "done": "Hotovo",
       "todo": "Zbývá",
       "organization": "Účet organizace propojen"
@@ -1469,11 +1287,6 @@
       "ankiFailed": "Anki karty odmítlo. Zkuste to znovu, nebo je naimportujte přes „Kartičky (Anki)“."
     }
   },
-  "prompts": {
-    "subtitle": "Prompty, které Nova napsala z vašich diktátů, připravené k dalšímu použití.",
-    "empty": "Diktujte se stylem prompt a vaše prompty se objeví zde.",
-    "searchPlaceholder": "Hledat v promptech"
-  },
   "structuredNotes": {
     "title": "Strukturované poznámky",
     "subtitle": "Vložte nebo nadiktujte hrubé poznámky. Nova je uspořádá podle typu a zachová každý údaj.",
@@ -1523,12 +1336,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "Hlas"
-  },
   "personalization": {
-    "appearance": "Vzhled",
-    "orb": "Koule"
+    "appearance": "Vzhled"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1356,8 @@
     "signedOut": "Přihlaste se pro použití AI Skills."
   },
   "organizationConnection": {
-    "title": "Organizace",
     "description": "Připojte Nova ke své organizaci a využívejte obsah a nastavení, které poskytuje.",
-    "connect": "Připojit organizaci",
-    "connected": "Připojeno",
-    "local": "Offline s posledními známými nastaveními",
-    "signedOut": "Odhlášeno"
+    "connect": "Připojit organizaci"
   },
   "learn": {
     "title": "Učit se",
@@ -1779,12 +1584,7 @@
       "share": "Sdílet"
     },
     "settings": {
-      "title": "Bublina výběru",
-      "description": "Vyberte text kdekoli: Nova nabídne jeho vysvětlení, přečtení nebo odeslání do aplikace.",
-      "enabled": "Zobrazit bublinu při výběru textu",
-      "enabledDescription": "Bublina se objeví vedle vybraného textu a zmizí při prvním kliknutí jinam.",
       "blocked": "Aplikace bez bubliny",
-      "blockedDescription": "V těchto aplikacích se bublina nezobrazuje. Klepnutím ji obnovíte.",
       "unblock": "Znovu zobrazit bublinu v {{app}}"
     },
     "apps": {
@@ -1823,8 +1623,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

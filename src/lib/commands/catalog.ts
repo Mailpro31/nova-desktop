@@ -240,3 +240,6 @@ const LANGUAGE_NAMES: Record<string, string> = {
   vi: "Vietnamese",
   zh: "Chinese",
 };
+
+/** Les langues vers lesquelles Nova sait traduire (codes ISO). */
+export const TRANSLATION_LANGUAGES = Object.keys(LANGUAGE_NAMES);

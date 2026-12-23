@@ -20,8 +20,6 @@ const KEYS_SEEN_WITHOUT_THE_SERVER = [
   "organization.status.localActive",
   "home.hero.organizationLocal.title",
   "home.hero.organizationLocal.detail",
-  "home.engine.local",
-  "home.engine.local-fallback",
 ];
 
 function lookup(dictionary: unknown, key: string): unknown {

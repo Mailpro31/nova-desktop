@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Card, Row } from "../ui/Menu";
 import OnboardingStepShell from "./OnboardingStepShell";
 import { Button } from "../ui/Button";
 import { commands, type MisheardWord } from "@/bindings";
@@ -152,13 +153,15 @@ export const VoiceCalibrationStep: React.FC<VoiceCalibrationStepProps> = ({
         onContinue={() => setPhase({ kind: "ready", index: 0 })}
         continueLabel={t("onboarding.voiceCalibration.start")}
       >
-        <ul className="flex flex-col gap-2 text-sm text-text-secondary leading-relaxed">
-          <li>{t("onboarding.voiceCalibration.tipQuiet")}</li>
-          <li>{t("onboarding.voiceCalibration.tipPlace")}</li>
-          <li>
-            {t("onboarding.voiceCalibration.tipDuration", { count: total })}
-          </li>
-        </ul>
+        <Card>
+          <Row title={t("onboarding.voiceCalibration.tipQuiet")} />
+          <Row title={t("onboarding.voiceCalibration.tipPlace")} />
+          <Row
+            title={t("onboarding.voiceCalibration.tipDuration", {
+              count: total,
+            })}
+          />
+        </Card>
       </OnboardingStepShell>
     );
   }
@@ -183,7 +186,7 @@ export const VoiceCalibrationStep: React.FC<VoiceCalibrationStepProps> = ({
               : t("onboarding.voiceCalibration.gainUnchanged")}
           </p>
           {!summary.voiceStandsOut && (
-            <p className="rounded-card border border-hairline px-3.5 py-3 text-text">
+            <p className="rounded-card nova-glass px-3.5 py-3 text-text">
               {t("onboarding.voiceCalibration.tooNoisy")}
             </p>
           )}
@@ -199,7 +202,7 @@ export const VoiceCalibrationStep: React.FC<VoiceCalibrationStepProps> = ({
               {summary.corrections.map((word) => (
                 <label
                   key={correctionKey(word)}
-                  className="flex items-start gap-3 rounded-card border border-hairline px-3.5 py-3 cursor-pointer"
+                  className="flex items-start gap-3 rounded-card nova-glass px-3.5 py-3 cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -247,7 +250,7 @@ export const VoiceCalibrationStep: React.FC<VoiceCalibrationStepProps> = ({
       <div className="flex flex-col gap-5">
         <p
           lang="fr"
-          className="rounded-card border border-hairline px-5 py-5 text-xl leading-loose tracking-[0.01em] text-text"
+          className="rounded-card nova-glass px-5 py-5 text-xl leading-loose tracking-[0.01em] text-text"
         >
           {phrase.text}
         </p>

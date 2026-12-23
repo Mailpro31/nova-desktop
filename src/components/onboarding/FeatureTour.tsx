@@ -141,11 +141,11 @@ export const FeatureTour: React.FC<FeatureTourProps> = ({
             current: index + 1,
             total,
           })}
-          className="h-1.5 w-full overflow-hidden rounded-full bg-mid-gray/20"
+          className="h-1.5 w-full overflow-hidden rounded-full bg-hover"
         >
           <div
-            className="h-full bg-accent motion-safe:transition-[width] motion-safe:duration-200"
-            style={{ width: `${((index + 1) / total) * 100}%` }}
+            className="h-full origin-left bg-accent motion-safe:transition-transform motion-safe:duration-200 rtl:origin-right"
+            style={{ transform: `scaleX(${(index + 1) / total})` }}
           />
         </div>
         <p className="text-xs text-text-secondary">

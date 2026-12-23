@@ -7,15 +7,12 @@
     "cancel": "Hủy"
   },
   "sidebar": {
-    "general": "Chung",
     "models": "Hiệu năng",
-    "advanced": "Nâng cao",
     "postProcessing": "Phong cách",
     "meeting": "Cuộc họp",
     "history": "Lịch sử",
     "prompts": "Prompt",
     "structuredNotes": "Ghi chú có cấu trúc",
-    "about": "Giới thiệu",
     "personalization": "Cá nhân hóa",
     "home": "Trang chủ",
     "configuration": "Cấu hình",
@@ -282,67 +279,23 @@
       }
     },
     "general": {
-      "title": "Chung",
       "shortcut": {
-        "title": "Phím tắt Nova",
-        "description": "Cấu hình phím tắt để kích hoạt ghi âm chuyển đổi giọng nói thành văn bản",
-        "loading": "Đang tải phím tắt...",
-        "none": "Chưa cấu hình phím tắt",
-        "notFound": "Không tìm thấy phím tắt",
         "pressKeys": "Nhấn phím...",
-        "bindings": {
-          "transcribe": {
-            "name": "Phím tắt chuyển đổi",
-            "description": "Phím tắt để ghi âm và chuyển đổi giọng nói của bạn."
-          },
-          "cancel": {
-            "name": "Phím tắt hủy",
-            "description": "Phím tắt để hủy bản ghi hiện tại."
-          },
-          "transcribe_with_post_process": {
-            "name": "Đọc chính tả với Kiểu",
-            "description": "Ghi âm và áp dụng Kiểu đã chọn, kể cả khi tắt diễn đạt lại."
-          }
-        },
         "errors": {
-          "restore": "Không thể khôi phục phím tắt gốc",
           "set": "Không thể đặt phím tắt: {{error}}",
           "reset": "Không thể đặt lại phím tắt về giá trị gốc"
         }
       },
       "language": {
         "title": "Ngôn ngữ",
-        "description": "Chọn ngôn ngữ để nhận dạng giọng nói. Tự động sẽ tự động xác định ngôn ngữ, trong khi chọn một ngôn ngữ cụ thể có thể cải thiện độ chính xác cho ngôn ngữ đó.",
         "searchPlaceholder": "Tìm kiếm ngôn ngữ...",
         "noResults": "Không tìm thấy ngôn ngữ",
         "auto": "Tự động"
-      },
-      "pushToTalk": {
-        "label": "Nhấn để nói",
-        "description": "Giữ để ghi âm, thả để dừng"
       }
     },
     "sound": {
-      "title": "Âm thanh",
-      "microphone": {
-        "title": "Micrô",
-        "description": "Chọn thiết bị micrô ưa thích của bạn",
-        "placeholder": "Chọn micrô...",
-        "loading": "Đang tải..."
-      },
-      "audioFeedback": {
-        "label": "Phản hồi âm thanh",
-        "description": "Phát âm thanh khi bắt đầu và kết thúc ghi âm"
-      },
-      "outputDevice": {
-        "title": "Thiết bị đầu ra",
-        "description": "Chọn thiết bị đầu ra âm thanh ưa thích của bạn cho âm thanh phản hồi",
-        "placeholder": "Chọn thiết bị đầu ra...",
-        "loading": "Đang tải..."
-      },
       "volume": {
-        "title": "Âm lượng",
-        "description": "Điều chỉnh âm lượng của âm thanh phản hồi"
+        "title": "Âm lượng"
       }
     },
     "advanced": {
@@ -393,18 +346,7 @@
         "description": "Hiển thị biểu tượng Nova trong khay hệ thống."
       },
       "overlay": {
-        "style": {
-          "title": "Chỉ báo ghi âm",
-          "description": "Chọn chỉ báo ghi âm: “Không có” sẽ ẩn nó, “Tối giản” hiện một viên nhỏ gọn, “Trực tiếp” hiện bản chép lời theo thời gian thực khi bạn nói (chỉ với mô hình hỗ trợ truyền trực tiếp — tìm huy hiệu “Truyền trực tiếp” trong bộ chọn mô hình). Trên Linux nên chọn “Không có”.",
-          "options": {
-            "none": "Không có",
-            "minimal": "Tối giản",
-            "live": "Trực tiếp"
-          }
-        },
         "position": {
-          "title": "Vị trí lớp phủ",
-          "description": "Hiển thị lớp phủ phản hồi trực quan trong quá trình ghi âm và chuyển đổi. Trên Linux, 'Không có' được khuyến nghị.",
           "options": {
             "bottom": "Dưới",
             "top": "Trên"
@@ -472,7 +414,6 @@
         "title": "Từ tùy chỉnh",
         "description": "Thêm các từ thường bị nghe nhầm hoặc viết sai trong quá trình chuyển đổi. Hệ thống sẽ tự động sửa các từ có âm thanh tương tự để khớp với danh sách của bạn.",
         "placeholder": "Thêm một từ",
-        "add": "Thêm",
         "remove": "Xóa {{word}}",
         "duplicate": "\"{{word}}\" đã tồn tại"
       },
@@ -530,14 +471,9 @@
         "selectPrompt": "Chọn một prompt",
         "createNew": "Tạo Prompt mới",
         "promptLabel": "Nhãn Prompt",
-        "promptLabelPlaceholder": "Nhập tên prompt",
-        "promptInstructions": "Hướng dẫn Prompt",
-        "promptInstructionsPlaceholder": "Viết hướng dẫn để chạy sau khi chuyển đổi. Ví dụ: Cải thiện ngữ pháp và độ rõ ràng cho văn bản sau: ${output}",
         "promptTip": "Mẹo: Sử dụng <code>${output}</code> để chèn văn bản đã chuyển đổi vào prompt của bạn.",
-        "updatePrompt": "Cập nhật Prompt",
         "deletePrompt": "Xóa Prompt",
         "createPrompt": "Tạo Prompt",
-        "cancel": "Hủy",
         "selectToEdit": "Chọn một prompt ở trên để xem và chỉnh sửa chi tiết.",
         "createFirst": "Nhấn 'Tạo Prompt mới' ở trên để tạo prompt xử lý sau đầu tiên của bạn.",
         "badgeAuto": "Tự động",
@@ -548,13 +484,9 @@
         "copySuffix": "bản sao"
       },
       "autoStyle": {
-        "addRule": "Thêm quy tắc",
-        "blocklistLabel": "Ứng dụng bị bỏ qua (quyền riêng tư)",
-        "blocklistTip": "Phân tách bằng dấu phẩy. Các ứng dụng này không bao giờ được đọc (ví dụ: ngân hàng, trình quản lý mật khẩu). Các trình quản lý mật khẩu phổ biến đã được loại trừ theo mặc định.",
         "description": "Nova chọn Phong cách cho bạn dựa trên ứng dụng ở nền trước (ví dụ Phong cách email trong ứng dụng thư, Phong cách prompt trong ChatGPT). Cửa sổ đang hoạt động chỉ được đọc lúc bạn đọc chính tả rồi bị quên đi — không có gì được lưu.",
         "keywordPlaceholder": "Từ khóa (tên ứng dụng hoặc thẻ)",
         "option": "Tự động",
-        "rulesLabel": "Quy tắc tùy chỉnh",
         "save": "Lưu"
       },
       "enable": {
@@ -622,14 +554,6 @@
       "replayVoice": "Nghe lại giọng của tôi"
     },
     "debug": {
-      "logDirectory": {
-        "title": "Thư mục nhật ký",
-        "description": "Vị trí lưu trữ các tệp nhật ký"
-      },
-      "updateChecks": {
-        "label": "Kiểm tra cập nhật",
-        "description": "Tự động kiểm tra phiên bản mới của Nova"
-      },
       "historyLimit": {
         "title": "Giới hạn lịch sử",
         "description": "Số lượng mục lịch sử tối đa cần giữ",
@@ -645,21 +569,9 @@
         "months3": "Sau 3 tháng",
         "placeholder": "Chọn thời gian lưu giữ..."
       },
-      "alwaysOnMicrophone": {
-        "label": "Micrô luôn bật",
-        "description": "Giữ micrô hoạt động để phản hồi nhanh hơn"
-      },
-      "clamshellMicrophone": {
-        "title": "Micrô chế độ gập",
-        "description": "Micrô sử dụng khi nắp laptop được đóng"
-      },
       "postProcessingToggle": {
         "label": "Xử lý sau",
         "description": "Bật tinh chỉnh văn bản bằng AI sau khi chuyển đổi"
-      },
-      "muteWhileRecording": {
-        "label": "Tắt tiếng khi ghi âm",
-        "description": "Tắt tiếng âm thanh hệ thống trong khi ghi âm"
       },
       "appendTrailingSpace": {
         "label": "Thêm dấu cách cuối",
@@ -679,15 +591,9 @@
     "about": {
       "title": "Giới thiệu",
       "version": {
-        "title": "Phiên bản",
         "description": "Phiên bản hiện tại của Nova"
       },
-      "appDataDirectory": {
-        "title": "Thư mục dữ liệu ứng dụng",
-        "description": "Vị trí Nova lưu trữ dữ liệu"
-      },
       "sourceCode": {
-        "title": "Mã nguồn",
         "description": "Xem mã nguồn và đóng góp",
         "button": "Xem trên GitHub"
       },
@@ -709,9 +615,7 @@
         "description": "Hiển thị ghi chú phát hành sau khi Nova cập nhật"
       },
       "restart": {
-        "title": "Khởi động lại Nova",
-        "description": "Đóng và mở lại ứng dụng. Hữu ích sau khi tổ chức của bạn xuất bản nội dung mới.",
-        "button": "Khởi động lại"
+        "title": "Khởi động lại Nova"
       },
       "credits": {
         "title": "Ghi công",
@@ -723,8 +627,6 @@
       "subtitle": "Tổng quan về việc sử dụng Nova của bạn."
     },
     "readingComfort": {
-      "title": "Đọc thoải mái",
-      "description": "Giúp văn bản của Nova dễ đọc hơn và nghe đọc to ghi chú của bạn.",
       "textSize": {
         "title": "Cỡ chữ",
         "normal": "Bình thường",
@@ -753,13 +655,6 @@
         "try": "Thử",
         "sample": "Nova sẽ đọc to ghi chú của bạn như thế này."
       }
-    },
-    "voiceCalibration": {
-      "title": "Giọng của tôi",
-      "descriptionGain": "Nova tăng giọng của bạn thêm {{db}} dB.",
-      "descriptionNone": "Không điều chỉnh: giọng của bạn được giữ nguyên.",
-      "recalibrate": "Hiệu chỉnh lại giọng của tôi",
-      "reset": "Đặt lại"
     }
   },
   "footer": {
@@ -783,12 +678,8 @@
     "loading": "Đang tải...",
     "delete": "Xóa",
     "close": "Đóng",
-    "open": "Mở",
     "copy": "Sao chép",
-    "noOptionsFound": "Không tìm thấy tùy chọn",
     "cancel": "Huỷ",
-    "remove": "Bỏ",
-    "selectOption": "Chọn một mục…",
     "back": "Quay lại"
   },
   "accessibility": {
@@ -804,7 +695,6 @@
     "postProcessFallback": "Văn bản gốc đã được dán.",
     "cpuOnlyModeTitle": "Đã tắt tăng tốc GPU",
     "cpuOnlyMode": "Trình điều khiển đồ họa đã làm treo engine của Nova ở lần khởi động trước, nên việc phiên âm hiện chạy trên CPU — chậm hơn nhưng vẫn hoạt động. Hãy cập nhật trình điều khiển đồ họa rồi bật lại GPU trong Cài đặt → Cấu hình → Nâng cao.",
-    "loadDirectory": "Lỗi khi tải thư mục: {{error}}",
     "micPermissionDeniedTitle": "Quyền truy cập micrô bị từ chối",
     "micPermissionDenied": {
       "generic": "Quyền truy cập micrô đã bị hệ điều hành từ chối. Vui lòng cấp quyền micrô trong cài đặt hệ thống.",
@@ -825,13 +715,7 @@
     "microphoneNotFoundTitle": "Không tìm thấy micrô",
     "microphoneNotFound": "\"{name}\" không khả dụng — micrô mặc định được dùng thay thế."
   },
-  "appLanguage": {
-    "title": "Ngôn ngữ ứng dụng",
-    "description": "Thay đổi ngôn ngữ giao diện của Nova"
-  },
   "theme": {
-    "title": "Giao diện ứng dụng",
-    "description": "Chọn xem Nova theo chủ đề hệ thống hay giữ ở chế độ sáng hoặc tối",
     "options": {
       "system": "Hệ thống",
       "light": "Sáng",
@@ -983,36 +867,23 @@
       }
     },
     "account": {
-      "server": "Máy chủ",
-      "email": "Đã đăng nhập bằng",
       "role": "Vai trò",
       "access": "Quản trị",
       "securityRoles": {
         "organization_admin": "Quản trị viên tổ chức",
         "it_admin": "Quản trị viên CNTT"
       },
-      "cohort": "Khóa",
-      "groups": "Nhóm của bạn",
       "logout": "Đăng xuất",
       "logoutConfirmTitle": "Đăng xuất khỏi tổ chức của bạn?",
       "logoutConfirmDescription": "Bạn sẽ cần đăng nhập lại để dùng những gì tổ chức của bạn cung cấp. Bạn chắc chứ?",
       "logoutConfirmButton": "Đăng xuất",
-      "refresh": "Làm mới",
       "checking": "Đang kiểm tra kết nối…"
     },
     "errors": {
       "network": "Không thể kết nối tới máy chủ. Hãy kiểm tra địa chỉ và kết nối của bạn."
     },
     "settings": {
-      "aboutSubtitle": "Thông tin và công cụ khắc phục sự cố cho Nova.",
-      "shortcuts": {
-        "title": "Phím tắt",
-        "description": "Thiết lập cách bạn bắt đầu đọc chính tả"
-      },
-      "sound": {
-        "title": "Âm thanh",
-        "description": "Micrô, âm báo và âm lượng"
-      }
+      "aboutSubtitle": "Thông tin và công cụ khắc phục sự cố cho Nova."
     },
     "styles": {
       "subtitle": "Chọn hoặc tùy chỉnh phong cách viết áp dụng cho các lần đọc chính tả.",
@@ -1032,60 +903,25 @@
       "title": "Lối viết"
     },
     "dictionary": {
-      "title": "Từ điển",
-      "description": "Từ vựng do tổ chức chia sẻ và bộ từ cá nhân.",
-      "sharedTitle": "Từ vựng của tổ chức",
       "sharedDescription": "Thuật ngữ và cách viết do tổ chức của bạn khuyến nghị (chỉ đọc).",
-      "sharedEmpty": "Tổ chức chưa chia sẻ từ vựng nào.",
-      "sharedBadge": "Tổ chức",
-      "personalTitle": "Từ vựng cá nhân",
-      "personalDescription": "Từ viết tắt, tên riêng hoặc thuật ngữ chuyên ngành của bạn.",
-      "personalEmpty": "Chưa có thuật ngữ cá nhân. Hãy thêm cách diễn đạt của bạn bên dưới.",
-      "learnedBadge": "Đã học",
-      "manualBadge": "Cá nhân",
-      "termLabel": "Thuật ngữ",
-      "termPlaceholder": "Ví dụ: NASA",
-      "replacementLabel": "Sửa / Thay thế (không bắt buộc)",
-      "replacementPlaceholder": "Ví dụ: Cơ quan Hàng không và Vũ trụ Hoa Kỳ",
-      "addTerm": "Thêm thuật ngữ",
-      "exportCsv": "Xuất CSV",
-      "importCsv": "Nhập CSV",
       "importSuccess": "Đã nhập thành công {{count}} thuật ngữ.",
-      "analyzeDoc": "Phân tích tài liệu",
-      "analyzeDocTitle": "Phân tích một tài liệu có sẵn",
-      "analyzeDocDescription": "Gửi một tài liệu văn bản tới máy chủ của trường để rút ra từ vựng và tên riêng. Chỉ những từ rút được mới được lưu — tài liệu thì không.",
-      "analyzeDocPlaceholder": "Dán văn bản tài liệu hoặc thả một tệp văn bản...",
-      "analyzeDocButton": "Bắt đầu phân tích",
       "analyzeSuccess": "Đã trích xuất và thêm {{count}} thuật ngữ mới!",
       "analyzeEmpty": "Không tìm thấy thuật ngữ mới trong tài liệu.",
       "analyzing": "Đang phân tích từ vựng bằng AI…",
-      "chooseDocument": "Chọn tài liệu (PDF, Word, PowerPoint)",
       "foundTerms": "Thuật ngữ tìm thấy: bỏ chọn những mục không cần",
-      "addKept": "Thêm các thuật ngữ đã chọn ({{count}})",
-      "learnedHint": "Học từ các chỉnh sửa của bạn. Xóa bằng thùng rác."
+      "addKept": "Thêm các thuật ngữ đã chọn ({{count}})"
     },
     "snippets": {
-      "title": "Đoạn giọng nói",
-      "description": "Gắn một cụm từ nói ngắn với một đoạn văn bản dài hoặc hay dùng.",
-      "empty": "Chưa thiết lập đoạn giọng nói nào.",
-      "triggerLabel": "Cụm từ nói",
       "triggerPlaceholder": "Ví dụ: liên kết cuộc họp của tôi",
       "aliases": "Có nhiều cách nói? Hãy tách chúng bằng dấu phẩy: “{{example}}”.",
       "contentLabel": "Văn bản được chèn",
-      "contentPlaceholder": "Ví dụ: https://meet.google.com/abc-def-ghi",
-      "add": "Thêm đoạn",
-      "tip": "Mẹo: nói “{{trigger}}” khi đọc chính tả để chèn ngay thông tin của bạn!",
-      "values": "Trong văn bản được chèn, {{date}} và {{time}} trở thành ngày và giờ đọc chính tả.",
-      "importFile": "Nhập tệp văn bản",
       "fileNotText": "Tệp này không phải văn bản. Hãy chọn tệp .txt hoặc .md.",
       "fileTooLong": "Tệp này dài hơn {{max}} ký tự.",
-      "importImage": "Thêm hình ảnh",
       "imageTooLarge": "Hình ảnh này lớn hơn {{max}} MB.",
       "imageFailed": "Không thể lưu hình ảnh. Hãy dùng ảnh PNG, JPEG, GIF hoặc WebP."
     },
     "studyMarkers": {
       "title": "Dấu đánh dấu bằng giọng nói",
-      "description": "Đánh dấu điều quan trọng trong giờ học, chỉ cần nói ra.",
       "rule": "Nói dấu ngay đầu bài đọc, rồi ngừng một chút: “{{example}}” Nova đặt nó lên đầu ghi chú, không diễn đạt lại.",
       "blocksTitle": "Khối bài học",
       "numbering": "Ví dụ và bài tập tự đánh số trong một buổi học. Nói “{{example}}” để chọn số.",
@@ -1099,10 +935,8 @@
       "title": "Quy tắc định dạng",
       "description": "Các quy tắc được tự động áp dụng khi viết lại nội dung bạn đọc.",
       "sharedTitle": "Quy tắc của tổ chức",
-      "sharedDescription": "Hướng dẫn về phong cách và định dạng do tổ chức của bạn đặt ra (chỉ đọc).",
       "sharedEmpty": "Chưa thiết lập quy tắc nào của tổ chức.",
       "personalTitle": "Quy tắc cá nhân",
-      "personalDescription": "Hướng dẫn định dạng riêng của bạn.",
       "personalEmpty": "Chưa thiết lập quy tắc định dạng cá nhân nào.",
       "rulePlaceholder": "Ví dụ: Viết mọi tỷ lệ phần trăm bằng chữ số kèm ký hiệu %",
       "addRule": "Thêm quy tắc"
@@ -1110,11 +944,9 @@
     "files": {
       "title": "Chép lời một tệp",
       "description": "Thả một tệp âm thanh để chép lời bằng máy chủ của tổ chức bạn.",
-      "actionButton": "Chép lời một tệp",
       "dropzone": "Thả bản ghi âm vào đây hoặc nhấp để chọn",
       "supportedFormats": "Định dạng hỗ trợ: WAV, MP3, M4A, OGG",
       "transcribing": "Đang chép lời tệp âm thanh trên máy chủ…",
-      "copiedToClipboard": "Đã sao chép bản chép lời vào bộ nhớ tạm và lưu vào lịch sử!",
       "error": "Không thể chép lời tệp âm thanh."
     },
     "sessionExpiredTitle": "Phiên đã hết hạn",
@@ -1146,19 +978,12 @@
       "connect": "Tiếp tục với {{provider}}"
     },
     "personalization": {
-      "description": "Điều chỉnh giao diện và cách tương tác của Nova mà không thay đổi quy định của tổ chức.",
-      "orb": "Quả cầu Nova",
-      "orbColor": "Màu quả cầu",
-      "orbDescription": "Chọn màu nhấn cho thanh dock Nova và chỉ báo ghi âm.",
-      "alwaysVisible": "Luôn hiển thị bong bóng",
-      "alwaysVisibleDescription": "Giữ chỉ báo trạng thái thu gọn của Nova luôn hiển thị. Nó chỉ nhận nhấp chuột khi con trỏ nằm trên nó."
+      "description": "Điều chỉnh giao diện và cách tương tác của Nova mà không thay đổi quy định của tổ chức."
     },
     "organization": {
       "title": "Tổ chức",
       "subtitle": "Tổ chức của bạn, những gì tổ chức cung cấp và dữ liệu của bạn đi đâu.",
-      "connection": "Kết nối",
-      "managedBy": "Được quản lý bởi {{organization}}",
-      "identityTitle": "Danh tính"
+      "managedBy": "Được quản lý bởi {{organization}}"
     },
     "provides": {
       "title": "Những gì tổ chức của bạn cung cấp",
@@ -1225,7 +1050,6 @@
       "failed": "Không thể gửi báo cáo. Hãy kiểm tra kết nối với trường rồi thử lại."
     },
     "diagnostic": {
-      "title": "Báo cáo chẩn đoán",
       "description": "Một tệp để giao cho quản trị viên của bạn. Nó mô tả phiên bản, máy tính, kết nối tới máy chủ và các thời gian đo được. Nó không chứa bất kỳ nội dung đọc chính tả, lịch sử, giá trị cá nhân hay mã phiên nào.",
       "save": "Lưu báo cáo",
       "saved": "Đã lưu báo cáo.",
@@ -1386,25 +1210,19 @@
       }
     },
     "active": {
-      "title": "Đang dùng",
       "style": "Lối viết",
       "styleAutomatic": "Tự động",
-      "engine": "Bộ máy",
       "microphone": "Micrô",
       "lastDictation": "Lần đọc gần nhất"
     },
     "engine": {
-      "local-fallback": "Máy tính này",
-      "local": "Máy tính này",
-      "organization": "Máy chủ của tổ chức bạn",
-      "organizationWithOnlineAi": "Máy chủ của tổ chức + AI trực tuyến"
+      "organization": "Máy chủ của tổ chức bạn"
     },
     "checklist": {
       "title": "Bắt đầu",
       "voice": "Giọng nói sẵn sàng",
       "firstDictation": "Lần đọc đầu tiên",
       "style": "Thử một lối viết",
-      "aiSkill": "Dùng AI Skill đầu tiên",
       "done": "Xong",
       "todo": "Còn lại",
       "organization": "Đã liên kết tài khoản tổ chức"
@@ -1469,11 +1287,6 @@
       "ankiFailed": "Anki đã từ chối các thẻ. Hãy thử lại, hoặc dùng “Thẻ ôn tập (Anki)” để nhập."
     }
   },
-  "prompts": {
-    "subtitle": "Các prompt Nova đã viết từ những lần đọc chính tả của bạn, sẵn sàng dùng lại.",
-    "empty": "Hãy đọc chính tả với lối viết prompt, các prompt của bạn sẽ hiện ở đây.",
-    "searchPlaceholder": "Tìm trong prompt của bạn"
-  },
   "structuredNotes": {
     "title": "Ghi chú có cấu trúc",
     "subtitle": "Dán hoặc đọc ghi chú thô. Nova sắp xếp theo loại và giữ nguyên mọi dữ kiện.",
@@ -1523,12 +1336,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "Giọng nói"
-  },
   "personalization": {
-    "appearance": "Giao diện",
-    "orb": "Quả cầu"
+    "appearance": "Giao diện"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1356,8 @@
     "signedOut": "Đăng nhập để dùng AI Skills."
   },
   "organizationConnection": {
-    "title": "Tổ chức",
     "description": "Kết nối Nova với tổ chức của bạn để dùng nội dung và cài đặt mà tổ chức cung cấp.",
-    "connect": "Kết nối tổ chức",
-    "connected": "Đã kết nối",
-    "local": "Ngoại tuyến, dùng cài đặt biết gần nhất",
-    "signedOut": "Đã đăng xuất"
+    "connect": "Kết nối tổ chức"
   },
   "learn": {
     "title": "Học",
@@ -1779,12 +1584,7 @@
       "share": "Chia sẻ"
     },
     "settings": {
-      "title": "Bong bóng chọn văn bản",
-      "description": "Chọn văn bản ở bất cứ đâu: Nova đề nghị giải thích, đọc to hoặc gửi nó đến một ứng dụng.",
-      "enabled": "Hiện bong bóng khi tôi chọn văn bản",
-      "enabledDescription": "Bong bóng xuất hiện cạnh văn bản đã chọn và biến mất khi nhấp lần đầu ở nơi khác.",
       "blocked": "Ứng dụng không có bong bóng",
-      "blockedDescription": "Bong bóng không xuất hiện trong các ứng dụng này. Nhấp vào một ứng dụng để bật lại.",
       "unblock": "Hiện lại bong bóng trong {{app}}"
     },
     "apps": {
@@ -1823,8 +1623,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

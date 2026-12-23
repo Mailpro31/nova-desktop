@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { Card, Row } from "../ui/Menu";
 import OnboardingStepShell from "./OnboardingStepShell";
 import { useSettings } from "../../hooks/useSettings";
 import type { LLMPrompt } from "@/bindings";
@@ -64,17 +65,17 @@ export const WritingStylesIntroStep: React.FC<WritingStylesIntroStepProps> = ({
       continueLabel={t("onboarding.step.continue")}
     >
       <div className="w-full max-w-[560px] space-y-6">
-        <figure className="rounded-card border border-hairline overflow-hidden">
+        <figure className="overflow-hidden rounded-card nova-glass">
           <div className="px-4 py-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">
+            <p className="text-[13px] font-semibold text-text-secondary">
               {t("onboarding.writingStyles.saidLabel")}
             </p>
             <p className="mt-1.5 text-sm text-text-secondary">
               {t("onboarding.writingStyles.said")}
             </p>
           </div>
-          <div className="px-4 py-3 border-t border-hairline bg-accent/10">
-            <p className="text-xs font-medium uppercase tracking-wide text-accent">
+          <div className="px-4 py-3 bg-accent/10">
+            <p className="text-[13px] font-semibold text-accent">
               {t("onboarding.writingStyles.writtenLabel")}
             </p>
             <p className="mt-1.5 text-base font-medium text-text">
@@ -92,19 +93,20 @@ export const WritingStylesIntroStep: React.FC<WritingStylesIntroStepProps> = ({
             {t("onboarding.writingStyles.unavailable")}
           </p>
         ) : (
-          <ul
+          <div
+            role="group"
             aria-label={t("onboarding.writingStyles.stylesLabel")}
-            className="divide-y divide-hairline rounded-card border border-hairline"
           >
-            {featured.map((prompt) => (
-              <li key={prompt.id} className="px-4 py-3">
-                <p className="text-sm font-semibold text-text">{prompt.name}</p>
-                <p className="mt-0.5 text-sm text-text-secondary">
-                  {t(`organization.styles.descriptions.${prompt.id}`, "")}
-                </p>
-              </li>
-            ))}
-          </ul>
+            <Card>
+              {featured.map((prompt) => (
+                <Row
+                  key={prompt.id}
+                  title={prompt.name}
+                  hint={t(`organization.styles.descriptions.${prompt.id}`, "")}
+                />
+              ))}
+            </Card>
+          </div>
         )}
 
         <p className="text-xs text-text-secondary text-center">

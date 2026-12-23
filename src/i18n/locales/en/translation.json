@@ -7,9 +7,7 @@
     "cancel": "Cancel"
   },
   "sidebar": {
-    "general": "General",
     "models": "Performance",
-    "advanced": "Advanced",
     "postProcessing": "Styles",
     "styles": "Styles",
     "meeting": "Meeting",
@@ -17,7 +15,6 @@
     "history": "History",
     "prompts": "Prompts",
     "structuredNotes": "Structured notes",
-    "about": "About",
     "home": "Home",
     "configuration": "Configuration",
     "account": "Account",
@@ -265,44 +262,18 @@
       "title": "{{model}} Settings"
     },
     "general": {
-      "title": "General",
       "shortcut": {
-        "title": "Nova Shortcuts",
-        "description": "Configure keyboard shortcuts to trigger speech-to-text recording",
-        "loading": "Loading shortcuts...",
-        "none": "No shortcuts configured",
-        "notFound": "Shortcut not found",
         "pressKeys": "Press keys...",
-        "bindings": {
-          "transcribe": {
-            "name": "Transcribe Shortcut",
-            "description": "The keyboard shortcut to record and transcribe your voice."
-          },
-          "cancel": {
-            "name": "Cancel Shortcut",
-            "description": "The keyboard shortcut to cancel the current recording."
-          },
-          "transcribe_with_post_process": {
-            "name": "Dictation with Style",
-            "description": "Records and applies the selected Style, even when reformulation is turned off."
-          }
-        },
         "errors": {
-          "restore": "Failed to restore original shortcut",
           "set": "Failed to set shortcut: {{error}}",
           "reset": "Failed to reset shortcut to original value"
         }
       },
       "language": {
         "title": "Language",
-        "description": "Select the language for speech recognition. Auto will automatically determine the language, while selecting a specific language can improve accuracy for that language.",
         "searchPlaceholder": "Search languages...",
         "noResults": "No languages found",
         "auto": "Auto"
-      },
-      "pushToTalk": {
-        "label": "Push To Talk",
-        "description": "Hold to record, release to stop"
       }
     },
     "models": {
@@ -324,26 +295,8 @@
       "noModelsMatch": "No models match this filter."
     },
     "sound": {
-      "title": "Sound",
-      "microphone": {
-        "title": "Microphone",
-        "description": "Select your preferred microphone device",
-        "placeholder": "Select microphone...",
-        "loading": "Loading..."
-      },
-      "audioFeedback": {
-        "label": "Audio Feedback",
-        "description": "Play sound when recording starts and stops"
-      },
-      "outputDevice": {
-        "title": "Output Device",
-        "description": "Select your preferred audio output device for feedback sounds",
-        "placeholder": "Select output device...",
-        "loading": "Loading..."
-      },
       "volume": {
-        "title": "Volume",
-        "description": "Adjust the volume of audio feedback sounds"
+        "title": "Volume"
       }
     },
     "advanced": {
@@ -394,18 +347,7 @@
         "description": "Display the Nova icon in the system tray."
       },
       "overlay": {
-        "style": {
-          "title": "Overlay",
-          "description": "Choose the recording overlay: None hides it, Minimal shows a compact pill, Live shows transcription in real time as you speak (streaming-capable models only — look for the Streaming badge in the model picker). On Linux 'None' is recommended.",
-          "options": {
-            "none": "None",
-            "minimal": "Minimal",
-            "live": "Live"
-          }
-        },
         "position": {
-          "title": "Overlay Position",
-          "description": "Where the overlay appears on screen during recording and transcription.",
           "options": {
             "bottom": "Bottom",
             "top": "Top"
@@ -473,7 +415,6 @@
         "title": "Personal Lexicon",
         "description": "Add words and multi-word terms (brand names, proper nouns, technical terms like \"repo GitHub\") that are often misheard or misspelled. Nova corrects similar-sounding speech to match your list and keeps these terms intact while rewriting.",
         "placeholder": "Add a word or term",
-        "add": "Add",
         "remove": "Remove {{word}}",
         "duplicate": "\"{{word}}\" already exists"
       },
@@ -527,11 +468,7 @@
       "autoStyle": {
         "option": "Automatic",
         "description": "Nova picks the Style for you based on the foreground app (a mail app → Email, ChatGPT → Prompt, etc.). The active window is read the moment you dictate, then forgotten — nothing is stored.",
-        "blocklistLabel": "Ignored apps (privacy)",
-        "blocklistTip": "Comma-separated. These apps are never inspected (e.g. banking, password manager). Common password managers are already excluded by default.",
-        "rulesLabel": "Custom rules",
         "keywordPlaceholder": "Keyword (app or tab name)",
-        "addRule": "Add rule",
         "save": "Save"
       },
       "prompts": {
@@ -544,14 +481,9 @@
         "selectPrompt": "Select a style",
         "createNew": "Create a style",
         "promptLabel": "Prompt Label",
-        "promptLabelPlaceholder": "Enter prompt name",
-        "promptInstructions": "Prompt Instructions",
-        "promptInstructionsPlaceholder": "Write the instructions to run after transcription. Example: Improve grammar and clarity for the following text: ${output}",
         "promptTip": "Tip: Use <code>${output}</code> to insert the transcribed text in your prompt.",
-        "updatePrompt": "Update Prompt",
         "deletePrompt": "Delete Prompt",
         "createPrompt": "Create Prompt",
-        "cancel": "Cancel",
         "selectToEdit": "Select a prompt above to view and edit its details.",
         "createFirst": "Click 'Create New Prompt' above to create your first post-processing prompt.",
         "badgeAuto": "Automatic",
@@ -621,14 +553,6 @@
       "replayVoice": "Replay my voice"
     },
     "debug": {
-      "logDirectory": {
-        "title": "Log Directory",
-        "description": "Location where log files are stored"
-      },
-      "updateChecks": {
-        "label": "Check for Updates",
-        "description": "Automatically check for new versions of Nova"
-      },
       "historyLimit": {
         "title": "History Limit",
         "description": "Maximum number of history entries to keep",
@@ -644,21 +568,9 @@
         "months3": "After 3 months",
         "placeholder": "Select retention period..."
       },
-      "alwaysOnMicrophone": {
-        "label": "Always-On Microphone",
-        "description": "Keep microphone active for faster response"
-      },
-      "clamshellMicrophone": {
-        "title": "Clamshell Microphone",
-        "description": "Microphone to use when laptop lid is closed"
-      },
       "postProcessingToggle": {
         "label": "Post Processing",
         "description": "Enable AI-powered text refinement after transcription"
-      },
-      "muteWhileRecording": {
-        "label": "Mute While Recording",
-        "description": "Mute system audio during recording"
       },
       "appendTrailingSpace": {
         "label": "Append Trailing Space",
@@ -678,19 +590,13 @@
     "about": {
       "title": "About",
       "version": {
-        "title": "Version",
         "description": "Current version of Nova"
       },
       "whatsNewUpdates": {
         "label": "Show What's New",
         "description": "Show release notes after Nova updates"
       },
-      "appDataDirectory": {
-        "title": "App Data Directory",
-        "description": "Location where Nova stores its data"
-      },
       "sourceCode": {
-        "title": "Official website",
         "description": "Discover Nova",
         "button": "Visit novaspeak.app"
       },
@@ -708,9 +614,7 @@
         }
       },
       "restart": {
-        "title": "Restart Nova",
-        "description": "Closes and reopens the application. Useful after your organisation publishes new content.",
-        "button": "Restart"
+        "title": "Restart Nova"
       },
       "credits": {
         "title": "Credits",
@@ -722,8 +626,6 @@
       "subtitle": "An overview of your Nova usage."
     },
     "readingComfort": {
-      "title": "Reading comfort",
-      "description": "Make Nova's text easier to read, and hear your notes read aloud.",
       "textSize": {
         "title": "Text size",
         "normal": "Normal",
@@ -752,13 +654,6 @@
         "try": "Try",
         "sample": "This is how Nova will read your notes aloud."
       }
-    },
-    "voiceCalibration": {
-      "title": "My voice",
-      "descriptionGain": "Nova raises your voice by {{db}} dB.",
-      "descriptionNone": "No adjustment: your voice comes in as it is.",
-      "recalibrate": "Recalibrate my voice",
-      "reset": "Reset"
     }
   },
   "footer": {
@@ -788,12 +683,8 @@
     "loading": "Loading...",
     "delete": "Delete",
     "close": "Close",
-    "open": "Open",
     "copy": "Copy",
-    "noOptionsFound": "No options found",
     "cancel": "Cancel",
-    "remove": "Remove",
-    "selectOption": "Select an option…",
     "back": "Back",
     "play": "Play",
     "pause": "Pause",
@@ -812,7 +703,6 @@
     "postProcessFallback": "Your original text was pasted.",
     "cpuOnlyModeTitle": "GPU acceleration disabled",
     "cpuOnlyMode": "Your graphics driver hung Nova's engine on a previous launch, so transcription now runs on the CPU — slower, but working. Update your graphics driver, then re-enable the GPU in Settings → Configuration → Advanced.",
-    "loadDirectory": "Error loading directory: {{error}}",
     "micPermissionDeniedTitle": "Microphone Access Denied",
     "micPermissionDenied": {
       "generic": "Microphone access was denied by the operating system. Please grant microphone permission in your system settings.",
@@ -833,13 +723,7 @@
     "microphoneNotFoundTitle": "Microphone not found",
     "microphoneNotFound": "\"{name}\" is unavailable — the default microphone is used instead."
   },
-  "appLanguage": {
-    "title": "Application Language",
-    "description": "Change the language of the Nova interface"
-  },
   "theme": {
-    "title": "Application Theme",
-    "description": "Choose whether Nova follows your system theme or stays light or dark",
     "options": {
       "system": "Auto",
       "light": "Light",
@@ -985,36 +869,23 @@
       }
     },
     "account": {
-      "server": "Server",
-      "email": "Signed in as",
       "role": "Role",
       "access": "Administration",
       "securityRoles": {
         "organization_admin": "Organization administrator",
         "it_admin": "IT administrator"
       },
-      "cohort": "Cohort",
-      "groups": "Your groups",
       "logout": "Sign out",
       "logoutConfirmTitle": "Sign out of your organization?",
       "logoutConfirmDescription": "You will need to sign in again to use what your organization provides. Are you sure?",
       "logoutConfirmButton": "Sign out",
-      "refresh": "Refresh",
       "checking": "Checking connection…"
     },
     "errors": {
       "network": "Could not reach the server. Check the address and your connection."
     },
     "settings": {
-      "aboutSubtitle": "Information and troubleshooting tools for Nova.",
-      "shortcuts": {
-        "title": "Keyboard shortcuts",
-        "description": "Configure how you trigger dictation"
-      },
-      "sound": {
-        "title": "Sound",
-        "description": "Microphone, feedback and volume"
-      }
+      "aboutSubtitle": "Information and troubleshooting tools for Nova."
     },
     "styles": {
       "subtitle": "You speak. Nova does the writing.",
@@ -1034,60 +905,25 @@
       "title": "Writing Styles"
     },
     "dictionary": {
-      "title": "Dictionary",
-      "description": "Organization-shared vocabulary and personal lexicon.",
-      "sharedTitle": "Organization vocabulary",
       "sharedDescription": "Terms and spellings recommended by your organization (read-only).",
-      "sharedEmpty": "No vocabulary shared by the organization.",
-      "sharedBadge": "Organization",
-      "personalTitle": "Personal vocabulary",
-      "personalDescription": "Your acronyms, proper names, or domain jargon.",
-      "personalEmpty": "No personal terms yet. Add your custom expressions below.",
-      "learnedBadge": "Learned",
-      "manualBadge": "Personal",
-      "termLabel": "Term",
-      "termPlaceholder": "E.g. NASA",
-      "replacementLabel": "Correction / Replacement (optional)",
-      "replacementPlaceholder": "E.g. National Aeronautics and Space Administration",
-      "addTerm": "Add term",
-      "exportCsv": "Export CSV",
-      "importCsv": "Import CSV",
       "importSuccess": "{{count}} term(s) imported successfully.",
-      "analyzeDoc": "Analyze document",
-      "analyzeDocTitle": "Analyze an existing document",
-      "analyzeDocDescription": "Send a text document to your institution's server to extract vocabulary and proper names. Only the extracted terms are saved — the document itself is not stored.",
-      "analyzeDocPlaceholder": "Paste document text here…",
-      "analyzeDocButton": "Start analysis",
       "analyzeSuccess": "{{count}} new term(s) extracted and added!",
       "analyzeEmpty": "No new terms found in the document.",
       "analyzing": "Analyzing vocabulary with AI…",
-      "chooseDocument": "Choose a document (PDF, Word, PowerPoint)",
       "foundTerms": "Terms found: untick the ones to leave out",
-      "addKept": "Add the ticked terms ({{count}})",
-      "learnedHint": "Learned from your corrections. Remove it with the bin."
+      "addKept": "Add the ticked terms ({{count}})"
     },
     "snippets": {
-      "title": "Voice snippets",
-      "description": "Associate a short voice phrase with longer or recurring text.",
-      "empty": "No voice snippets configured.",
-      "triggerLabel": "Spoken phrase",
       "triggerPlaceholder": "E.g. my meeting link",
       "aliases": "Several ways to say it? Separate them with a comma: “{{example}}”.",
       "contentLabel": "Inserted text",
-      "contentPlaceholder": "E.g. https://meet.google.com/abc-def-ghi",
-      "add": "Add snippet",
-      "tip": "Tip: Say \"{{trigger}}\" during dictation to instantly insert your information!",
-      "values": "In the inserted text, {{date}} and {{time}} become the date and time of the dictation.",
-      "importFile": "Import a text file",
       "fileNotText": "This file isn't text. Choose a .txt or .md file.",
       "fileTooLong": "This file is longer than {{max}} characters.",
-      "importImage": "Add an image",
       "imageTooLarge": "This image is larger than {{max}} MB.",
       "imageFailed": "The image couldn't be saved. Use a PNG, JPEG, GIF or WebP image."
     },
     "studyMarkers": {
       "title": "Marker words",
-      "description": "Flag what matters during class, just by saying it.",
       "rule": "Say the marker at the very start of the dictation, then pause briefly: “{{example}}” Nova puts it at the top of the note, without rewording it.",
       "blocksTitle": "Course blocks",
       "numbering": "Examples and exercises number themselves during a class. Say “{{example}}” to pick the number.",
@@ -1101,10 +937,8 @@
       "title": "Formatting rules",
       "description": "Rules automatically applied when reformulating your dictations.",
       "sharedTitle": "Organization rules",
-      "sharedDescription": "Style and formatting guidelines enforced by your organization (read-only).",
       "sharedEmpty": "No organization rules configured.",
       "personalTitle": "Personal rules",
-      "personalDescription": "Your personal formatting guidelines.",
       "personalEmpty": "No personal formatting rules configured.",
       "rulePlaceholder": "E.g. Format all percentages with digits followed by the % symbol",
       "addRule": "Add rule"
@@ -1112,11 +946,9 @@
     "files": {
       "title": "Transcribe a file",
       "description": "A recorded class or a voice memo.",
-      "actionButton": "Transcribe a file",
       "dropzone": "Drop the file here",
       "supportedFormats": "or choose it on the PC: WAV, MP3, M4A, OGG",
       "transcribing": "Transcribing audio file on server…",
-      "copiedToClipboard": "Transcription copied to clipboard and saved in History!",
       "error": "Failed to transcribe audio file.",
       "choose": "Choose a file",
       "format": "Format as",
@@ -1152,19 +984,12 @@
       "connect": "Continue with {{provider}}"
     },
     "personalization": {
-      "description": "Adjust Nova's appearance and interaction without changing your organization's policies.",
-      "orb": "Nova orb",
-      "orbColor": "Orb color",
-      "orbDescription": "Choose the accent used by Nova's dock and recording indicator.",
-      "alwaysVisible": "Always show the bubble",
-      "alwaysVisibleDescription": "Keep Nova's compact status indicator visible. It only captures pointer input while hovered."
+      "description": "Adjust Nova's appearance and interaction without changing your organization's policies."
     },
     "organization": {
       "title": "Organization",
       "subtitle": "Your organization, what it provides, and where your data goes.",
-      "connection": "Connection",
-      "managedBy": "Managed by {{organization}}",
-      "identityTitle": "Identity"
+      "managedBy": "Managed by {{organization}}"
     },
     "provides": {
       "title": "What your organization provides",
@@ -1230,7 +1055,6 @@
       "failed": "The report could not be sent. Check your connection to your school, then try again."
     },
     "diagnostic": {
-      "title": "Diagnostic report",
       "description": "A file to hand to your administrator. It describes the version, the machine, the link to the server and the measured times. It contains no dictation, no history, no personal value and no session token.",
       "save": "Save a diagnostic report",
       "saved": "Report saved.",
@@ -1398,25 +1222,19 @@
       "hold": "Hold <shortcut/> and speak"
     },
     "active": {
-      "title": "Active",
       "style": "Writing style",
       "styleAutomatic": "Automatic",
-      "engine": "Engine",
       "microphone": "Microphone",
       "lastDictation": "Last dictation"
     },
     "engine": {
-      "local-fallback": "This computer (server unreachable)",
-      "local": "This computer",
-      "organization": "Your organization's server",
-      "organizationWithOnlineAi": "Your organization's server + online AI"
+      "organization": "Your organization's server"
     },
     "checklist": {
       "title": "Getting started",
       "voice": "Voice ready",
       "firstDictation": "First dictation",
       "style": "Try a writing style",
-      "aiSkill": "Use your first AI Skill",
       "done": "Done",
       "todo": "To do",
       "organization": "Organization account linked"
@@ -1567,11 +1385,6 @@
       "body": "The text and the recording will be erased from this PC. You cannot undo this."
     }
   },
-  "prompts": {
-    "subtitle": "Prompts Nova wrote from your dictations, ready to reuse.",
-    "empty": "Dictate with the prompt Style and your prompts will appear here.",
-    "searchPlaceholder": "Search your prompts"
-  },
   "structuredNotes": {
     "title": "Structured notes",
     "subtitle": "Paste or dictate raw notes. Nova organizes them by type and keeps every fact.",
@@ -1621,12 +1434,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "Voice"
-  },
   "personalization": {
-    "appearance": "Appearance",
-    "orb": "Orb"
+    "appearance": "Appearance"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1645,12 +1454,8 @@
     "signedOut": "Sign in to use AI Skills."
   },
   "organizationConnection": {
-    "title": "Organization",
     "description": "Connect Nova to your organization to use the content and settings it provides.",
-    "connect": "Connect organization",
-    "connected": "Connected",
-    "local": "Working offline with the last known settings",
-    "signedOut": "Signed out"
+    "connect": "Connect organization"
   },
   "learn": {
     "title": "Learn",
@@ -1899,7 +1704,7 @@
     "pasted": "Text copied: paste it into {{app}} with Ctrl+V",
     "group": {
       "ai": "Ask an AI",
-      "translate": "Translate",
+      "translate": "Translate, calendar",
       "search": "Search",
       "words": "Dictionaries",
       "math": "Math",
@@ -1908,15 +1713,10 @@
       "share": "Share"
     },
     "settings": {
-      "title": "Selection bubble",
-      "description": "Select text anywhere: Nova offers to explain it, read it aloud or send it to an app.",
-      "enabled": "Show the bubble when I select text",
-      "enabledDescription": "The bubble appears next to the selected text and disappears at the first click elsewhere.",
       "blocked": "Apps without the bubble",
-      "blockedDescription": "The bubble doesn't appear in these apps. Click one to bring it back.",
       "unblock": "Show the bubble again in {{app}}"
     },
-    "blockApp": "Don't show the bubble in this app",
+    "blockApp": "Stop showing the bubble here",
     "setup": {
       "title": "Your apps",
       "description": "Choose one app for each use and sign in to it once. The bubble will then send text to it in one click.",
@@ -1924,7 +1724,21 @@
       "demoText": "The lift of a wing depends on its angle of attack.",
       "demoCaption": "Select text anywhere: this bubble appears next to it.",
       "later": "You can change all of this later in Apps."
-    }
+    },
+    "askNova": "Ask Nova for something else…",
+    "send": "Send",
+    "dictate": "Dictate the instruction",
+    "ideas": "Ideas for this text",
+    "idea": {
+      "polite": "Make it more polite",
+      "points": "Turn it into three points",
+      "answer": "Write the reply"
+    },
+    "sendTo": "Send to",
+    "moreApps": "More",
+    "allApps": "All applications",
+    "translateTo": "Translate to",
+    "otherLanguage": "Other language"
   },
   "reader": {
     "description": "Open a course PDF or paste a text: Nova reads it with the Windows voices and highlights the word being read. Nothing leaves this computer.",
@@ -1947,8 +1761,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

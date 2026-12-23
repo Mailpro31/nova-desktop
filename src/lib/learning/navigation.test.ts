@@ -31,12 +31,10 @@ describe("navigation Learn", () => {
     expect(code).toContain("component: LearnSettings");
   });
 
-  test("elle figure dans la navigation principale d'une organisation", () => {
-    // Déclarer une section ne suffit pas : la barre suit une liste explicite,
-    // et c'est cet oubli qui avait fait disparaître AI Skills en Phase 31B.
+  test("elle n'est plus proposée dans le menu, choix de Sash du 23/12", () => {
     const code = source(SIDEBAR);
     const primary = code.slice(code.indexOf("const ORGANIZATION_PRIMARY"));
-    expect(primary.slice(0, 220)).toContain('"learn"');
+    expect(primary.slice(0, primary.indexOf("];"))).not.toContain('"learn"');
   });
 
   test("sa visibilité vient de la capacité, jamais de l'édition", () => {

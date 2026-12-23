@@ -20,6 +20,19 @@ pub fn remember_text_target() {
     }
 }
 
+/// The window `restore_text_target` would bring back, as a raw handle.
+pub fn text_target() -> isize {
+    #[cfg(target_os = "windows")]
+    return LAST_TEXT_TARGET.load(Ordering::Relaxed);
+    #[cfg(not(target_os = "windows"))]
+    0
+}
+
+pub fn set_text_target(_window: isize) {
+    #[cfg(target_os = "windows")]
+    LAST_TEXT_TARGET.store(_window, Ordering::Relaxed);
+}
+
 /// Restore the window that owned the caret when dictation started. Returns
 /// `true` ONLY when the captured target is genuinely the foreground window at
 /// return time — either because focus never left it, or because we brought it

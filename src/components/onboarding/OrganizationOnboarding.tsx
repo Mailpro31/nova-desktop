@@ -856,7 +856,7 @@ const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({
       ))}
       {microsoftFlow && (
         <div
-          className="space-y-2 border border-hairline bg-inset px-4 py-3 text-center [border-radius:var(--nova-radius-card)]"
+          className="nova-glass space-y-2 rounded-card px-4 py-3 text-center"
           role="status"
         >
           <p className="text-sm text-text-secondary">
@@ -925,7 +925,7 @@ const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({
       // la fenêtre avec la barre latérale, et la largeur de toute la fenêtre
       // le faisait déborder. Au premier lancement, son parent est la racine :
       // la largeur reste celle de la fenêtre.
-      <div className="flex h-screen w-full flex-col items-center justify-center gap-7 overflow-y-auto px-6 py-8">
+      <div className="nova-sky flex h-screen w-full flex-col items-center justify-center gap-7 overflow-y-auto px-6 py-8">
         <HandyTextLogo width={160} />
         <div className="max-w-[480px] space-y-3 text-center">
           <p className="text-xs font-medium tracking-wide text-text-secondary">
@@ -1261,8 +1261,8 @@ const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({
             <Check size={28} strokeWidth={2} aria-hidden="true" />
           </span>
         </div>
-        <dl className="divide-y divide-hairline border-y border-hairline text-sm">
-          <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-3">
+        <dl className="nova-rows nova-glass rounded-card px-[18px] py-0.5 text-[15px]">
+          <div className="relative grid gap-1 py-3.5 sm:grid-cols-[8rem_1fr] sm:gap-3">
             <dt className="text-text-secondary">
               {t("organization.onboarding.ready.organization")}
             </dt>
@@ -1270,7 +1270,7 @@ const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({
               {organizationLabel(organization)}
             </dd>
           </div>
-          <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-3">
+          <div className="relative grid gap-1 py-3.5 sm:grid-cols-[8rem_1fr] sm:gap-3">
             <dt className="text-text-secondary">
               {t("organization.onboarding.ready.account")}
             </dt>
@@ -1278,7 +1278,7 @@ const OrganizationOnboarding: React.FC<OrganizationOnboardingProps> = ({
               {maskOrganizationEmail(email)}
             </dd>
           </div>
-          <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-3">
+          <div className="relative grid gap-1 py-3.5 sm:grid-cols-[8rem_1fr] sm:gap-3">
             <dt className="text-text-secondary">
               {t("organization.onboarding.ready.processing")}
             </dt>

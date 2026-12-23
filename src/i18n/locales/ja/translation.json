@@ -7,15 +7,12 @@
     "cancel": "キャンセル"
   },
   "sidebar": {
-    "general": "一般",
     "models": "パフォーマンス",
-    "advanced": "詳細設定",
     "postProcessing": "スタイル",
     "meeting": "会議",
     "history": "履歴",
     "prompts": "プロンプト",
     "structuredNotes": "構造化ノート",
-    "about": "概要",
     "personalization": "パーソナライズ",
     "home": "ホーム",
     "configuration": "設定",
@@ -282,67 +279,23 @@
       }
     },
     "general": {
-      "title": "一般",
       "shortcut": {
-        "title": "Nova ショートカット",
-        "description": "音声録音を開始するキーボードショートカットを設定",
-        "loading": "ショートカットを読み込み中…",
-        "none": "ショートカットが設定されていません",
-        "notFound": "ショートカットが見つかりません",
         "pressKeys": "キーを押してください…",
-        "bindings": {
-          "transcribe": {
-            "name": "文字起こしのショートカット",
-            "description": "音声を録音して文字起こしするためのキーボードショートカット。"
-          },
-          "cancel": {
-            "name": "キャンセルのショートカット",
-            "description": "現在の録音をキャンセルするためのキーボードショートカット。"
-          },
-          "transcribe_with_post_process": {
-            "name": "スタイル付きディクテーション",
-            "description": "リフォーミュレーションがオフでも選択したスタイルを適用して録音します。"
-          }
-        },
         "errors": {
-          "restore": "元のショートカットを復元できませんでした",
           "set": "ショートカットを設定できませんでした: {{error}}",
           "reset": "ショートカットを元の値にリセットできませんでした"
         }
       },
       "language": {
         "title": "言語",
-        "description": "音声認識の言語を選択してください。自動を選択すると言語を自動的に判定します。特定の言語を選択すると、その言語の精度が向上する場合があります。",
         "searchPlaceholder": "言語を検索…",
         "noResults": "言語が見つかりません",
         "auto": "自動"
-      },
-      "pushToTalk": {
-        "label": "プッシュツートーク",
-        "description": "押し続けて録音、離して停止"
       }
     },
     "sound": {
-      "title": "サウンド",
-      "microphone": {
-        "title": "マイク",
-        "description": "使用するマイクデバイスを選択",
-        "placeholder": "マイクを選択…",
-        "loading": "読み込み中…"
-      },
-      "audioFeedback": {
-        "label": "オーディオフィードバック",
-        "description": "録音の開始と停止時にサウンドを再生"
-      },
-      "outputDevice": {
-        "title": "出力デバイス",
-        "description": "フィードバック用の音声出力デバイスを選択",
-        "placeholder": "出力デバイスを選択…",
-        "loading": "読み込み中…"
-      },
       "volume": {
-        "title": "音量",
-        "description": "オーディオフィードバックの音量を調整"
+        "title": "音量"
       }
     },
     "advanced": {
@@ -393,18 +346,7 @@
         "description": "システムトレイに Nova のアイコンを表示します。"
       },
       "overlay": {
-        "style": {
-          "title": "オーバーレイ",
-          "description": "録音中のオーバーレイを選択します。「なし」は非表示、「ミニマル」はコンパクトなカプセル型表示、「ライブ」はリアルタイムで文字起こしを表示します(ストリーミング対応モデルのみ。モデル選択画面の「ストリーミング」表示を確認してください)。Linux では「なし」を推奨します。",
-          "options": {
-            "none": "なし",
-            "minimal": "ミニマル",
-            "live": "ライブ"
-          }
-        },
         "position": {
-          "title": "オーバーレイの位置",
-          "description": "録音と文字起こし中に表示するオーバーレイが表示される位置を選択します。",
           "options": {
             "bottom": "下",
             "top": "上"
@@ -472,7 +414,6 @@
         "title": "カスタム単語",
         "description": "よく誤認識または誤入力される単語を追加します。システムは自動的に類似した発音の単語をリストに合わせて修正します。",
         "placeholder": "単語を追加",
-        "add": "追加",
         "remove": "{{word}}を削除",
         "duplicate": "「{{word}}」は既に存在します"
       },
@@ -530,14 +471,9 @@
         "selectPrompt": "プロンプトを選択",
         "createNew": "新しいプロンプトを作成",
         "promptLabel": "プロンプト名",
-        "promptLabelPlaceholder": "プロンプト名を入力",
-        "promptInstructions": "プロンプトの指示",
-        "promptInstructionsPlaceholder": "文字起こし後に実行する指示を記述します。例: 以下のテキストの文法と明瞭さを改善してください: ${output}",
         "promptTip": "ヒント: <code>${output}</code> を使用して、文字起こしテキストをプロンプトに挿入します。",
-        "updatePrompt": "プロンプトを更新",
         "deletePrompt": "プロンプトを削除",
         "createPrompt": "プロンプトを作成",
-        "cancel": "キャンセル",
         "selectToEdit": "上からプロンプトを選択して、詳細を表示・編集します。",
         "createFirst": "上の「新しいプロンプトを作成」をクリックして、最初の後処理プロンプトを作成してください。",
         "badgeAuto": "自動",
@@ -548,13 +484,9 @@
         "copySuffix": "コピー"
       },
       "autoStyle": {
-        "addRule": "ルールを追加",
-        "blocklistLabel": "無視するアプリ（プライバシー）",
-        "blocklistTip": "カンマ区切り。これらのアプリは読み取られません（例：銀行、パスワード管理）。一般的なパスワード管理アプリは既定で除外されています。",
         "description": "前面のアプリに応じて、Nova がスタイルを選びます（メールアプリならメール向け、ChatGPT ならプロンプト向けなど）。アクティブなウィンドウは口述の瞬間に読み取られ、その後は保存されずに破棄されます。",
         "keywordPlaceholder": "キーワード（アプリ名またはタブ名）",
         "option": "自動",
-        "rulesLabel": "カスタムルール",
         "save": "保存"
       },
       "enable": {
@@ -622,14 +554,6 @@
       "replayVoice": "自分の声を聞き直す"
     },
     "debug": {
-      "logDirectory": {
-        "title": "ログディレクトリ",
-        "description": "ログファイルの保存場所"
-      },
-      "updateChecks": {
-        "label": "アップデートを確認",
-        "description": "Nova の新しいバージョンを自動的にチェック"
-      },
       "historyLimit": {
         "title": "履歴上限",
         "description": "保持する履歴エントリーの最大数",
@@ -645,21 +569,9 @@
         "months3": "3ヶ月後",
         "placeholder": "保持期間を選択…"
       },
-      "alwaysOnMicrophone": {
-        "label": "マイク常時オン",
-        "description": "より速い応答のためにマイクをアクティブに保つ"
-      },
-      "clamshellMicrophone": {
-        "title": "クラムシェルマイク",
-        "description": "ノートパソコンの蓋を閉じたときに使用するマイク"
-      },
       "postProcessingToggle": {
         "label": "後処理",
         "description": "文字起こし後の AI によるテキスト改善を有効化"
-      },
-      "muteWhileRecording": {
-        "label": "録音中にミュート",
-        "description": "録音中にシステムオーディオをミュート"
       },
       "appendTrailingSpace": {
         "label": "末尾にスペースを追加",
@@ -679,15 +591,9 @@
     "about": {
       "title": "概要",
       "version": {
-        "title": "バージョン",
         "description": "Nova の現在のバージョン"
       },
-      "appDataDirectory": {
-        "title": "アプリデータディレクトリ",
-        "description": "Nova がデータを保存する場所"
-      },
       "sourceCode": {
-        "title": "ソースコード",
         "description": "ソースコードを見て貢献する",
         "button": "GitHub で見る"
       },
@@ -709,9 +615,7 @@
         "description": "Nova のアップデート後にリリースノートを表示"
       },
       "restart": {
-        "title": "Nova を再起動",
-        "description": "アプリケーションを終了して開き直します。組織が新しいコンテンツを公開したあとに便利です。",
-        "button": "再起動"
+        "title": "Nova を再起動"
       },
       "credits": {
         "title": "クレジット",
@@ -723,8 +627,6 @@
       "subtitle": "Nova の利用状況の概要です。"
     },
     "readingComfort": {
-      "title": "読みやすさ",
-      "description": "Nova の文字を読みやすくし、ノートを読み上げで聞けるようにします。",
       "textSize": {
         "title": "文字サイズ",
         "normal": "標準",
@@ -753,13 +655,6 @@
         "try": "試す",
         "sample": "Nova はこのようにノートを読み上げます。"
       }
-    },
-    "voiceCalibration": {
-      "title": "自分の声",
-      "descriptionGain": "Nova はあなたの声を {{db}} dB 上げています。",
-      "descriptionNone": "調整なし：声はそのまま入力されます。",
-      "recalibrate": "声を再調整する",
-      "reset": "リセット"
     }
   },
   "footer": {
@@ -783,12 +678,8 @@
     "loading": "読み込み中…",
     "delete": "削除",
     "close": "閉じる",
-    "open": "開く",
     "copy": "コピー",
-    "noOptionsFound": "オプションが見つかりません",
     "cancel": "キャンセル",
-    "remove": "削除",
-    "selectOption": "選択してください…",
     "back": "戻る"
   },
   "accessibility": {
@@ -804,7 +695,6 @@
     "postProcessFallback": "元のテキストを貼り付けました。",
     "cpuOnlyModeTitle": "GPUアクセラレーションが無効です",
     "cpuOnlyMode": "前回の起動時にグラフィックドライバーがNovaのエンジンをハングさせたため、文字起こしは現在CPUで動作しています(低速ですが利用可能です)。グラフィックドライバーを更新し、設定 → 構成 → 詳細 でGPUを再有効化してください。",
-    "loadDirectory": "ディレクトリの読み込みエラー: {{error}}",
     "micPermissionDeniedTitle": "マイクへのアクセスが拒否されました",
     "micPermissionDenied": {
       "generic": "オペレーティングシステムによりマイクへのアクセスが拒否されました。システム設定でマイクの許可を付与してください。",
@@ -825,13 +715,7 @@
     "microphoneNotFoundTitle": "マイクが見つかりません",
     "microphoneNotFound": "「{name}」は利用できません — デフォルトのマイクが使用されます。"
   },
-  "appLanguage": {
-    "title": "アプリの言語",
-    "description": "Nova インターフェースの言語を変更"
-  },
   "theme": {
-    "title": "アプリのテーマ",
-    "description": "Nova をシステムのテーマに合わせるか、ライトまたはダークで固定するかを選択します",
     "options": {
       "system": "システム",
       "light": "ライト",
@@ -983,36 +867,23 @@
       }
     },
     "account": {
-      "server": "サーバー",
-      "email": "ログイン中のアカウント",
       "role": "役割",
       "access": "管理",
       "securityRoles": {
         "organization_admin": "組織管理者",
         "it_admin": "IT 管理者"
       },
-      "cohort": "学年",
-      "groups": "所属グループ",
       "logout": "ログアウト",
       "logoutConfirmTitle": "組織からサインアウトしますか？",
       "logoutConfirmDescription": "組織が提供する機能を使うには、もう一度サインインする必要があります。よろしいですか？",
       "logoutConfirmButton": "ログアウト",
-      "refresh": "更新",
       "checking": "接続を確認しています…"
     },
     "errors": {
       "network": "サーバーに接続できませんでした。アドレスと接続を確認してください。"
     },
     "settings": {
-      "aboutSubtitle": "Nova の情報とトラブルシューティング ツール。",
-      "shortcuts": {
-        "title": "キーボードショートカット",
-        "description": "音声入力を始める方法を設定します"
-      },
-      "sound": {
-        "title": "サウンド",
-        "description": "マイク、効果音、音量"
-      }
+      "aboutSubtitle": "Nova の情報とトラブルシューティング ツール。"
     },
     "styles": {
       "subtitle": "音声入力に適用する文章スタイルを選ぶか、カスタマイズします。",
@@ -1032,60 +903,25 @@
       "title": "文体"
     },
     "dictionary": {
-      "title": "辞書",
-      "description": "組織で共有する語彙と個人の用語集。",
-      "sharedTitle": "組織の語彙",
       "sharedDescription": "組織が推奨する用語と表記（閲覧のみ）。",
-      "sharedEmpty": "組織が共有している語彙はありません。",
-      "sharedBadge": "組織",
-      "personalTitle": "個人の語彙",
-      "personalDescription": "略語、固有名詞、専門用語など。",
-      "personalEmpty": "個人の用語はまだありません。下で独自の表現を追加してください。",
-      "learnedBadge": "学習済み",
-      "manualBadge": "個人",
-      "termLabel": "用語",
-      "termPlaceholder": "例：NASA",
-      "replacementLabel": "修正 / 置換（任意）",
-      "replacementPlaceholder": "例：アメリカ航空宇宙局",
-      "addTerm": "用語を追加",
-      "exportCsv": "CSV を書き出す",
-      "importCsv": "CSV を読み込む",
       "importSuccess": "{{count}} 件の用語を読み込みました。",
-      "analyzeDoc": "文書を分析",
-      "analyzeDocTitle": "既存の文書を分析",
-      "analyzeDocDescription": "テキスト文書を所属機関のサーバーへ送り、語彙と固有名詞を抽出します。保存されるのは抽出された語のみで、文書そのものは保存されません。",
-      "analyzeDocPlaceholder": "文書のテキストを貼り付けるか、テキストファイルをドロップしてください...",
-      "analyzeDocButton": "分析を開始",
       "analyzeSuccess": "新しい用語を {{count}} 件抽出して追加しました！",
       "analyzeEmpty": "文書から新しい用語は見つかりませんでした。",
       "analyzing": "AI で語彙を分析しています…",
-      "chooseDocument": "文書を選ぶ（PDF、Word、PowerPoint）",
       "foundTerms": "見つかった用語：不要なもののチェックを外してください",
-      "addKept": "チェックした用語を追加（{{count}}）",
-      "learnedHint": "修正から学習しました。ごみ箱で削除できます。"
+      "addKept": "チェックした用語を追加（{{count}}）"
     },
     "snippets": {
-      "title": "音声スニペット",
-      "description": "短いフレーズを、長い文章やよく使う文章に結び付けます。",
-      "empty": "音声スニペットは設定されていません。",
-      "triggerLabel": "話すフレーズ",
       "triggerPlaceholder": "例：会議のリンク",
       "aliases": "言い方が複数ありますか？カンマで区切ってください:「{{example}}」。",
       "contentLabel": "挿入するテキスト",
-      "contentPlaceholder": "例：https://meet.google.com/abc-def-ghi",
-      "add": "スニペットを追加",
-      "tip": "ヒント：音声入力中に「{{trigger}}」と言うと、情報がすぐに挿入されます！",
-      "values": "挿入されるテキストでは、{{date}} と {{time}} が口述の日付と時刻になります。",
-      "importFile": "テキストファイルを読み込む",
       "fileNotText": "このファイルはテキストではありません。.txt または .md ファイルを選んでください。",
       "fileTooLong": "このファイルは {{max}} 文字を超えています。",
-      "importImage": "画像を追加",
       "imageTooLarge": "この画像は {{max}} MB を超えています。",
       "imageFailed": "画像を保存できませんでした。PNG、JPEG、GIF、WebP の画像を使ってください。"
     },
     "studyMarkers": {
       "title": "音声マーカー",
-      "description": "授業中に大事なことを、声に出すだけで印を付けられます。",
       "rule": "口述の冒頭でマーカーを言い、少し間を置いてください:「{{example}}」Nova は言い換えずにノートの先頭に置きます。",
       "blocksTitle": "授業ブロック",
       "numbering": "例と演習は授業中に自動で番号が付きます。番号を選ぶには「{{example}}」と言ってください。",
@@ -1099,10 +935,8 @@
       "title": "書式ルール",
       "description": "音声入力を書き直すときに自動で適用されるルール。",
       "sharedTitle": "組織のルール",
-      "sharedDescription": "組織が定めるスタイルと書式のガイドライン（閲覧のみ）。",
       "sharedEmpty": "組織のルールは設定されていません。",
       "personalTitle": "個人のルール",
-      "personalDescription": "自分用の書式ガイドライン。",
       "personalEmpty": "個人の書式ルールは設定されていません。",
       "rulePlaceholder": "例：パーセントはすべて数字と % 記号で書く",
       "addRule": "ルールを追加"
@@ -1110,11 +944,9 @@
     "files": {
       "title": "ファイルを文字起こし",
       "description": "音声ファイルをドロップすると、組織のサーバーで文字起こしします。",
-      "actionButton": "ファイルを文字起こし",
       "dropzone": "録音ファイルをここにドロップするか、クリックして選択",
       "supportedFormats": "対応形式：WAV、MP3、M4A、OGG",
       "transcribing": "サーバーで音声ファイルを文字起こししています…",
-      "copiedToClipboard": "文字起こしをクリップボードにコピーし、履歴に保存しました！",
       "error": "音声ファイルを文字起こしできませんでした。"
     },
     "sessionExpiredTitle": "セッションの有効期限切れ",
@@ -1146,19 +978,12 @@
       "connect": "{{provider}} で続行"
     },
     "personalization": {
-      "description": "組織のポリシーを変えずに、Nova の外観と操作を調整できます。",
-      "orb": "Nova オーブ",
-      "orbColor": "オーブの色",
-      "orbDescription": "Nova のドックと録音インジケーターのアクセントカラーを選びます。",
-      "alwaysVisible": "バブルを常に表示",
-      "alwaysVisibleDescription": "Nova の小さな状態表示を常に表示します。マウスを重ねたときだけクリックを受け付けます。"
+      "description": "組織のポリシーを変えずに、Nova の外観と操作を調整できます。"
     },
     "organization": {
       "title": "組織",
       "subtitle": "組織について、提供される機能、データの行き先。",
-      "connection": "接続",
-      "managedBy": "{{organization}} が管理",
-      "identityTitle": "本人情報"
+      "managedBy": "{{organization}} が管理"
     },
     "provides": {
       "title": "組織が提供するもの",
@@ -1225,7 +1050,6 @@
       "failed": "レポートを送信できませんでした。学校への接続を確認して、もう一度お試しください。"
     },
     "diagnostic": {
-      "title": "診断レポート",
       "description": "管理者に渡すファイルです。バージョン、端末、サーバーとの接続、測定された時間を記載します。口述内容、履歴、個人情報、セッショントークンは一切含みません。",
       "save": "レポートを保存",
       "saved": "レポートを保存しました。",
@@ -1386,25 +1210,19 @@
       }
     },
     "active": {
-      "title": "稼働中",
       "style": "文体",
       "styleAutomatic": "自動",
-      "engine": "エンジン",
       "microphone": "マイク",
       "lastDictation": "直近の音声入力"
     },
     "engine": {
-      "local-fallback": "このコンピューター",
-      "local": "このコンピューター",
-      "organization": "組織のサーバー",
-      "organizationWithOnlineAi": "組織のサーバー＋オンラインAI"
+      "organization": "組織のサーバー"
     },
     "checklist": {
       "title": "はじめに",
       "voice": "音声の準備完了",
       "firstDictation": "はじめての音声入力",
       "style": "文体を試す",
-      "aiSkill": "はじめての AI Skill を使う",
       "done": "完了",
       "todo": "未完了",
       "organization": "組織アカウントを連携しました"
@@ -1469,11 +1287,6 @@
       "ankiFailed": "Anki がカードを受け付けませんでした。もう一度試すか、「復習カード (Anki)」で読み込んでください。"
     }
   },
-  "prompts": {
-    "subtitle": "Nova が音声入力から作成した、再利用できるプロンプトです。",
-    "empty": "プロンプトのスタイルで音声入力すると、ここにプロンプトが表示されます。",
-    "searchPlaceholder": "プロンプトを検索"
-  },
   "structuredNotes": {
     "title": "構造化ノート",
     "subtitle": "メモを貼り付けるか音声入力してください。Nova が種類ごとに整理し、事実はすべて残します。",
@@ -1523,12 +1336,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "音声"
-  },
   "personalization": {
-    "appearance": "外観",
-    "orb": "オーブ"
+    "appearance": "外観"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1356,8 @@
     "signedOut": "AI Skillsを使うにはサインインしてください。"
   },
   "organizationConnection": {
-    "title": "組織",
     "description": "組織が提供するコンテンツと設定を使うには、Nova を組織に接続します。",
-    "connect": "組織に接続",
-    "connected": "接続済み",
-    "local": "オフライン（最後に取得した設定を使用）",
-    "signedOut": "サインアウト済み"
+    "connect": "組織に接続"
   },
   "learn": {
     "title": "学ぶ",
@@ -1779,12 +1584,7 @@
       "share": "共有"
     },
     "settings": {
-      "title": "選択バブル",
-      "description": "どこでもテキストを選択すると、Novaが説明・読み上げ・アプリへの送信を提案します。",
-      "enabled": "テキストを選択したらバブルを表示する",
-      "enabledDescription": "バブルは選択したテキストの横に現れ、他の場所を最初にクリックすると消えます。",
       "blocked": "バブルを表示しないアプリ",
-      "blockedDescription": "これらのアプリではバブルが表示されません。クリックすると元に戻ります。",
       "unblock": "{{app}}でバブルを再表示"
     },
     "apps": {
@@ -1823,8 +1623,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

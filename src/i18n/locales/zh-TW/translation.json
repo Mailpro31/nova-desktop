@@ -7,15 +7,12 @@
     "cancel": "取消"
   },
   "sidebar": {
-    "general": "一般",
     "models": "效能",
-    "advanced": "進階",
     "postProcessing": "風格",
     "meeting": "會議",
     "history": "歷史紀錄",
     "prompts": "提示詞",
     "structuredNotes": "結構化筆記",
-    "about": "關於",
     "personalization": "個人化",
     "home": "首頁",
     "configuration": "配置",
@@ -264,44 +261,18 @@
       "title": "{{model}} 設定"
     },
     "general": {
-      "title": "一般",
       "shortcut": {
-        "title": "Nova 快捷鍵",
-        "description": "設定啟動語音轉文字錄製的鍵盤快捷鍵",
-        "loading": "載入快捷鍵中...",
-        "none": "未設定快捷鍵",
-        "notFound": "未找到快捷鍵",
         "pressKeys": "請按鍵...",
-        "bindings": {
-          "transcribe": {
-            "name": "轉錄快捷鍵",
-            "description": "用於錄製和轉錄語音的鍵盤快捷鍵"
-          },
-          "cancel": {
-            "name": "取消快捷鍵",
-            "description": "用於取消目前錄製的鍵盤快捷鍵"
-          },
-          "transcribe_with_post_process": {
-            "name": "帶樣式的聽寫",
-            "description": "即使改寫已關閉，也會錄音並套用所選樣式。"
-          }
-        },
         "errors": {
-          "restore": "無法還原原始快捷鍵",
           "set": "無法設定快捷鍵: {{error}}",
           "reset": "無法將快捷鍵重設為原始值"
         }
       },
       "language": {
         "title": "語言",
-        "description": "選擇語音識別的語言。選擇自動將自動判定語言，選擇特定語言可以提高該語言的準確度",
         "searchPlaceholder": "搜尋語言...",
         "noResults": "未找到語言",
         "auto": "自動"
-      },
-      "pushToTalk": {
-        "label": "按住說話",
-        "description": "按住錄製，放開停止"
       }
     },
     "models": {
@@ -323,26 +294,8 @@
       }
     },
     "sound": {
-      "title": "聲音",
-      "microphone": {
-        "title": "麥克風",
-        "description": "選擇您偏好的麥克風裝置",
-        "placeholder": "選擇麥克風...",
-        "loading": "載入中..."
-      },
-      "audioFeedback": {
-        "label": "聲音回饋",
-        "description": "錄製開始和停止時播放聲音"
-      },
-      "outputDevice": {
-        "title": "輸出裝置",
-        "description": "選擇用於聲音回饋的音訊輸出裝置",
-        "placeholder": "選擇輸出裝置...",
-        "loading": "載入中..."
-      },
       "volume": {
-        "title": "音量",
-        "description": "調整聲音回饋的音量"
+        "title": "音量"
       }
     },
     "advanced": {
@@ -393,18 +346,7 @@
         "description": "在系統匣中顯示 Nova 圖示"
       },
       "overlay": {
-        "style": {
-          "title": "錄音浮層",
-          "description": "選擇錄音浮層：「無」會隱藏它，「簡潔」顯示精簡的膠囊，「即時」會在你說話時即時顯示轉寫（僅限支援串流的模型——在模型選擇器中尋找「串流」標記）。在 Linux 上建議選擇「無」。",
-          "options": {
-            "none": "無",
-            "minimal": "簡潔",
-            "live": "即時"
-          }
-        },
         "position": {
-          "title": "懸浮窗位置",
-          "description": "在錄製和轉錄期間顯示視覺回饋懸浮窗。在 Linux 上建議選擇「無」",
           "options": {
             "bottom": "底部",
             "top": "頂部"
@@ -472,7 +414,6 @@
         "title": "自訂詞彙",
         "description": "新增經常被誤聽或拼寫錯誤的詞彙。系統會自動將發音相似的詞彙修正為您列表中的詞彙",
         "placeholder": "新增詞彙",
-        "add": "新增",
         "remove": "刪除 {{word}}",
         "duplicate": "「{{word}}」已存在"
       },
@@ -530,14 +471,9 @@
         "selectPrompt": "選擇提示詞",
         "createNew": "建立新提示詞",
         "promptLabel": "提示詞名稱",
-        "promptLabelPlaceholder": "輸入提示詞名稱",
-        "promptInstructions": "提示詞指令",
-        "promptInstructionsPlaceholder": "撰寫轉錄後要執行的指令。範例：改善以下文字的語法和清晰度: ${output}",
         "promptTip": "提示：使用 <code>${output}</code> 將轉錄文字插入到您的提示詞中",
-        "updatePrompt": "更新提示詞",
         "deletePrompt": "刪除提示詞",
         "createPrompt": "建立提示詞",
-        "cancel": "取消",
         "selectToEdit": "選擇上方的提示詞以檢視和編輯其詳細資訊",
         "createFirst": "點選上方的「建立新提示詞」來建立您的第一個後處理提示詞",
         "badgeAuto": "自動",
@@ -548,13 +484,9 @@
         "copySuffix": "副本"
       },
       "autoStyle": {
-        "addRule": "新增規則",
-        "blocklistLabel": "忽略的應用程式（隱私）",
-        "blocklistTip": "以逗號分隔。這些應用程式永遠不會被讀取（例如網路銀行、密碼管理工具）。常見的密碼管理工具預設已排除。",
         "description": "Nova 會依前景應用程式為你選擇風格（例如郵件應用程式使用郵件風格，ChatGPT 使用提示詞風格）。作用中視窗只在你聽寫時讀取，隨後即被遺忘——不會儲存任何內容。",
         "keywordPlaceholder": "關鍵字（應用程式或分頁名稱）",
         "option": "自動",
-        "rulesLabel": "自訂規則",
         "save": "儲存"
       },
       "enable": {
@@ -622,14 +554,6 @@
       "replayVoice": "重聽我的聲音"
     },
     "debug": {
-      "logDirectory": {
-        "title": "日誌目錄",
-        "description": "日誌檔案的儲存位置"
-      },
-      "updateChecks": {
-        "label": "檢查更新",
-        "description": "自動檢查 Nova 的新版本"
-      },
       "historyLimit": {
         "title": "歷史紀錄上限",
         "description": "歷史紀錄的最大保留筆數",
@@ -645,21 +569,9 @@
         "months3": "3 個月後",
         "placeholder": "選擇保留期限..."
       },
-      "alwaysOnMicrophone": {
-        "label": "麥克風常開",
-        "description": "保持麥克風啟用以獲得更快的回應"
-      },
-      "clamshellMicrophone": {
-        "title": "闔蓋麥克風",
-        "description": "筆記型電腦闔蓋時使用的麥克風"
-      },
       "postProcessingToggle": {
         "label": "後處理",
         "description": "啟用轉錄後的 AI 文字最佳化"
-      },
-      "muteWhileRecording": {
-        "label": "錄製時靜音",
-        "description": "錄製期間靜音系統音訊"
       },
       "appendTrailingSpace": {
         "label": "附加尾部空格",
@@ -679,15 +591,9 @@
     "about": {
       "title": "關於",
       "version": {
-        "title": "版本",
         "description": "Nova 的目前版本"
       },
-      "appDataDirectory": {
-        "title": "應用程式資料目錄",
-        "description": "Nova 儲存資料的位置"
-      },
       "sourceCode": {
-        "title": "原始碼",
         "description": "檢視原始碼並參與貢獻",
         "button": "在 GitHub 上檢視"
       },
@@ -709,9 +615,7 @@
         "description": "Nova 更新後顯示版本資訊"
       },
       "restart": {
-        "title": "重新啟動 Nova",
-        "description": "關閉並重新開啟應用程式。在您的組織發布新內容後很有用。",
-        "button": "重新啟動"
+        "title": "重新啟動 Nova"
       },
       "credits": {
         "title": "致謝",
@@ -723,8 +627,6 @@
       "subtitle": "您使用 Nova 的情況概覽。"
     },
     "readingComfort": {
-      "title": "閱讀舒適度",
-      "description": "讓 Nova 的文字更容易閱讀，並朗讀你的筆記。",
       "textSize": {
         "title": "文字大小",
         "normal": "一般",
@@ -753,13 +655,6 @@
         "try": "試聽",
         "sample": "Nova 會這樣朗讀你的筆記。"
       }
-    },
-    "voiceCalibration": {
-      "title": "我的聲音",
-      "descriptionGain": "Nova 將你的聲音提高 {{db}} dB。",
-      "descriptionNone": "未調整：你的聲音按原樣輸入。",
-      "recalibrate": "重新校準我的聲音",
-      "reset": "重設"
     }
   },
   "footer": {
@@ -783,12 +678,8 @@
     "loading": "載入中...",
     "delete": "刪除",
     "close": "關閉",
-    "open": "開啟",
     "copy": "複製",
-    "noOptionsFound": "未找到選項",
     "cancel": "取消",
-    "remove": "移除",
-    "selectOption": "請選擇…",
     "back": "返回"
   },
   "accessibility": {
@@ -804,7 +695,6 @@
     "postProcessFallback": "已貼上原始文字。",
     "cpuOnlyModeTitle": "GPU 加速已停用",
     "cpuOnlyMode": "上次啟動時顯示卡驅動程式導致 Nova 引擎當住,因此轉寫現在改用 CPU 執行——速度較慢但仍可運作。請更新顯示卡驅動程式,然後在 設定 → 設定 → 進階 重新啟用 GPU。",
-    "loadDirectory": "載入目錄時發生錯誤: {{error}}",
     "micPermissionDeniedTitle": "麥克風存取被拒絕",
     "micPermissionDenied": {
       "generic": "作業系統拒絕了麥克風存取。請在系統設定中授予麥克風權限。",
@@ -825,13 +715,7 @@
     "microphoneNotFoundTitle": "找不到麥克風",
     "microphoneNotFound": "「{name}」無法使用——已改用預設麥克風。"
   },
-  "appLanguage": {
-    "title": "應用程式語言",
-    "description": "變更 Nova 介面的語言"
-  },
   "theme": {
-    "title": "應用程式主題",
-    "description": "選擇 Nova 跟隨系統主題，或維持淺色或深色",
     "options": {
       "system": "跟隨系統",
       "light": "淺色",
@@ -983,36 +867,23 @@
       }
     },
     "account": {
-      "server": "伺服器",
-      "email": "目前登入帳戶",
       "role": "角色",
       "access": "管理",
       "securityRoles": {
         "organization_admin": "組織管理員",
         "it_admin": "IT 管理員"
       },
-      "cohort": "年級",
-      "groups": "您的群組",
       "logout": "登出",
       "logoutConfirmTitle": "要從組織登出嗎？",
       "logoutConfirmDescription": "你需要重新登入才能使用組織提供的功能。確定嗎？",
       "logoutConfirmButton": "登出",
-      "refresh": "重新整理",
       "checking": "正在檢查連線…"
     },
     "errors": {
       "network": "無法連線到伺服器。請檢查位址與網路連線。"
     },
     "settings": {
-      "aboutSubtitle": "Nova 的資訊與疑難排解工具。",
-      "shortcuts": {
-        "title": "鍵盤快速鍵",
-        "description": "設定如何開始聽寫"
-      },
-      "sound": {
-        "title": "聲音",
-        "description": "麥克風、提示音與音量"
-      }
+      "aboutSubtitle": "Nova 的資訊與疑難排解工具。"
     },
     "styles": {
       "subtitle": "選擇或自訂套用在聽寫內容上的寫作風格。",
@@ -1032,60 +903,25 @@
       "title": "寫作風格"
     },
     "dictionary": {
-      "title": "字典",
-      "description": "組織共享的詞彙與個人詞庫。",
-      "sharedTitle": "組織詞彙",
       "sharedDescription": "你的組織建議的術語與寫法（唯讀）。",
-      "sharedEmpty": "組織尚未共享詞彙。",
-      "sharedBadge": "組織",
-      "personalTitle": "個人詞彙",
-      "personalDescription": "你的縮寫、專有名詞或領域術語。",
-      "personalEmpty": "還沒有個人詞條。可在下方新增你的自訂用語。",
-      "learnedBadge": "已學習",
-      "manualBadge": "個人",
-      "termLabel": "詞條",
-      "termPlaceholder": "例如：NASA",
-      "replacementLabel": "更正 / 取代（選填）",
-      "replacementPlaceholder": "例如：美國國家航空暨太空總署",
-      "addTerm": "新增詞條",
-      "exportCsv": "匯出 CSV",
-      "importCsv": "匯入 CSV",
       "importSuccess": "已成功匯入 {{count}} 個詞條。",
-      "analyzeDoc": "分析文件",
-      "analyzeDocTitle": "分析既有文件",
-      "analyzeDocDescription": "將文字文件傳送到機構伺服器，擷取詞彙與專有名詞。只儲存擷取出的詞條，不儲存文件本身。",
-      "analyzeDocPlaceholder": "貼上文件文字或拖放文字檔...",
-      "analyzeDocButton": "開始分析",
       "analyzeSuccess": "已擷取並新增 {{count}} 個新詞條！",
       "analyzeEmpty": "文件中沒有找到新詞條。",
       "analyzing": "正在以 AI 分析詞彙…",
-      "chooseDocument": "選擇文件（PDF、Word、PowerPoint）",
       "foundTerms": "找到的術語：取消勾選不需要的",
-      "addKept": "加入已勾選的術語（{{count}}）",
-      "learnedHint": "從你的更正中學到。用垃圾桶刪除。"
+      "addKept": "加入已勾選的術語（{{count}}）"
     },
     "snippets": {
-      "title": "語音片段",
-      "description": "把一句簡短的口說詞語連結到較長或常用的文字。",
-      "empty": "尚未設定語音片段。",
-      "triggerLabel": "口說詞語",
       "triggerPlaceholder": "例如：我的會議連結",
       "aliases": "有幾種說法？用逗號分隔：「{{example}}」。",
       "contentLabel": "插入的文字",
-      "contentPlaceholder": "例如：https://meet.google.com/abc-def-ghi",
-      "add": "新增片段",
-      "tip": "提示：聽寫時說「{{trigger}}」，就能立刻插入你的資訊！",
-      "values": "插入的文字中，{{date}} 和 {{time}} 會變成口述時的日期和時間。",
-      "importFile": "匯入文字檔",
       "fileNotText": "此檔案不是文字。請選擇 .txt 或 .md 檔案。",
       "fileTooLong": "此檔案超過 {{max}} 個字元。",
-      "importImage": "新增圖片",
       "imageTooLarge": "此圖片超過 {{max}} MB。",
       "imageFailed": "無法儲存圖片。請使用 PNG、JPEG、GIF 或 WebP 圖片。"
     },
     "studyMarkers": {
       "title": "語音標記",
-      "description": "上課時只要說出來，就能標記重點。",
       "rule": "在口述的最開頭說出標記，然後稍作停頓：「{{example}}」Nova 會把它放在筆記開頭，不做改寫。",
       "blocksTitle": "課堂區塊",
       "numbering": "一堂課中的例子和練習會自動編號。說「{{example}}」可指定編號。",
@@ -1099,10 +935,8 @@
       "title": "格式規則",
       "description": "改寫聽寫內容時自動套用的規則。",
       "sharedTitle": "組織規則",
-      "sharedDescription": "你的組織規定的風格與格式準則（唯讀）。",
       "sharedEmpty": "尚未設定組織規則。",
       "personalTitle": "個人規則",
-      "personalDescription": "你自己的格式準則。",
       "personalEmpty": "尚未設定個人格式規則。",
       "rulePlaceholder": "例如：所有百分比一律以數字加上 % 符號表示",
       "addRule": "新增規則"
@@ -1110,11 +944,9 @@
     "files": {
       "title": "轉寫檔案",
       "description": "拖入音訊檔案，使用您所屬組織的伺服器進行轉寫。",
-      "actionButton": "轉寫檔案",
       "dropzone": "將錄音拖放到這裡，或點選以瀏覽",
       "supportedFormats": "支援的格式：WAV、MP3、M4A、OGG",
       "transcribing": "正在伺服器上轉寫音訊檔…",
-      "copiedToClipboard": "逐字稿已複製到剪貼簿並儲存到記錄！",
       "error": "音訊檔轉寫失敗。"
     },
     "sessionExpiredTitle": "工作階段已過期",
@@ -1146,19 +978,12 @@
       "connect": "使用 {{provider}} 繼續"
     },
     "personalization": {
-      "description": "在不變更組織政策的情況下，調整 Nova 的外觀與互動。",
-      "orb": "Nova 光球",
-      "orbColor": "光球顏色",
-      "orbDescription": "選擇 Nova 停駐列與錄音指示器使用的強調色。",
-      "alwaysVisible": "一律顯示泡泡",
-      "alwaysVisibleDescription": "讓 Nova 的精簡狀態指示器保持顯示。只有滑鼠停在上面時才會接收點按。"
+      "description": "在不變更組織政策的情況下，調整 Nova 的外觀與互動。"
     },
     "organization": {
       "title": "組織",
       "subtitle": "你的組織、它提供的內容，以及你的資料去向。",
-      "connection": "連線",
-      "managedBy": "由 {{organization}} 管理",
-      "identityTitle": "身分"
+      "managedBy": "由 {{organization}} 管理"
     },
     "provides": {
       "title": "你的組織提供的內容",
@@ -1225,7 +1050,6 @@
       "failed": "報告傳送失敗。請檢查與學校的連線後再試一次。"
     },
     "diagnostic": {
-      "title": "診斷報告",
       "description": "一份交給管理員的檔案。它說明版本、設備、與伺服器的連線以及實測耗時。其中不包含任何聽寫內容、歷史紀錄、個人資訊或實對令牌。",
       "save": "儲存報告",
       "saved": "報告已儲存。",
@@ -1386,25 +1210,19 @@
       }
     },
     "active": {
-      "title": "使用中",
       "style": "寫作風格",
       "styleAutomatic": "自動",
-      "engine": "引擎",
       "microphone": "麥克風",
       "lastDictation": "最近一次語音輸入"
     },
     "engine": {
-      "local-fallback": "這台電腦",
-      "local": "這台電腦",
-      "organization": "您所屬組織的伺服器",
-      "organizationWithOnlineAi": "組織伺服器 + 線上 AI"
+      "organization": "您所屬組織的伺服器"
     },
     "checklist": {
       "title": "開始使用",
       "voice": "語音就緒",
       "firstDictation": "第一次語音輸入",
       "style": "試用一種寫作風格",
-      "aiSkill": "使用第一個 AI Skill",
       "done": "已完成",
       "todo": "待完成",
       "organization": "已連結組織帳戶"
@@ -1469,11 +1287,6 @@
       "ankiFailed": "Anki 拒絕了這些卡片。請再試一次，或使用「複習卡片 (Anki)」匯入。"
     }
   },
-  "prompts": {
-    "subtitle": "Nova 根據你的聽寫產生的提示詞，可直接再次使用。",
-    "empty": "使用提示詞風格聽寫，你的提示詞會顯示在這裡。",
-    "searchPlaceholder": "搜尋提示詞"
-  },
   "structuredNotes": {
     "title": "結構化筆記",
     "subtitle": "貼上或口述原始筆記。Nova 會依類型整理，並保留每一項事實。",
@@ -1523,12 +1336,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "語音"
-  },
   "personalization": {
-    "appearance": "外觀",
-    "orb": "光球"
+    "appearance": "外觀"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1356,8 @@
     "signedOut": "請登入以使用 AI Skills。"
   },
   "organizationConnection": {
-    "title": "組織",
     "description": "將 Nova 連接到您的組織，以使用其提供的內容和設定。",
-    "connect": "連接組織",
-    "connected": "已連接",
-    "local": "離線，使用最後已知的設定",
-    "signedOut": "已登出"
+    "connect": "連接組織"
   },
   "learn": {
     "title": "學習",
@@ -1779,12 +1584,7 @@
       "share": "分享"
     },
     "settings": {
-      "title": "選取泡泡",
-      "description": "在任何地方選取文字：Nova 會提供解釋、朗讀或傳送到應用程式的選項。",
-      "enabled": "選取文字時顯示泡泡",
-      "enabledDescription": "泡泡會出現在選取的文字旁，在其他地方第一次點擊時消失。",
       "blocked": "不顯示泡泡的應用程式",
-      "blockedDescription": "這些應用程式中不會出現泡泡。點選即可恢復。",
       "unblock": "在 {{app}} 中重新顯示泡泡"
     },
     "apps": {
@@ -1823,8 +1623,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

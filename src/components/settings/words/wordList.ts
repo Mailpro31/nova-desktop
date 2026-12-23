@@ -81,8 +81,7 @@ export async function saveWord(
     kept.add(trigger);
   } else if (next) {
     for (const way of next.ways) {
-      const unchanged =
-        before?.text === next.text && before.ways.includes(way);
+      const unchanged = before?.text === next.text && before.ways.includes(way);
       if (!unchanged) await api.addDictionaryEntry(way, next.text);
       kept.add(way);
     }

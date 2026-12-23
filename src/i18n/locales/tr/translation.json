@@ -7,15 +7,12 @@
     "cancel": "İptal"
   },
   "sidebar": {
-    "general": "Genel",
     "models": "Performans",
-    "advanced": "Gelişmiş",
     "postProcessing": "Stiller",
     "meeting": "Toplantı",
     "history": "Geçmiş",
     "prompts": "Promptlar",
     "structuredNotes": "Yapılandırılmış notlar",
-    "about": "Hakkında",
     "personalization": "Kişiselleştirme",
     "home": "Ana Sayfa",
     "configuration": "Yapılandırma",
@@ -282,67 +279,23 @@
       }
     },
     "general": {
-      "title": "Genel",
       "shortcut": {
-        "title": "Nova Kısayolları",
-        "description": "Sesle yazma kaydını başlatmak için klavye kısayollarını yapılandırın",
-        "loading": "Kısayollar yükleniyor...",
-        "none": "Kısayol yapılandırılmadı",
-        "notFound": "Kısayol bulunamadı",
         "pressKeys": "Tuşlara basın...",
-        "bindings": {
-          "transcribe": {
-            "name": "Transkripsiyon Kısayolu",
-            "description": "Sesinizi kaydetmek ve metne dönüştürmek için klavye kısayolu."
-          },
-          "cancel": {
-            "name": "İptal Kısayolu",
-            "description": "Mevcut kaydı iptal etmek için klavye kısayolu."
-          },
-          "transcribe_with_post_process": {
-            "name": "Stil ile dikte",
-            "description": "Yeniden biçimlendirme kapalıyken bile seçili Stili uygulayarak kaydeder."
-          }
-        },
         "errors": {
-          "restore": "Orijinal kısayol geri yüklenemedi",
           "set": "Kısayol ayarlanamadı: {{error}}",
           "reset": "Kısayol orijinal değerine sıfırlanamadı"
         }
       },
       "language": {
         "title": "Dil",
-        "description": "Konuşma tanıma dilini seçin. 'Otomatik' seçeneği dili kendisi belirler, ancak belirli bir dil seçmek o dildeki doğruluğu artırabilir.",
         "searchPlaceholder": "Dil ara...",
         "noResults": "Dil bulunamadı",
         "auto": "Otomatik"
-      },
-      "pushToTalk": {
-        "label": "Bas Konuş",
-        "description": "Kaydetmek için basılı tutun, durdurmak için bırakın"
       }
     },
     "sound": {
-      "title": "Ses",
-      "microphone": {
-        "title": "Mikrofon",
-        "description": "Tercih ettiğiniz mikrofon cihazını seçin",
-        "placeholder": "Mikrofon seçin...",
-        "loading": "Yükleniyor..."
-      },
-      "audioFeedback": {
-        "label": "Sesli Geri Bildirim",
-        "description": "Kayıt başladığında ve bittiğinde ses çalar"
-      },
-      "outputDevice": {
-        "title": "Çıkış Cihazı",
-        "description": "Geri bildirim sesleri için ses çıkış cihazını seçin",
-        "placeholder": "Çıkış cihazı seçin...",
-        "loading": "Yükleniyor..."
-      },
       "volume": {
-        "title": "Ses Seviyesi",
-        "description": "Sesli geri bildirimlerin ses seviyesini ayarlayın"
+        "title": "Ses Seviyesi"
       }
     },
     "advanced": {
@@ -393,18 +346,7 @@
         "description": "Nova simgesini sistem tepsisinde göster."
       },
       "overlay": {
-        "style": {
-          "title": "Kayıt göstergesi",
-          "description": "Kayıt göstergesini seçin: “Yok” gizler, “Minimal” küçük bir hap gösterir, “Canlı” konuşurken dökümü gerçek zamanlı gösterir (yalnızca akış destekli modeller — model seçicide “Akış” rozetine bakın). Linux'ta “Yok” önerilir.",
-          "options": {
-            "none": "Yok",
-            "minimal": "Minimal",
-            "live": "Canlı"
-          }
-        },
         "position": {
-          "title": "Overlay Konumu",
-          "description": "Kayıt ve transkripsiyon sırasında görsel geri bildirim kaplamasını gösterir. Linux'ta 'Yok' önerilir.",
           "options": {
             "bottom": "Alt",
             "top": "Üst"
@@ -472,7 +414,6 @@
         "title": "Özel Kelimeler",
         "description": "Transkripsiyon sırasında sıkça yanlış duyulan veya yanlış yazılan kelimeleri ekleyin. Sistem, benzer sesli kelimeleri listenize göre otomatik olarak düzeltir.",
         "placeholder": "Kelime ekle",
-        "add": "Ekle",
         "remove": "{{word}} Kaldır",
         "duplicate": "\"{{word}}\" zaten mevcut"
       },
@@ -530,14 +471,9 @@
         "selectPrompt": "Prompt Seç",
         "createNew": "Yeni Prompt Oluştur",
         "promptLabel": "Prompt Etiketi",
-        "promptLabelPlaceholder": "Prompt adı girin",
-        "promptInstructions": "Prompt Talimatları",
-        "promptInstructionsPlaceholder": "Transkripsiyondan sonra çalıştırılacak talimatları yazın. Örnek: Aşağıdaki metnin dilbilgisini ve açıklığını iyileştir: ${output}",
         "promptTip": "İpucu: Transkribe edilen metni promptunuza eklemek için <code>${output}</code> kullanın.",
-        "updatePrompt": "Promptu Güncelle",
         "deletePrompt": "Promptu Sil",
         "createPrompt": "Prompt Oluştur",
-        "cancel": "İptal",
         "selectToEdit": "Ayrıntılarını görüntülemek ve düzenlemek için yukarıdan bir prompt seçin.",
         "createFirst": "İlk son işlem prompt'unuzu oluşturmak için yukarıdaki “Yeni Prompt Oluştur” seçeneğine tıklayın.",
         "badgeAuto": "Otomatik",
@@ -548,13 +484,9 @@
         "copySuffix": "kopya"
       },
       "autoStyle": {
-        "addRule": "Kural ekle",
-        "blocklistLabel": "Yok sayılan uygulamalar (gizlilik)",
-        "blocklistTip": "Virgülle ayırın. Bu uygulamalar hiçbir zaman okunmaz (ör. bankacılık, parola yöneticisi). Yaygın parola yöneticileri varsayılan olarak zaten hariç tutulur.",
         "description": "Nova, ön plandaki uygulamaya göre Stili sizin için seçer (örneğin bir e-posta uygulamasında e-posta Stili, ChatGPT'de istem Stili). Etkin pencere dikte ettiğiniz anda okunur, sonra unutulur; hiçbir şey saklanmaz.",
         "keywordPlaceholder": "Anahtar sözcük (uygulama veya sekme adı)",
         "option": "Otomatik",
-        "rulesLabel": "Özel kurallar",
         "save": "Kaydet"
       },
       "enable": {
@@ -622,14 +554,6 @@
       "replayVoice": "Sesimi yeniden dinle"
     },
     "debug": {
-      "logDirectory": {
-        "title": "Log Dizini",
-        "description": "Log dosyalarının saklandığı konum"
-      },
-      "updateChecks": {
-        "label": "Güncellemeleri Kontrol Et",
-        "description": "Nova için yeni sürümleri otomatik olarak kontrol eder"
-      },
       "historyLimit": {
         "title": "Geçmiş Limiti",
         "description": "Saklanacak maksimum geçmiş kaydı sayısı",
@@ -645,21 +569,9 @@
         "months3": "3 ay sonra",
         "placeholder": "Saklama süresi seçin..."
       },
-      "alwaysOnMicrophone": {
-        "label": "Mikrofon Her Zaman Açık",
-        "description": "Daha hızlı yanıt için mikrofonu aktif tutar"
-      },
-      "clamshellMicrophone": {
-        "title": "Kapalı Kapak Mikrofonu",
-        "description": "Dizüstü bilgisayar kapağı kapalıyken kullanılacak mikrofon"
-      },
       "postProcessingToggle": {
         "label": "Son İşlem",
         "description": "Transkripsiyon sonrası yapay zekâ destekli metin iyileştirmeyi etkinleştirir"
-      },
-      "muteWhileRecording": {
-        "label": "Kayıt Sırasında Sessize Al",
-        "description": "Kayıt sırasında sistem sesini kapatır"
       },
       "appendTrailingSpace": {
         "label": "Sonuna Boşluk Ekle",
@@ -679,15 +591,9 @@
     "about": {
       "title": "Hakkında",
       "version": {
-        "title": "Sürüm",
         "description": "Nova'nin mevcut sürümü"
       },
-      "appDataDirectory": {
-        "title": "Uygulama Veri Dizini",
-        "description": "Nova'nin verilerini sakladığı konum"
-      },
       "sourceCode": {
-        "title": "Kaynak Kodu",
         "description": "Kaynak kodunu görüntüle ve katkıda bulun",
         "button": "GitHub'da Görüntüle"
       },
@@ -709,9 +615,7 @@
         "description": "Nova güncellemelerinden sonra sürüm notlarını göster"
       },
       "restart": {
-        "title": "Nova'yı yeniden başlat",
-        "description": "Uygulamayı kapatıp yeniden açar. Kurumunuz yeni içerik yayımladıktan sonra kullanışlıdır.",
-        "button": "Yeniden başlat"
+        "title": "Nova'yı yeniden başlat"
       },
       "credits": {
         "title": "Katkıda bulunanlar",
@@ -723,8 +627,6 @@
       "subtitle": "Nova kullanımınıza genel bir bakış."
     },
     "readingComfort": {
-      "title": "Okuma rahatlığı",
-      "description": "Nova'nın metnini daha kolay okunur hale getirin ve notlarınızı sesli dinleyin.",
       "textSize": {
         "title": "Metin boyutu",
         "normal": "Normal",
@@ -753,13 +655,6 @@
         "try": "Dene",
         "sample": "Nova notlarınızı böyle sesli okuyacak."
       }
-    },
-    "voiceCalibration": {
-      "title": "Sesim",
-      "descriptionGain": "Nova sesinizi {{db}} dB yükseltiyor.",
-      "descriptionNone": "Ayar yok: sesiniz olduğu gibi geliyor.",
-      "recalibrate": "Sesimi yeniden kalibre et",
-      "reset": "Sıfırla"
     }
   },
   "footer": {
@@ -783,12 +678,8 @@
     "loading": "Yükleniyor...",
     "delete": "Sil",
     "close": "Kapat",
-    "open": "Aç",
     "copy": "Kopyala",
-    "noOptionsFound": "Seçenek bulunamadı",
     "cancel": "Vazgeç",
-    "remove": "Kaldır",
-    "selectOption": "Bir seçenek seçin…",
     "back": "Geri"
   },
   "accessibility": {
@@ -804,7 +695,6 @@
     "postProcessFallback": "Özgün metin yapıştırıldı.",
     "cpuOnlyModeTitle": "GPU hızlandırma devre dışı",
     "cpuOnlyMode": "Grafik sürücüsü önceki bir açılışta Nova'nın motorunu kilitledi; bu yüzden transkripsiyon artık CPU üzerinde çalışıyor — daha yavaş ama çalışıyor. Grafik sürücünüzü güncelleyip GPU'yu Ayarlar → Yapılandırma → Gelişmiş altında yeniden etkinleştirin.",
-    "loadDirectory": "Dizin yüklenirken hata oluştu: {{error}}",
     "micPermissionDeniedTitle": "Mikrofon erişimi reddedildi",
     "micPermissionDenied": {
       "generic": "Mikrofon erişimi işletim sistemi tarafından reddedildi. Lütfen sistem ayarlarından mikrofon iznini verin.",
@@ -825,13 +715,7 @@
     "microphoneNotFoundTitle": "Mikrofon bulunamadı",
     "microphoneNotFound": "\"{name}\" kullanılamıyor — varsayılan mikrofon kullanılıyor."
   },
-  "appLanguage": {
-    "title": "Uygulama Dili",
-    "description": "Nova arayüzünün dilini değiştirin"
-  },
   "theme": {
-    "title": "Uygulama teması",
-    "description": "Nova'nin sistem temasını izlemesini ya da açık veya koyu kalmasını seçin",
     "options": {
       "system": "Sistem",
       "light": "Açık",
@@ -983,36 +867,23 @@
       }
     },
     "account": {
-      "server": "Sunucu",
-      "email": "Oturum açan hesap",
       "role": "Görev",
       "access": "Yönetim",
       "securityRoles": {
         "organization_admin": "Kuruluş yöneticisi",
         "it_admin": "BT yöneticisi"
       },
-      "cohort": "Dönem",
-      "groups": "Gruplarınız",
       "logout": "Oturumu kapat",
       "logoutConfirmTitle": "Kuruluşunuzdan çıkış yapılsın mı?",
       "logoutConfirmDescription": "Kuruluşunuzun sunduklarını kullanmak için yeniden oturum açmanız gerekecek. Emin misiniz?",
       "logoutConfirmButton": "Oturumu kapat",
-      "refresh": "Yenile",
       "checking": "Bağlantı kontrol ediliyor…"
     },
     "errors": {
       "network": "Sunucuya ulaşılamadı. Adresi ve bağlantını kontrol et."
     },
     "settings": {
-      "aboutSubtitle": "Nova için bilgiler ve sorun giderme araçları.",
-      "shortcuts": {
-        "title": "Klavye kısayolları",
-        "description": "Dikteyi nasıl başlatacağını ayarla"
-      },
-      "sound": {
-        "title": "Ses",
-        "description": "Mikrofon, sesli geri bildirim ve ses düzeyi"
-      }
+      "aboutSubtitle": "Nova için bilgiler ve sorun giderme araçları."
     },
     "styles": {
       "subtitle": "Diktelerine uygulanan yazım stilini seç ya da özelleştir.",
@@ -1032,60 +903,25 @@
       "title": "Yazım Biçemleri"
     },
     "dictionary": {
-      "title": "Sözlük",
-      "description": "Kuruluşun paylaştığı kelime dağarcığı ve kişisel sözlük.",
-      "sharedTitle": "Kuruluş kelime dağarcığı",
       "sharedDescription": "Kuruluşunun önerdiği terimler ve yazımlar (salt okunur).",
-      "sharedEmpty": "Kuruluş kelime dağarcığı paylaşmamış.",
-      "sharedBadge": "Kuruluş",
-      "personalTitle": "Kişisel kelime dağarcığı",
-      "personalDescription": "Kısaltmaların, özel adlar ya da alanına özgü terimler.",
-      "personalEmpty": "Henüz kişisel terim yok. Kendi ifadelerini aşağıdan ekle.",
-      "learnedBadge": "Öğrenildi",
-      "manualBadge": "Kişisel",
-      "termLabel": "Terim",
-      "termPlaceholder": "Örn. NASA",
-      "replacementLabel": "Düzeltme / Değiştirme (isteğe bağlı)",
-      "replacementPlaceholder": "Örn. Ulusal Havacılık ve Uzay Dairesi",
-      "addTerm": "Terim ekle",
-      "exportCsv": "CSV dışa aktar",
-      "importCsv": "CSV içe aktar",
       "importSuccess": "{{count}} terim başarıyla içe aktarıldı.",
-      "analyzeDoc": "Belgeyi analiz et",
-      "analyzeDocTitle": "Mevcut bir belgeyi analiz et",
-      "analyzeDocDescription": "Sözcük dağarcığı ve özel adları çıkarmak için kurumunuzun sunucusuna bir metin belgesi gönderin. Yalnızca bulunan terimler saklanır — belge saklanmaz.",
-      "analyzeDocPlaceholder": "Belge metnini yapıştır ya da bir metin dosyası bırak...",
-      "analyzeDocButton": "Analizi başlat",
       "analyzeSuccess": "{{count}} yeni terim çıkarıldı ve eklendi!",
       "analyzeEmpty": "Belgede yeni terim bulunamadı.",
       "analyzing": "Kelime dağarcığı yapay zekâyla analiz ediliyor…",
-      "chooseDocument": "Bir belge seçin (PDF, Word, PowerPoint)",
       "foundTerms": "Bulunan terimler: istemediklerinizin işaretini kaldırın",
-      "addKept": "İşaretli terimleri ekle ({{count}})",
-      "learnedHint": "Düzeltmelerinizden öğrenildi. Çöp kutusuyla kaldırın."
+      "addKept": "İşaretli terimleri ekle ({{count}})"
     },
     "snippets": {
-      "title": "Sesli parçacıklar",
-      "description": "Kısa bir sesli ifadeyi uzun ya da sık kullanılan bir metinle eşleştir.",
-      "empty": "Yapılandırılmış sesli parçacık yok.",
-      "triggerLabel": "Söylenen ifade",
       "triggerPlaceholder": "Örn. toplantı bağlantım",
       "aliases": "Söylemenin birkaç yolu mu var? Virgülle ayırın: “{{example}}”.",
       "contentLabel": "Eklenen metin",
-      "contentPlaceholder": "Örn. https://meet.google.com/abc-def-ghi",
-      "add": "Parçacık ekle",
-      "tip": "İpucu: Dikte sırasında “{{trigger}}” de, bilgilerin anında eklensin!",
-      "values": "Eklenen metinde {{date}} ve {{time}}, diktenin tarihi ve saati olur.",
-      "importFile": "Metin dosyası içe aktar",
       "fileNotText": "Bu dosya metin değil. Bir .txt veya .md dosyası seçin.",
       "fileTooLong": "Bu dosya {{max}} karakterden uzun.",
-      "importImage": "Görsel ekle",
       "imageTooLarge": "Bu görsel {{max}} MB'tan büyük.",
       "imageFailed": "Görsel kaydedilemedi. PNG, JPEG, GIF veya WebP görseli kullanın."
     },
     "studyMarkers": {
       "title": "Sesli işaretler",
-      "description": "Derste önemli olanı sadece söyleyerek işaretleyin.",
       "rule": "İşareti diktenin en başında söyleyin ve kısa bir ara verin: “{{example}}” Nova onu yeniden ifade etmeden notun en üstüne koyar.",
       "blocksTitle": "Ders blokları",
       "numbering": "Örnekler ve alıştırmalar ders boyunca kendiliğinden numaralanır. Numarayı seçmek için “{{example}}” deyin.",
@@ -1099,10 +935,8 @@
       "title": "Biçimlendirme kuralları",
       "description": "Diktelerin yeniden yazılırken otomatik uygulanan kurallar.",
       "sharedTitle": "Kuruluş kuralları",
-      "sharedDescription": "Kuruluşunun belirlediği stil ve biçimlendirme yönergeleri (salt okunur).",
       "sharedEmpty": "Yapılandırılmış kuruluş kuralı yok.",
       "personalTitle": "Kişisel kurallar",
-      "personalDescription": "Kendi biçimlendirme yönergelerin.",
       "personalEmpty": "Yapılandırılmış kişisel biçimlendirme kuralı yok.",
       "rulePlaceholder": "Örn. Tüm yüzdeleri rakamla ve ardından % işaretiyle yaz",
       "addRule": "Kural ekle"
@@ -1110,11 +944,9 @@
     "files": {
       "title": "Bir dosyayı dök",
       "description": "Kuruluşunuzun sunucusuyla yazıya dökmek için bir ses dosyası bırakın.",
-      "actionButton": "Bir dosyayı dök",
       "dropzone": "Ses kaydını buraya bırak ya da göz atmak için tıkla",
       "supportedFormats": "Desteklenen biçimler: WAV, MP3, M4A, OGG",
       "transcribing": "Ses dosyası sunucuda metne dökülüyor…",
-      "copiedToClipboard": "Döküm panoya kopyalandı ve geçmişe kaydedildi!",
       "error": "Ses dosyası metne dökülemedi."
     },
     "sessionExpiredTitle": "Oturumun süresi doldu",
@@ -1146,19 +978,12 @@
       "connect": "{{provider}} ile devam et"
     },
     "personalization": {
-      "description": "Kuruluşunuzun kurallarını değiştirmeden Nova'nın görünümünü ve etkileşimini ayarlayın.",
-      "orb": "Nova küresi",
-      "orbColor": "Küre rengi",
-      "orbDescription": "Nova'nın dock'unda ve kayıt göstergesinde kullanılan vurgu rengini seç.",
-      "alwaysVisible": "Baloncuğu her zaman göster",
-      "alwaysVisibleDescription": "Nova'nın küçük durum göstergesini görünür tut. Yalnızca imleç üzerindeyken tıklamaları alır."
+      "description": "Kuruluşunuzun kurallarını değiştirmeden Nova'nın görünümünü ve etkileşimini ayarlayın."
     },
     "organization": {
       "title": "Kuruluş",
       "subtitle": "Kuruluşunuz, sundukları ve verilerinizin nereye gittiği.",
-      "connection": "Bağlantı",
-      "managedBy": "{{organization}} tarafından yönetiliyor",
-      "identityTitle": "Kimlik"
+      "managedBy": "{{organization}} tarafından yönetiliyor"
     },
     "provides": {
       "title": "Kuruluşunuzun sundukları",
@@ -1225,7 +1050,6 @@
       "failed": "Rapor gönderilemedi. Okulunuzla bağlantınızı kontrol edip yeniden deneyin."
     },
     "diagnostic": {
-      "title": "Tanılama raporu",
       "description": "Yöneticinize vereceğiniz bir dosya. Sürümü, bilgisayarı, sunucu bağlantısını ve ölçülen süreleri anlatır. Hiçbir dikte, geçmiş, kişisel değer veya oturum belirteci içermez.",
       "save": "Raporu kaydet",
       "saved": "Rapor kaydedildi.",
@@ -1386,25 +1210,19 @@
       }
     },
     "active": {
-      "title": "Etkin",
       "style": "Yazım biçemi",
       "styleAutomatic": "Otomatik",
-      "engine": "Motor",
       "microphone": "Mikrofon",
       "lastDictation": "Son dikte"
     },
     "engine": {
-      "local-fallback": "Bu bilgisayar",
-      "local": "Bu bilgisayar",
-      "organization": "Kuruluşunuzun sunucusu",
-      "organizationWithOnlineAi": "Kuruluşunuzun sunucusu + çevrimiçi yapay zekâ"
+      "organization": "Kuruluşunuzun sunucusu"
     },
     "checklist": {
       "title": "Başlarken",
       "voice": "Ses hazır",
       "firstDictation": "İlk dikte",
       "style": "Bir yazım biçemi deneyin",
-      "aiSkill": "İlk AI Skill'inizi kullanın",
       "done": "Tamam",
       "todo": "Yapılacak",
       "organization": "Kuruluş hesabı bağlandı"
@@ -1469,11 +1287,6 @@
       "ankiFailed": "Anki kartları reddetti. Yeniden deneyin ya da “Tekrar kartları (Anki)” ile içe aktarın."
     }
   },
-  "prompts": {
-    "subtitle": "Nova'nın dikteleriniz üzerinden yazdığı, yeniden kullanıma hazır promptlar.",
-    "empty": "Prompt stiliyle dikte edin; promptlarınız burada görünecek.",
-    "searchPlaceholder": "Promptlarınızda arayın"
-  },
   "structuredNotes": {
     "title": "Yapılandırılmış notlar",
     "subtitle": "Ham notlarınızı yapıştırın veya dikte edin. Nova onları türüne göre düzenler ve her bilgiyi korur.",
@@ -1523,12 +1336,8 @@
       }
     }
   },
-  "settingsNav": {
-    "voice": "Ses"
-  },
   "personalization": {
-    "appearance": "Görünüm",
-    "orb": "Küre"
+    "appearance": "Görünüm"
   },
   "aiSkillTools": {
     "title": "AI Skills",
@@ -1547,12 +1356,8 @@
     "signedOut": "AI Skills kullanmak için oturum açın."
   },
   "organizationConnection": {
-    "title": "Kuruluş",
     "description": "Kuruluşunuzun sağladığı içerik ve ayarları kullanmak için Nova'yı bağlayın.",
-    "connect": "Kuruluşu bağla",
-    "connected": "Bağlı",
-    "local": "Çevrimdışı, son bilinen ayarlarla",
-    "signedOut": "Oturum kapalı"
+    "connect": "Kuruluşu bağla"
   },
   "learn": {
     "title": "Öğren",
@@ -1779,12 +1584,7 @@
       "share": "Paylaş"
     },
     "settings": {
-      "title": "Seçim balonu",
-      "description": "Herhangi bir yerde metin seçin: Nova onu açıklamayı, sesli okumayı veya bir uygulamaya göndermeyi önerir.",
-      "enabled": "Metin seçtiğimde balonu göster",
-      "enabledDescription": "Balon seçilen metnin yanında görünür ve başka bir yere ilk tıklamada kaybolur.",
       "blocked": "Balonsuz uygulamalar",
-      "blockedDescription": "Balon bu uygulamalarda görünmez. Geri getirmek için birine tıklayın.",
       "unblock": "Balonu {{app}} içinde yeniden göster"
     },
     "apps": {
@@ -1823,8 +1623,6 @@
     "open": "Open",
     "close": "Close the tour",
     "replay": {
-      "title": "Nova tour",
-      "description": "Go through Nova’s features again, one by one.",
       "button": "Replay the tour"
     },
     "cards": {

@@ -649,6 +649,13 @@ async selectionBubbleHide() : Promise<void> {
     await TAURI_INVOKE("selection_bubble_hide");
 },
 /**
+ * Donne le clavier à la bulle le temps d'écrire une consigne, puis le rend à
+ * l'application de l'élève.
+ */
+async selectionBubbleFocus(focused: boolean) : Promise<void> {
+    await TAURI_INVOKE("selection_bubble_focus", { focused });
+},
+/**
  * Remplace la sélection de l'élève par `result` (Corriger, Simplifier).
  * 
  * La bulle n'a jamais pris le focus : la sélection est toujours active dans

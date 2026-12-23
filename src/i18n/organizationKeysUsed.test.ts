@@ -95,9 +95,11 @@ describe("espace de noms des clés d'organisation", () => {
     // ultérieure, en a perdu.
     const tree = english();
     expect(keys(tree.organization as Tree).length).toBeGreaterThanOrEqual(197);
+    // Six au renommage ; quatre sont parties avec la carte « connecté » des
+    // réglages (refonte du 23/12), que « Mon école » remplace.
     expect(
       keys(tree.organizationConnection as Tree).length,
-    ).toBeGreaterThanOrEqual(6);
+    ).toBeGreaterThanOrEqual(2);
   });
 });
 

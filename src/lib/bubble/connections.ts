@@ -350,15 +350,14 @@ export const CONNECTIONS: Connection[] = [
   },
 ];
 
-export const GROUP_ORDER: ConnectionGroup[] = [
-  "ai",
-  "translate",
-  "search",
-  "words",
-  "math",
-  "agenda",
-  "notes",
-  "share",
+/** Les rangées de « Toutes les applications » ; la première donne son nom. */
+export const GROUP_ROWS: ConnectionGroup[][] = [
+  ["ai"],
+  ["translate", "agenda"],
+  ["notes"],
+  ["search", "math"],
+  ["words"],
+  ["share"],
 ];
 
 export function connectionById(id: string): Connection | undefined {

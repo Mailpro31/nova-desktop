@@ -37,6 +37,9 @@ const skill = (id: string) => NOVA_COMMAND_SKILLS.find((s) => s.id === id)!;
 const fromSkill = (id: string) => (uiLanguage: string, text: string) =>
   skill(id).instruction(targetLanguageName(uiLanguage), text);
 
+export const translateInstruction = (code: string, text: string) =>
+  skill("translate").instruction(targetLanguageName(code), text);
+
 /**
  * Les actions que Nova fait lui-même, par le serveur de l'école : la réponse
  * s'affiche dans la bulle. Les quatre premières reprennent les consignes
@@ -80,10 +83,7 @@ export const NOVA_ACTION_DEFS: Record<NovaActionId, NovaAction> = {
     labelKey: "bubble.action.translate",
     rewrites: true,
     instruction: (uiLanguage, text) =>
-      skill("translate").instruction(
-        targetLanguageName(translationTarget(uiLanguage, text)),
-        text,
-      ),
+      translateInstruction(translationTarget(uiLanguage, text), text),
   },
   quiz: {
     icon: GraduationCap,

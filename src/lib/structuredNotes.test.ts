@@ -70,17 +70,11 @@ describe("moteur utilisé", () => {
 describe("navigation", () => {
   const sidebar = read("src/components/Sidebar.tsx");
 
-  test("la catégorie suit Prompts dans la barre d'organisation", () => {
+  test("la catégorie n'est plus dans le menu d'organisation", () => {
     const primary = sidebar.slice(
       sidebar.indexOf("const ORGANIZATION_PRIMARY"),
     );
-    const list = primary.slice(0, primary.indexOf("];"));
-    expect(list.indexOf('"notes"')).toBeGreaterThan(list.indexOf('"prompts"'));
-    // Les fonctions optionnelles suivent Accueil, Historique, Styles et
-    // Connexions (n° 96).
-    expect(list.indexOf('"notes"')).toBeGreaterThan(
-      list.indexOf('"connections"'),
-    );
+    expect(primary.slice(0, primary.indexOf("];"))).not.toContain('"notes"');
   });
 
   test("la catégorie suit Prompts dans la barre Personal", () => {
