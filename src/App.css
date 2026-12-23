@@ -114,13 +114,6 @@ body {
   overflow: hidden;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -416,12 +409,12 @@ textarea:focus-visible,
   }
 }
 
-/* Transparence réduite : les mêmes couleurs, en aplats. */
+/* Transparence réduite : les menus, seuls posés sur du texte, deviennent
+   opaques. Le ciel et les cartes restent : ce sont des couleurs peintes, rien
+   ne défile derrière. */
 @media (prefers-reduced-transparency: reduce) {
   :root:root {
-    --nova-window-sky: var(--color-background);
     --color-pop: var(--color-pop-solid);
-    --color-surface: var(--color-pop-solid);
   }
   .nova-pop {
     backdrop-filter: none;
@@ -495,6 +488,11 @@ textarea:focus-visible,
   animation:
     nova-pop-in 400ms var(--spring),
     nova-fade 130ms ease-out;
+}
+
+/* Un trait entre deux lignes ; une petite fenêtre fermée n'en est pas une. */
+.nova-rows > :not([popover]) ~ :not([popover]) {
+  border-top: 1px solid var(--color-hairline);
 }
 
 /* Curseurs : une bille blanche, comme l'interrupteur. */

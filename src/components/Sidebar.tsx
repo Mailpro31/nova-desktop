@@ -302,8 +302,8 @@ const NavItem: React.FC<NavItemProps> = ({
     onClick={onClick}
     title={title}
     aria-current={active ? "page" : undefined}
-    className={`relative flex h-10 w-full shrink-0 cursor-pointer items-center gap-[11px] rounded-chip px-3 text-start text-[15px] text-text transition-colors duration-[120ms] focus-visible:outline-2 focus-visible:outline-accent ${
-      active ? "font-[640]" : "font-[520] hover:bg-hover"
+    className={`relative flex h-10 w-full shrink-0 cursor-pointer items-center gap-[11px] rounded-chip px-3 text-start text-[15px] transition-colors duration-[120ms] focus-visible:outline-2 focus-visible:outline-accent ${
+      active ? "font-[640] text-text" : "text-text-secondary hover:bg-hover"
     } ${className}`}
   >
     <Icon size={20} aria-hidden="true" className="shrink-0" />

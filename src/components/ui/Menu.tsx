@@ -16,7 +16,7 @@ export const Card: React.FC<{
   children: React.ReactNode;
 }> = ({ className = "", children }) => (
   <div
-    className={`nova-glass divide-y divide-hairline rounded-card px-[18px] py-0.5 ${className}`}
+    className={`nova-rows nova-glass rounded-card px-[18px] py-0.5 ${className}`}
   >
     {children}
   </div>
@@ -245,7 +245,7 @@ export const Row: React.FC<RowProps> = ({
         )}
       </span>
       {value != null && (
-        <span className="max-w-[55%] truncate text-end text-text-secondary">
+        <span className="max-w-[55%] truncate py-1 text-end text-text-secondary">
           {value}
         </span>
       )}

@@ -794,7 +794,10 @@
     "cancel": "Cancel",
     "remove": "Remove",
     "selectOption": "Select an option…",
-    "back": "Back"
+    "back": "Back",
+    "play": "Play",
+    "pause": "Pause",
+    "audioPosition": "Position in the recording"
   },
   "accessibility": {
     "permissionsDescription": "Nova needs accessibility permissions to type transcribed text.",
@@ -1190,15 +1193,14 @@
     "data": {
       "title": "Where your data goes",
       "audio": "Dictation audio",
-      "text": "Text sent for rewriting",
+      "text": "Text to clean up",
       "vocabulary": "Vocabulary, shortcuts and rules",
-      "history": "History",
-      "recordings": "Recordings",
-      "appName": "Name of the app in front",
+      "history": "History and recordings",
+      "appName": "Name of the open app",
       "onDevice": "This device",
       "note": "Your organization's server counts how many transcriptions and rewrites you run each day. It does not store their content.",
       "onServer": "Organization server",
-      "thenOnlineAi": ", then an online AI service"
+      "thenOnlineAi": ", then online AI"
     },
     "updates": {
       "title": "New content from your organisation",
@@ -1230,7 +1232,7 @@
     "diagnostic": {
       "title": "Diagnostic report",
       "description": "A file to hand to your administrator. It describes the version, the machine, the link to the server and the measured times. It contains no dictation, no history, no personal value and no session token.",
-      "save": "Save the report",
+      "save": "Save a diagnostic report",
       "saved": "Report saved.",
       "failed": "The report could not be saved."
     },
@@ -1266,7 +1268,10 @@
       "linked": "Linked",
       "dialogTitle": "Link my timetable",
       "dialogIntro": "Paste the subscription link (ADE, Hyperplanning…)."
-    }
+    },
+    "connected": "Connected",
+    "pageDescription": "Your account, and where your data goes.",
+    "accountTitle": "My account"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1918,7 +1923,7 @@
       "signIn": "Sign in to {{app}}",
       "demoText": "The lift of a wing depends on its angle of attack.",
       "demoCaption": "Select text anywhere: this bubble appears next to it.",
-      "later": "You can change all of this later in Connections."
+      "later": "You can change all of this later in Apps."
     }
   },
   "reader": {

@@ -788,7 +788,10 @@
     "cancel": "Annuler",
     "remove": "Retirer",
     "selectOption": "Choisir une option…",
-    "back": "Retour"
+    "back": "Retour",
+    "play": "Écouter",
+    "pause": "Mettre en pause",
+    "audioPosition": "Position dans l’enregistrement"
   },
   "accessibility": {
     "permissionsDescription": "Nova a besoin des autorisations d’accessibilité pour taper le texte transcrit.",
@@ -1190,15 +1193,14 @@
     "data": {
       "title": "Où vont vos données",
       "audio": "Audio de la dictée",
-      "text": "Texte envoyé pour réécriture",
+      "text": "Texte à mettre au propre",
       "vocabulary": "Vocabulaire, raccourcis et règles",
-      "history": "Historique",
-      "recordings": "Enregistrements",
-      "appName": "Nom de l’application au premier plan",
+      "history": "Historique et enregistrements",
+      "appName": "Nom de l’application ouverte",
       "onDevice": "Cet appareil",
       "note": "Le serveur de votre organisation compte le nombre de transcriptions et de mises au propre effectuées chaque jour. Il n’en conserve pas le contenu.",
       "onServer": "Serveur de l’organisation",
-      "thenOnlineAi": ", puis un service d’IA en ligne"
+      "thenOnlineAi": ", puis IA en ligne"
     },
     "updates": {
       "title": "Nouveautés de votre organisation",
@@ -1230,7 +1232,7 @@
     "diagnostic": {
       "title": "Rapport de diagnostic",
       "description": "Un fichier pour votre administrateur. Il ne contient aucune dictée ni donnée personnelle.",
-      "save": "Enregistrer le rapport",
+      "save": "Enregistrer un rapport de diagnostic",
       "saved": "Rapport enregistré.",
       "failed": "Le rapport n’a pas pu être enregistré."
     },
@@ -1266,7 +1268,10 @@
       "linked": "Relié",
       "dialogTitle": "Relier mon emploi du temps",
       "dialogIntro": "Collez le lien d'abonnement (ADE, Hyperplanning…)."
-    }
+    },
+    "connected": "Connecté",
+    "pageDescription": "Votre compte, et où vont vos données.",
+    "accountTitle": "Mon compte"
   },
   "aiSkills": {
     "title": "AI Skills",
@@ -1918,7 +1923,7 @@
       "signIn": "Me connecter à {{app}}",
       "demoText": "La portance d'une aile dépend de son angle d'incidence.",
       "demoCaption": "Sélectionnez un texte n'importe où : cette bulle apparaît à côté.",
-      "later": "Vous pourrez tout changer plus tard dans Connexions."
+      "later": "Vous pourrez tout changer plus tard dans Applications."
     }
   },
   "reader": {

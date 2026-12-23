@@ -9,7 +9,7 @@ import { FileText } from "@/components/icons/iconsax";
 import { toast } from "sonner";
 
 import { commands, type ShortcutBinding } from "@/bindings";
-import { Button } from "@/components/ui/Button";
+import { Row } from "@/components/ui/Menu";
 import { useSettings } from "@/hooks/useSettings";
 import { useOrganizationContext } from "@/hooks/useOrganizationContext";
 import { useOrganizationStatus } from "@/hooks/useOrganizationStatus";
@@ -170,22 +170,12 @@ export const DiagnosticReport: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm leading-relaxed text-text-secondary">
-        {t("organization.diagnostic.description")}
-      </p>
-      <div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          disabled={busy}
-          onClick={() => void write()}
-        >
-          <FileText size={14} aria-hidden="true" />
-          {t("organization.diagnostic.save")}
-        </Button>
-      </div>
-    </div>
+    <Row
+      icon={FileText}
+      title={t("organization.diagnostic.save")}
+      hint={t("organization.diagnostic.description")}
+      disabled={busy}
+      onClick={() => void write()}
+    />
   );
 };

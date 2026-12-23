@@ -67,9 +67,7 @@ export const AppsSetupStep: React.FC<AppsSetupStepProps> = ({
             {t("bubble.setup.demoCaption")}
           </figcaption>
         </figure>
-        <div className="rounded-card border border-hairline">
-          <AppsSetup />
-        </div>
+        <AppsSetup />
         <p className="text-center text-xs text-text-secondary">
           {t("bubble.setup.later")}
         </p>

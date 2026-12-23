@@ -16,12 +16,12 @@
 :root {
   /* ---- Ciel de nuit (sombre) --------------------------------------------- */
   --nova-window: #1b2456; /* aplat opaque : bulles, dernier recours */
+  /* Couleurs relevées sur la planche « Ciel de nuit ». */
   --nova-sky:
-    linear-gradient(rgba(10, 16, 48, 0.5), rgba(10, 16, 48, 0.5)),
-    radial-gradient(60% 70% at 12% 10%, #1c62b8 0, transparent 70%),
-    radial-gradient(50% 60% at 85% 8%, #4038a8 0, transparent 70%),
-    radial-gradient(60% 70% at 30% 95%, #5a2f9e 0, transparent 70%),
-    radial-gradient(60% 60% at 90% 90%, #146a9c 0, transparent 70%), #16205a;
+    radial-gradient(55% 70% at 12% 6%, #04389a 0, transparent 75%),
+    radial-gradient(50% 65% at 94% 4%, #22208a 0, transparent 72%),
+    radial-gradient(50% 60% at 34% 102%, #3c2088 0, transparent 75%),
+    radial-gradient(45% 60% at 100% 98%, #054684 0, transparent 75%), #0b1450;
   --nova-sidebar: rgba(255, 255, 255, 0.05);
   --nova-surface: rgba(255, 255, 255, 0.09); /* carte de verre */
   --nova-inset: rgba(255, 255, 255, 0.13); /* champ */
@@ -44,12 +44,12 @@
 
   /* ---- Ciel (clair, défaut) ----------------------------------------------- */
   --nova-light-window: #e6f1ff;
+  /* Couleurs relevées sur la planche « Ciel ». */
   --nova-light-sky:
-    linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)),
-    radial-gradient(60% 70% at 12% 8%, #8fe6ffcc 0, transparent 70%),
-    radial-gradient(60% 70% at 92% 6%, #b9c2ffcc 0, transparent 70%),
-    radial-gradient(70% 60% at 45% 105%, #d2bcffcc 0, transparent 70%),
-    radial-gradient(50% 60% at 100% 95%, #98f0ffcc 0, transparent 70%), #b9dcff;
+    radial-gradient(55% 75% at 12% 6%, #6fe6ff 0, transparent 78%),
+    radial-gradient(50% 70% at 94% 4%, #a4c4ff 0, transparent 75%),
+    radial-gradient(48% 58% at 34% 102%, #d8bcff 0, transparent 78%),
+    radial-gradient(45% 60% at 100% 96%, #6ef7ff 0, transparent 78%), #b0dcff;
   --nova-light-sidebar: rgba(255, 255, 255, 0.24);
   --nova-light-surface: rgba(255, 255, 255, 0.4);
   --nova-light-inset: rgba(255, 255, 255, 0.55);
