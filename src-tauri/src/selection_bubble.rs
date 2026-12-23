@@ -13,9 +13,9 @@
 //! # Quand elle disparaît
 //!
 //! Au premier clic ailleurs, à la molette ou à la frappe, tant qu'elle ne
-//! montre que ses actions. Une réponse affichée reste (l'élève la lit en
-//! faisant défiler son cours) jusqu'à Échap, sa croix ou une nouvelle
-//! sélection.
+//! montre que ses actions. Une réponse affichée reste quand l'élève fait
+//! défiler son cours ou écrit, jusqu'à un clic ailleurs, Échap, sa croix ou une
+//! nouvelle sélection.
 //!
 //! La fenêtre ne prend jamais le focus : la sélection reste active dans
 //! l'application de l'élève, et « Remplacer » peut y coller.
@@ -172,7 +172,7 @@ mod platform {
         bottom: 0,
         above: false,
     });
-    /// Une réponse est affichée : la bulle reste jusqu'à Échap ou sa croix.
+    /// Une réponse est affichée : la molette et la frappe ne la ferment pas.
     static PINNED: AtomicBool = AtomicBool::new(false);
     static VISIBLE: AtomicBool = AtomicBool::new(false);
     /// Le dernier texte montré : un clic qui le laisse sélectionné ne le remontre pas.
@@ -345,9 +345,10 @@ mod platform {
                     pressed = window_rect(Some((x, y)));
                     crate::after_paste::on_user_input(&app, Some((x, y)));
                     if VISIBLE.load(Ordering::Relaxed) && !inside(&app, x, y) {
-                        if PINNED.load(Ordering::Relaxed) {
-                            hide_if_app_changed(&app);
-                        } else {
+                        // Une réponse affichée survit à un clic sur Nova : l'élève
+                        // y arrête la consigne qu'il dicte.
+                        let ours = pressed.is_some_and(|(window, _)| is_ours(window));
+                        if !(ours && PINNED.load(Ordering::Relaxed)) {
                             hide(&app);
                         }
                     }
@@ -463,6 +464,15 @@ mod platform {
         if pid != 0 && pid != TARGET_PID.load(Ordering::Relaxed) && pid != std::process::id() {
             hide(app);
         }
+    }
+
+    fn is_ours(window: isize) -> bool {
+        use windows::Win32::Foundation::HWND;
+        use windows::Win32::UI::WindowsAndMessaging::GetWindowThreadProcessId;
+        let mut pid = 0;
+        // SAFETY : lecture seule ; une fenêtre fermée laisse `pid` à zéro.
+        unsafe { GetWindowThreadProcessId(HWND(window as _), Some(&mut pid)) };
+        pid == std::process::id()
     }
 
     /// La fenêtre sous ce point, ou celle au premier plan, et sa place à l'écran.

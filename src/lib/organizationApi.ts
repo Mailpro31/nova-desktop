@@ -80,6 +80,9 @@ export function parseCommandError(err: unknown): OrganizationApiError {
 export function campusErrorText(err: unknown, fallback: string): string | null {
   if (err instanceof OrganizationApiError) {
     if (err.status === 401) return null;
+    // Le détail technique (adresse, erreur système) reste dans la console.
+    if (err.message.startsWith("network error"))
+      return i18n.t("structuredNotes.errorOffline");
     return err.message || fallback;
   }
   return fallback;

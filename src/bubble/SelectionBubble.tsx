@@ -242,7 +242,7 @@ export const SelectionBubble: React.FC = () => {
 
   const preferences = loadBubblePreferences();
   const preferredAi =
-    connectionById(preferences.apps.ai) ?? connectionById("copilot")!;
+    connectionById(preferences.apps.ai) ?? connectionById("lechat")!;
   const preferredNotes =
     connectionById(preferences.apps.notes) ?? connectionById("onenote")!;
   const usable = (c: Connection | undefined): c is Connection =>

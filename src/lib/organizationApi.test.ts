@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { parseCommandError } from "./organizationApi";
+import { campusErrorText, parseCommandError } from "./organizationApi";
 
 /**
  * Le Rust écrit `HTTP {StatusCode}: …`, et `StatusCode` s'affiche avec sa
@@ -28,5 +28,12 @@ describe("parseCommandError", () => {
 
   test("a network error has no status", () => {
     expect(parseCommandError("network error: refused").status).toBe(0);
+  });
+
+  test("a network error never shows its technical detail", () => {
+    const error = parseCommandError(
+      "network error: error sending request for url (http://localhost:8790/api)",
+    );
+    expect(String(campusErrorText(error, ""))).not.toContain("localhost");
   });
 });

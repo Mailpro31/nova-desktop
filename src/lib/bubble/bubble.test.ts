@@ -110,6 +110,26 @@ describe("connexions", () => {
     expect(launch.clipboard).toBeUndefined();
   });
 
+  test("Copilot perd le texte de l'adresse : il est copié", () => {
+    expect(
+      launchFor(connectionById("copilot")!, "Bernoulli", "Explique :", "fr"),
+    ).toEqual({
+      url: "https://copilot.microsoft.com/",
+      clipboard: "Explique :\n\nBernoulli",
+    });
+  });
+
+  test("Le Chat répond sans compte : rien à coller", () => {
+    const launch = launchFor(
+      connectionById("lechat")!,
+      "Bernoulli",
+      "Explique :",
+      "fr",
+    );
+    expect(launch.url).toContain("Bernoulli");
+    expect(launch.clipboard).toBeUndefined();
+  });
+
   test("la date de rendu va dans l'agenda choisi", () => {
     const text = "Le TP est à rendre le 12/11.";
     expect(suggest(text, traits(text, false), {}, "google-calendar")[0]).toBe(
@@ -145,7 +165,10 @@ describe("connexions", () => {
 
   test("le traducteur vise la langue demandée", () => {
     expect(launchFor(connectionById("deepl")!, "Hello", "", "fr").url).toBe(
-      "https://www.deepl.com/translator#auto/fr/Hello",
+      "https://www.deepl.com/translator#en/fr/Hello",
+    );
+    expect(launchFor(connectionById("deepl")!, "Salut", "", "en").url).toBe(
+      "https://www.deepl.com/translator#fr/en/Salut",
     );
   });
 
