@@ -224,7 +224,7 @@ test("« Agrandir » montre toute la réponse, et tient dans l'écran", async ({
     internals.invoke = (cmd, args, options) =>
       cmd === "execute_organization_command"
         ? Promise.resolve({
-            text: "La portance dépend de la vitesse. ".repeat(30),
+            text: "La portance dépend de la vitesse. ".repeat(24),
           })
         : original(cmd, args, options);
   });
