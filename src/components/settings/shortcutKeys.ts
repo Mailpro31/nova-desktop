@@ -20,7 +20,6 @@ export const isReservedKey = (key: string) =>
 
 /** Les touches tenues ensemble, modificateurs d'abord : « ctrl+f9 ». */
 export const joinKeys = (keys: readonly string[]) => {
-  const rank = (key: string) =>
-    MODIFIERS.includes(key.toLowerCase()) ? 0 : 1;
+  const rank = (key: string) => (MODIFIERS.includes(key.toLowerCase()) ? 0 : 1);
   return [...keys].sort((a, b) => rank(a) - rank(b)).join("+");
 };
