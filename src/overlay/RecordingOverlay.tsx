@@ -327,7 +327,9 @@ const RecordingOverlay: React.FC = () => {
 
   useEffect(() => {
     const setupEventListeners = async () => {
-      const unlistenShow = await listen("show-overlay", async (event) => {
+      let shown = false;
+      const show = async (overlayState: OverlayState) => {
+        shown = true;
         await syncLanguageFromSettings();
         // The Live panel flows downward from a top overlay and upward from a
         // bottom one; read the placement so the layout can flip to match.
@@ -341,7 +343,6 @@ const RecordingOverlay: React.FC = () => {
         } catch {
           // Keep the previous/default placement if settings can't be read.
         }
-        const overlayState = event.payload as OverlayState;
         setState(overlayState);
         if (overlayState === "idle") {
           // Chaque retour au repos commence replié.
@@ -367,7 +368,25 @@ const RecordingOverlay: React.FC = () => {
           setSession((s) => s + 1); // remount the card fresh for this session
         }
         setIsVisible(true);
-      });
+      };
+      const unlistenShow = await listen<OverlayState>("show-overlay", (event) =>
+        show(event.payload),
+      );
+      // Au démarrage, Rust annonce le repos avant que cette page n'écoute : sans
+      // ce rattrapage, la bulle restait invisible jusqu'à la première dictée.
+      void commands
+        .getAppSettings()
+        .then((s) => {
+          if (
+            !shown &&
+            s.status === "ok" &&
+            s.data.persistent_overlay &&
+            s.data.overlay_style !== "none"
+          ) {
+            void show("idle");
+          }
+        })
+        .catch(() => {});
 
       const unlistenHide = await listen("hide-overlay", () => {
         setIsVisible(false);

@@ -50,6 +50,14 @@ test("au repos, une poignée qui se déplie au survol et se replie ensuite", asy
   await expect(page.locator(".scard.sidle")).toHaveCount(0);
 });
 
+test("au démarrage, la poignée apparaît même si l'annonce de Rust est perdue", async ({
+  page,
+}) => {
+  await mockTauri(page, { persistentOverlay: true });
+  await page.goto("/src/overlay/index.html");
+  await expect(page.locator(".ov-stage.show .shandle")).toHaveCount(1);
+});
+
 test("en contraste élevé, la poignée et le niveau du micro restent visibles", async ({
   page,
 }) => {

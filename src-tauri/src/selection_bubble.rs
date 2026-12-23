@@ -333,9 +333,11 @@ mod platform {
     }
 
     fn worker(app: AppHandle, rx: mpsc::Receiver<Signal>) {
+        let mut pressed = None;
         for signal in rx {
             match signal {
                 Signal::Press(x, y) => {
+                    pressed = window_rect(Some((x, y)));
                     crate::after_paste::on_user_input(&app, Some((x, y)));
                     if VISIBLE.load(Ordering::Relaxed) && !inside(&app, x, y) {
                         if PINNED.load(Ordering::Relaxed) {
@@ -352,6 +354,12 @@ mod platform {
                     keyboard,
                 } => {
                     if inside(&app, x, y) {
+                        continue;
+                    }
+                    // La fenêtre a suivi la souris : l'élève l'a déplacée, le texte
+                    // était déjà sélectionné. Une bulle fermée ne revient pas.
+                    let moved = |now| matches!((pressed, now), (Some((a, from)), Some((b, to))) if a == b && from != to);
+                    if !keyboard && moved(window_rect(None)) {
                         continue;
                     }
                     let settings = crate::settings::get_settings(&app);
@@ -448,6 +456,24 @@ mod platform {
         let (_process, pid) = crate::auto_style::foreground_window_identity();
         if pid != 0 && pid != TARGET_PID.load(Ordering::Relaxed) && pid != std::process::id() {
             hide(app);
+        }
+    }
+
+    /// La fenêtre sous ce point, ou celle au premier plan, et sa place à l'écran.
+    fn window_rect(point: Option<(i32, i32)>) -> Option<(isize, windows::Win32::Foundation::RECT)> {
+        use windows::Win32::Foundation::{POINT, RECT};
+        use windows::Win32::UI::WindowsAndMessaging::{
+            GetAncestor, GetForegroundWindow, GetWindowRect, WindowFromPoint, GA_ROOT,
+        };
+        // SAFETY : lectures seules ; une fenêtre fermée entre-temps rend une erreur.
+        unsafe {
+            let window = match point {
+                Some((x, y)) => GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT),
+                None => GetForegroundWindow(),
+            };
+            let mut rect = RECT::default();
+            GetWindowRect(window, &mut rect).ok()?;
+            Some((window.0 as isize, rect))
         }
     }
 

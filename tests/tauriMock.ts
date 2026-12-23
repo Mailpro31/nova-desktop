@@ -1,6 +1,8 @@
 import type { Page } from "@playwright/test";
 
 interface MockOptions {
+  /** Bulle de dictée « toujours affichée ». */
+  persistentOverlay?: boolean;
   session?: { server_url: string; email: string } | null;
   config?: Record<string, unknown> | null;
   /**
@@ -82,6 +84,7 @@ export async function mockTauri(page: Page, options: MockOptions = {}) {
       post_process_selected_prompt_id: "auto",
       selected_language: "auto",
       post_process_enabled: true,
+      persistent_overlay: settings.persistentOverlay ?? false,
     };
     if (currentSession && settings.firstRunCompleted !== false) {
       const organization = settings.config?.organization as
