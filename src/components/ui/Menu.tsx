@@ -35,6 +35,8 @@ type TriggerProps = Record<string, unknown> & { style: React.CSSProperties };
 interface PopoverProps {
   label: string;
   width?: number;
+  /** Alignée sur le début du bouton : il n'est pas à droite de la page. */
+  fromStart?: boolean;
   trigger: (props: TriggerProps) => React.ReactNode;
   children: (close: () => void) => React.ReactNode;
   onOpen?: () => void;
@@ -48,6 +50,7 @@ interface PopoverProps {
 export const Popover: React.FC<PopoverProps> = ({
   label,
   width = 330,
+  fromStart,
   trigger,
   children,
   onOpen,
@@ -121,7 +124,16 @@ export const Popover: React.FC<PopoverProps> = ({
         aria-label={label}
         onKeyDown={handleKeyDown}
         className="nova-menu nova-pop rounded-card p-2 text-text"
-        style={{ positionAnchor: anchor, width } as React.CSSProperties}
+        style={
+          {
+            positionAnchor: anchor,
+            width,
+            ...(fromStart && {
+              positionArea: "block-end span-inline-end",
+              transformOrigin: "26px 0",
+            }),
+          } as React.CSSProperties
+        }
         {...{ popover: "auto" }}
       >
         {open && children(() => ref.current?.hidePopover())}

@@ -1649,6 +1649,13 @@ async probeMeetingCapture() : Promise<Result<MeetingCaptureProbe, string>> {
 }
 },
 /**
+ * Les applications du poste et les sites ouverts, ouverts d'abord. Avec
+ * `icons`, l'appel prend quelques secondes : l'interface affiche les noms avant.
+ */
+async listAppChoices(icons: boolean) : Promise<AppChoice[]> {
+    return await TAURI_INVOKE("list_app_choices", { icons });
+},
+/**
  * Liste les applications de réunion actuellement ouvertes, pour que l'interface
  * propose un choix plutôt que de dépendre de la fenêtre au premier plan.
  * Non gaté : la simple détection ne capte rien (le verrou de palier est sur
@@ -1932,6 +1939,22 @@ export type AnkiCard = { front: string; back: string; tag: string }
  * reprises, presque toujours parce qu'elles étaient déjà dans le paquet.
  */
 export type AnkiSendResult = { deck: string; added: number; skipped: number }
+/**
+ * Un choix proposé à l'élève.
+ */
+export type AppChoice = { 
+/**
+ * Le repère enregistré (voir plus haut).
+ */
+id: string; name: string; 
+/**
+ * Image PNG en `data:`, si Windows en donne une.
+ */
+icon: string | null; 
+/**
+ * Ouverte en ce moment.
+ */
+open: boolean }
 export type AppSettings = { 
 /**
  * Internal settings schema marker for one-time migrations. Fresh installs

@@ -1,12 +1,5 @@
 import { expect, test } from "bun:test";
-import { groupRules, splitApplications } from "./autoStyleRules";
-
-test("une liste tapée à la main perd ses vides et ses doublons", () => {
-  expect(splitApplications(" keepass, ,1password\nkeepass")).toEqual([
-    "keepass",
-    "1password",
-  ]);
-});
+import { groupRules } from "./autoStyleRules";
 
 test("les règles d'un même Style se rangent ensemble, sans ligne vide", () => {
   expect(

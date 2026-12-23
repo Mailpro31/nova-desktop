@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Tự động",
         "description": "Nova chọn Phong cách cho bạn dựa trên ứng dụng ở nền trước (ví dụ Phong cách email trong ứng dụng thư, Phong cách prompt trong ChatGPT). Cửa sổ đang hoạt động chỉ được đọc lúc bạn đọc chính tả rồi bị quên đi — không có gì được lưu.",
-        "keywordPlaceholder": "Từ khóa (tên ứng dụng hoặc thẻ)",
         "save": "Lưu"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Quy tắc theo ứng dụng",
       "count": "Quy tắc: {{count}}",
       "menu": "Trong ứng dụng này, dùng…",
-      "add": "Thêm ứng dụng",
-      "application": "Ứng dụng"
+      "add": "Thêm ứng dụng"
     },
     "ignored": {
       "title": "Ứng dụng Nova luôn bỏ qua",
-      "description": "Nova không bao giờ đọc tên các ứng dụng này. Các trình quản lý mật khẩu phổ biến đã được bảo vệ sẵn.",
-      "label": "Các ứng dụng, cách nhau bằng dấu phẩy",
-      "placeholder": "nganhang, thue"
+      "description": "Nova không bao giờ đọc tên các ứng dụng này. Các trình quản lý mật khẩu phổ biến đã được bảo vệ sẵn."
     },
     "said": "Bạn nói",
     "written": "Nova viết",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Báo cáo thực hành",
       "how": "Cách Nova nên viết",
       "howPlaceholder": "Câu ngắn gọn. Mỗi phần một tiêu đề. Các số đo liệt kê thành danh sách.",
-      "where": "Dùng trong (tùy chọn)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Dùng trong (tùy chọn)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "vậy chúng ta gặp nhau thứ ba được không",
         "written": "Vậy, chúng ta gặp nhau thứ Ba, được không?"
       }
+    },
+    "apps": {
+      "search": "Tìm hoặc dán địa chỉ",
+      "none": "Không tìm thấy. Với trang web, hãy dán địa chỉ.",
+      "open": "Đang mở",
+      "installed": "Trên máy tính này",
+      "sites": "Trang web"
     }
   },
   "history": {

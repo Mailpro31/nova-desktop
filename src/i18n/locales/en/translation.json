@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automatic",
         "description": "Nova picks the Style for you based on the foreground app (a mail app → Email, ChatGPT → Prompt, etc.). The active window is read the moment you dictate, then forgotten — nothing is stored.",
-        "keywordPlaceholder": "Keyword (app or tab name)",
         "save": "Save"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "My rules by app",
       "count": "Rules: {{count}}",
       "menu": "In this app, use…",
-      "add": "Add an app",
-      "application": "App"
+      "add": "Add an app"
     },
     "ignored": {
       "title": "Apps Nova never looks at",
-      "description": "Nova never reads their name. Common password managers are already protected.",
-      "label": "Apps, separated by commas",
-      "placeholder": "mybank, taxes"
+      "description": "Nova never reads their name. Common password managers are already protected."
     },
     "said": "You say",
     "written": "Nova writes",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Lab report",
       "how": "How Nova should write",
       "howPlaceholder": "Short sentences. One heading per part. Measurements in a list.",
-      "where": "Use it in (optional)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Use it in (optional)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "so we meet on tuesday okay",
         "written": "So, we meet on Tuesday, okay?"
       }
+    },
+    "apps": {
+      "search": "Search, or paste an address",
+      "none": "Nothing found. For a site, paste its address.",
+      "open": "Open now",
+      "installed": "On this computer",
+      "sites": "Websites"
     }
   },
   "history": {

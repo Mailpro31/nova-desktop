@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automático",
         "description": "O Nova escolhe o Estilo por si com base na aplicação em primeiro plano (por exemplo, um Estilo de e-mail numa aplicação de correio, um Estilo de prompt no ChatGPT). A janela ativa é lida no momento do ditado e depois esquecida — nada é guardado.",
-        "keywordPlaceholder": "Palavra-chave (nome da aplicação ou separador)",
         "save": "Guardar"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Minhas regras por aplicativo",
       "count": "Regras: {{count}}",
       "menu": "Neste aplicativo, usar…",
-      "add": "Adicionar um aplicativo",
-      "application": "Aplicativo"
+      "add": "Adicionar um aplicativo"
     },
     "ignored": {
       "title": "Aplicativos que Nova nunca observa",
-      "description": "Nova nunca lê o nome deles. Os gerenciadores de senhas comuns já estão protegidos.",
-      "label": "Aplicativos, separados por vírgula",
-      "placeholder": "meubanco, impostos"
+      "description": "Nova nunca lê o nome deles. Os gerenciadores de senhas comuns já estão protegidos."
     },
     "said": "Você diz",
     "written": "Nova escreve",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Relatório de laboratório",
       "how": "Como Nova deve escrever",
       "howPlaceholder": "Frases curtas. Um título por parte. As medições em uma lista.",
-      "where": "Usar em (opcional)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Usar em (opcional)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "então nos encontramos na terça tudo bem",
         "written": "Então, nos encontramos na terça, tudo bem?"
       }
+    },
+    "apps": {
+      "search": "Procurar ou colar um endereço",
+      "none": "Nada encontrado. Para um site, cole o endereço.",
+      "open": "Abertas agora",
+      "installed": "Neste computador",
+      "sites": "Sites"
     }
   },
   "history": {

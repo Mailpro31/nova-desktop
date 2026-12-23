@@ -15,6 +15,7 @@
 //! le Style par défaut. La résolution `resolve_auto_style` est PURE (donc
 //! testable hors Windows).
 
+use crate::app_catalog::Place;
 use crate::settings::AppSettings;
 use std::collections::HashMap;
 
@@ -490,16 +491,29 @@ pub fn resolve_auto_style(
     EVERYDAY_STYLE_ID.to_string()
 }
 
+/// Le Style choisi pour ce site ou cette application précise. Le repère le plus
+/// long gagne : « mail.google.com » passe avant « google.com ».
+fn resolve_place(place: &Place, user_rules: &HashMap<String, Vec<String>>) -> Option<String> {
+    user_rules
+        .iter()
+        .flat_map(|(style, tokens)| tokens.iter().map(move |token| (token, style)))
+        .filter(|(token, _)| place.is(token))
+        .max_by_key(|(token, _)| token.len())
+        .map(|(_, style)| style.clone())
+}
+
 /// Applique le périmètre de Styles du palier courant à la résolution Auto.
 /// Free ne peut résoudre que ses trois Styles essentiels ; Pro, Ultra et le
 /// mode licensing dormant conservent tous les Styles auxquels ils ont accès.
 fn resolve_auto_style_for_access(
     title: &str,
     process: &str,
+    place: &Place,
     user_rules: &HashMap<String, Vec<String>>,
     all_styles: bool,
 ) -> String {
-    let resolved = resolve_auto_style(title, process, user_rules);
+    let resolved = resolve_place(place, user_rules)
+        .unwrap_or_else(|| resolve_auto_style(title, process, user_rules));
     if all_styles || crate::licensing::FREE_STYLE_IDS.contains(&resolved.as_str()) {
         resolved
     } else {
@@ -511,7 +525,7 @@ fn resolve_auto_style_for_access(
 /// « générique » qu'aux onglets web (là où vivent Google Meet, Teams web,
 /// Webex web…), sans flaguer un document desktop portant le même mot
 /// (« Meeting notes » dans Word). `proc_l` est supposé déjà en minuscules.
-fn is_browser(proc_l: &str) -> bool {
+pub(crate) fn is_browser(proc_l: &str) -> bool {
     const BROWSERS: &[&str] = &[
         "chrome",
         "msedge",
@@ -653,8 +667,11 @@ pub fn resolve_override(settings: &AppSettings) -> Option<String> {
         return None;
     }
 
-    let (title, process) = current_foreground(&settings.auto_style_blocklist);
+    Some(resolve_foreground(settings).1)
+}
 
+/// Le programme au premier plan (vide s'il est écarté), et son Style.
+fn resolve_foreground(settings: &AppSettings) -> (String, String) {
     // Les règles personnalisées sont réservées à Nova Ultra ; sans licence, on
     // n'utilise que les règles intégrées (l'auto fonctionne quand même).
     let license_key = settings.license_key.as_deref().unwrap_or("");
@@ -665,10 +682,11 @@ pub fn resolve_override(settings: &AppSettings) -> Option<String> {
         &empty
     };
 
+    let (title, process, _pid, place) =
+        read_foreground(&settings.auto_style_blocklist, rules.values().flatten());
     let all_styles = crate::licensing::has("all_styles", license_key, 0);
-    Some(resolve_auto_style_for_access(
-        &title, &process, rules, all_styles,
-    ))
+    let style = resolve_auto_style_for_access(&title, &process, &place, rules, all_styles);
+    (process, style)
 }
 
 /// Contexte émis vers l'overlay pour la suggestion de Style contextuelle
@@ -693,24 +711,8 @@ pub struct DictationContext {
 /// DÉCISION (seuil, « ne plus afficher », gating de palier) est laissée au
 /// frontend ; ici on ne fait que fournir le signal. Ne panique jamais.
 pub fn suggestion_context(settings: &AppSettings) -> Option<(String, String)> {
-    let (title, process) = current_foreground(&settings.auto_style_blocklist);
-    if process.is_empty() {
-        return None;
-    }
-
-    // Mêmes règles que `resolve_override` : règles personnalisées seulement si le
-    // palier les autorise, sinon règles intégrées uniquement.
-    let license_key = settings.license_key.as_deref().unwrap_or("");
-    let empty = HashMap::new();
-    let rules = if crate::licensing::has("custom_auto_rules", license_key, 0) {
-        &settings.auto_style_rules
-    } else {
-        &empty
-    };
-
-    let all_styles = crate::licensing::has("all_styles", license_key, 0);
-    let style = resolve_auto_style_for_access(&title, &process, rules, all_styles);
-    Some((process, style))
+    let (process, style) = resolve_foreground(settings);
+    (!process.is_empty()).then_some((process, style))
 }
 
 // ---------------------------------------------------------------------------
@@ -743,14 +745,20 @@ pub fn foreground_window_identity() -> (String, u32) {
 /// (titre, nom d'exécutable en minuscules, PID). Mêmes garanties que
 /// [`current_foreground`] : liste noire respectée (aucun titre lu), champs vides
 /// et PID 0 si indisponible.
-#[cfg(target_os = "windows")]
 fn current_foreground_full(user_blocklist: &[String]) -> (String, String, u32) {
-    use windows::core::PWSTR;
-    use windows::Win32::Foundation::CloseHandle;
-    use windows::Win32::System::Threading::{
-        OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32,
-        PROCESS_QUERY_LIMITED_INFORMATION,
-    };
+    let (title, process, pid, _place) = read_foreground(user_blocklist, std::iter::empty());
+    (title, process, pid)
+}
+
+/// [`current_foreground_full`], plus l'endroit précis si un repère des règles en
+/// dépend : lire l'adresse d'un navigateur prend du temps, on ne le fait pas
+/// pour rien.
+#[cfg(target_os = "windows")]
+fn read_foreground<'a>(
+    user_blocklist: &'a [String],
+    rule_tokens: impl Iterator<Item = &'a String> + Clone,
+) -> (String, String, u32, Place) {
+    use crate::app_catalog::{host_of, is_app_id, is_site, window_address, window_app_id};
     use windows::Win32::UI::WindowsAndMessaging::{
         GetForegroundWindow, GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId,
     };
@@ -758,36 +766,37 @@ fn current_foreground_full(user_blocklist: &[String]) -> (String, String, u32) {
     unsafe {
         let hwnd = GetForegroundWindow();
         if hwnd.0.is_null() {
-            return (String::new(), String::new(), 0);
+            return Default::default();
         }
 
         // Nom du process.
         let mut pid: u32 = 0;
         GetWindowThreadProcessId(hwnd, Some(&mut pid as *mut u32));
-        let mut process = String::new();
-        if pid != 0 {
-            if let Ok(handle) = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid) {
-                let mut buf = [0u16; 260];
-                let mut size = buf.len() as u32;
-                let ok = QueryFullProcessImageNameW(
-                    handle,
-                    PROCESS_NAME_WIN32,
-                    PWSTR(buf.as_mut_ptr()),
-                    &mut size,
-                )
-                .is_ok();
-                let _ = CloseHandle(handle);
-                if ok {
-                    let full = String::from_utf16_lossy(&buf[..size as usize]);
-                    process = full.rsplit(['\\', '/']).next().unwrap_or("").to_lowercase();
-                }
-            }
-        }
+        let process = process_name(pid);
 
         // Confidentialité : app sur liste noire → on ne lit pas le titre, et le
         // PID n'est pas exposé (aucune capture possible sur une app bloquée).
         if is_blocked(&process, user_blocklist) {
-            return (String::new(), String::new(), 0);
+            return Default::default();
+        }
+        let tokens = || user_blocklist.iter().chain(rule_tokens.clone());
+        let mut place = Place::default();
+        if tokens().any(|token| is_app_id(token)) {
+            place.app_id = window_app_id(hwnd.0 as isize, pid);
+        }
+        if is_browser(&process) && tokens().any(|token| is_site(token)) {
+            match window_address(hwnd.0 as isize) {
+                Some(address) => place.host = host_of(&address),
+                // Un site est écarté et l'adresse est illisible : dans le doute,
+                // on ne lit rien.
+                None if user_blocklist.iter().any(|token| is_site(token)) => {
+                    return Default::default();
+                }
+                None => {}
+            }
+        }
+        if user_blocklist.iter().any(|token| place.is(token)) {
+            return Default::default();
         }
 
         // Titre de la fenêtre.
@@ -804,18 +813,21 @@ fn current_foreground_full(user_blocklist: &[String]) -> (String, String, u32) {
             String::new()
         };
 
-        (title, process, pid)
+        (title, process, pid, place)
     }
 }
 
 #[cfg(not(target_os = "windows"))]
-fn current_foreground_full(_user_blocklist: &[String]) -> (String, String, u32) {
-    (String::new(), String::new(), 0)
+fn read_foreground<'a>(
+    _user_blocklist: &'a [String],
+    _rule_tokens: impl Iterator<Item = &'a String> + Clone,
+) -> (String, String, u32, Place) {
+    Default::default()
 }
 
 /// Nom d'exécutable (minuscules) d'un PID, ou chaîne vide si illisible.
 #[cfg(target_os = "windows")]
-fn process_name(pid: u32) -> String {
+pub(crate) fn process_name(pid: u32) -> String {
     use windows::core::PWSTR;
     use windows::Win32::Foundation::CloseHandle;
     use windows::Win32::System::Threading::{
@@ -1327,13 +1339,14 @@ mod tests {
             resolve_auto_style_for_access(
                 "Boîte de réception - Gmail",
                 "chrome.exe",
+                &Place::default(),
                 &no_rules(),
                 false,
             ),
             "nova_style_email"
         );
         assert_eq!(
-            resolve_auto_style_for_access("", "discord.exe", &no_rules(), false),
+            resolve_auto_style_for_access("", "discord.exe", &Place::default(), &no_rules(), false),
             DEFAULT_AUTO_STYLE_ID
         );
     }
@@ -1341,18 +1354,18 @@ mod tests {
     #[test]
     fn unlocked_auto_keeps_builtin_and_custom_styles() {
         assert_eq!(
-            resolve_auto_style_for_access("", "discord.exe", &no_rules(), true),
+            resolve_auto_style_for_access("", "discord.exe", &Place::default(), &no_rules(), true),
             "nova_style_messages"
         );
 
         let mut rules = HashMap::new();
         rules.insert("prompt_personnel".to_string(), vec!["moncrm".to_string()]);
         assert_eq!(
-            resolve_auto_style_for_access("MonCRM", "chrome.exe", &rules, true),
+            resolve_auto_style_for_access("MonCRM", "chrome.exe", &Place::default(), &rules, true),
             "prompt_personnel"
         );
         assert_eq!(
-            resolve_auto_style_for_access("MonCRM", "chrome.exe", &rules, false),
+            resolve_auto_style_for_access("MonCRM", "chrome.exe", &Place::default(), &rules, false),
             DEFAULT_AUTO_STYLE_ID
         );
     }
@@ -1438,5 +1451,29 @@ mod tests {
         assert!(title_is_better("Réunion — Projet Nova", "Réunion"));
         // Deux noms internes : départage par longueur, jamais de panique.
         assert!(!title_is_better("Wnd", "PopupHostWnd"));
+    }
+
+    #[test]
+    fn a_chosen_site_wins_over_its_domain_and_its_browser() {
+        let rules = HashMap::from([
+            (
+                "mail".to_string(),
+                vec!["https://mail.google.com".to_string()],
+            ),
+            ("google".to_string(), vec!["https://google.com".to_string()]),
+            ("browser".to_string(), vec!["chrome.exe".to_string()]),
+            ("store".to_string(), vec!["Pub.App_x!App".to_string()]),
+        ]);
+        let style = |app_id: Option<&str>, host: Option<&str>| {
+            let place = Place {
+                app_id: app_id.map(String::from),
+                host: host.map(String::from),
+            };
+            resolve_auto_style_for_access("Page", "chrome.exe", &place, &rules, true)
+        };
+        assert_eq!(style(None, Some("mail.google.com")), "mail");
+        assert_eq!(style(None, Some("docs.google.com")), "google");
+        assert_eq!(style(None, Some("example.fr")), "browser");
+        assert_eq!(style(Some("pub.app_x!App"), None), "store");
     }
 }

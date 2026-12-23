@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "@/components/icons/iconsax";
 import { commands } from "@/bindings";
+import { AppMark, AppPicker } from "@/components/ui/AppPicker";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { Input } from "@/components/ui/Input";
@@ -28,12 +29,9 @@ import { Textarea } from "@/components/ui/Textarea";
 import { useCapability } from "@/hooks/useOrganizationContext";
 import { useOrganizationStatus } from "@/hooks/useOrganizationStatus";
 import { useSettings } from "@/hooks/useSettings";
+import { nameOfApp, useAppChoices } from "@/lib/appChoices";
 import { styleColor } from "@/lib/styleColors";
-import {
-  splitApplications,
-  useAutoStyleRules,
-  type AutoStyleRule,
-} from "./autoStyleRules";
+import { useAutoStyleRules, type AutoStyleRule } from "./autoStyleRules";
 import { FormattingRulesDialog } from "./FormattingRulesDialog";
 import { StyleBadge } from "./styleIcons";
 import { useStyles, type StyleItem } from "./useStyles";
@@ -85,6 +83,7 @@ export const StylesList: React.FC = () => {
   const [pendingDelete, setPendingDelete] = useState<StyleItem | null>(null);
 
   const automatic = activeId === "auto";
+  const choices = useAppChoices(rules.length + blocklist.length > 0);
   const usable = styles.filter((style) => !style.disabledByOrganization);
 
   const storeRules = async (
@@ -184,7 +183,8 @@ export const StylesList: React.FC = () => {
                 {rules.map((rule, index) => (
                   <MenuItem
                     key={`${rule.application}-${index}`}
-                    title={rule.application}
+                    media={<AppMark id={rule.application} choices={choices} />}
+                    title={nameOfApp(rule.application, choices)}
                     end={
                       <StyleTag color={styleColor(rule.style)}>
                         {nameOf(rule.style)}
@@ -212,7 +212,10 @@ export const StylesList: React.FC = () => {
                 <MenuItem
                   icon={Ban}
                   title={t("styles.ignored.title")}
-                  hint={blocklist.join(", ") || undefined}
+                  hint={
+                    blocklist.map((id) => nameOfApp(id, choices)).join(", ") ||
+                    undefined
+                  }
                   onClick={() => {
                     close();
                     setShowIgnored(true);
@@ -527,7 +530,7 @@ const DraftDialog: React.FC<{
   const { t } = useTranslation();
   const [name, setName] = useState(draft.name);
   const [prompt, setPrompt] = useState(draft.prompt);
-  const [applications, setApplications] = useState("");
+  const [applications, setApplications] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const ready = name.trim() !== "" && prompt.trim() !== "" && !saving;
   return (
@@ -562,7 +565,7 @@ const DraftDialog: React.FC<{
           setSaving(true);
           void onSave(
             { id: draft.id, name: name.trim(), prompt: prompt.trim() },
-            splitApplications(applications),
+            applications,
           ).finally(() => setSaving(false));
         }}
       >
@@ -580,13 +583,12 @@ const DraftDialog: React.FC<{
             placeholder={t("styles.create.howPlaceholder")}
           />
         </Field>
-        <Field label={t("styles.create.where")}>
-          <Input
-            value={applications}
-            onChange={(event) => setApplications(event.target.value)}
-            placeholder={t("styles.create.wherePlaceholder")}
-          />
-        </Field>
+        <fieldset>
+          <legend className="mb-1.5 text-[13px] font-[610] text-text">
+            {t("styles.create.where")}
+          </legend>
+          <AppPicker value={applications} onChange={setApplications} />
+        </fieldset>
       </form>
     </Dialog>
   );
@@ -600,7 +602,9 @@ const RuleDialog: React.FC<{
   onSave: (rule: AutoStyleRule | null) => void;
 }> = ({ draft, styles, onClose, onSave }) => {
   const { t } = useTranslation();
-  const [application, setApplication] = useState(draft.application);
+  const [application, setApplication] = useState(
+    draft.application ? [draft.application] : [],
+  );
   const [style, setStyle] = useState(draft.style);
   return (
     <Dialog
@@ -622,7 +626,7 @@ const RuleDialog: React.FC<{
           <Button variant="secondary" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button type="submit" form="nova-rule" disabled={!application.trim()}>
+          <Button type="submit" form="nova-rule" disabled={!application[0]}>
             {t("settings.postProcessing.autoStyle.save")}
           </Button>
         </>
@@ -633,19 +637,10 @@ const RuleDialog: React.FC<{
         className="flex flex-col gap-4"
         onSubmit={(event) => {
           event.preventDefault();
-          if (application.trim())
-            onSave({ application: application.trim(), style });
+          if (application[0]) onSave({ application: application[0], style });
         }}
       >
-        <Field label={t("styles.rules.application")}>
-          <Input
-            value={application}
-            onChange={(event) => setApplication(event.target.value)}
-            placeholder={t(
-              "settings.postProcessing.autoStyle.keywordPlaceholder",
-            )}
-          />
-        </Field>
+        <AppPicker single value={application} onChange={setApplication} />
         <div className="flex flex-wrap gap-2">
           {styles.map((item) => (
             <button
@@ -670,7 +665,7 @@ const IgnoredDialog: React.FC<{
   onSave: (names: string[]) => void;
 }> = ({ names, onClose, onSave }) => {
   const { t } = useTranslation();
-  const [text, setText] = useState(names.join(", "));
+  const [ignored, setIgnored] = useState(names);
   return (
     <Dialog
       open
@@ -683,20 +678,13 @@ const IgnoredDialog: React.FC<{
           <Button variant="secondary" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button onClick={() => onSave(splitApplications(text))}>
+          <Button onClick={() => onSave(ignored)}>
             {t("settings.postProcessing.autoStyle.save")}
           </Button>
         </>
       }
     >
-      <Field label={t("styles.ignored.label")}>
-        <Textarea
-          variant="compact"
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder={t("styles.ignored.placeholder")}
-        />
-      </Field>
+      <AppPicker value={ignored} onChange={setIgnored} />
     </Dialog>
   );
 };

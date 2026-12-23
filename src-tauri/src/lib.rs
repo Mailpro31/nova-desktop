@@ -1,6 +1,7 @@
 mod actions;
 mod after_paste;
 mod anki;
+mod app_catalog;
 #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
 mod apple_intelligence;
 mod audio_feedback;
@@ -656,6 +657,7 @@ fn build_specta_builder() -> Builder<tauri::Wry> {
                 shortcut::update_custom_words,
                 shortcut::update_custom_variables,
                 shortcut::update_auto_style_config,
+                app_catalog::list_app_choices,
                 shortcut::update_context_reading_config,
                 shortcut::suspend_binding,
                 shortcut::resume_binding,

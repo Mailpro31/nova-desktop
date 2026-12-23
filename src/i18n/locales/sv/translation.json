@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automatiskt",
         "description": "Nova väljer stil åt dig utifrån appen i förgrunden (till exempel en e-poststil i en mejlapp, en promptstil i ChatGPT). Det aktiva fönstret läses i samma stund som du dikterar och glöms sedan — inget sparas.",
-        "keywordPlaceholder": "Nyckelord (app- eller fliknamn)",
         "save": "Spara"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Mina regler per app",
       "count": "Regler: {{count}}",
       "menu": "I den här appen, använd…",
-      "add": "Lägg till en app",
-      "application": "App"
+      "add": "Lägg till en app"
     },
     "ignored": {
       "title": "Appar som Nova aldrig tittar på",
-      "description": "Nova läser aldrig deras namn. Vanliga lösenordshanterare är redan skyddade.",
-      "label": "Appar, åtskilda med kommatecken",
-      "placeholder": "minbank, skatt"
+      "description": "Nova läser aldrig deras namn. Vanliga lösenordshanterare är redan skyddade."
     },
     "said": "Du säger",
     "written": "Nova skriver",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Labbrapport",
       "how": "Hur Nova ska skriva",
       "howPlaceholder": "Korta meningar. En rubrik per del. Mätvärden i en lista.",
-      "where": "Använd den i (valfritt)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Använd den i (valfritt)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "så vi ses på tisdag okej",
         "written": "Så vi ses på tisdag, okej?"
       }
+    },
+    "apps": {
+      "search": "Sök eller klistra in en adress",
+      "none": "Inget hittades. Klistra in adressen till en webbplats.",
+      "open": "Öppna nu",
+      "installed": "På den här datorn",
+      "sites": "Webbplatser"
     }
   },
   "history": {

@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automaticky",
         "description": "Nova vybere Styl za vás podle aplikace v popředí (například e-mailový Styl v poštovní aplikaci, Styl pro prompty v ChatGPT). Aktivní okno se přečte ve chvíli diktování a pak se zapomene — nic se neukládá.",
-        "keywordPlaceholder": "Klíčové slovo (název aplikace nebo karty)",
         "save": "Uložit"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Moje pravidla podle aplikací",
       "count": "Pravidla: {{count}}",
       "menu": "V této aplikaci použít…",
-      "add": "Přidat aplikaci",
-      "application": "Aplikace"
+      "add": "Přidat aplikaci"
     },
     "ignored": {
       "title": "Aplikace, které Nova nesleduje",
-      "description": "Nova nikdy nečte jejich název. Běžní správci hesel jsou už chráněni.",
-      "label": "Aplikace, oddělené čárkou",
-      "placeholder": "mojebanka, dane"
+      "description": "Nova nikdy nečte jejich název. Běžní správci hesel jsou už chráněni."
     },
     "said": "Řeknete",
     "written": "Nova napíše",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Laboratorní protokol",
       "how": "Jak má Nova psát",
       "howPlaceholder": "Krátké věty. Jeden nadpis pro každou část. Naměřené hodnoty v seznamu.",
-      "where": "Použít v (volitelné)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Použít v (volitelné)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "takže se sejdeme v úterý dobře",
         "written": "Takže se sejdeme v úterý, dobře?"
       }
+    },
+    "apps": {
+      "search": "Hledat nebo vložit adresu",
+      "none": "Nic nenalezeno. Pro web vložte jeho adresu.",
+      "open": "Právě otevřené",
+      "installed": "V tomto počítači",
+      "sites": "Weby"
     }
   },
   "history": {

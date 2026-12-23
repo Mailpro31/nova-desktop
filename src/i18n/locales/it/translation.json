@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "Automatico",
         "description": "Nova sceglie lo Stile al posto tuo in base all'app in primo piano (per esempio uno Stile email in un'app di posta, uno Stile prompt in ChatGPT). La finestra attiva viene letta al momento della dettatura e poi dimenticata: non viene salvato nulla.",
-        "keywordPlaceholder": "Parola chiave (nome dell'app o della scheda)",
         "save": "Salva"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "Le mie regole per app",
       "count": "Regole: {{count}}",
       "menu": "In questa app, usa…",
-      "add": "Aggiungi un'app",
-      "application": "App"
+      "add": "Aggiungi un'app"
     },
     "ignored": {
       "title": "App che Nova non guarda mai",
-      "description": "Nova non legge mai il loro nome. I gestori di password più comuni sono già protetti.",
-      "label": "App, separate da una virgola",
-      "placeholder": "miabanca, tasse"
+      "description": "Nova non legge mai il loro nome. I gestori di password più comuni sono già protetti."
     },
     "said": "Tu dici",
     "written": "Nova scrive",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "Relazione di laboratorio",
       "how": "Come deve scrivere Nova",
       "howPlaceholder": "Frasi brevi. Un titolo per sezione. Le misure in un elenco.",
-      "where": "Usalo in (facoltativo)",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "Usalo in (facoltativo)"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "allora ci vediamo martedì va bene",
         "written": "Allora, ci vediamo martedì, va bene?"
       }
+    },
+    "apps": {
+      "search": "Cerca o incolla un indirizzo",
+      "none": "Nessun risultato. Per un sito, incolla il suo indirizzo.",
+      "open": "Aperte ora",
+      "installed": "Su questo computer",
+      "sites": "Siti web"
     }
   },
   "history": {

@@ -468,7 +468,6 @@
       "autoStyle": {
         "option": "自动",
         "description": "Nova 会根据前台应用为你选择风格（例如邮件应用中使用邮件风格，ChatGPT 中使用提示词风格）。活动窗口只在你听写时读取，随后即被遗忘——不会保存任何内容。",
-        "keywordPlaceholder": "关键词（应用或标签页名称）",
         "save": "保存"
       },
       "prompts": {
@@ -1282,14 +1281,11 @@
       "title": "按应用设置的规则",
       "count": "规则：{{count}}",
       "menu": "在此应用中使用…",
-      "add": "添加应用",
-      "application": "应用"
+      "add": "添加应用"
     },
     "ignored": {
       "title": "Nova 永不查看的应用",
-      "description": "Nova 绝不会读取它们的名称。常见的密码管理器已受保护。",
-      "label": "应用名称，用逗号分隔",
-      "placeholder": "网银, 税务"
+      "description": "Nova 绝不会读取它们的名称。常见的密码管理器已受保护。"
     },
     "said": "你说",
     "written": "Nova 写",
@@ -1300,8 +1296,7 @@
       "namePlaceholder": "实验报告",
       "how": "Nova 的写作要求",
       "howPlaceholder": "句子简短。每部分一个小标题。测量数据用列表列出。",
-      "where": "适用应用（可选）",
-      "wherePlaceholder": "Word, OneNote"
+      "where": "适用应用（可选）"
     },
     "examples": {
       "nova_style_everyday": {
@@ -1336,6 +1331,13 @@
         "said": "那我们周二见好吗",
         "written": "那我们周二见，好吗？"
       }
+    },
+    "apps": {
+      "search": "搜索或粘贴网址",
+      "none": "未找到。如需添加网站，请粘贴其网址。",
+      "open": "当前打开",
+      "installed": "此电脑上",
+      "sites": "网站"
     }
   },
   "history": {
