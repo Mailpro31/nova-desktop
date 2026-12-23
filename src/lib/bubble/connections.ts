@@ -1,15 +1,30 @@
 import chatgpt from "@/assets/connections/chatgpt.png";
 import claude from "@/assets/connections/claude.png";
+import cnrtl from "@/assets/connections/cnrtl.png";
 import copilot from "@/assets/connections/copilot.png";
 import deepl from "@/assets/connections/deepl.png";
+import discord from "@/assets/connections/discord.png";
 import gemini from "@/assets/connections/gemini.png";
+import gmail from "@/assets/connections/gmail.png";
+import googleAgenda from "@/assets/connections/google-agenda.png";
+import googleDocs from "@/assets/connections/google-docs.png";
+import googleKeep from "@/assets/connections/google-keep.png";
+import googleScholar from "@/assets/connections/google-scholar.png";
 import googleTranslate from "@/assets/connections/google-traduction.png";
+import google from "@/assets/connections/google.png";
 import larousse from "@/assets/connections/larousse.png";
+import leChat from "@/assets/connections/le-chat.png";
+import notion from "@/assets/connections/notion.png";
 import onenote from "@/assets/connections/onenote.png";
 import outlook from "@/assets/connections/outlook.png";
 import perplexity from "@/assets/connections/perplexity.png";
+import quizlet from "@/assets/connections/quizlet.png";
+import teams from "@/assets/connections/teams.png";
 import todo from "@/assets/connections/todo.svg";
+import whatsapp from "@/assets/connections/whatsapp.png";
+import wikipedia from "@/assets/connections/wikipedia.png";
 import wiktionary from "@/assets/connections/wiktionnaire.png";
+import wolfram from "@/assets/connections/wolframalpha.png";
 import word from "@/assets/connections/word.png";
 import youtube from "@/assets/connections/youtube.png";
 
@@ -42,9 +57,8 @@ export interface Connection {
   id: string;
   name: string;
   group: ConnectionGroup;
-  /** Logo officiel ; sans logo, une pastille de la couleur de la marque. */
-  logo?: string;
-  color: string;
+  /** Logo officiel, obligatoire : jamais une lettre à la place. */
+  logo: string;
   url: string;
   /** Longueur au-delà de laquelle le texte passe par le presse-papiers. */
   maxChars: number;
@@ -61,7 +75,6 @@ export const CONNECTIONS: Connection[] = [
     name: "ChatGPT",
     group: "ai",
     logo: chatgpt,
-    color: "#10a37f",
     url: "https://chatgpt.com/?q={q}",
     maxChars: AI_LIMIT,
     accepts: "any",
@@ -71,7 +84,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Claude",
     group: "ai",
     logo: claude,
-    color: "#d97757",
     url: "https://claude.ai/new?q={q}",
     maxChars: AI_LIMIT,
     accepts: "any",
@@ -81,7 +93,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Copilot",
     group: "ai",
     logo: copilot,
-    color: "#2564eb",
     url: "https://copilot.microsoft.com/?q={q}",
     maxChars: AI_LIMIT,
     accepts: "any",
@@ -91,7 +102,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Gemini",
     group: "ai",
     logo: gemini,
-    color: "#4285f4",
     url: "https://gemini.google.com/app",
     maxChars: 0,
     accepts: "any",
@@ -100,7 +110,7 @@ export const CONNECTIONS: Connection[] = [
     id: "lechat",
     name: "Le Chat",
     group: "ai",
-    color: "#fa520f",
+    logo: leChat,
     url: "https://chat.mistral.ai/chat?q={q}",
     maxChars: AI_LIMIT,
     accepts: "any",
@@ -110,7 +120,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Perplexity",
     group: "ai",
     logo: perplexity,
-    color: "#20808d",
     url: "https://www.perplexity.ai/search?q={q}",
     maxChars: AI_LIMIT,
     accepts: "any",
@@ -121,7 +130,6 @@ export const CONNECTIONS: Connection[] = [
     name: "DeepL",
     group: "translate",
     logo: deepl,
-    color: "#0f2b46",
     url: "https://www.deepl.com/translator#auto/{lang}/{q}",
     maxChars: 1500,
     accepts: "any",
@@ -131,7 +139,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Google Traduction",
     group: "translate",
     logo: googleTranslate,
-    color: "#4285f4",
     url: "https://translate.google.com/?sl=auto&tl={lang}&text={q}&op=translate",
     maxChars: 5000,
     accepts: "any",
@@ -142,7 +149,6 @@ export const CONNECTIONS: Connection[] = [
     name: "YouTube",
     group: "search",
     logo: youtube,
-    color: "#ff0000",
     url: "https://www.youtube.com/results?search_query={q}",
     maxChars: 200,
     accepts: "short",
@@ -151,7 +157,7 @@ export const CONNECTIONS: Connection[] = [
     id: "wikipedia",
     name: "Wikipédia",
     group: "search",
-    color: "#636466",
+    logo: wikipedia,
     url: "https://fr.wikipedia.org/w/index.php?search={q}",
     maxChars: 200,
     accepts: "short",
@@ -160,7 +166,7 @@ export const CONNECTIONS: Connection[] = [
     id: "google",
     name: "Google",
     group: "search",
-    color: "#4285f4",
+    logo: google,
     url: "https://www.google.com/search?q={q}",
     maxChars: 200,
     accepts: "short",
@@ -169,7 +175,7 @@ export const CONNECTIONS: Connection[] = [
     id: "scholar",
     name: "Google Scholar",
     group: "search",
-    color: "#4d90fe",
+    logo: googleScholar,
     url: "https://scholar.google.com/scholar?q={q}",
     maxChars: 200,
     accepts: "short",
@@ -180,7 +186,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Larousse",
     group: "words",
     logo: larousse,
-    color: "#e2001a",
     url: "https://www.larousse.fr/dictionnaires/francais/{q}",
     maxChars: 60,
     accepts: "word",
@@ -189,7 +194,7 @@ export const CONNECTIONS: Connection[] = [
     id: "synonyms",
     name: "Synonymes",
     group: "words",
-    color: "#2f5d8a",
+    logo: cnrtl,
     url: "https://www.cnrtl.fr/synonymie/{q}",
     maxChars: 60,
     accepts: "word",
@@ -199,7 +204,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Wiktionnaire",
     group: "words",
     logo: wiktionary,
-    color: "#333333",
     url: "https://fr.wiktionary.org/wiki/{q}",
     maxChars: 60,
     accepts: "word",
@@ -209,7 +213,7 @@ export const CONNECTIONS: Connection[] = [
     id: "wolfram",
     name: "WolframAlpha",
     group: "math",
-    color: "#dd1100",
+    logo: wolfram,
     url: "https://www.wolframalpha.com/input?i={q}",
     maxChars: 300,
     accepts: "any",
@@ -219,7 +223,7 @@ export const CONNECTIONS: Connection[] = [
     id: "whatsapp",
     name: "WhatsApp",
     group: "share",
-    color: "#25d366",
+    logo: whatsapp,
     url: "https://wa.me/?text={q}",
     maxChars: 1500,
     accepts: "any",
@@ -228,7 +232,7 @@ export const CONNECTIONS: Connection[] = [
     id: "discord",
     name: "Discord",
     group: "share",
-    color: "#5865f2",
+    logo: discord,
     url: "https://discord.com/app",
     maxChars: 0,
     accepts: "any",
@@ -237,7 +241,7 @@ export const CONNECTIONS: Connection[] = [
     id: "teams",
     name: "Teams",
     group: "share",
-    color: "#5059c9",
+    logo: teams,
     url: "https://teams.microsoft.com",
     maxChars: 0,
     accepts: "any",
@@ -247,7 +251,6 @@ export const CONNECTIONS: Connection[] = [
     name: "E-mail",
     group: "share",
     logo: outlook,
-    color: "#0078d4",
     url: "mailto:?body={q}",
     maxChars: 1500,
     accepts: "any",
@@ -256,7 +259,7 @@ export const CONNECTIONS: Connection[] = [
     id: "gmail",
     name: "Gmail",
     group: "share",
-    color: "#ea4335",
+    logo: gmail,
     url: "https://mail.google.com/mail/?view=cm&fs=1&body={q}",
     maxChars: 1500,
     accepts: "any",
@@ -267,7 +270,6 @@ export const CONNECTIONS: Connection[] = [
     name: "OneNote",
     group: "notes",
     logo: onenote,
-    color: "#7719aa",
     url: "https://www.onenote.com/notebooks",
     maxChars: 0,
     accepts: "any",
@@ -277,7 +279,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Word",
     group: "notes",
     logo: word,
-    color: "#185abd",
     url: "https://www.office.com/launch/word",
     maxChars: 0,
     accepts: "any",
@@ -286,7 +287,7 @@ export const CONNECTIONS: Connection[] = [
     id: "google-docs",
     name: "Google Docs",
     group: "notes",
-    color: "#4285f4",
+    logo: googleDocs,
     url: "https://docs.new",
     maxChars: 0,
     accepts: "any",
@@ -295,7 +296,7 @@ export const CONNECTIONS: Connection[] = [
     id: "notion",
     name: "Notion",
     group: "notes",
-    color: "#000000",
+    logo: notion,
     url: "https://www.notion.so",
     maxChars: 0,
     accepts: "any",
@@ -304,7 +305,7 @@ export const CONNECTIONS: Connection[] = [
     id: "keep",
     name: "Google Keep",
     group: "notes",
-    color: "#fbbc04",
+    logo: googleKeep,
     url: "https://keep.google.com",
     maxChars: 0,
     accepts: "any",
@@ -314,7 +315,6 @@ export const CONNECTIONS: Connection[] = [
     name: "To Do",
     group: "notes",
     logo: todo,
-    color: "#2564eb",
     url: "https://to-do.office.com/tasks/inbox",
     maxChars: 0,
     accepts: "any",
@@ -323,7 +323,7 @@ export const CONNECTIONS: Connection[] = [
     id: "quizlet",
     name: "Quizlet",
     group: "notes",
-    color: "#4255ff",
+    logo: quizlet,
     url: "https://quizlet.com/create-set",
     maxChars: 0,
     accepts: "any",
@@ -334,7 +334,6 @@ export const CONNECTIONS: Connection[] = [
     name: "Agenda Outlook",
     group: "agenda",
     logo: outlook,
-    color: "#0078d4",
     url: "https://outlook.office.com/calendar/deeplink/compose?subject={q}",
     maxChars: 120,
     accepts: "short",
@@ -343,7 +342,7 @@ export const CONNECTIONS: Connection[] = [
     id: "google-calendar",
     name: "Google Agenda",
     group: "agenda",
-    color: "#4285f4",
+    logo: googleAgenda,
     url: "https://calendar.google.com/calendar/render?action=TEMPLATE&text={q}",
     maxChars: 120,
     accepts: "short",

@@ -9,9 +9,10 @@ import {
   ClipboardList,
   Download,
   FileText,
-  GraduationCap,
   ListCollapse,
 } from "@/components/icons/iconsax";
+import anki from "@/assets/connections/anki.png";
+import { AppLogo } from "@/components/shared/AppLogo";
 import { MenuItem } from "@/components/ui/Menu";
 import {
   clockTime,
@@ -192,7 +193,7 @@ export const RevisionExportItems: React.FC<RevisionProps> = ({
         />
       ))}
       <MenuItem
-        icon={GraduationCap}
+        media={<AppLogo connection={{ logo: anki }} size={19} />}
         title={t("history.export.ankiSend")}
         disabled={busy}
         onClick={() => void sendToAnki()}

@@ -5,11 +5,12 @@ import { toast } from "sonner";
 import { commands } from "@/bindings";
 import {
   ArrowUpRight,
-  Keyboard,
   Search,
-  SpellCheck,
   type IconType,
 } from "@/components/icons/iconsax";
+import antidote from "@/assets/connections/antidote.png";
+import lexibar from "@/assets/connections/lexibar.png";
+import windows from "@/assets/connections/windows.png";
 import { AppLogo } from "@/components/shared/AppLogo";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Card, MenuLabel, MenuRow, Row } from "@/components/ui/Menu";
@@ -114,6 +115,7 @@ const FamilyRow: React.FC<{
   );
 };
 
+const LOCAL_LOGOS = { antidote, lexibar };
 const LOCAL_APPS = ["antidote", "lexibar"] as const;
 
 /**
@@ -161,7 +163,7 @@ export const ConnectionsSettings: React.FC = () => {
         </Card>
         <Card>
           <Row
-            icon={Keyboard}
+            media={<AppLogo connection={{ logo: windows }} size={26} />}
             title={t("connections.windows.title")}
             hint={t("connections.windows.description")}
             onClick={() => void commands.openWindowsTypingSettings()}
@@ -169,7 +171,9 @@ export const ConnectionsSettings: React.FC = () => {
           {LOCAL_APPS.map((app) => (
             <Row
               key={app}
-              icon={SpellCheck}
+              media={
+                <AppLogo connection={{ logo: LOCAL_LOGOS[app] }} size={26} />
+              }
               title={t(`connections.local.${app}`)}
               onClick={() => void openLocal(app)}
             />
