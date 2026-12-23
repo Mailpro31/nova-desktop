@@ -18,11 +18,10 @@ export const Button: React.FC<ButtonProps> = ({
   size = "md",
   ...props
 }) => {
-  // Planche de fondation : rayon 10 px, hauteur de contrôle fixe, filet de
-  // contour, focus visible au clavier uniquement, transition micro (120 ms).
+  // Pilule de verre ; l'appui enfonce le bouton, le ressort le relâche.
   const baseClasses =
-    "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium rounded-control border cursor-pointer " +
-    "transition-colors duration-[120ms] motion-reduce:transition-none " +
+    "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-[610] rounded-full cursor-pointer " +
+    "nova-press " +
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
     "disabled:pointer-events-none disabled:opacity-40 disabled:cursor-not-allowed";
 
@@ -30,23 +29,21 @@ export const Button: React.FC<ButtonProps> = ({
   // les surfaces et les filets, jamais sur une couleur propre.
   const variantClasses = {
     primary:
-      "text-white bg-accent border-accent hover:bg-accent-hover hover:border-accent-hover",
-    "primary-soft":
-      "text-accent bg-accent/10 border-transparent hover:bg-accent/15",
+      "text-on-accent bg-accent shadow-[inset_0_1px_0_rgba(255,255,255,.45),0_10px_20px_-10px_var(--color-accent)] hover:bg-accent-hover",
+    "primary-soft": "text-accent bg-accent/10 hover:bg-accent/18",
     secondary:
-      "text-text bg-surface border-hairline-strong hover:bg-accent/10 hover:border-accent",
+      "text-text bg-inset shadow-[inset_0_0_0_1px_var(--color-edge),0_6px_14px_-9px_var(--color-shade)] hover:bg-hover",
     danger:
-      "text-white bg-danger border-danger hover:bg-danger/85 focus-visible:outline-danger",
+      "text-on-accent bg-danger hover:bg-danger/85 focus-visible:outline-danger",
     "danger-ghost":
-      "text-danger border-transparent hover:bg-danger/10 active:bg-danger/15 focus-visible:outline-danger",
-    ghost:
-      "text-current border-transparent hover:bg-mid-gray/10 active:bg-mid-gray/15",
+      "text-danger hover:bg-danger/10 active:bg-danger/15 focus-visible:outline-danger",
+    ghost: "text-current hover:bg-hover",
   };
 
   const sizeClasses = {
-    sm: "h-[var(--control-h-sm)] px-3 text-[13px]",
-    md: "h-[var(--control-h)] px-3.5 text-sm",
-    lg: "h-[var(--control-h-lg)] px-[18px] text-sm font-semibold",
+    sm: "h-[var(--control-h-sm)] px-3.5 text-[13px]",
+    md: "h-[var(--control-h)] px-[18px] text-sm",
+    lg: "h-[var(--control-h-lg)] px-[22px] text-[15px]",
   };
 
   return (

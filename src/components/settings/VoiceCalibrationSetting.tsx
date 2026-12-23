@@ -68,7 +68,7 @@ export const VoiceCalibrationSetting: React.FC<{ grouped?: boolean }> = ({
 
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-50 bg-background">
+          <div className="fixed inset-0 z-50 nova-sky">
             <VoiceCalibrationStep
               stepIndex={-1}
               stepCount={0}

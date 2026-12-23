@@ -50,7 +50,7 @@ export const SectionCard: React.FC<SectionCardProps> = ({
   description,
   children,
 }) => (
-  <div className="bg-surface rounded-3xl border border-hairline shadow-sm overflow-hidden">
+  <div className="nova-glass rounded-card overflow-hidden">
     <div className="px-5 py-4 border-b border-hairline">
       <div className="flex items-center gap-2.5">
         <Icon size={18} className="text-text-secondary" strokeWidth={1.75} />

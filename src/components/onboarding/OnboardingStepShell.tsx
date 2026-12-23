@@ -44,7 +44,7 @@ const OnboardingStepShell: React.FC<OnboardingStepShellProps> = ({
   const showProgress = stepIndex >= 0 && stepCount > 1;
 
   return (
-    <div className="h-screen w-screen flex flex-col items-center bg-background text-text px-6 py-8 gap-6 overflow-y-auto">
+    <div className="h-screen w-screen flex flex-col items-center nova-sky text-text px-6 py-8 gap-6 overflow-y-auto">
       <div className="flex flex-col items-center gap-4 shrink-0">
         <HandyHand width={40} height={40} />
         {showProgress && (

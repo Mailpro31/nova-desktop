@@ -10,12 +10,12 @@ export const Textarea: React.FC<TextareaProps> = ({
   variant = "default",
   ...props
 }) => {
-  // Même grammaire que Input : creux, filet de contour, rayon 10 px, focus
+  // Même grammaire que Input : creux, filet de contour, rayon 14 px, focus
   // visible. Seule la hauteur minimale change entre les variantes.
   const baseClasses =
-    "text-sm text-text leading-relaxed bg-inset border border-hairline-strong rounded-control text-start resize-y " +
-    "placeholder:text-text-secondary/75 transition-colors duration-[120ms] hover:border-accent/60 " +
-    "focus:outline-2 focus:outline-offset-2 focus:outline-accent focus:border-accent " +
+    "text-sm text-text leading-relaxed bg-inset border border-hairline rounded-control text-start resize-y " +
+    "placeholder:text-text-secondary transition-colors duration-[120ms] hover:border-hairline-strong " +
+    "focus:outline-2 focus:outline-offset-0 focus:outline-accent " +
     "disabled:opacity-40 disabled:cursor-not-allowed";
 
   const variantClasses = {

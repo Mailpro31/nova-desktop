@@ -44,8 +44,7 @@ export type SelectProps = BaseProps & (CreatableProps | NonCreatableProps);
 const baseBackground = "var(--color-inset)";
 const selectedBackground =
   "color-mix(in srgb, var(--color-accent) 12%, transparent)";
-const hoverBackground =
-  "color-mix(in srgb, var(--color-accent) 10%, transparent)";
+const hoverBackground = "var(--color-hover)";
 const neutralBorder = "var(--color-hairline-strong)";
 
 const selectStyles: StylesConfig<SelectOption, false> = {
@@ -99,10 +98,9 @@ const selectStyles: StylesConfig<SelectOption, false> = {
     ...provided,
     zIndex: 30,
     padding: 4,
-    backgroundColor: "var(--color-surface)",
+    backgroundColor: "var(--color-pop-solid)",
     color: "var(--color-text)",
     borderRadius: "var(--radius-card)",
-    border: "1px solid var(--color-hairline)",
     boxShadow: "var(--shadow-floating)",
   }),
   option: (base, state) => ({

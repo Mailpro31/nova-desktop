@@ -102,7 +102,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
         opacity: coords ? 1 : 0,
       }}
       role="tooltip"
-      className="px-3 py-2 text-xs leading-relaxed text-text bg-surface border border-hairline rounded-control shadow-floating whitespace-normal transition-opacity duration-[180ms] motion-reduce:transition-none"
+      className="px-3 py-2 text-xs leading-relaxed text-text nova-pop rounded-control whitespace-normal transition-opacity duration-[180ms] motion-reduce:transition-none"
     >
       {children}
       <div

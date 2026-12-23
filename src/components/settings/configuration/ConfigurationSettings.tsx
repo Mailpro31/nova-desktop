@@ -83,7 +83,7 @@ export const ConfigurationSettings: React.FC = () => {
                 onClick={() => setTab(item.id)}
                 className={`shrink-0 px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors cursor-pointer ${
                   active
-                    ? "bg-accent text-white"
+                    ? "bg-accent text-on-accent"
                     : "text-text-secondary hover:text-text"
                 }`}
               >

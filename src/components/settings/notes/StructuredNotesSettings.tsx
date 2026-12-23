@@ -104,7 +104,7 @@ export const StructuredNotesSettings: React.FC = () => {
                   onClick={() => setNoteType(type)}
                   className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-accent text-white"
+                      ? "bg-accent text-on-accent"
                       : "text-text-secondary hover:text-text"
                   }`}
                 >

@@ -53,7 +53,7 @@ export const ReportProblem: React.FC = () => {
       <label className="flex flex-col gap-1 text-sm text-text">
         {t("organization.reportProblem.descriptionLabel")}
         <textarea
-          className="rounded-card border border-hairline bg-surface p-2 text-sm"
+          className="rounded-card nova-glass p-2 text-sm"
           rows={3}
           maxLength={DESCRIPTION_MAX}
           value={description}

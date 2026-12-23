@@ -83,7 +83,7 @@ export const CommandPaletteSurface: React.FC<CommandPaletteSurfaceProps> = ({
         aria-labelledby={labelId}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        className="flex w-full max-w-[460px] flex-col overflow-hidden rounded-panel border border-hairline bg-surface shadow-overlay outline-none max-h-[min(560px,calc(100dvh-14vh))]"
+        className="flex w-full max-w-[460px] flex-col overflow-hidden rounded-panel nova-pop nova-pop-in outline-none max-h-[min(560px,calc(100dvh-14vh))]"
       >
         <span id={labelId} className="sr-only">
           {label}

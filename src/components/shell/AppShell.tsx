@@ -39,7 +39,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 }) => (
   <div
     dir={dir}
-    className="h-screen flex flex-col select-none cursor-default bg-background text-text"
+    className="h-screen flex flex-col select-none cursor-default nova-sky text-text"
   >
     <div className="flex-1 flex overflow-hidden">
       <Sidebar

@@ -51,7 +51,7 @@ export const AppsSetupStep: React.FC<AppsSetupStepProps> = ({
           <p className="rounded bg-accent/20 px-1 text-sm text-text">
             {t("bubble.setup.demoText")}
           </p>
-          <div className="flex items-center gap-0.5 rounded-full border border-hairline bg-surface p-1 shadow-floating">
+          <div className="flex items-center gap-0.5 rounded-full nova-glass p-1">
             <span className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-medium text-text">
               <MessageCircleQuestion size={16} className="text-accent" />
               {t("bubble.action.explain")}

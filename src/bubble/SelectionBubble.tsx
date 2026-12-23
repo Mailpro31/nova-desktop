@@ -522,7 +522,7 @@ export const SelectionBubble: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void openApp(preferredAi, view.action)}
-                className="mt-3 flex items-center gap-2 rounded-control bg-accent px-3 py-1.5 text-sm font-medium text-white transition-colors duration-[120ms] hover:bg-accent-hover cursor-pointer"
+                className="mt-3 flex items-center gap-2 rounded-control bg-accent px-3 py-1.5 text-sm font-medium text-on-accent transition-colors duration-[120ms] hover:bg-accent-hover cursor-pointer"
               >
                 <AppLogo connection={preferredAi} size={16} />
                 {t("bubble.askIn", { app: preferredAi.name })}

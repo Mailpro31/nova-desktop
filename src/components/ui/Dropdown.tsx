@@ -151,10 +151,10 @@ export const Dropdown: React.FC<DropdownProps> = ({
       <button
         ref={triggerRef}
         type="button"
-        className={`h-[var(--control-h)] px-3 text-sm text-text bg-inset border border-hairline-strong rounded-control min-w-[200px] w-full text-start grid grid-cols-[1fr_auto] gap-2 items-center transition-colors duration-[120ms] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+        className={`h-[var(--control-h)] px-3 text-sm text-text bg-inset border border-hairline rounded-control min-w-[200px] w-full text-start grid grid-cols-[1fr_auto] gap-2 items-center transition-colors duration-[120ms] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
           disabled
             ? "opacity-40 cursor-not-allowed"
-            : "cursor-pointer hover:border-accent/60"
+            : "cursor-pointer hover:border-hairline-strong"
         }`}
         onClick={handleToggle}
         onKeyDown={handleTriggerKeyDown}
@@ -181,13 +181,13 @@ export const Dropdown: React.FC<DropdownProps> = ({
           />
         </svg>
       </button>
-      {/* Menu flottant : élévation 2, rayon de carte, filet de séparation. */}
+      {/* Menu flottant de verre. */}
       {isOpen && !disabled && (
         <div
           id={listboxId}
           role="listbox"
           aria-label={selectedOption?.label || placeholder}
-          className="absolute inset-x-0 top-full z-50 mt-1 max-h-60 overflow-y-auto border border-hairline bg-surface p-1 rounded-card shadow-floating"
+          className="absolute inset-x-0 top-full z-50 mt-1.5 max-h-72 overflow-y-auto rounded-card nova-pop nova-pop-in origin-top p-1.5"
           onKeyDown={handleListKeyDown}
         >
           {options.length === 0 ? (
@@ -205,9 +205,9 @@ export const Dropdown: React.FC<DropdownProps> = ({
                 role="option"
                 aria-selected={selectedValue === option.value}
                 tabIndex={-1}
-                className={`w-full cursor-pointer px-2 py-1.5 text-sm text-start rounded-chip transition-colors duration-[120ms] motion-reduce:transition-none hover:bg-accent/10 focus:bg-accent/10 focus:outline-none ${
+                className={`w-full cursor-pointer min-h-[38px] px-2.5 py-1.5 text-sm text-start rounded-chip transition-colors duration-[120ms] hover:bg-hover focus:bg-hover focus:outline-none ${
                   selectedValue === option.value
-                    ? "bg-accent/12 text-accent font-medium"
+                    ? "text-accent font-[640]"
                     : "text-text"
                 } ${option.disabled ? "opacity-40 cursor-not-allowed" : ""}`}
                 onClick={() => handleSelect(option.value)}

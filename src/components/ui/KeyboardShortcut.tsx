@@ -30,7 +30,7 @@ export const KeyboardShortcut: React.FC<KeyboardShortcutProps> = ({
   const keyClasses =
     size === "sm"
       ? "h-[20px] min-w-[20px] px-1.5 text-[11px]"
-      : "h-[26px] min-w-[26px] px-2 text-[13px]";
+      : "h-[32px] min-w-[32px] px-2.5 text-sm";
 
   return (
     <span
@@ -47,7 +47,7 @@ export const KeyboardShortcut: React.FC<KeyboardShortcutProps> = ({
           )}
           <kbd
             aria-hidden="true"
-            className={`inline-flex items-center justify-center rounded-chip border border-hairline-strong bg-surface font-medium text-text ${keyClasses}`}
+            className={`inline-flex items-center justify-center rounded-[9px] bg-inset shadow-[inset_0_0_0_1px_var(--color-edge),0_2px_0_var(--color-hairline-strong),0_6px_12px_-8px_var(--color-shade)] font-[640] text-text ${keyClasses}`}
           >
             {key}
           </kbd>

@@ -46,7 +46,7 @@ export const SettingContainer: React.FC<SettingContainerProps> = ({
 
   const containerClasses = grouped
     ? "px-4 py-3"
-    : "border border-hairline bg-surface px-4 py-3 [border-radius:var(--nova-radius-card)]";
+    : "nova-glass rounded-card px-4 py-3";
   const directionClasses =
     layout === "stacked"
       ? "flex flex-col gap-3"
@@ -81,7 +81,7 @@ export const SettingContainer: React.FC<SettingContainerProps> = ({
                 aria-label="More information"
                 aria-expanded={showTooltip}
                 onClick={() => setShowTooltip((visible) => !visible)}
-                className="flex h-8 w-8 items-center justify-center rounded-md text-text-secondary transition-colors duration-150 hover:bg-inset hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition-colors duration-150 hover:bg-hover hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <CircleHelp size={15} strokeWidth={1.75} aria-hidden="true" />
               </button>

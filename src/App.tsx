@@ -524,11 +524,11 @@ function App() {
         unstyled: true,
         classNames: {
           toast:
-            "bg-background border border-mid-gray/20 rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 text-sm",
+            "nova-pop rounded-card px-4 py-3 flex items-center gap-3 text-sm",
           // Le bouton d'action (« Voir les nouveautés ») restait du texte nu :
           // une pastille accentuée, comme « Essayer » sur la bulle.
           actionButton:
-            "shrink-0 rounded-full border-0 bg-logo-primary px-3 py-1 text-xs font-semibold text-white hover:brightness-110",
+            "shrink-0 rounded-full border-0 bg-logo-primary px-3 py-1 text-xs font-semibold text-on-accent hover:brightness-110",
           title: "font-medium",
           description: "text-mid-gray",
           // Sans style (`unstyled`), la croix de fermeture restait un carré
