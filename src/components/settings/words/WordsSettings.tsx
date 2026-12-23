@@ -63,7 +63,9 @@ export const WordsSettings: React.FC = () => {
   const { t } = useTranslation();
   const word = useOrganizationWording();
   const [vocabulary, setVocabulary] = useState(NO_WORDS);
-  const [loaded, setLoaded] = useState(false);
+  const [state, setState] = useState<"loading" | "ready" | "failed">(
+    "loading",
+  );
   const [filter, setFilter] = useState<Filter>("all");
   const [edited, setEdited] = useState<Word | "new" | null>(null);
   const [importing, setImporting] = useState(false);
@@ -93,13 +95,15 @@ export const WordsSettings: React.FC = () => {
       }
       try {
         const data = await api.getVocabulary();
+        setState("ready");
         setVocabulary({
           shared: data.shared ?? [],
           personal: data.personal ?? [],
           snippets: data.snippets ?? [],
         });
       } catch (error) {
-        if (done) showError(error);
+        // À l'ouverture, la page elle-même dit que la liste manque.
+        if (done && action) showError(error);
         done = false;
       }
       return done;
@@ -107,9 +111,13 @@ export const WordsSettings: React.FC = () => {
     [showError],
   );
 
-  useEffect(() => {
-    void run().finally(() => setLoaded(true));
+  const load = useCallback(async () => {
+    if (!(await run())) setState("failed");
   }, [run]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
 
   const words = useMemo(() => groupWords(vocabulary), [vocabulary]);
   const shown = words.filter(
@@ -158,7 +166,15 @@ export const WordsSettings: React.FC = () => {
           ))}
         </Card>
       )}
-      {loaded && shown.length === 0 && (
+      {state === "failed" && (
+        <div className="mt-6 flex flex-col items-center gap-3 text-center text-[15px] text-text-secondary">
+          <p role="alert">{t("structuredNotes.errorOffline")}</p>
+          <Button variant="secondary" onClick={() => void load()}>
+            {t("organizationOnboarding.retry")}
+          </Button>
+        </div>
+      )}
+      {state === "ready" && shown.length === 0 && (
         <p className="mt-6 text-center text-[15px] text-text-secondary">
           {t("words.empty")}
         </p>

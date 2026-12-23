@@ -64,6 +64,8 @@ export interface Connection {
   maxChars: number;
   /** `word` : 1 à 3 mots ; `short` : une requête, réduite à ses premiers mots. */
   accepts: TextKind;
+  /** L'IA répond sans compte : la question de l'adresse arrive toujours. */
+  noAccount?: boolean;
 }
 
 const AI_LIMIT = 1500;
@@ -93,8 +95,9 @@ export const CONNECTIONS: Connection[] = [
     name: "Copilot",
     group: "ai",
     logo: copilot,
-    url: "https://copilot.microsoft.com/?q={q}",
-    maxChars: AI_LIMIT,
+    // Un compte d'école est renvoyé ailleurs et perd le texte (essai du 23/12).
+    url: "https://copilot.microsoft.com/",
+    maxChars: 0,
     accepts: "any",
   },
   {
@@ -114,6 +117,7 @@ export const CONNECTIONS: Connection[] = [
     url: "https://chat.mistral.ai/chat?q={q}",
     maxChars: AI_LIMIT,
     accepts: "any",
+    noAccount: true,
   },
   {
     id: "perplexity",
@@ -130,7 +134,8 @@ export const CONNECTIONS: Connection[] = [
     name: "DeepL",
     group: "translate",
     logo: deepl,
-    url: "https://www.deepl.com/translator#auto/{lang}/{q}",
+    // « auto » laisse le champ vide ; DeepL corrige seul une langue mal annoncée.
+    url: "https://www.deepl.com/translator#{from}/{lang}/{q}",
     maxChars: 1500,
     accepts: "any",
   },
@@ -297,7 +302,7 @@ export const CONNECTIONS: Connection[] = [
     name: "Notion",
     group: "notes",
     logo: notion,
-    url: "https://www.notion.so",
+    url: "https://www.notion.so/login",
     maxChars: 0,
     accepts: "any",
   },
@@ -408,7 +413,9 @@ export function launchFor(
       : text.trim();
   const value =
     connection.accepts === "short" ? query(full, connection.maxChars) : full;
-  const url = connection.url.replace("{lang}", lang);
+  const url = connection.url
+    .replace("{from}", lang === "fr" ? "en" : "fr")
+    .replace("{lang}", lang);
   if (!url.includes("{q}")) return { url, clipboard: full };
   if (value.length > connection.maxChars) {
     // Trop long pour l'adresse : la page d'accueil du site, le texte à coller.
@@ -423,6 +430,9 @@ export function launchFor(
     url: url.replace("{q}", encodeURIComponent(value)) + extra,
     // Une IA demande souvent de se connecter d'abord, et la question de
     // l'adresse se perd alors : elle reste à coller (test de Sash, 24/10).
-    clipboard: connection.group === "ai" && !connected ? full : undefined,
+    clipboard:
+      connection.group === "ai" && !connected && !connection.noAccount
+        ? full
+        : undefined,
   };
 }

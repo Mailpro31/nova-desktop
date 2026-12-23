@@ -17,8 +17,9 @@ export const CHOSEN_GROUPS: ChosenGroup[] = [
 
 export interface BubblePreferences {
   /**
-   * L'application de chaque usage. Par défaut, celles du compte Microsoft de
-   * l'école (décision de Sash, 24/10) : déjà connectées, sans limite d'âge.
+   * L'application de chaque usage. Par défaut, une application où le texte
+   * arrive tout seul (décision de Sash, 23/12), puis celles du compte Microsoft
+   * de l'école.
    */
   apps: Record<ChosenGroup, string>;
   /** Les applications où l'élève dit s'être connecté. */
@@ -29,7 +30,7 @@ export interface BubblePreferences {
 }
 
 export const DEFAULT_APPS: Record<ChosenGroup, string> = {
-  ai: "copilot",
+  ai: "lechat",
   translate: "deepl",
   notes: "onenote",
   agenda: "outlook-calendar",
@@ -44,6 +45,10 @@ export function loadBubblePreferences(): BubblePreferences {
         ...DEFAULT_APPS,
         ...(typeof raw.ai === "string" ? { ai: raw.ai } : {}),
         ...raw.apps,
+        // Copilot, ancien choix par défaut, était enregistré sans être choisi.
+        ...(raw.version !== 2 && raw.apps?.ai === "copilot"
+          ? { ai: DEFAULT_APPS.ai }
+          : {}),
       },
       connected: Array.isArray(raw.connected) ? raw.connected : [],
       hidden: Array.isArray(raw.hidden) ? raw.hidden : [],
@@ -56,7 +61,10 @@ export function loadBubblePreferences(): BubblePreferences {
 
 export function saveBubblePreferences(preferences: BubblePreferences): void {
   try {
-    localStorage.setItem(BUBBLE_STORAGE_KEY, JSON.stringify(preferences));
+    localStorage.setItem(
+      BUBBLE_STORAGE_KEY,
+      JSON.stringify({ ...preferences, version: 2 }),
+    );
   } catch {
     // Stockage indisponible : le choix vaut pour cette fois.
   }
