@@ -93,3 +93,17 @@ test("the styles step presents three chosen styles, each with what it does", asy
   await expect(styles.getByText("Transcription améliorée")).toHaveCount(0);
   await expect(styles.getByText("Messages")).toHaveCount(0);
 });
+
+test("the apps step keeps its buttons below the list", async ({ page }) => {
+  await page.setViewportSize({ width: 760, height: 560 });
+  await reachStylesStep(page);
+  const later = page.getByText("You can change all of this later");
+  for (let i = 0; i < 4 && !(await later.isVisible()); i++) {
+    await page.getByRole("button", { name: "Continue" }).click();
+  }
+  const text = (await later.boundingBox())!;
+  const back = (await page
+    .getByRole("button", { name: "Back", exact: true })
+    .boundingBox())!;
+  expect(back.y).toBeGreaterThanOrEqual(text.y + text.height);
+});
