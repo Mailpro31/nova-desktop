@@ -1703,6 +1703,8 @@
     "copy": "Copier",
     "copied": "Copié",
     "replace": "Remplacer",
+    "replaceFailed": "Le texte n’a pas été remplacé. Copiez le résultat, puis collez-le.",
+    "unchanged": "Nova n’a rien changé à ce texte.",
     "enlarge": "Agrandir",
     "shrink": "Réduire",
     "close": "Fermer",

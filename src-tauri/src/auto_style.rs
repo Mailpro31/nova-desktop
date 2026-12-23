@@ -1089,9 +1089,21 @@ fn read_focused_context_impl(
 }
 
 /// Une sélection lue par l'accessibilité.
+/// Le texte sans les blancs qui l'entourent, et ces blancs.
+#[cfg(target_os = "windows")]
+fn split_edges(raw: &str) -> (&str, (String, String)) {
+    let text = raw.trim();
+    let start = raw.len() - raw.trim_start().len();
+    let end = (start + text.len()).min(raw.len());
+    (text, (raw[..start].to_string(), raw[end..].to_string()))
+}
+
 #[cfg(target_os = "windows")]
 pub struct ReadSelection {
     pub text: String,
+    /// Les blancs autour du texte (la fin d'un paragraphe pris en entier) :
+    /// « Remplacer » les remet, sinon deux paragraphes se collent.
+    pub edges: (String, String),
     /// Le champ est modifiable : c'est le texte de l'élève.
     pub editable: bool,
     /// Un rectangle par ligne visible (gauche, haut, largeur, hauteur), en
@@ -1155,7 +1167,9 @@ pub fn read_selection(
             .filter_map(|range| range.get_text(cap).ok())
             .collect::<Vec<_>>()
             .join("\n");
-        let text = text.trim();
+        // Word et le Bloc-notes séparent les lignes par « \r » seul.
+        let raw = text.replace("\r\n", "\n").replace('\r', "\n");
+        let (text, edges) = split_edges(&raw);
         if text.is_empty() {
             continue;
         }
@@ -1182,6 +1196,7 @@ pub fn read_selection(
             .collect();
         return Some(ReadSelection {
             text: text.chars().take(max_chars).collect(),
+            edges,
             editable,
             lines,
         });
@@ -1205,6 +1220,15 @@ mod tests {
 
     fn no_rules() -> HashMap<String, Vec<String>> {
         HashMap::new()
+    }
+
+    #[cfg(target_os = "windows")]
+    #[test]
+    fn a_whole_paragraph_keeps_its_line_break() {
+        let (text, edges) = split_edges(" une phrase.\n");
+        assert_eq!(text, "une phrase.");
+        assert_eq!(edges, (" ".to_string(), "\n".to_string()));
+        assert_eq!(split_edges("  ").0, "");
     }
 
     #[test]

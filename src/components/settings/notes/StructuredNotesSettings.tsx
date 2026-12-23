@@ -13,6 +13,7 @@ import {
   type NoteType,
   structuredNotesErrorKey,
 } from "@/lib/structuredNotes";
+import AnswerText from "@/components/shared/AnswerText";
 import { useOrganizationStore } from "@/stores/organizationStore";
 
 /**
@@ -158,9 +159,7 @@ export const StructuredNotesSettings: React.FC = () => {
                 {t("common.copy")}
               </Button>
             </div>
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-text">
-              {result}
-            </p>
+            <AnswerText text={result} />
           </section>
         )}
 

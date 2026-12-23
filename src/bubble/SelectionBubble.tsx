@@ -60,6 +60,7 @@ import {
   traits,
   type NovaActionId,
 } from "@/lib/bubble/suggest";
+import { boldTerms, spokenText } from "@/lib/answerLayout";
 import { TRANSLATION_LANGUAGES } from "@/lib/commands/catalog";
 import {
   clientCommandMessage,
@@ -74,9 +75,11 @@ import { speak, stopSpeaking } from "@/lib/speech";
 // La pastille n'affiche aucune réponse : le moteur Markdown n'arrive qu'à la
 // première action, pendant que le serveur travaille. Il est prêt avant la
 // réponse : l'afficher en deux temps changeait la taille en pleine animation.
-let ReactMarkdown: typeof import("react-markdown").default | undefined;
+let AnswerText:
+  | typeof import("@/components/shared/AnswerText").default
+  | undefined;
 const loadMarkdown = async () => {
-  ReactMarkdown ??= (await import("react-markdown")).default;
+  AnswerText ??= (await import("@/components/shared/AnswerText")).default;
 };
 
 /**
@@ -144,6 +147,7 @@ export const SelectionBubble: React.FC = () => {
   const [view, setView] = useState<View>({ name: "pill" });
   const [speaking, setSpeaking] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [replacing, setReplacing] = useState(false);
   const [question, setQuestion] = useState("");
   // Gardé d'une réponse à l'autre : qui lit en grand veut lire en grand.
   const [large, setLarge] = useState(false);
@@ -238,6 +242,8 @@ export const SelectionBubble: React.FC = () => {
 
   if (!selection) return null;
   const { text } = selection;
+  const unchanged =
+    view.name === "result" && view.job.rewrites && view.result === text.trim();
   const ui = i18n.language;
 
   const preferences = loadBubblePreferences();
@@ -267,7 +273,9 @@ export const SelectionBubble: React.FC = () => {
       );
       await markdown;
       if (id !== request.current) return;
-      const result = response.text?.trim() ?? "";
+      const answer = response.text?.trim() ?? "";
+      // Un texte à remplacer reste celui de l'élève : aucune marque ajoutée.
+      const result = job.rewrites ? answer : boldTerms(answer);
       setView(
         result
           ? { name: "result", job, result }
@@ -285,6 +293,24 @@ export const SelectionBubble: React.FC = () => {
         message: clientCommandMessage(serverFailure(error)),
       });
     }
+  };
+
+  // Le collage se vérifie jusqu'à 4 s : un second clic collerait deux fois.
+  const replace = async (current: Extract<View, { name: "result" }>) => {
+    setReplacing(true);
+    const id = request.current;
+    const outcome = await commands
+      .selectionBubbleReplace(current.result, text, selection.target)
+      .finally(() => setReplacing(false));
+    if (outcome.status !== "error" || id !== request.current) return;
+    const message = commandMessage(outcome.error);
+    setView({
+      ...current,
+      replaceError:
+        outcome.error.kind === "Input"
+          ? { ...message, bodyKey: "bubble.replaceFailed" }
+          : message,
+    });
   };
 
   const act = (action: NovaActionId, from: "pill" | "more") => {
@@ -420,7 +446,7 @@ export const SelectionBubble: React.FC = () => {
       )}
 
       {view.name === "more" && (
-        <Shell key="more" width={392}>
+        <Shell key="more" width={392} grows>
           <button
             type="button"
             onClick={() => setView({ name: "ask" })}
@@ -433,7 +459,7 @@ export const SelectionBubble: React.FC = () => {
             <Mic size={18} className="shrink-0" />
           </button>
           <MenuLabel>{t("bubble.withNova")}</MenuLabel>
-          <div className="flex flex-wrap gap-[3px]">
+          <div className="grid grid-cols-[repeat(4,minmax(min-content,1fr))] gap-[3px]">
             {NOVA_ACTIONS.map((action) => {
               const { icon: Icon, labelKey } = NOVA_ACTION_DEFS[action];
               return (
@@ -441,7 +467,7 @@ export const SelectionBubble: React.FC = () => {
                   key={action}
                   type="button"
                   onClick={() => act(action, "more")}
-                  className={`${TILE} min-w-min grow basis-[23%]`}
+                  className={TILE}
                 >
                   <Icon size={20} />
                   {t(labelKey)}
@@ -451,7 +477,7 @@ export const SelectionBubble: React.FC = () => {
             <button
               type="button"
               onClick={() => toggleSpeech(text)}
-              className={`${TILE} min-w-min grow basis-[23%]`}
+              className={TILE}
             >
               {speaking ? <Square size={20} /> : <Volume2 size={20} />}
               {speaking ? t("bubble.stop") : t("bubble.read")}
@@ -491,7 +517,7 @@ export const SelectionBubble: React.FC = () => {
       {view.name === "apps" && (
         <Shell key="apps" width={768}>
           {backHeader(t("bubble.allApps"), "more")}
-          <div className="max-h-[calc(var(--bubble-max-h)*1.4)] overflow-y-auto">
+          <div className="bubble-scroll max-h-[calc(var(--bubble-max-h)*1.4)] overflow-y-auto">
             {GROUP_ROWS.map((groups) => {
               const apps = CONNECTIONS.filter(
                 (c) => groups.includes(c.group) && usable(c),
@@ -505,7 +531,7 @@ export const SelectionBubble: React.FC = () => {
               return (
                 <section key={groups[0]}>
                   <MenuLabel>{t(`bubble.group.${groups[0]}`)}</MenuLabel>
-                  <div className="flex flex-wrap gap-1.5 px-2 py-px">
+                  <div className="flex flex-wrap gap-1.5 px-2.5 py-px">
                     {apps.map((connection) => (
                       <button
                         key={connection.id}
@@ -570,6 +596,7 @@ export const SelectionBubble: React.FC = () => {
             ) : (
               <IconButton
                 icon={Mic}
+                className="-ms-2"
                 label={t("bubble.dictate")}
                 onClick={() => void commands.triggerTranscription("transcribe")}
               />
@@ -590,7 +617,7 @@ export const SelectionBubble: React.FC = () => {
       {view.name === "languages" && (
         <Shell key="languages" width={300}>
           {backHeader(t("bubble.translateTo"), view.from)}
-          <div className="max-h-[var(--bubble-max-h)] overflow-y-auto">
+          <div className="bubble-scroll flex max-h-[var(--bubble-max-h)] flex-col gap-0.5 overflow-y-auto *:shrink-0">
             {(view.all
               ? [...TRANSLATION_LANGUAGES].sort((a, b) =>
                   languageName(a).localeCompare(languageName(b), ui),
@@ -634,37 +661,23 @@ export const SelectionBubble: React.FC = () => {
       )}
 
       {view.name === "result" && (
-        <Shell key={large ? "large" : "result"} width={large ? 760 : 430}>
+        <Shell key={large ? "large" : "result"} width={large ? 680 : 430}>
           {jobHeader(view.job)}
           <div
-            className={`overflow-y-auto px-2 pb-1 ${large ? "max-h-[var(--bubble-large-h)]" : "max-h-[min(320px,var(--bubble-max-h))]"}`}
+            className={`bubble-scroll overflow-y-auto px-2 pb-1 ${large ? "max-h-[var(--bubble-large-h)]" : "max-h-[min(320px,var(--bubble-max-h))]"}`}
           >
-            {/* Les modèles répondent en markdown : afficher le gras et les listes, pas les ** (tournage 10/11). */}
-            <div
-              className={`bubble-sharpen ${large ? "text-[19px] leading-relaxed" : "text-[16.5px] leading-normal"} [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+*]:mt-2 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5`}
+            {AnswerText ? (
+              <AnswerText
+                text={view.result}
+                className={`bubble-sharpen ${large ? "text-[19px]" : "text-[16.5px]"}`}
+              />
+            ) : (
+              <p className="whitespace-pre-wrap">{view.result}</p>
+            )}
+            <p
+              className={`mt-3 ${unchanged ? "text-[15px] font-[610]" : "text-[13px] text-text-secondary"}`}
             >
-              {ReactMarkdown ? (
-                <ReactMarkdown
-                  allowedElements={[
-                    "p",
-                    "strong",
-                    "em",
-                    "ul",
-                    "ol",
-                    "li",
-                    "br",
-                    "code",
-                  ]}
-                  unwrapDisallowed
-                >
-                  {view.result}
-                </ReactMarkdown>
-              ) : (
-                <p className="whitespace-pre-wrap">{view.result}</p>
-              )}
-            </div>
-            <p className="mt-3 text-[13px] text-text-secondary">
-              {t("novaCommands.generatedNote")}
+              {t(unchanged ? "bubble.unchanged" : "novaCommands.generatedNote")}
             </p>
           </div>
           {view.replaceError && (
@@ -672,29 +685,19 @@ export const SelectionBubble: React.FC = () => {
               {t(view.replaceError.bodyKey)}
             </p>
           )}
-          <footer className="mt-2.5 flex flex-wrap items-center gap-1.5 px-1 pb-0.5">
-            {selection.editable && view.job.rewrites && (
+          <footer className="mt-2.5 flex flex-wrap items-center gap-1.5 pb-1 ps-2">
+            {selection.editable && view.job.rewrites && !unchanged && (
               <button
                 type="button"
-                onClick={() => {
-                  void commands
-                    .selectionBubbleReplace(
-                      view.result,
-                      selection.text,
-                      selection.target,
-                    )
-                    .then((outcome) => {
-                      if (outcome.status === "error") {
-                        setView({
-                          ...view,
-                          replaceError: commandMessage(outcome.error),
-                        });
-                      }
-                    });
-                }}
-                className={`${BUTTON} bg-accent text-on-accent hover:bg-accent-hover`}
+                disabled={replacing}
+                onClick={() => void replace(view)}
+                className={`${BUTTON} bg-accent text-on-accent hover:bg-accent-hover disabled:opacity-60`}
               >
-                <Replace size={17} />
+                {replacing ? (
+                  <Loader2 size={17} className="animate-spin" />
+                ) : (
+                  <Replace size={17} />
+                )}
                 {t("bubble.replace")}
               </button>
             )}
@@ -711,7 +714,7 @@ export const SelectionBubble: React.FC = () => {
               {copied ? t("bubble.copied") : t("bubble.copy")}
             </button>
             <span className="ms-auto flex gap-1.5">
-              <IconButton {...speechButton(view.result)} />
+              <IconButton {...speechButton(spokenText(view.result))} />
               {logoButton(
                 preferredNotes,
                 t("bubble.saveTo", { app: preferredNotes.name }),
@@ -735,14 +738,25 @@ export const SelectionBubble: React.FC = () => {
             <p className="mt-1 text-sm leading-relaxed text-text-secondary">
               {t(view.message.bodyKey)}
             </p>
-            <button
-              type="button"
-              onClick={() => void openApp(preferredAi, view.job.prompt)}
-              className={`${BUTTON} mt-3 border border-hairline bg-inset hover:bg-hover`}
-            >
-              <AppLogo connection={preferredAi} size={18} />
-              {t("bubble.askIn", { app: preferredAi.name })}
-            </button>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {view.message === clientCommandMessage("failed") && (
+                <button
+                  type="button"
+                  onClick={() => void runNova(view.job)}
+                  className={`${BUTTON} bg-accent text-on-accent hover:bg-accent-hover`}
+                >
+                  {t("organizationOnboarding.retry")}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => void openApp(preferredAi, view.job.prompt)}
+                className={`${BUTTON} border border-hairline bg-inset hover:bg-hover`}
+              >
+                <AppLogo connection={preferredAi} size={18} />
+                {t("bubble.askIn", { app: preferredAi.name })}
+              </button>
+            </div>
           </div>
         </Shell>
       )}
@@ -817,6 +831,7 @@ export const SelectionBubble: React.FC = () => {
       <header className="flex items-center gap-1 text-[15px] font-[610]">
         <IconButton
           icon={ArrowLeft}
+          className="rtl:-scale-x-100"
           label={t("bubble.back")}
           onClick={() =>
             setView(to === "pill" ? { name: "pill" } : { name: "more" })
@@ -837,6 +852,7 @@ export const SelectionBubble: React.FC = () => {
         {view.name === "result" && (
           <IconButton
             icon={large ? Minimize : Maximize}
+            className="-me-1"
             label={t(large ? "bubble.shrink" : "bubble.enlarge")}
             onClick={() => setLarge(!large)}
           />
@@ -877,7 +893,7 @@ function fitToScreen(): void {
 }
 
 const TILE =
-  "nova-press flex cursor-pointer flex-col items-center gap-1.5 rounded-[13px] px-0.5 py-[9px] text-center text-[13px] font-[530] leading-tight hover:bg-hover";
+  "bubble-tile nova-press flex cursor-pointer flex-col items-center gap-1.5 rounded-[13px] px-0.5 py-[9px] text-center text-[13px] font-[530] leading-tight hover:bg-hover";
 const FIELD =
   "flex min-h-10 items-center gap-2.5 rounded-control border border-hairline bg-inset px-3 text-[14.5px]";
 const BUTTON =
@@ -894,7 +910,9 @@ const Shell: React.FC<{
   children: React.ReactNode;
   pill?: boolean;
   width?: number;
-}> = ({ children, pill, width }) => {
+  /** S'élargit plutôt que de couper un mot long (allemand, texte espacé). */
+  grows?: boolean;
+}> = ({ children, pill, width, grows }) => {
   const back = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const element = back.current;
@@ -914,7 +932,7 @@ const Shell: React.FC<{
   return (
     <div
       style={{ width }}
-      className={`relative max-w-[var(--bubble-max-w)] ${pill ? "bubble-in" : ""}`}
+      className={`relative max-w-[var(--bubble-max-w)] ${pill ? "bubble-in" : ""} ${grows ? "min-w-min" : ""}`}
     >
       <div
         ref={back}

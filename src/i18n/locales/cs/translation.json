@@ -1703,6 +1703,8 @@
     "copy": "Kopírovat",
     "copied": "Zkopírováno",
     "replace": "Nahradit",
+    "replaceFailed": "Text nebyl nahrazen. Zkopírujte výsledek a vložte ho.",
+    "unchanged": "Nova v tomto textu nic nezměnila.",
     "enlarge": "Zvětšit",
     "shrink": "Zmenšit",
     "close": "Zavřít",

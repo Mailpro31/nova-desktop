@@ -245,3 +245,109 @@ test("« Agrandir » montre toute la réponse, et tient dans l'écran", async ({
   await page.getByRole("button", { name: "Réduire" }).click();
   expect(await hidden()).toBeGreaterThan(0);
 });
+
+/** Remplace la réponse de Nova, et celle de « Remplacer », pour un test. */
+async function answer(page: Page, text: string, replace: unknown = null) {
+  await page.evaluate(
+    ([text, replace]) => {
+      const w = window as Calls;
+      const original = w.__TAURI_INTERNALS__.invoke;
+      w.__TAURI_INTERNALS__.invoke = (cmd, args, options) => {
+        if (cmd === "execute_organization_command") {
+          w.__CALLS__.push([cmd, args]);
+          return Promise.resolve({ text });
+        }
+        if (cmd === "selection_bubble_replace" && replace) {
+          return Promise.reject(replace);
+        }
+        return original(cmd, args, options);
+      };
+    },
+    [text, replace] as const,
+  );
+}
+
+test("mots difficiles : un par ligne, en gras, dans la langue du texte", async ({
+  page,
+}) => {
+  // Application en anglais, texte français : la réponse suit le texte.
+  await mockTauri(page, { language: "en" });
+  await page.reload();
+  await answer(page, "Portance : force vers le haut\nTraînée : frein de l'air");
+  await select(
+    page,
+    "La portance dépend de la vitesse et la traînée freine l'avion.",
+    false,
+  );
+  await page.getByRole("button", { name: "More actions" }).click();
+  await page.getByRole("button", { name: "Hard words" }).click();
+  await expect(page.locator("strong")).toHaveText(["Portance", "Traînée"]);
+  const [first, second] = await page
+    .locator("strong")
+    .evaluateAll((terms) => terms.map((t) => t.getBoundingClientRect().top));
+  expect(second).toBeGreaterThan(first + 20);
+  const calls = await page.evaluate(() => (window as Calls).__CALLS__);
+  expect(JSON.stringify(calls)).toMatch(/"language":"fr"/);
+});
+
+test("« Remplacer » sans effet : la bulle le dit et garde le résultat", async ({
+  page,
+}) => {
+  await answer(page, "Je pense que ça marche.", { kind: "Input" });
+  await select(page, "je pence que sa marche", true);
+  await page.getByRole("button", { name: "Corriger" }).click();
+  await page.getByRole("button", { name: "Remplacer" }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Le texte n’a pas été remplacé",
+  );
+  await expect(page.getByText("Je pense que ça marche.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remplacer" })).toBeEnabled();
+});
+
+test("rien à corriger : la bulle le dit, sans « Remplacer »", async ({
+  page,
+}) => {
+  await answer(page, "La portance dépend de la vitesse.");
+  await select(page, "La portance dépend de la vitesse.", true);
+  await page.getByRole("button", { name: "Corriger" }).click();
+  await expect(page.getByText("Nova n’a rien changé")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remplacer" })).toHaveCount(0);
+});
+
+test("réponse longue : le bas s'efface, sauf à la fin", async ({ page }) => {
+  await answer(page, "La portance dépend de la vitesse. ".repeat(24));
+  await select(page, "La portance dépend de la vitesse.", false);
+  await page.getByRole("button", { name: "Expliquer" }).click();
+  const text = page.locator(".bubble-scroll");
+  const fade = () =>
+    text.evaluate((el) =>
+      parseFloat(getComputedStyle(el).getPropertyValue("--bubble-fade")),
+    );
+  await expect.poll(fade).toBeGreaterThan(20);
+  await text.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  await expect.poll(fade).toBeLessThan(2);
+});
+
+test("allemand et grand texte espacé : aucun nom ne sort de la bulle", async ({
+  page,
+}) => {
+  await mockTauri(page, { language: "de" });
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "nova.readingComfort",
+      JSON.stringify({
+        textSize: "larger",
+        spacing: "wider",
+        font: "readable",
+      }),
+    ),
+  );
+  await page.reload();
+  await select(page, "La portance dépend de la vitesse.", false);
+  await page.locator("#root button").last().click();
+  const long = page.getByRole("button", { name: "Zusammenfassen" });
+  await expect(long).toBeVisible();
+  const box = (await page.locator("#root > div").boundingBox())!;
+  const button = (await long.boundingBox())!;
+  expect(button.x + button.width).toBeLessThanOrEqual(box.x + box.width - 8);
+});

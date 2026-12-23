@@ -1703,6 +1703,8 @@
     "copy": "Kopiera",
     "copied": "Kopierat",
     "replace": "Ersätt",
+    "replaceFailed": "Texten ersattes inte. Kopiera resultatet och klistra in det.",
+    "unchanged": "Nova ändrade ingenting i texten.",
     "enlarge": "Förstora",
     "shrink": "Förminska",
     "close": "Stäng",

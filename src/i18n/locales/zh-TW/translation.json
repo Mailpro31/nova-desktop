@@ -1703,6 +1703,8 @@
     "copy": "複製",
     "copied": "已複製",
     "replace": "取代",
+    "replaceFailed": "文字未被取代。請複製結果，然後貼上。",
+    "unchanged": "Nova 沒有更動這段文字。",
     "enlarge": "放大",
     "shrink": "縮小",
     "close": "關閉",

@@ -10,10 +10,10 @@ import {
 } from "@/components/icons/iconsax";
 
 import {
-  looksFrench,
   NOVA_COMMAND_SKILLS,
   targetLanguageName,
 } from "@/lib/commands/catalog";
+import { speechLanguage } from "@/lib/speech";
 import type { NovaActionId } from "./suggest";
 
 /**
@@ -22,7 +22,8 @@ import type { NovaActionId } from "./suggest";
  */
 export function translationTarget(uiLanguage: string, text: string): string {
   const ui = uiLanguage.split("-")[0];
-  return ui === "fr" && looksFrench(text) ? "en" : ui;
+  if (speechLanguage(text, "") !== ui) return ui;
+  return ui === "en" ? "fr" : "en";
 }
 
 export interface NovaAction {
@@ -63,14 +64,14 @@ export const NOVA_ACTION_DEFS: Record<NovaActionId, NovaAction> = {
     labelKey: "bubble.action.simplify",
     rewrites: true,
     instruction: () =>
-      "Rewrite the following text in easy-to-read language: short sentences, everyday words, one idea per sentence. Keep every fact, number and name. Answer in the same language as the text. Return only the rewritten text.",
+      "Rewrite the following text in easy-to-read language: short sentences, everyday words, one idea per sentence, one sentence per line. Keep every fact, number and name. Answer in the same language as the text. Return only the rewritten text.",
   },
   words: {
     icon: BookA,
     labelKey: "bubble.action.words",
     rewrites: false,
     instruction: () =>
-      "List the difficult or technical words of the following text, at most 8, one per line, each followed by a colon and a short, simple definition. Answer in the same language as the text. Return only the list.",
+      "List the difficult or technical words of the following text, at most 8, one per line, written exactly like this: - **word** : its meaning in a few everyday words. Answer in the same language as the text. Return only the list.",
   },
   improve: {
     icon: SpellCheck,
@@ -90,6 +91,6 @@ export const NOVA_ACTION_DEFS: Record<NovaActionId, NovaAction> = {
     labelKey: "bubble.action.quiz",
     rewrites: false,
     instruction: () =>
-      "Write 3 short questions that check whether a student understood the following text. After each question, give its answer on the next line. Answer in the same language as the text. Return only the questions and answers.",
+      "Write 3 short questions that check whether a student understood the following text. Write each question in **bold** on its own line, its answer on the next line, then an empty line. Do not number or label them. Answer in the same language as the text. Return only the questions and answers.",
   },
 };

@@ -9,6 +9,7 @@ import {
   type OrganizationSkillEntry,
 } from "@/lib/organizationApi";
 import { loadOrganizationSession } from "@/lib/organizationSession";
+import AnswerText from "@/components/shared/AnswerText";
 import { useCapability } from "@/hooks/useOrganizationContext";
 import { useOrganizationStore } from "@/stores/organizationStore";
 
@@ -184,7 +185,7 @@ const SkillCard: React.FC<{ skill: OrganizationSkillEntry }> = ({ skill }) => {
 
       {result !== null && (
         <div className="mt-3 rounded-md bg-mid-gray/40 p-3">
-          <p className="whitespace-pre-wrap text-sm text-text">{result}</p>
+          <AnswerText text={result} />
         </div>
       )}
     </div>

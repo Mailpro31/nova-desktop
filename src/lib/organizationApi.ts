@@ -2,6 +2,8 @@ import { invoke } from "@tauri-apps/api/core";
 import i18n from "i18next";
 import { z } from "zod";
 
+import { speechLanguage } from "@/lib/speech";
+
 export const HealthResponseSchema = z.object({
   status: z.string(),
   domains: z.array(z.string()),
@@ -366,8 +368,9 @@ export class OrganizationApi {
         {
           instruction,
           text,
-          // La langue de l'application, pour une explication ou un résumé.
-          language: i18n.language || null,
+          // La réponse suit la langue du texte ; celle de l'application ne sert
+          // que si le texte ne dit pas la sienne (demande de Sash, 23/12).
+          language: speechLanguage(text, i18n.language ?? "") || null,
         },
       );
     } catch (err) {

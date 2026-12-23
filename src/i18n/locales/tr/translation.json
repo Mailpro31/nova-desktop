@@ -1703,6 +1703,8 @@
     "copy": "Kopyala",
     "copied": "Kopyalandı",
     "replace": "Değiştir",
+    "replaceFailed": "Metin değiştirilemedi. Sonucu kopyalayıp yapıştırın.",
+    "unchanged": "Nova bu metinde hiçbir şeyi değiştirmedi.",
     "enlarge": "Büyüt",
     "shrink": "Küçült",
     "close": "Kapat",

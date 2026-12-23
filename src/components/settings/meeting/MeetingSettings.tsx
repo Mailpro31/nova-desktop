@@ -5,6 +5,7 @@ import { Radio, RefreshCw, Square, Users } from "@/components/icons/iconsax";
 import { SettingsGroup } from "../../ui/SettingsGroup";
 import { Button } from "../../ui/Button";
 import { Dialog } from "../../ui/Dialog";
+import AnswerText from "@/components/shared/AnswerText";
 import { useCapability } from "../../../hooks/useOrganizationContext";
 
 // Le consentement des participants n'est demandé qu'UNE fois (décision produit) ;
@@ -309,9 +310,9 @@ export const MeetingSettings: React.FC = () => {
               </div>
               {report.report.trim() ? (
                 <>
-                  <pre className="text-sm whitespace-pre-wrap rounded-[10px] border border-hairline bg-inset p-4 font-sans leading-relaxed">
-                    {report.report}
-                  </pre>
+                  <div className="rounded-[10px] border border-hairline bg-inset p-4">
+                    <AnswerText text={report.report} />
+                  </div>
                   {/* Transcription brute « Vous »/« Autres » — repliée, pour
                       relire mot à mot en plus du compte rendu mis en forme. */}
                   {report.dialogue.trim() &&
