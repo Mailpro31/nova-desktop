@@ -208,7 +208,7 @@ See the [Troubleshooting](README.md#troubleshooting) section in README.md.
 
 This repo is `Mailpro31/nova-desktop`. The `.github` templates, `CONTRIBUTING.md` and the Discussions links come from upstream Handy and do not apply here.
 
-- **Opening a PR:** target `main` of `Mailpro31/nova-desktop`, never `cjpais/Handy`. Write the description in French: what changes, why, how it was tested. Merge once CI is green.
+- **Opening a PR:** target `main` of `Mailpro31/nova-desktop`, never `cjpais/Handy`. Write the description in French: what changes, why, how it was tested. Small PRs (at most 5 files and 200 lines): merge once CI is green. Larger PRs, and any PR touching security, permissions, workflows or the version: CI green plus an independent reviewer's GO on the exact commit.
 - **New features:** Nova is under a feature freeze. Bug fixes only, unless Sash asks for the feature.
 - **Translations:** Follow [CONTRIBUTING_TRANSLATIONS.md](CONTRIBUTING_TRANSLATIONS.md).
 
