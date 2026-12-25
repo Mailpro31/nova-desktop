@@ -24,6 +24,8 @@ on:
     paths:
       # Ce qui change le paquet ou son contrat d'installation.
       - "src-tauri/nsis/**"
+      # La version du CLI Tauri fournit utils.nsh, que notre modele NSIS appelle.
+      - "package.json"
       - "src-tauri/tauri.conf.json"
       - "src-tauri/tauri.campus.conf.json"
       - "src-tauri/tauri.windows.conf.json"
@@ -374,15 +376,33 @@ jobs:
           }
           Write-Host "aucun repli personnel"
 
-      - name: Desinstallation silencieuse
+      - name: Mise a jour avec Nova ouverte
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          Start-Process 'C:\Program Files\Nova\Nova.exe' -ArgumentList '--start-hidden'
+          Start-Sleep -Seconds 10
+          if (-not (Get-Process Nova -ErrorAction SilentlyContinue)) { throw "Nova ne reste pas ouverte" }
+          $process = Start-Process -FilePath '${{ steps.artifact.outputs.path }}' `
+            -ArgumentList '/S', '/UPDATE' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "mise a jour echouee ($($process.ExitCode))" }
+          if (Get-Process Nova -ErrorAction SilentlyContinue) { throw "Nova est restee ouverte" }
+          $config = Get-Content 'C:\ProgramData\Nova\organization.json' -Raw | ConvertFrom-Json
+          if ($config.deployment_id -ne $env:DEPLOYMENT_ID) { throw "la mise a jour a change le parc" }
+
+      - name: Desinstallation silencieuse, Nova ouverte
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Start-Process 'C:\Program Files\Nova\Nova.exe' -ArgumentList '--start-hidden'
+          Start-Sleep -Seconds 10
+          if (-not (Get-Process Nova -ErrorAction SilentlyContinue)) { throw "Nova ne reste pas ouverte" }
           $process = Start-Process -FilePath 'C:\Program Files\Nova\uninstall.exe' `
             -ArgumentList '/S' -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "desinstallation echouee ($($process.ExitCode))" }
           # NSIS rend la main avant d'avoir fini de se supprimer lui-meme.
           Start-Sleep -Seconds 20
+          if (Get-Process Nova -ErrorAction SilentlyContinue) { throw "Nova est restee ouverte" }
 
       - name: La configuration geree survit a une desinstallation ordinaire
         shell: pwsh
