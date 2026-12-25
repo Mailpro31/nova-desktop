@@ -28,8 +28,8 @@ export function inShortcutQueue(task: () => Promise<unknown>): Promise<void> {
 }
 
 /**
- * La touche actuelle, en grand, à l'écoute tant qu'elle est affichée : appuyer
- * sur une autre touche la remplace. Le raccourci est suspendu pendant ce temps,
+ * La touche actuelle, en grand, à l'écoute tant qu'elle est affichée et que Nova
+ * est au premier plan : appuyer sur une autre touche la remplace. Le raccourci est suspendu pendant ce temps,
  * sinon l'essayer lancerait une dictée.
  */
 export const ShortcutCapture: React.FC<{ id: string }> = ({ id }) => {
@@ -40,11 +40,29 @@ export const ShortcutCapture: React.FC<{ id: string }> = ({ id }) => {
   const binding = getSetting("bindings")?.[id]?.current_binding ?? "";
   const [held, setHeld] = useState("");
   const [round, setRound] = useState(0);
+  const [focused, setFocused] = useState(() => document.hasFocus());
 
   const latest = useRef({ binding, updateBinding, t });
   latest.current = { binding, updateBinding, t };
 
+  // L'écoute native entend tout Windows : sans cela, une touche tapée dans une
+  // autre application deviendrait le raccourci.
   useEffect(() => {
+    const onFocus = () => setFocused(true);
+    const onBlur = () => {
+      setFocused(false);
+      setHeld("");
+    };
+    window.addEventListener("focus", onFocus);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("blur", onBlur);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!focused) return;
     let closed = false;
     let saved = false;
     let keys: string[] = [];
@@ -83,9 +101,10 @@ export const ShortcutCapture: React.FC<{ id: string }> = ({ id }) => {
       let current = "";
       unlisten = await listen<HandyKeysEvent>("handy-keys-event", (event) => {
         const { hotkey_string, is_key_down } = event.payload;
-        if (is_key_down && hotkey_string && !isReservedKey(hotkey_string)) {
-          current = hotkey_string;
-          setHeld(hotkey_string);
+        if (is_key_down && hotkey_string) {
+          // Une combinaison réservée efface aussi l'Alt déjà tenu.
+          current = isReservedKey(hotkey_string) ? "" : hotkey_string;
+          setHeld(current);
         } else if (!is_key_down && current) save(current);
       });
       await commands.startHandyKeysRecording(id);
@@ -127,7 +146,7 @@ export const ShortcutCapture: React.FC<{ id: string }> = ({ id }) => {
         await commands.resumeBinding(id);
       });
     };
-  }, [id, native, osType, round]);
+  }, [id, native, osType, round, focused]);
 
   return (
     <div
