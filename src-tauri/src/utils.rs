@@ -16,14 +16,19 @@ pub use crate::tray::*;
 /// Handles cancelling both recording and transcription operations and updates UI state.
 pub fn cancel_current_operation(app: &AppHandle) {
     info!("Initiating operation cancellation...");
+    app.state::<Arc<AudioRecordingManager>>().request_cancel();
+    abandon_current_operation(app);
+}
 
+/// Applique une annulation déjà demandée. Elle n'en compte pas une nouvelle,
+/// qui viserait aussi une dictée relancée entre-temps.
+pub fn abandon_current_operation(app: &AppHandle) {
     // Unregister the cancel shortcut asynchronously
     shortcut::unregister_cancel_shortcut(app);
 
     // Cancel any ongoing recording
     let audio_manager = app.state::<Arc<AudioRecordingManager>>();
-    let recording_was_active = audio_manager.is_recording();
-    audio_manager.cancel_recording();
+    audio_manager.discard_recording();
 
     // Abandon any live streaming transcription
     let tm = app.state::<Arc<TranscriptionManager>>();
@@ -38,7 +43,7 @@ pub fn cancel_current_operation(app: &AppHandle) {
 
     // Notify coordinator so it can keep lifecycle state coherent.
     if let Some(coordinator) = app.try_state::<TranscriptionCoordinator>() {
-        coordinator.notify_cancel(recording_was_active);
+        coordinator.notify_cancel();
     }
 
     info!("Operation cancellation completed - returned to idle state");
