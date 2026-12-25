@@ -658,7 +658,18 @@ impl AudioRecordingManager {
     }
 
     pub fn cancel_recording(&self) {
+        self.request_cancel();
+        self.discard_recording();
+    }
+
+    /// Compte une annulation : elle vise tout ce qui a commencé avant elle.
+    pub fn request_cancel(&self) {
         self.cancel_generation.fetch_add(1, Ordering::AcqRel);
+    }
+
+    /// Arrête l'enregistrement en cours et jette le son, sans compter une
+    /// nouvelle annulation.
+    pub fn discard_recording(&self) {
         let mut state = self.state.lock().unwrap();
 
         match *state {

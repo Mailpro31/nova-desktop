@@ -169,13 +169,13 @@ pub fn register_cancel_shortcut(app: &AppHandle) {
     {
         let app_clone = app.clone();
         tauri::async_runtime::spawn(async move {
-            // Dictée déjà finie : la pose arriverait après le retrait.
-            if !super::CANCEL_ACTIVE.load(std::sync::atomic::Ordering::SeqCst) {
-                return;
-            }
             if let Some(cancel_binding) = get_settings(&app_clone).bindings.get("cancel").cloned() {
-                if let Err(e) = register_shortcut(&app_clone, cancel_binding) {
+                if let Err(e) = register_shortcut(&app_clone, cancel_binding.clone()) {
                     error!("Failed to register cancel shortcut: {}", e);
+                }
+                // Dictée finie entre-temps : son retrait a pu passer avant.
+                if !super::CANCEL_ACTIVE.load(std::sync::atomic::Ordering::SeqCst) {
+                    let _ = unregister_shortcut(&app_clone, cancel_binding);
                 }
             }
         });

@@ -30,10 +30,11 @@ enum Command {
         hotkey_string: String,
         is_pressed: bool,
         push_to_talk: bool,
+        /// Compteur d'annulations lu au moment de l'appui : une annulation plus
+        /// récente vise cette dictée, une plus ancienne vise la précédente.
+        cancel_generation: u64,
     },
-    Cancel {
-        recording_was_active: bool,
-    },
+    Cancel,
     FinishCurrent,
     ProcessingFinished,
 }
@@ -73,6 +74,7 @@ fn classify_ptt_event(
 /// to eliminate race conditions between keyboard shortcuts, signals, and
 /// the async transcribe-paste pipeline.
 pub struct TranscriptionCoordinator {
+    app: AppHandle,
     tx: Sender<Command>,
 }
 
@@ -83,6 +85,10 @@ pub fn is_transcribe_binding(id: &str) -> bool {
 impl TranscriptionCoordinator {
     pub fn new(app: AppHandle) -> Self {
         let (tx, rx) = mpsc::channel();
+        let coordinator = Self {
+            app: app.clone(),
+            tx,
+        };
 
         thread::spawn(move || {
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -125,6 +131,7 @@ impl TranscriptionCoordinator {
                             hotkey_string,
                             is_pressed,
                             push_to_talk,
+                            cancel_generation,
                         } => {
                             let pending_release_binding = pending_release
                                 .as_ref()
@@ -169,7 +176,13 @@ impl TranscriptionCoordinator {
 
                             if push_to_talk {
                                 if is_pressed && matches!(stage, Stage::Idle) {
-                                    start(&app, &mut stage, &binding_id, &hotkey_string);
+                                    start(
+                                        &app,
+                                        &mut stage,
+                                        &binding_id,
+                                        &hotkey_string,
+                                        cancel_generation,
+                                    );
                                 } else if !is_pressed
                                     && matches!(&stage, Stage::Recording(id) if id == &binding_id)
                                 {
@@ -178,7 +191,13 @@ impl TranscriptionCoordinator {
                             } else if is_pressed {
                                 match &stage {
                                     Stage::Idle => {
-                                        start(&app, &mut stage, &binding_id, &hotkey_string);
+                                        start(
+                                            &app,
+                                            &mut stage,
+                                            &binding_id,
+                                            &hotkey_string,
+                                            cancel_generation,
+                                        );
                                     }
                                     Stage::Recording(id) if id == &binding_id => {
                                         stop(&app, &mut stage, &binding_id, &hotkey_string);
@@ -189,21 +208,8 @@ impl TranscriptionCoordinator {
                                 }
                             }
                         }
-                        Command::Cancel {
-                            recording_was_active,
-                        } => {
-                            pending_release = None;
-                            // Demandée avant l'ouverture du micro : l'enregistrement
-                            // a commencé après elle, il faut donc l'arrêter ici.
-                            if matches!(stage, Stage::Recording(_)) && is_recording(&app) {
-                                crate::utils::cancel_current_operation(&app);
-                            }
-                            // Don't reset during processing — wait for the pipeline to finish.
-                            if !matches!(stage, Stage::Processing)
-                                && (recording_was_active || matches!(stage, Stage::Recording(_)))
-                            {
-                                stage = Stage::Idle;
-                            }
+                        Command::Cancel => {
+                            settle_cancel(&mut stage, &mut pending_release, is_recording(&app));
                         }
                         Command::FinishCurrent => {
                             pending_release = None;
@@ -224,7 +230,7 @@ impl TranscriptionCoordinator {
             }
         });
 
-        Self { tx }
+        coordinator
     }
 
     /// Send a keyboard/signal input event for a transcribe binding.
@@ -243,6 +249,7 @@ impl TranscriptionCoordinator {
                 hotkey_string: hotkey_string.to_string(),
                 is_pressed,
                 push_to_talk,
+                cancel_generation: recorder(&self.app).map_or(0, |a| a.cancel_generation()),
             })
             .is_err()
         {
@@ -250,14 +257,8 @@ impl TranscriptionCoordinator {
         }
     }
 
-    pub fn notify_cancel(&self, recording_was_active: bool) {
-        if self
-            .tx
-            .send(Command::Cancel {
-                recording_was_active,
-            })
-            .is_err()
-        {
+    pub fn notify_cancel(&self) {
+        if self.tx.send(Command::Cancel).is_err() {
             warn!("Transcription coordinator channel closed");
         }
     }
@@ -277,17 +278,44 @@ impl TranscriptionCoordinator {
     }
 }
 
-fn is_recording(app: &AppHandle) -> bool {
+fn recorder(app: &AppHandle) -> Option<tauri::State<'_, Arc<AudioRecordingManager>>> {
     app.try_state::<Arc<AudioRecordingManager>>()
-        .is_some_and(|a| a.is_recording())
 }
 
-fn start(app: &AppHandle, stage: &mut Stage, binding_id: &str, hotkey_string: &str) {
+fn is_recording(app: &AppHandle) -> bool {
+    recorder(app).is_some_and(|a| a.is_recording())
+}
+
+/// Accorde l'étape à une annulation déjà faite. Si un enregistrement tourne, le
+/// message est en retard : une autre dictée a commencé depuis, il la laisse.
+fn settle_cancel(stage: &mut Stage, pending: &mut Option<PendingRelease>, recording: bool) {
+    if recording {
+        return;
+    }
+    *pending = None;
+    // Don't reset during processing — wait for the pipeline to finish.
+    if matches!(stage, Stage::Recording(_)) {
+        *stage = Stage::Idle;
+    }
+}
+
+fn start(
+    app: &AppHandle,
+    stage: &mut Stage,
+    binding_id: &str,
+    hotkey_string: &str,
+    cancel_generation: u64,
+) {
     let Some(action) = ACTION_MAP.get(binding_id) else {
         warn!("No action in ACTION_MAP for '{binding_id}'");
         return;
     };
     action.start(app, binding_id, hotkey_string);
+    // Annulée depuis l'appui, mais avant l'ouverture du micro : rien n'était
+    // encore à arrêter, et l'enregistrement a commencé quand même.
+    if recorder(app).is_some_and(|a| a.is_recording() && a.was_cancelled_since(cancel_generation)) {
+        crate::utils::abandon_current_operation(app);
+    }
     if is_recording(app) {
         *stage = Stage::Recording(binding_id.to_string());
     } else {
@@ -392,6 +420,31 @@ mod tests {
     // ---------------------------------------------------------------------
 
     const BINDING: &str = "transcribe";
+
+    #[test]
+    fn a_late_cancel_leaves_the_next_dictation_alone() {
+        let release = || {
+            Some(PendingRelease {
+                binding_id: BINDING.into(),
+                hotkey_string: String::new(),
+                deadline: Instant::now(),
+            })
+        };
+
+        // Annulation de A, appui sur B, puis le message d'annulation de A.
+        let (mut stage, mut pending) = (Stage::Recording(BINDING.into()), release());
+        settle_cancel(&mut stage, &mut pending, true);
+        assert!(matches!(stage, Stage::Recording(_)) && pending.is_some());
+
+        // Rien n'enregistre plus : c'est bien cette dictée qui est annulée.
+        settle_cancel(&mut stage, &mut pending, false);
+        assert!(matches!(stage, Stage::Idle) && pending.is_none());
+
+        // Le traitement en cours se termine par `ProcessingFinished`.
+        let mut stage = Stage::Processing;
+        settle_cancel(&mut stage, &mut pending, false);
+        assert!(matches!(stage, Stage::Processing));
+    }
 
     #[derive(Clone, Copy)]
     enum Ev {
