@@ -414,6 +414,10 @@ pub fn create_recording_overlay(app_handle: &AppHandle) {
     }
 }
 
+/// Compte les affichages de la bulle : un masquage différé n'agit que si rien
+/// ne s'est affiché depuis.
+static SHOWN: AtomicU64 = AtomicU64::new(0);
+
 fn show_overlay_state(app_handle: &AppHandle, state: &str) {
     // L'état de dictée est diffusé AVANT le test d'affichage : il doit
     // parvenir à la fenêtre principale même lorsque l'overlay est désactivé,
@@ -428,6 +432,7 @@ fn show_overlay_state(app_handle: &AppHandle, state: &str) {
     if settings.overlay_style == OverlayStyle::None && state != "capture-error" {
         return;
     }
+    SHOWN.fetch_add(1, Ordering::SeqCst);
 
     // Size the overlay for this state (compact vs. streaming), then position it.
     let (width, height) = overlay_dimensions(state);
@@ -684,13 +689,17 @@ pub fn hide_recording_overlay(app_handle: &AppHandle) {
     // Always hide the overlay regardless of settings - if setting was changed while recording,
     // we still want to hide it properly
     if let Some(overlay_window) = app_handle.get_webview_window("recording_overlay") {
+        let shown = SHOWN.load(Ordering::SeqCst);
         // Emit event to trigger fade-out animation
         let _ = overlay_window.emit("hide-overlay", ());
         // Hide the window after a short delay to allow animation to complete
         let window_clone = overlay_window.clone();
         std::thread::spawn(move || {
             std::thread::sleep(std::time::Duration::from_millis(300));
-            let _ = window_clone.hide();
+            // Une dictée relancée entre-temps garde sa bulle.
+            if SHOWN.load(Ordering::SeqCst) == shown {
+                let _ = window_clone.hide();
+            }
         });
     }
 }
