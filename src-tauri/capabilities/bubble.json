@@ -4,6 +4,7 @@
   "description": "Bulle de sélection : ouvrir une application connectée (opener) et copier le texte à coller (presse-papiers). Rien d'autre.",
   "windows": ["selection_bubble"],
   "permissions": [
+    "selection-bubble-window",
     "core:default",
     "opener:default",
     "clipboard-manager:allow-write-text"

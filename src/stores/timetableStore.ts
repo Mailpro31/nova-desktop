@@ -21,7 +21,8 @@ interface TimetableState {
   /** Lit l'emploi du temps ; `refresh` force la relecture par le lien. */
   load: (refresh?: boolean) => Promise<void>;
   connect: (link: string) => Promise<boolean>;
-  importFile: (path: string) => Promise<boolean>;
+  /** Fait choisir un fichier `.ics` ; `false` si rien n'a été importé. */
+  importFile: (filterLabel: string) => Promise<boolean>;
   disconnect: () => Promise<void>;
 }
 
@@ -82,13 +83,14 @@ export const useTimetableStore = create<TimetableState>()((set, get) => {
         return true;
       }),
 
-    importFile: (path) =>
+    importFile: (filterLabel) =>
       run(async () => {
-        const result = await commands.timetableImport(path);
+        const result = await commands.timetableImport(filterLabel);
         if (result.status === "error") {
           set({ error: result.error });
           return false;
         }
+        if (!result.data) return false;
         await reload(false);
         return true;
       }),

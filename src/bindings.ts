@@ -342,6 +342,13 @@ async updateAutoStyleConfig(rules: Partial<{ [key in string]: string[] }>, block
 }
 },
 /**
+ * Les applications du poste et les sites ouverts, ouverts d'abord. Avec
+ * `icons`, l'appel prend quelques secondes : l'interface affiche les noms avant.
+ */
+async listAppChoices(icons: boolean) : Promise<AppChoice[]> {
+    return await TAURI_INVOKE("list_app_choices", { icons });
+},
+/**
  * Active/désactive la lecture de contexte (`enabled`) et la lecture visuelle
  * avancée (`visual`). La lecture visuelle n'a d'effet que si la lecture de
  * contexte est active — l'appelant garantit déjà cette cohérence, on persiste
@@ -563,7 +570,7 @@ async reportUiError(name: string, message: string) : Promise<void> {
 },
 /**
  * Déclenche une dictée comme si le raccourci correspondant avait été pressé
- * (par exemple depuis un bouton de l'écran d'accueil d'organisation).
+ * (par exemple depuis un bouton de l'écran d'accueil campus).
  */
 async triggerTranscription(bindingId: string) : Promise<void> {
     await TAURI_INVOKE("trigger_transcription", { bindingId });
@@ -670,8 +677,11 @@ async selectionBubbleFocus(focused: boolean) : Promise<void> {
 /**
  * Remplace la sélection de l'élève par `result` (Corriger, Simplifier).
  * 
- * La bulle n'a jamais pris le focus : la sélection est toujours active dans
- * l'application, et le collage la remplace. Refusé si la fenêtre a changé.
+ * La sélection est toujours active dans l'application, même si la bulle a pris
+ * le clavier un moment : le collage la remplace. Refusé si la fenêtre a changé.
+ * 
+ * `async` : sur le fil principal, COM est déjà en mode STA et relire la
+ * sélection échoue toujours ; « Remplacer » répondait « Fenêtre changée ».
  */
 async selectionBubbleReplace(result: string, original: string, target: TargetWindow) : Promise<Result<null, CommandError>> {
     try {
@@ -701,7 +711,7 @@ async changeSelectionBubbleEnabledSetting(enabled: boolean) : Promise<Result<nul
 }
 },
 /**
- * Lit la configuration Organization déposée par l'IT. Voir `resolve_organization_config_path`.
+ * Lit la configuration Campus déposée par l'IT. Voir `resolve_organization_config_path`.
  */
 async getOrganizationConfig() : Promise<Result<OrganizationConfig | null, string>> {
     try {
@@ -720,7 +730,7 @@ async fetchOrganizationServerConfig(serverUrl: string) : Promise<Result<Organiza
 }
 },
 /**
- * Active ou désactive la logique d'organisation côté backend.
+ * Active ou désactive la logique campus côté backend.
  */
 async setOrganizationMode(enabled: boolean) : Promise<Result<null, string>> {
     try {
@@ -731,11 +741,11 @@ async setOrganizationMode(enabled: boolean) : Promise<Result<null, string>> {
 }
 },
 /**
- * L'organisation a suspendu ce membre (`/api/me` répond 403), ou l'a rétabli.
- *
- * Suspendu, le poste n'envoie plus ses dictées à l'organisation et perd le
- * palier qu'elle débloque : il retombe en Personal. L'édition du poste, elle,
- * ne change pas.
+ * L'organisation a suspendu ce membre, ou l'a rétabli.
+ * 
+ * Suspendu, le poste ne dicte plus du tout — aucun repli Personal — et
+ * l'interface affiche un écran bloquant. La session reste, rien n'est
+ * supprimé, et l'édition du poste ne change pas.
  */
 async setOrganizationSuspended(suspended: boolean) : Promise<Result<null, string>> {
     try {
@@ -776,6 +786,29 @@ async organizationAuthProviders(serverUrl: string) : Promise<Result<Organization
 }
 },
 /**
+ * Résout une adresse e-mail en adresse de service, en trois contrôles.
+ */
+async discoverOrganizationByEmail(email: string, allowInsecureEndpoint: boolean) : Promise<Result<EmailDiscovery, EmailDiscoveryError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("discover_organization_by_email", { email, allowInsecureEndpoint }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Découverte sans saisie : le poste a reçu le domaine de l'école de la DSI.
+ * `Ok(None)` = aucun domaine imposé, l'écran de connexion habituel s'applique.
+ */
+async discoverManagedOrganization() : Promise<Result<EmailDiscovery | null, EmailDiscoveryError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("discover_managed_organization") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Résout une organisation en adresse de service.
  * 
  * L'identifiant part dans le corps plutôt que dans l'URL : il n'est pas
@@ -787,29 +820,20 @@ async organizationAuthProviders(serverUrl: string) : Promise<Result<Organization
  * > le dire plutôt que prétendre le contraire. Aucun contenu de travail ne
  * > transite en revanche par ce chemin.
  */
-async discoverOrganizationByEmail(email: string, allowInsecureEndpoint: boolean) : Promise<Result<EmailDiscovery, EmailDiscoveryError>> {
+async discoverOrganization(discoveryBaseUrl: string, organization: string, allowInsecureEndpoint: boolean) : Promise<Result<OrganizationBootstrap, DiscoveryError>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("discover_organization_by_email", { email, allowInsecureEndpoint }) };
+    return { status: "ok", data: await TAURI_INVOKE("discover_organization", { discoveryBaseUrl, organization, allowInsecureEndpoint }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
 },
 /**
- * Découverte sans saisie : le domaine de l'école posé par la DSI
- * (`HKLM\SOFTWARE\Policies\Nova`, valeur `EmailDomain`). `null` = aucun domaine imposé.
+ * État de déploiement du poste. Lecture seule, sans effet de bord.
  */
-async discoverManagedOrganization() : Promise<Result<EmailDiscovery | null, EmailDiscoveryError>> {
+async getDeploymentState() : Promise<Result<DeploymentState, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("discover_managed_organization") };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-async discoverOrganization(discoveryBaseUrl: string, organization: string, allowInsecureEndpoint: boolean) : Promise<Result<OrganizationBootstrap, DiscoveryError>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("discover_organization", { discoveryBaseUrl, organization, allowInsecureEndpoint }) };
+    return { status: "ok", data: await TAURI_INVOKE("get_deployment_state") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -840,7 +864,7 @@ async logoutOrganizationSession() : Promise<Result<null, string>> {
 }
 },
 /**
- * Marque l'onboarding comme terminé sans toucher à la session d'organisation.
+ * Marque l'onboarding comme terminé sans toucher à la session campus.
  */
 async completeOrganizationOnboarding() : Promise<Result<null, string>> {
     try {
@@ -850,6 +874,15 @@ async completeOrganizationOnboarding() : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Joignabilite du serveur, telle que l'interface la demande.
+ * 
+ * Cette commande portait sa **propre copie** de la regle, et gardait donc
+ * l'ancienne apres correction de l'autre : elle exigeait un statut 2xx, si
+ * bien qu'un serveur Lab repondant `401` sur `/api/health` faisait afficher
+ * « Nova Local est actif » a un poste correctement connecte. Deux definitions
+ * de « joignable » valaient une de trop ; il n'en reste qu'une.
+ */
 async checkOrganizationServerReachability(serverUrl: string) : Promise<Result<boolean, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("check_organization_server_reachability", { serverUrl }) };
@@ -962,6 +995,14 @@ async addOrganizationSnippet(trigger: string, content: string) : Promise<Result<
     else return { status: "error", error: e  as any };
 }
 },
+async deleteOrganizationSnippet(snippetId: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_organization_snippet", { snippetId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 /**
  * Le mini-sondage du bilan de pilote : une note de 1 à 5, sans nom côté serveur.
  */
@@ -976,14 +1017,6 @@ async answerOrganizationSurvey(score: number) : Promise<Result<null, string>> {
 async sendSupportReport(report: SupportReport) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("send_support_report", { report }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-async deleteOrganizationSnippet(snippetId: number) : Promise<Result<null, string>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("delete_organization_snippet", { snippetId }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1021,6 +1054,11 @@ async executeOrganizationCommand(instruction: string, text: string, language: st
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * La voix naturelle de l'école (1.1) : le texte lu en MP3, en adresse `data:`.
+ * `None` quand le serveur n'a pas de voix (pas de session, ancien serveur,
+ * aucun moteur configuré) : le poste garde alors la voix Windows.
+ */
 async organizationSpeech(text: string, speed: number) : Promise<Result<string | null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("organization_speech", { text, speed }) };
@@ -1049,9 +1087,9 @@ async getOrganizationAiSkills() : Promise<Result<OrganizationAiSkillsResponse, s
  * l'organisation autorise **et** distribue. Le poste ne réinvente pas ce
  * tri, il applique ce qu'il reçoit.
  */
-async fetchLearningCatalog() : Promise<Result<LearningCatalog, string>> {
+async refreshOrganizationPackages() : Promise<Result<OrganizationCatalogSnapshot, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("fetch_learning_catalog") };
+    return { status: "ok", data: await TAURI_INVOKE("refresh_organization_packages") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1069,6 +1107,14 @@ async fetchOrganizationChanges() : Promise<Result<OrganizationChanges, string>> 
     else return { status: "error", error: e  as any };
 }
 },
+async fetchLearningCatalog() : Promise<Result<LearningCatalog, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("fetch_learning_catalog") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async fetchLearningProgress() : Promise<Result<LearningProgressSnapshot, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("fetch_learning_progress") };
@@ -1079,7 +1125,7 @@ async fetchLearningProgress() : Promise<Result<LearningProgressSnapshot, string>
 },
 /**
  * Avance la progression sur une lecon.
- *
+ * 
  * Le corps ne porte que ce qui a ete traite. L'etat — `in_progress`,
  * `completed` — est calcule par le serveur : c'est lui qui sait ce qu'une
  * lecon exige, et une completion annoncee par le poste ne voudrait rien dire.
@@ -1094,7 +1140,7 @@ async updateLearningProgress(lessonId: string, completedBlocks: string[], lastBl
 },
 /**
  * Demande un retour pedagogique sur ce que la personne vient d'ecrire.
- *
+ * 
  * Seul le texte part. L'instruction destinee au modele vit dans le catalogue
  * du serveur et n'a jamais transite jusqu'ici — il n'y a donc aucun parametre
  * par lequel le poste pourrait la remplacer.
@@ -1102,14 +1148,6 @@ async updateLearningProgress(lessonId: string, completedBlocks: string[], lastBl
 async requestLearningFeedback(exerciseId: string, text: string) : Promise<Result<LearningExerciseFeedback, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("request_learning_feedback", { exerciseId, text }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-async refreshOrganizationPackages() : Promise<Result<OrganizationCatalogSnapshot, string>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("refresh_organization_packages") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1138,9 +1176,6 @@ async runOrganizationSkill(skillId: string, text: string) : Promise<Result<Organ
     else return { status: "error", error: e  as any };
 }
 },
-/**
- * Notes structurées rangées par le serveur de l'organisation.
- */
 async formatOrganizationStructuredNotes(text: string, noteType: string, instruction: string) : Promise<Result<OrganizationCommandResponse, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("format_organization_structured_notes", { text, noteType, instruction }) };
@@ -1151,6 +1186,10 @@ async formatOrganizationStructuredNotes(text: string, noteType: string, instruct
 },
 /**
  * Nova Personal : structure les notes avec le moteur de réécriture choisi.
+ * 
+ * Même choix de moteur que la réécriture des dictées pour « Turbo » : le
+ * moteur local d'abord quand il est prêt, puis Turbo si l'offre l'autorise.
+ * Un moteur explicitement choisi (local, clé personnelle) est utilisé seul.
  */
 async formatStructuredNotesLocally(text: string, noteType: string, instruction: string) : Promise<Result<string, string>> {
     try {
@@ -1369,8 +1408,8 @@ async getWeekStat() : Promise<WeekStat> {
     return await TAURI_INVOKE("get_week_stat");
 },
 /**
- * Agrandit (ou rétablit) la fenêtre de la bulle pour héberger le menu de choix
- * de Style : la fenêtre idle fait 46 px, trop court pour un menu déroulant. On
+ * Redimensionne la fenêtre de la bulle au repos : poignée, pilule au survol, ou
+ * assez haute pour le menu de choix de Style et la carte de suggestion. On
  * la ré-ancre au bord de l'écran après redimensionnement (ancrage bas → le menu
  * s'étend vers le haut ; ancrage haut → vers le bas).
  */
@@ -1392,7 +1431,7 @@ async setActiveModel(modelId: string) : Promise<Result<null, string>> {
 },
 /**
  * Prépare le modèle qui permet à une organisation de dicter sans serveur.
- *
+ * 
  * Télécharge le modèle s'il manque, puis ne le sélectionne que si aucun modèle
  * présent sur le disque ne l'est déjà. Ne touche jamais `onboarding_completed`.
  */
@@ -1467,6 +1506,9 @@ async openMicrophonePrivacySettings() : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Les suggestions de mots de Windows se règlent dans « Saisie ».
+ */
 async openWindowsTypingSettings() : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("open_windows_typing_settings") };
@@ -1475,6 +1517,14 @@ async openWindowsTypingSettings() : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Ouvre le texte dans Edge : sa lecture à voix haute et son Lecteur immersif
+ * sont alors à un raccourci. C'est l'élève qui choisit Edge ; ses voix en
+ * ligne passent par Microsoft, pas par Nova.
+ * 
+ * shortcut: un seul fichier temporaire, remplacé à chaque lecture et laissé
+ * sur le poste ; à revoir si une école demande qu'aucun texte n'y reste.
+ */
 async readInEdge(text: string, hint: string) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("read_in_edge", { text, hint }) };
@@ -1483,6 +1533,10 @@ async readInEdge(text: string, hint: string) : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Ouvre Antidote ou Lexibar par son raccourci du menu Démarrer, sans deviner
+ * son dossier d'installation. `false` : l'application n'est pas sur le poste.
+ */
 async openInstalledApp(app: string) : Promise<Result<boolean, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("open_installed_app", { app }) };
@@ -1621,9 +1675,16 @@ async finishVoiceCalibrationSample(expected: string) : Promise<Result<Calibratio
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Abandonne la phrase en cours de lecture. Sans effet sur une dictée : seul
+ * l'enregistrement de calibrage est concerné.
+ */
 async cancelVoiceCalibrationSample() : Promise<void> {
     await TAURI_INVOKE("cancel_voice_calibration_sample");
 },
+/**
+ * Applique le gain que l'élève a accepté. Borné : voir `sanitize_gain`.
+ */
 async setInputGain(gain: number) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("set_input_gain", { gain }) };
@@ -1647,13 +1708,6 @@ async probeMeetingCapture() : Promise<Result<MeetingCaptureProbe, string>> {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
-},
-/**
- * Les applications du poste et les sites ouverts, ouverts d'abord. Avec
- * `icons`, l'appel prend quelques secondes : l'interface affiche les noms avant.
- */
-async listAppChoices(icons: boolean) : Promise<AppChoice[]> {
-    return await TAURI_INVOKE("list_app_choices", { icons });
 },
 /**
  * Liste les applications de réunion actuellement ouvertes, pour que l'interface
@@ -1749,12 +1803,15 @@ async timetableConnect(link: string) : Promise<Result<string, string>> {
 }
 },
 /**
- * Importe un fichier `.ics` choisi par l'élève. Un lien relié auparavant est
- * oublié : il n'y a qu'un emploi du temps.
+ * Fait choisir un fichier `.ics` à l'élève et l'importe. `false` : l'élève a
+ * refermé la fenêtre sans choisir.
+ * 
+ * La fenêtre s'ouvre ici et non dans l'interface : aucune page ne peut donc
+ * désigner à Nova un fichier que l'élève n'a pas choisi.
  */
-async timetableImport(path: string) : Promise<Result<null, string>> {
+async timetableImport(filterLabel: string) : Promise<Result<boolean, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("timetable_import", { path }) };
+    return { status: "ok", data: await TAURI_INVOKE("timetable_import", { filterLabel }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1839,6 +1896,23 @@ async retryHistoryEntryTranscription(id: number) : Promise<Result<null, string>>
 }
 },
 /**
+ * L'élève corrige une dictée de l'historique.
+ * 
+ * La correction remplace le texte de l'entrée, et ce qu'il a corrigé est
+ * renvoyé comme **proposition** de vocabulaire — voir
+ * `voice_calibration::corrected_terms` pour ce qui peut s'apprendre et ce qui
+ * ne s'apprend jamais. Rien n'est ajouté au vocabulaire ici : l'écran le
+ * demande à l'élève.
+ */
+async correctHistoryEntry(id: number, correctedText: string) : Promise<Result<LearnableTerm[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("correct_history_entry", { id, correctedText }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Réécrit une dictée passée dans un autre Style. Le texte transcrit reste : seule
  * la version mise au propre change.
  */
@@ -1856,14 +1930,6 @@ async restyleHistoryEntry(id: number, styleId: string) : Promise<Result<null, st
 async formatTextInStyle(text: string, styleId: string) : Promise<Result<string, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("format_text_in_style", { text, styleId }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-async correctHistoryEntry(id: number, correctedText: string) : Promise<Result<LearnableTerm[], string>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("correct_history_entry", { id, correctedText }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1924,13 +1990,6 @@ streamTextEvent: "stream-text-event"
 
 export type AdaptiveClass = "low_memory" | "balanced" | "performance"
 /**
- * The container-level `serde(default)` (backed by the `Default` impl below)
- * guarantees every field — including ones added in the future — falls back to
- * its `get_default_settings()` value when missing from a stored settings
- * object, so a partial store can never fail the whole load (#1619).
- * Field-level defaults below take precedence where present.
- */
-/**
  * Une carte telle que l'historique la fabrique (`revisionCards`).
  */
 export type AnkiCard = { front: string; back: string; tag: string }
@@ -1955,6 +2014,13 @@ icon: string | null;
  * Ouverte en ce moment.
  */
 open: boolean }
+/**
+ * The container-level `serde(default)` (backed by the `Default` impl below)
+ * guarantees every field — including ones added in the future — falls back to
+ * its `get_default_settings()` value when missing from a stored settings
+ * object, so a partial store can never fail the whole load (#1619).
+ * Field-level defaults below take precedence where present.
+ */
 export type AppSettings = { 
 /**
  * Internal settings schema marker for one-time migrations. Fresh installs
@@ -2000,7 +2066,13 @@ context_reading_enabled?: boolean;
  * image de l'écran via le moteur en ligne (Turbo). Réservé Nova Ultra + en
  * ligne ; sans effet si `context_reading_enabled` est faux. Désactivé par défaut.
  */
-context_visual_enabled?: boolean; model_unload_timeout?: ModelUnloadTimeout; word_correction_threshold?: number; input_gain?: number; history_limit?: number; recording_retention_period?: RecordingRetentionPeriod; paste_method?: PasteMethod; clipboard_handling?: ClipboardHandling; auto_submit?: boolean; auto_submit_key?: AutoSubmitKey; post_process_enabled?: boolean; post_process_provider_id?: string; post_process_providers?: PostProcessProvider[]; post_process_api_keys?: SecretMap; post_process_models?: Partial<{ [key in string]: string }>; post_process_prompts?: LLMPrompt[]; post_process_selected_prompt_id?: string | null; 
+context_visual_enabled?: boolean; model_unload_timeout?: ModelUnloadTimeout; word_correction_threshold?: number; 
+/**
+ * Gain appliqué à la voix avant la détection et la transcription, fixé
+ * par le calibrage de la voix (voir `voice_calibration`). 1 = inchangé ;
+ * borné à l'usage par `audio_toolkit::sanitize_gain`.
+ */
+input_gain?: number; history_limit?: number; recording_retention_period?: RecordingRetentionPeriod; paste_method?: PasteMethod; clipboard_handling?: ClipboardHandling; auto_submit?: boolean; auto_submit_key?: AutoSubmitKey; post_process_enabled?: boolean; post_process_provider_id?: string; post_process_providers?: PostProcessProvider[]; post_process_api_keys?: SecretMap; post_process_models?: Partial<{ [key in string]: string }>; post_process_prompts?: LLMPrompt[]; post_process_selected_prompt_id?: string | null; 
 /**
  * Migration unique : bascule les anciennes installs (qui avaient
  * « Transcription améliorée » comme défaut figé) vers le mode
@@ -2063,7 +2135,7 @@ nova_commands_enabled?: boolean;
  * de l'expliquer, le lire ou l'envoyer vers une application. Active par
  * défaut ; l'élève peut l'éteindre.
  */
-selection_bubble_enabled?: boolean;
+selection_bubble_enabled?: boolean; 
 /**
  * Les applications où l'élève a choisi « Ne plus afficher la bulle ».
  */
@@ -2124,152 +2196,6 @@ recommended_gain: number;
  * Ce que le moteur a transcrit.
  */
 heard: string; misheard: MisheardWord[] }
-export type OrganizationAiSkill = { id: string; title: string; summary: string; practice: string; duration_minutes: number }
-export type OrganizationAiSkillsPolicyConfig = { enabled?: boolean | null; required?: boolean | null; trackProgress?: boolean | null }
-export type OrganizationAiSkillsResponse = { skills: OrganizationAiSkill[] }
-export type OrganizationAnalyzeResponse = { 
-/**
- * Les termes proposés, que l'élève coche avant tout ajout (n° 69).
- */
-terms?: string[] }
-export type OrganizationAuthRequestResponse = { sent: boolean }
-export type OrganizationBrandingConfig = { logoUrl?: string | null; accentColor?: string | null }
-export type OrganizationCapabilitiesConfig = { dictation?: boolean | null; rewrite?: boolean | null; styles?: boolean | null; fileTranscription?: boolean | null; commands?: boolean | null; dictionary?: boolean | null; snippets?: boolean | null; formattingRules?: boolean | null; screenContext?: boolean | null; cloudInference?: boolean | null; engineeringNotes?: boolean | null; aiSkills?: boolean | null; personalization?: boolean | null }
-export type OrganizationCommandResponse = { text: string }
-export type OrganizationConfig = { 
-/**
- * Adresse du serveur — schéma historique. Vide quand la DSI déclare
- * plutôt une organisation à découvrir.
- */
-server_url?: string; 
-/**
- * Identifiant d'organisation, pour le mode découverte. Ce n'est pas un
- * secret : le connaître ne donne rien.
- */
-organization_code?: string | null; 
-/**
- * `dedicated` (défaut, schéma historique) ou `discovery`.
- */
-bootstrap_mode?: string | null; 
-/**
- * Nature de l'organisation : `education` ou `business`.
- * 
- * C'est l'**amorçage** de la nature du tenant — ce que le déploiement
- * annonce avant toute authentification. `/api/me` reste l'autorité une
- * fois le membre connecté. Absent d'un serveur plus ancien, et le repli
- * historique `education` s'applique alors côté poste.
- */
-organization_type?: string | null; organization?: ConfiguredOrganization | null; capabilities?: OrganizationCapabilitiesConfig | null; education_mode?: string | null; 
-/**
- * `external_ai_provider` quand le serveur passe par une IA en ligne : le
- * poste le dit à l'élève (n° 59).
- */
-processing_location?: string | null; ai_skills?: OrganizationAiSkillsPolicyConfig | null; auth_methods?: string[] | null; privacy?: OrganizationPrivacyConfig | null }
-export type OrganizationEntraPollResponse = { status: string; email: string | null; retry_after: number | null }
-export type OrganizationEntraStartResponse = { flow_id: string; user_code: string; verification_uri: string; verification_uri_complete: string | null; expires_in: number; interval: number; message: string }
-export type OrganizationFormattingRulesResponse = { shared: OrganizationRuleEntry[]; personal: OrganizationRuleEntry[] }
-/**
- * Groupe annoncé par le serveur (promo, filière, équipe, service).
- */
-export type OrganizationGroup = { id: string; label: string; source: string; external_group_id?: string | null }
-export type OrganizationIdResponse = { id: number }
-/**
- * Mode d'authentification employé. Le sujet externe n'est pas transmis au
- * poste : il n'en a aucun usage.
- */
-export type OrganizationIdentityInfo = { provider?: string | null; has_external_identity?: boolean | null }
-export type OrganizationImportResponse = { imported: number }
-export type OrganizationLearnResponse = { learned: boolean }
-/**
- * Réponse de `GET /api/me`.
- * 
- * Les quatre premiers champs sont le contrat historique ; tout le reste est
- * **optionnel**, parce qu'un serveur d'établissement plus ancien que le poste
- * est un cas normal. `organization` reste une **chaîne** — le nom d'affichage :
- * en faire un objet casserait chaque poste déjà déployé.
- */
-export type OrganizationMeResponse = { email: string; role: string; cohort: string; 
-/**
- * Nom de l'établissement, déduit côté serveur du domaine de l'adresse.
- * Absent des anciennes réponses : `default` évite de casser la
- * désérialisation contre un serveur non mis à jour.
- */
-organization?: string; 
-/**
- * `None` avec un serveur antérieur au contrat étendu.
- */
-contract_version?: number | null; user_id?: string | null; 
-/**
- * Identifiant de tenant immuable, attribué par le serveur.
- */
-organization_id?: string | null; organization_type?: string | null; membership?: OrganizationMembership | null; identity?: OrganizationIdentityInfo | null; 
-/**
- * Capacités déclarées par l'organisation. Ne peut jamais fermer une
- * capacité du Nova Core — voir `src/lib/organization/resolve.ts`.
- */
-capabilities?: string[] | null;
-/**
- * Bornes fixées par l'organisation. Absentes d'un serveur plus ancien :
- * aucune limite ne s'applique alors.
- */
-limits?: OrganizationLimits | null;
-/**
- * Catégories du Nova Core que l'organisation a fermées, nommées
- * explicitement. Sans ce champ, serde l'écartait et aucune fermeture
- * n'atteignait l'interface.
- */
-closed_capabilities?: string[] | null; 
-/**
- * Styles que l'organisation a désactivés. Absent d'un serveur plus ancien :
- * aucun Style n'est alors désactivé.
- */
-style_policy?: OrganizationStylePolicy | null; 
-/**
- * Durée de conservation des dictées sur le poste, fixée par l'école.
- * Absente d'un serveur plus ancien : chacun choisit.
- */
-past_dictations?: OrganizationPastDictations | null;
-/**
- * Rapports de plantage (5.2). Absent d'un serveur plus ancien : ouverts.
- */
-crash_reports?: OrganizationCrashReports | null }
-export type OrganizationCrashReports = { enabled: boolean }
-export type OrganizationLimits = {
-/**
- * Durée maximale d'une dictée, en secondes.
- */
-max_dictation_seconds?: number | null }
-export type OrganizationPastDictations = { 
-/**
- * Jours de conservation, dictées gardées comprises ; 0 : chacun choisit.
- */
-days?: number | null }
-export type OrganizationStylePolicy = { 
-/**
- * Identifiants des Styles désactivés — intégrés ou d'organisation.
- */
-disabled_style_ids?: string[] }
-/**
- * Appartenance du membre à l'organisation, telle que le serveur la décide.
- */
-export type OrganizationMembership = { member_type?: string | null; security_role?: string | null; groups?: OrganizationGroup[] | null; groups_visible?: boolean | null; status?: string | null }
-export type ConfiguredOrganization = { id: string; name: string; shortName?: string | null; campusName?: string | null; role?: string | null; cohort?: string | null; managed?: boolean; branding?: OrganizationBrandingConfig | null; support?: OrganizationSupportConfig | null }
-export type OrganizationPersonalDictEntry = { id: number; term: string; replacement: string; source: string }
-export type OrganizationPrivacyConfig = { verified?: boolean | null; contentRetention?: string | null; usageCounters?: string | null; infrastructure?: string | null }
-export type OrganizationRuleEntry = { id: number; rule: string }
-export type SupportReport = { app_version: string; os: string; memory_mb: number | null; engines: Partial<{ [key in string]: string }>; last_error: string; reported_at: string; description: string }
-export type OrganizationSession = { server_url: string; email: string; 
-/**
- * Identifiant d'organisation, quand il est connu.
- * 
- * Il sert de **périmètre du trousseau** : voir `credential_username`.
- * Absent des sessions créées avant la découverte, d'où l'`Option`.
- */
-organization?: string | null }
-export type OrganizationSharedDictEntry = { id: number; term: string; replacement: string }
-export type OrganizationSnippetEntry = { id: number; trigger: string; content: string }
-export type OrganizationSupportConfig = { email?: string | null; website?: string | null }
-export type OrganizationVocabularyResponse = { shared: OrganizationSharedDictEntry[]; personal: OrganizationPersonalDictEntry[]; snippets: OrganizationSnippetEntry[] }
 export type ClipboardHandling = "dont_modify" | "copy_to_clipboard"
 export type CommandError = 
 /**
@@ -2316,6 +2242,7 @@ clipboard_restorable: boolean; foreground_process: string; foreground_pid: numbe
  * Le réglage expérimental est-il actif ?
  */
 enabled: boolean }
+export type ConfiguredOrganization = { id: string; name: string; shortName?: string | null; organizationName?: string | null; role?: string | null; cohort?: string | null; managed?: boolean; branding?: OrganizationBrandingConfig | null; support?: OrganizationSupportConfig | null }
 export type CustomSounds = { start: boolean; stop: boolean }
 /**
  * Raccourci personnel (« variable ») : un mot-clé et sa valeur. Lors de la
@@ -2323,6 +2250,51 @@ export type CustomSounds = { start: boolean; stop: boolean }
  * référence au mot-clé (ex. « mon IBAN » → FR76…).
  */
 export type CustomVariable = { key: string; value: string }
+/**
+ * D'où vient la configuration retenue. Une DSI qui diagnostique un poste a
+ * besoin de le savoir avant tout le reste.
+ */
+export type DeploymentSource = 
+/**
+ * `HKLM\SOFTWARE\Policies\Nova`.
+ */
+"machine_policy" | 
+/**
+ * `%ProgramData%\Nova\organization.json`.
+ */
+"managed_file" | 
+/**
+ * Aucune des deux : le poste n'est pas géré.
+ */
+"none"
+/**
+ * État de déploiement du poste, tel que l'interface et un diagnostic DSI
+ * peuvent le lire.
+ * 
+ * **Rien de ce qui est ici n'est du contenu utilisateur** : pas de texte
+ * dicté, pas d'audio, pas de presse-papiers, pas d'historique. C'est la
+ * frontière posée par `control-plane-foundation.md`, et un état de déploiement
+ * n'a aucune raison de la franchir.
+ */
+export type DeploymentState = { installed_version: string; 
+/**
+ * `organization` ou `personal`, tel que le package a été compilé.
+ */
+edition: string; managed: boolean; source: DeploymentSource; deployment_id: string | null; organization_id: string | null; control_plane_origin: string | null; release_channel: string | null; config_revision: number; update_policy: string | null; deployment_ring: string | null; autostart: boolean | null; device_id: string | null; 
+/**
+ * Portée d'installation : `machine`, `user`, `portable` ou `unknown`.
+ */
+install_scope: string; 
+/**
+ * Code d'erreur si une source prioritaire est invalide. Dans ce cas
+ * `managed` reste `false` et l'interface doit le dire, pas se rabattre.
+ */
+error: string | null; 
+/**
+ * `false` quand la stratégie machine porte `PersonalFallback = 0` : un
+ * poste sans session exige alors une nouvelle connexion avant de dicter.
+ */
+personal_fallback_allowed: boolean }
 export type DeviceProfile = { class: AdaptiveClass; total_memory_mb: number; available_memory_mb: number; logical_cpus: number; cpu_name: string; cpu_score: number; gpu_count: number; cpu_only_fallback: boolean; recommended_model_unload: string; recommended_accelerator: string }
 export type DiagnosticCheck = { id: string; status: DiagnosticStatus; detail: string }
 export type DiagnosticStatus = "ok" | "warning" | "error"
@@ -2355,8 +2327,6 @@ error: DictationErrorKind | null }
 /**
  * Motifs d'échec d'une découverte. Codes stables, jamais de détail technique.
  */
-export type EmailDiscovery = { domain: string; organization_name: string; service_endpoint: string }
-export type EmailDiscoveryError = { code: "EmailInvalid" } | { code: "DnsUnavailable" } | { code: "RecordNotFound" } | { code: "EndpointInvalid" } | { code: "EndpointOutsideDomain" } | { code: "ServerUnreachable" } | { code: "DomainNotServed" }
 export type DiscoveryError = 
 /**
  * Le service de découverte n'a pas pu être joint.
@@ -2380,6 +2350,43 @@ export type DiscoveryError =
  * L'adresse annoncée n'est pas une destination acceptable.
  */
 { code: "ServiceEndpointInvalid" }
+/**
+ * Ce que le poste retient d'une découverte par e-mail.
+ */
+export type EmailDiscovery = { domain: string; organization_name: string; service_endpoint: string }
+/**
+ * Motifs de refus. Chacun dit quoi faire ensuite — c'est à cela qu'ils
+ * servent : « ça n'a pas marché » n'aide personne.
+ */
+export type EmailDiscoveryError = 
+/**
+ * L'adresse saisie n'est pas une adresse e-mail.
+ */
+{ code: "EmailInvalid" } | 
+/**
+ * Le DNS n'a pas répondu. Distinct d'une absence d'enregistrement.
+ */
+{ code: "DnsUnavailable" } | 
+/**
+ * Le domaine ne publie pas d'enregistrement Nova.
+ */
+{ code: "RecordNotFound" } | 
+/**
+ * L'adresse publiée n'est pas une destination acceptable.
+ */
+{ code: "EndpointInvalid" } | 
+/**
+ * L'adresse publiée n'appartient pas au domaine de l'adresse e-mail.
+ */
+{ code: "EndpointOutsideDomain" } | 
+/**
+ * Le serveur désigné n'a pas répondu.
+ */
+{ code: "ServerUnreachable" } | 
+/**
+ * Le serveur répond, mais ne sert pas ce domaine.
+ */
+{ code: "DomainNotServed" }
 export type EngineType = 
 /**
  * Any GGML/GGUF model loaded through transcribe-cpp (Whisper, Parakeet,
@@ -2402,14 +2409,39 @@ export type ImplementationChangeResult = { success: boolean;
  * List of binding IDs that were reset to defaults due to incompatibility
  */
 reset_bindings: string[] }
+export type JsonValue = null | boolean | number | string | JsonValue[] | Partial<{ [key in string]: JsonValue }>
 export type KeyboardImplementation = "tauri" | "handy_keys"
 export type LLMPrompt = { id: string; name: string; prompt: string }
+export type LatencyStats = { stage: string; count: number; median_ms: number; p95_ms: number; last_ms: number }
 /**
  * Un terme qu'une correction de l'élève propose au vocabulaire : ce qu'il a
  * écrit, à la place de ce que le moteur avait transcrit.
  */
 export type LearnableTerm = { expected: string; heard: string }
-export type LatencyStats = { stage: string; count: number; median_ms: number; p95_ms: number; last_ms: number }
+export type LearningBlock = { id: string; type: string; order: number; content: Partial<{ [key in string]: JsonValue }> }
+export type LearningCatalog = { catalog_version: number; locale: string; paths: LearningPath[] }
+export type LearningExerciseFeedback = { exercise_id: string; feedback: string }
+export type LearningLesson = { id: string; title: string; description: string; estimated_minutes: number; difficulty: string; order: number; version: number; tags?: string[]; blocks: LearningBlock[]; 
+/**
+ * Rendue obligatoire par l'organisation. Absent d'un serveur plus ancien :
+ * la leçon est alors facultative. Sans ce champ, serde l'écartait en
+ * silence et l'interface ne pouvait jamais le montrer.
+ */
+required?: boolean; 
+/**
+ * Échéance fixée par l'organisation, en secondes depuis l'époque Unix.
+ */
+due_at?: number | null; 
+/**
+ * Langue du texte reçu, pour une leçon écrite par l'organisation. Elle
+ * peut différer de celle du catalogue quand la leçon n'est pas traduite
+ * dans la langue du poste ; sans ce champ, serde l'écartait en silence.
+ */
+content_locale?: string | null }
+export type LearningLessonProgress = { lesson_id: string; status: string; lesson_version: number; completed_blocks: string[]; last_block_id: string | null; started_at: number | null; updated_at: number; completed_at: number | null }
+export type LearningModule = { id: string; title: string; description: string; order: number; lessons: LearningLesson[] }
+export type LearningPath = { id: string; pillar: string; title: string; description: string; icon?: string | null; order: number; tags?: string[]; modules: LearningModule[] }
+export type LearningProgressSnapshot = { catalog_version: number; lessons: LearningLessonProgress[] }
 /**
  * Terme pressenti pour le lexique personnel, observé au fil des dictées
  * (apprentissage progressif — voir `lexicon_learning.rs`). Un candidat n'est
@@ -2419,9 +2451,6 @@ export type LatencyStats = { stage: string; count: number; median_ms: number; p9
  * définitivement (`dismissed`).
  */
 export type LexiconCandidate = { term: string; count: number; dismissed?: boolean }
-/**
- * Statut d'abonnement renvoyé au frontend.
- */
 export type LlmProfileStatus = { id: string; approx_size_mb: number; required_ram_gb: number; is_downloaded: boolean; is_recommended: boolean; is_supported: boolean }
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error"
 /**
@@ -2542,6 +2571,14 @@ export type ModelUnloadTimeout = "never" | "immediately" | "min_2" | "min_5" | "
  * l'interface doit l'afficher ; il n'est ni journalisé ni persisté.
  */
 export type NovaCommandCaptureEvent = { capture: SelectionCapture | null; error: CommandError | null }
+export type OrganizationAiSkill = { id: string; title: string; summary: string; practice: string; duration_minutes: number }
+export type OrganizationAiSkillsPolicyConfig = { enabled?: boolean | null; required?: boolean | null; trackProgress?: boolean | null }
+export type OrganizationAiSkillsResponse = { skills: OrganizationAiSkill[] }
+export type OrganizationAnalyzeResponse = { 
+/**
+ * Les termes proposés, que l'élève coche avant tout ajout (n° 69).
+ */
+terms?: string[] }
 /**
  * Les fournisseurs que l'établissement propose réellement.
  * 
@@ -2572,6 +2609,7 @@ oidc_display_name: string | null;
  * booléens ci-dessus restent pour les postes déjà déployés.
  */
 configs: ProviderConfigView[] }
+export type OrganizationAuthRequestResponse = { sent: boolean }
 /**
  * Ce que le poste retient d'une découverte réussie.
  * 
@@ -2589,42 +2627,153 @@ organization: string; display_name: string;
  * organisation doit pouvoir déménager sans réinstaller Nova.
  */
 service_endpoint: string; deployment_mode: string; contract_version: number }
+export type OrganizationBrandingConfig = { logoUrl?: string | null; accentColor?: string | null }
+export type OrganizationCapabilitiesConfig = { dictation?: boolean | null; rewrite?: boolean | null; styles?: boolean | null; fileTranscription?: boolean | null; commands?: boolean | null; dictionary?: boolean | null; snippets?: boolean | null; formattingRules?: boolean | null; screenContext?: boolean | null; cloudInference?: boolean | null; engineeringNotes?: boolean | null; aiSkills?: boolean | null; personalization?: boolean | null }
 /**
  * Ce que l'interface reçoit après un rafraîchissement.
  */
-export type JsonValue = null | boolean | number | string | JsonValue[] | { [key in string]: JsonValue }
-export type LearningBlock = { id: string; type: string; order: number; content: { [key in string]: JsonValue } }
-export type LearningCatalog = { catalog_version: number; locale: string; paths: LearningPath[] }
-export type LearningExerciseFeedback = { exercise_id: string; feedback: string }
-export type LearningLesson = { id: string; title: string; description: string; estimated_minutes: number; difficulty: string; order: number; version: number; tags: string[]; blocks: LearningBlock[];
-/**
- * Rendue obligatoire par l'organisation. Absent d'un serveur plus ancien :
- * la leçon est alors facultative. Sans ce champ, serde l'écartait en
- * silence et l'interface ne pouvait jamais le montrer.
- */
-required?: boolean;
-/**
- * Échéance fixée par l'organisation, en secondes depuis l'époque Unix.
- */
-due_at?: number | null;
-/**
- * Langue du texte reçu, pour une leçon écrite par l'organisation. Elle peut
- * différer de celle du catalogue quand la leçon n'est pas traduite dans la
- * langue du poste.
- */
-content_locale?: string | null }
-export type LearningLessonProgress = { lesson_id: string; status: string; lesson_version: number; completed_blocks: string[]; last_block_id: string | null; started_at: number | null; updated_at: number; completed_at: number | null }
-export type LearningModule = { id: string; title: string; description: string; order: number; lessons: LearningLesson[] }
-export type LearningPath = { id: string; pillar: string; title: string; description: string; icon: string | null; order: number; tags: string[]; modules: LearningModule[] }
-export type LearningProgressSnapshot = { catalog_version: number; lessons: LearningLessonProgress[] }
 export type OrganizationCatalogSnapshot = { catalog_version: string; styles: OrganizationStyle[]; skills: OrganizationSkill[] }
 /**
- * Les trois repères de `/api/organization/changes`, sans aucun contenu.
- *
+ * Les repères de `/api/organization/changes`, sans aucun contenu.
+ * 
  * L'interface les demande souvent et ne recharge que ce qui a bougé : c'est
  * ce qui fait arriver un changement de la console en moins d'une minute.
  */
-export type OrganizationChanges = { policy_revision: number; packages_version: string; learning_version: string; profile_version?: string | null }
+export type OrganizationChanges = { policy_revision: number; packages_version: string; learning_version: string; 
+/**
+ * Ce que `/api/me` montre des groupes du membre. Absent d'un serveur
+ * plus ancien.
+ */
+profile_version?: string | null }
+export type OrganizationCommandResponse = { text: string }
+export type OrganizationConfig = { 
+/**
+ * Adresse du serveur — schéma historique. Vide quand la DSI déclare
+ * plutôt une organisation à découvrir.
+ */
+server_url?: string; 
+/**
+ * Identifiant d'organisation, pour le mode découverte. Ce n'est pas un
+ * secret : le connaître ne donne rien.
+ */
+organization_code?: string | null; 
+/**
+ * `dedicated` (défaut, schéma historique) ou `discovery`.
+ */
+bootstrap_mode?: string | null; 
+/**
+ * Nature de l'organisation : `education` ou `business`.
+ * 
+ * C'est l'**amorçage** de la nature du tenant — ce que le déploiement
+ * annonce avant toute authentification. `/api/me` reste l'autorité une
+ * fois le membre connecté. Absent d'un serveur plus ancien, et le repli
+ * historique `education` s'applique alors côté poste.
+ */
+organization_type?: string | null; organization?: ConfiguredOrganization | null; capabilities?: OrganizationCapabilitiesConfig | null; education_mode?: string | null; 
+/**
+ * `external_ai_provider` quand le serveur passe par une IA en ligne : le
+ * poste le dit à l'élève (n° 59).
+ */
+processing_location?: string | null; ai_skills?: OrganizationAiSkillsPolicyConfig | null; auth_methods?: string[] | null; privacy?: OrganizationPrivacyConfig | null }
+export type OrganizationCrashReports = { enabled: boolean }
+export type OrganizationEntraPollResponse = { status: string; email: string | null; retry_after: number | null }
+export type OrganizationEntraStartResponse = { flow_id: string; user_code: string; verification_uri: string; verification_uri_complete: string | null; expires_in: number; interval: number; message: string }
+export type OrganizationFormattingRulesResponse = { shared: OrganizationRuleEntry[]; personal: OrganizationRuleEntry[] }
+/**
+ * Groupe annoncé par le serveur (promo, filière, équipe, service).
+ */
+export type OrganizationGroup = { id: string; label: string; source: string; external_group_id?: string | null }
+export type OrganizationIdResponse = { id: number }
+/**
+ * Mode d'authentification employé. Le sujet externe n'est pas transmis au
+ * poste : il n'en a aucun usage.
+ */
+export type OrganizationIdentityInfo = { provider?: string | null; has_external_identity?: boolean | null }
+export type OrganizationImportResponse = { imported: number }
+export type OrganizationLearnResponse = { learned: boolean }
+export type OrganizationLimits = { 
+/**
+ * Durée maximale d'une dictée, en secondes.
+ */
+max_dictation_seconds?: number | null }
+/**
+ * Réponse de `GET /api/me`.
+ * 
+ * Les quatre premiers champs sont le contrat historique ; tout le reste est
+ * **optionnel**, parce qu'un serveur d'établissement plus ancien que le poste
+ * est un cas normal. `organization` reste une **chaîne** — le nom d'affichage :
+ * en faire un objet casserait chaque poste déjà déployé.
+ */
+export type OrganizationMeResponse = { email: string; role: string; cohort: string; 
+/**
+ * Nom de l'établissement, déduit côté serveur du domaine de l'adresse.
+ * Absent des anciennes réponses : `default` évite de casser la
+ * désérialisation contre un serveur non mis à jour.
+ */
+organization?: string; 
+/**
+ * `None` avec un serveur antérieur au contrat étendu.
+ */
+contract_version?: number | null; user_id?: string | null; 
+/**
+ * Identifiant de tenant immuable, attribué par le serveur.
+ */
+organization_id?: string | null; organization_type?: string | null; membership?: OrganizationMembership | null; identity?: OrganizationIdentityInfo | null; 
+/**
+ * Capacités déclarées par l'organisation. Ne peut jamais fermer une
+ * capacité du Nova Core — voir `src/lib/organization/resolve.ts`.
+ */
+capabilities?: string[] | null; 
+/**
+ * Bornes fixées par l'organisation. Absentes d'un serveur plus ancien :
+ * aucune limite ne s'applique alors.
+ */
+limits?: OrganizationLimits | null; 
+/**
+ * Catégories du Nova Core que l'organisation a fermées, nommées
+ * explicitement. Sans ce champ, serde l'écartait et aucune fermeture
+ * n'atteignait l'interface.
+ */
+closed_capabilities?: string[] | null; 
+/**
+ * Styles que l'organisation a désactivés. Absent d'un serveur plus ancien :
+ * aucun Style n'est alors désactivé.
+ */
+style_policy?: OrganizationStylePolicy | null; 
+/**
+ * Durée de conservation des dictées sur le poste, fixée par l'école.
+ * Absente d'un serveur plus ancien : chacun choisit.
+ */
+past_dictations?: OrganizationPastDictations | null; 
+/**
+ * Rapports de plantage (5.2). Absent d'un serveur plus ancien : ouverts.
+ */
+crash_reports?: OrganizationCrashReports | null }
+/**
+ * Appartenance du membre à l'organisation, telle que le serveur la décide.
+ */
+export type OrganizationMembership = { member_type?: string | null; security_role?: string | null; groups?: OrganizationGroup[] | null; 
+/**
+ * Faux quand l'organisation masque au membre ses groupes.
+ */
+groups_visible?: boolean | null; status?: string | null }
+export type OrganizationPastDictations = { 
+/**
+ * Jours de conservation, dictées gardées comprises ; 0 : chacun choisit.
+ */
+days?: number | null }
+export type OrganizationPersonalDictEntry = { id: number; term: string; replacement: string; source: string }
+export type OrganizationPrivacyConfig = { verified?: boolean | null; contentRetention?: string | null; usageCounters?: string | null; infrastructure?: string | null }
+export type OrganizationRuleEntry = { id: number; rule: string }
+export type OrganizationSession = { server_url: string; email: string; 
+/**
+ * Identifiant d'organisation, quand il est connu.
+ * 
+ * Il sert de **périmètre du trousseau** : voir `credential_username`.
+ * Absent des sessions créées avant la découverte, d'où l'`Option`.
+ */
+organization?: string | null }
+export type OrganizationSharedDictEntry = { id: number; term: string; replacement: string }
 /**
  * Un AI Skill publié par l'organisation.
  * 
@@ -2633,6 +2782,7 @@ export type OrganizationChanges = { policy_revision: number; packages_version: s
  * mais la structure le dit aussi, pour que personne n'ait l'idée de l'étendre.
  */
 export type OrganizationSkill = { id: string; title: string; summary: string; practice: string; duration_minutes: number; steps: string[] }
+export type OrganizationSnippetEntry = { id: number; trigger: string; content: string }
 /**
  * Un Style publié par l'organisation, réduit à ce que l'exécution demande.
  */
@@ -2645,6 +2795,13 @@ id: string; name: string;
  * La consigne réellement envoyée au modèle.
  */
 instruction: string }
+export type OrganizationStylePolicy = { 
+/**
+ * Identifiants des Styles désactivés — intégrés ou d'organisation.
+ */
+disabled_style_ids?: string[] }
+export type OrganizationSupportConfig = { email?: string | null; website?: string | null }
+export type OrganizationVocabularyResponse = { shared: OrganizationSharedDictEntry[]; personal: OrganizationPersonalDictEntry[]; snippets: OrganizationSnippetEntry[] }
 export type OrtAcceleratorSetting = "auto" | "cpu" | "cuda" | "directml" | "rocm"
 export type OverlayPosition = "top" | "bottom"
 /**
@@ -2770,6 +2927,11 @@ export type StreamTextEvent = { committed: string; tentative: string }
  */
 export type StreamWorkKind = "transcribing" | "polishing"
 /**
+ * Rapport « Signaler un problème » : des codes et des mesures, jamais de dictée.
+ * La description libre (500 caractères) est caviardée côté serveur.
+ */
+export type SupportReport = { app_version: string; os: string; memory_mb: number | null; engines: Partial<{ [key in string]: string }>; last_error: string; reported_at: string; description: string }
+/**
  * Fenêtre à laquelle la sélection appartient, mémorisée avant toute prise de
  * focus par l'interface Nova.
  */
@@ -2787,17 +2949,16 @@ pid: number }
  * and `Dark` force one of the two palettes Handy already ships.
  */
 export type Theme = "system" | "light" | "dark"
-export type Tier = "free" | "pro" | "ultra" | "business"
-export type TimetableSource =
+export type TimetableSource = 
 /**
  * Un lien d'abonnement, relu régulièrement.
  */
-"link" |
+"link" | 
 /**
  * Un fichier importé une fois.
  */
 "file"
-export type TimetableStatus = { source: TimetableSource | null;
+export type TimetableStatus = { source: TimetableSource | null; 
 /**
  * Dernière lecture réussie, en secondes depuis l'époque Unix.
  */

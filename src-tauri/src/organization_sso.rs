@@ -47,6 +47,7 @@ use tauri_plugin_opener::OpenerExt;
 use crate::commands::organization::{
     normalize_base_url, save_organization_credentials, OrganizationSession,
 };
+use crate::organization_discovery::{endpoint_host, is_local_host};
 
 /// Au-delà, la tentative est abandonnée et le port refermé. Large parce qu'une
 /// authentification multifacteur prend du temps ; borné parce qu'un port qui
@@ -200,6 +201,14 @@ pub fn parse_callback_request(request_line: &str) -> CallbackParams {
     params
 }
 
+fn is_callback_path(request_line: &str) -> bool {
+    request_line
+        .split_whitespace()
+        .nth(1)
+        .and_then(|target| target.split('?').next())
+        == Some("/callback")
+}
+
 fn percent_decode(value: &str) -> String {
     let bytes = value.replace('+', " ").into_bytes();
     let mut out = Vec::with_capacity(bytes.len());
@@ -293,24 +302,34 @@ fn wait_for_callback(listener: TcpListener, expected_state: &str) -> Result<Stri
                 let mut buffer = [0u8; 4096];
                 stream.set_nonblocking(false).ok();
                 stream.set_read_timeout(Some(Duration::from_secs(5))).ok();
-                let read = stream.read(&mut buffer).unwrap_or(0);
+                // Une requête peut arriver en morceaux : lue une seule fois, le
+                // vrai retour serait pris pour un étranger et ignoré.
+                let line_deadline = Instant::now() + Duration::from_secs(5);
+                let mut read = 0;
+                while !buffer[..read].contains(&b'\n') && Instant::now() < line_deadline {
+                    match stream.read(&mut buffer[read..]) {
+                        Ok(0) | Err(_) => break,
+                        Ok(count) => read += count,
+                    }
+                }
                 let request = String::from_utf8_lossy(&buffer[..read]);
-                let params = parse_callback_request(request.lines().next().unwrap_or(""));
+                let request_line = request.lines().next().unwrap_or("");
+                let params = parse_callback_request(request_line);
 
-                // Le navigateur demande souvent `/favicon.ico` juste après :
-                // sans paramètres, ce n'est pas le retour attendu.
-                if params.code.is_none() && params.error.is_none() {
+                // Seul le `state` créé pour cette tentative désigne le retour
+                // attendu. Tout le reste — `/favicon.ico`, un autre programme
+                // du poste, une page web qui essaie des ports — est ignoré :
+                // l'écouter laisserait n'importe qui annuler la connexion.
+                if !is_callback_path(request_line)
+                    || params.state.as_deref() != Some(expected_state)
+                    || (params.code.is_none() && params.error.is_none())
+                {
                     write_response(&mut stream, &callback_page("Nova"));
                     continue;
                 }
 
-                let outcome = match (&params.error, &params.code, &params.state) {
-                    (Some(_), _, _) => Err(SsoError::AuthCancelled),
-                    // Le `state` est vérifié **avant** d'exploiter le code : un
-                    // retour qui ne correspond pas à cette tentative n'a rien à
-                    // faire ici, même s'il porte un code valide.
-                    (_, Some(code), Some(state)) if state == expected_state => Ok(code.clone()),
-                    (_, Some(_), _) => Err(SsoError::StateMismatch),
+                let outcome = match (params.error, params.code) {
+                    (None, Some(code)) => Ok(code),
                     _ => Err(SsoError::AuthCancelled),
                 };
 
@@ -618,7 +637,8 @@ async fn run_organization_sign_in(
 
     // Le `state` appartient au poste : c'est lui qui l'a créé et lui seul qui
     // le vérifiera au retour. Il n'est donc ajouté qu'ici.
-    let authorization_url = format!("{}&state={}", start.authorization_url, urlencode(&state));
+    let authorization_url =
+        authorization_url_with_state(provider, &start.authorization_url, &state)?;
 
     app.opener()
         .open_url(authorization_url, None::<&str>)
@@ -664,16 +684,38 @@ async fn run_organization_sign_in(
     Ok(session)
 }
 
-fn urlencode(value: &str) -> String {
-    value
-        .bytes()
-        .map(|byte| match byte {
-            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
-                (byte as char).to_string()
-            }
-            _ => format!("%{:02X}", byte),
+/// L'adresse à ouvrir dans le navigateur, ou un refus.
+///
+/// Elle vient du serveur et part au système, qui ouvrirait aussi bien un
+/// fichier ou une autre application. Seule une page HTTPS du fournisseur
+/// choisi est donc acceptée ; pour un IdP OIDC, propre à chaque établissement,
+/// l'hôte n'est pas connu d'avance.
+fn authorization_url_with_state(
+    provider: SsoProvider,
+    raw: &str,
+    state: &str,
+) -> Result<String, SsoError> {
+    let host = endpoint_host(raw).unwrap_or_default();
+    let expected_host = match provider {
+        SsoProvider::MicrosoftEntra => host == "login.microsoftonline.com",
+        SsoProvider::GoogleWorkspace => host == "accounts.google.com",
+        SsoProvider::Oidc => !host.is_empty() && !is_local_host(&host),
+    };
+    reqwest::Url::parse(raw)
+        .ok()
+        .filter(|url| {
+            expected_host
+                && url.scheme() == "https"
+                && url.username().is_empty()
+                && url.password().is_none()
         })
-        .collect()
+        .map(|mut url| {
+            url.query_pairs_mut().append_pair("state", state);
+            url.into()
+        })
+        .ok_or_else(|| SsoError::Server {
+            detail: "AUTHORIZATION_URL_INVALID".into(),
+        })
 }
 
 #[cfg(test)]
@@ -851,6 +893,89 @@ mod tests {
             assert_eq!(params.code, None);
             assert_eq!(params.error, None);
         }
+    }
+
+    #[test]
+    fn only_the_provider_s_https_page_is_opened() {
+        let open = |provider, raw| authorization_url_with_state(provider, raw, "a b");
+        assert_eq!(
+            open(
+                SsoProvider::MicrosoftEntra,
+                "https://login.microsoftonline.com/t/oauth2/v2.0/authorize?client_id=x"
+            )
+            .unwrap(),
+            "https://login.microsoftonline.com/t/oauth2/v2.0/authorize?client_id=x&state=a+b"
+        );
+        assert!(open(
+            SsoProvider::GoogleWorkspace,
+            "https://accounts.google.com/o/oauth2/v2/auth?client_id=x"
+        )
+        .is_ok());
+        assert!(open(SsoProvider::Oidc, "https://idp.ecole.fr/auth?client_id=x").is_ok());
+
+        for (provider, raw) in [
+            (
+                SsoProvider::MicrosoftEntra,
+                "https://ailleurs.test/authorize?x=1",
+            ),
+            (
+                SsoProvider::MicrosoftEntra,
+                "https://login.microsoftonline.com.ailleurs.test/authorize",
+            ),
+            (
+                SsoProvider::GoogleWorkspace,
+                "https://login.microsoftonline.com/",
+            ),
+            (SsoProvider::Oidc, "http://idp.ecole.fr/auth"),
+            (SsoProvider::Oidc, "https://moi:secret@idp.ecole.fr/auth"),
+            (SsoProvider::Oidc, "https://127.0.0.1/auth"),
+            (SsoProvider::Oidc, "file:///C:/Windows/System32/calc.exe"),
+            (SsoProvider::Oidc, "ms-settings:"),
+            (SsoProvider::Oidc, "javascript:alert(1)"),
+            (SsoProvider::Oidc, ""),
+        ] {
+            assert_eq!(
+                open(provider, raw).unwrap_err().code(),
+                "AUTHORIZATION_URL_INVALID",
+                "{raw}"
+            );
+        }
+    }
+
+    /// Envoie les requêtes l'une après l'autre, et rend l'issue de l'attente.
+    fn callback_after(requests: &[&str]) -> Result<String, SsoError> {
+        let listener = bind_loopback_listener().unwrap();
+        let address = listener.local_addr().unwrap();
+        let waiting = std::thread::spawn(move || wait_for_callback(listener, "attendu"));
+        for request in requests {
+            let mut stream = TcpStream::connect(address).unwrap();
+            for part in ["GET ", request, " HTTP/1.1\r\n\r\n"] {
+                stream.write_all(part.as_bytes()).unwrap();
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            let _ = stream.read_to_string(&mut String::new());
+        }
+        waiting.join().unwrap()
+    }
+
+    #[test]
+    fn a_stranger_cannot_end_the_sign_in() {
+        assert_eq!(
+            callback_after(&[
+                "/favicon.ico",
+                "/callback?error=access_denied",
+                "/callback?error=access_denied&state=autre",
+                "/callback?code=pirate&state=autre",
+                "/callback?code=pirate",
+                "/ailleurs?code=pirate&state=attendu",
+                "/callback?code=bon&state=attendu",
+            ]),
+            Ok("bon".to_string())
+        );
+        assert_eq!(
+            callback_after(&["/callback?error=access_denied&state=attendu"]),
+            Err(SsoError::AuthCancelled)
+        );
     }
 
     /// Régression : la forme de l'adresse de retour conditionne la

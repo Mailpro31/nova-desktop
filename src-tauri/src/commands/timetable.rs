@@ -19,6 +19,7 @@ use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use specta::Type;
 use tauri::AppHandle;
+use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_store::StoreExt;
 
 use crate::portable;
@@ -164,22 +165,45 @@ pub async fn timetable_connect(app: AppHandle, link: String) -> Result<String, S
     Ok(text)
 }
 
-/// Importe un fichier `.ics` choisi par l'élève. Un lien relié auparavant est
-/// oublié : il n'y a qu'un emploi du temps.
+/// Fait choisir un fichier `.ics` à l'élève et l'importe. `false` : l'élève a
+/// refermé la fenêtre sans choisir.
+///
+/// La fenêtre s'ouvre ici et non dans l'interface : aucune page ne peut donc
+/// désigner à Nova un fichier que l'élève n'a pas choisi.
 #[tauri::command]
 #[specta::specta]
-pub fn timetable_import(app: AppHandle, path: String) -> Result<(), String> {
-    let size = std::fs::metadata(&path)
+pub async fn timetable_import(
+    app: AppHandle,
+    window: tauri::WebviewWindow,
+    filter_label: String,
+) -> Result<bool, String> {
+    let Some(file) = app
+        .dialog()
+        .file()
+        .set_parent(&window)
+        .add_filter(filter_label, &["ics"])
+        .blocking_pick_file()
+    else {
+        return Ok(false);
+    };
+    let path = file.into_path().map_err(|_| "unreadable".to_string())?;
+    import_calendar(&app, &path)?;
+    Ok(true)
+}
+
+/// Un lien relié auparavant est oublié : il n'y a qu'un emploi du temps.
+fn import_calendar(app: &AppHandle, path: &std::path::Path) -> Result<(), String> {
+    let size = std::fs::metadata(path)
         .map_err(|_| "unreadable".to_string())?
         .len();
     if size > MAX_CALENDAR_BYTES as u64 {
         return Err("too_large".into());
     }
-    let bytes = std::fs::read(&path).map_err(|_| "unreadable".to_string())?;
+    let bytes = std::fs::read(path).map_err(|_| "unreadable".to_string())?;
     let text = String::from_utf8_lossy(&bytes).into_owned();
     check_calendar(&text)?;
     forget_link()?;
-    save_calendar(&app, &text, TimetableSource::File)
+    save_calendar(app, &text, TimetableSource::File)
 }
 
 /// Le calendrier gardé sur le poste, relu d'abord par le lien s'il date de

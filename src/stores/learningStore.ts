@@ -135,7 +135,9 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     try {
       const result = await commands.fetchLearningCatalog();
       if (result.status === "error") throw result.error;
-      set({ catalog: result.data, catalogState: "ready" });
+      // Rust remplit toujours les champs que les liaisons disent facultatifs.
+      const catalog = result.data as LearningCatalog;
+      set({ catalog, catalogState: "ready" });
     } catch (err) {
       set({ catalogState: "error", catalogError: errorCode(err) });
     }

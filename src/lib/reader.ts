@@ -52,7 +52,8 @@ export async function pdfParagraphs(data: ArrayBuffer): Promise<string[]> {
   pdfjs.GlobalWorkerOptions.workerSrc = (
     await import("pdfjs-dist/build/pdf.worker.min.mjs?url")
   ).default;
-  const pdf = await pdfjs.getDocument({ data }).promise;
+  const loading = pdfjs.getDocument({ data });
+  const pdf = await loading.promise;
   const pages: string[][] = [];
   for (let number = 1; number <= pdf.numPages; number++) {
     const content = await (await pdf.getPage(number)).getTextContent();
@@ -64,6 +65,6 @@ export async function pdfParagraphs(data: ArrayBuffer): Promise<string[]> {
     }
     pages.push(lines);
   }
-  await pdf.destroy();
+  await loading.destroy();
   return paragraphsFromPdfLines(pages);
 }

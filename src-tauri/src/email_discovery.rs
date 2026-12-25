@@ -28,7 +28,7 @@ use serde::{Deserialize, Serialize};
 use specta::Type;
 use std::time::Duration;
 
-use crate::organization_discovery::service_endpoint_is_allowed;
+use crate::organization_discovery::{discovery_client, endpoint_host, service_endpoint_is_allowed};
 
 /// Résolveur public, joint en HTTPS. Le résolveur du réseau local ne convient
 /// pas : c'est précisément celui qu'un réseau hostile contrôle.
@@ -159,16 +159,9 @@ pub fn record_endpoint(values: &[String]) -> Option<String> {
 /// `nova.ailleurs.test` — ni `ecole.fr.ailleurs.test`, qui ressemble à s'y
 /// méprendre sans rien avoir en commun.
 pub fn endpoint_belongs_to_domain(endpoint: &str, domain: &str) -> bool {
-    let lowercase = endpoint.trim().to_ascii_lowercase();
-    let rest = match lowercase
-        .strip_prefix("https://")
-        .or_else(|| lowercase.strip_prefix("http://"))
-    {
-        Some(rest) => rest,
-        None => return false,
+    let Some(host) = endpoint_host(endpoint) else {
+        return false;
     };
-    let host = rest.split(['/', ':']).next().unwrap_or("");
-    let host = host.trim_end_matches('.');
     let domain = domain.trim_end_matches('.');
     host == domain || host.ends_with(&format!(".{domain}"))
 }
@@ -274,9 +267,7 @@ async fn discover_domain(
     domain: String,
     allow_insecure_endpoint: bool,
 ) -> Result<EmailDiscovery, EmailDiscoveryError> {
-    let client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(12))
-        .build()
+    let client = discovery_client(Duration::from_secs(12))
         .map_err(|_| EmailDiscoveryError::DnsUnavailable)?;
 
     // Réglage de test posé sur ce poste : il remplace le DNS, et lui seul.
@@ -445,6 +436,8 @@ mod tests {
             "https://ecole.fr.ailleurs.test",
             "https://mauvaiseecole.fr",
             "ftp://nova.ecole.fr",
+            // Un navigateur lit `\` comme `/` : l'hôte est `ailleurs.test`.
+            r"https://ailleurs.test\.ecole.fr",
             "nova.ecole.fr",
         ] {
             assert!(
@@ -485,6 +478,14 @@ mod tests {
             endpoint_from_dns_answer("ecole.fr", r#"{"Status":3}"#, false),
             Err(EmailDiscoveryError::RecordNotFound)
         );
+        let backslash = DNS_ECOLE.replace(
+            "endpoint=https://nova.ecole.fr",
+            r"endpoint=https://ailleurs.test\\.ecole.fr",
+        );
+        assert_eq!(
+            endpoint_from_dns_answer("ecole.fr", &backslash, false),
+            Err(EmailDiscoveryError::EndpointInvalid)
+        );
         let http = DNS_ECOLE.replace("endpoint=https://", "endpoint=http://");
         assert_eq!(
             endpoint_from_dns_answer("ecole.fr", &http, false),
@@ -523,6 +524,27 @@ mod tests {
         assert_eq!(
             tauri::async_runtime::block_on(confirm(&client, &endpoint, "ecole.fr".into())),
             Err(EmailDiscoveryError::DomainNotServed)
+        );
+    }
+
+    #[test]
+    fn a_redirect_is_not_followed() {
+        let target = serve_once(r#"{"serves":true}"#);
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let endpoint = format!("http://{}", listener.local_addr().unwrap());
+        std::thread::spawn(move || {
+            use std::io::{Read, Write};
+            let (mut stream, _) = listener.accept().unwrap();
+            let _ = stream.read(&mut [0u8; 2048]);
+            let _ = write!(
+                stream,
+                "HTTP/1.1 302 Found\r\nlocation: {target}/\r\ncontent-length: 0\r\nconnection: close\r\n\r\n"
+            );
+        });
+        let client = discovery_client(Duration::from_secs(5)).unwrap();
+        assert_eq!(
+            tauri::async_runtime::block_on(confirm(&client, &endpoint, "ecole.fr".into())),
+            Err(EmailDiscoveryError::ServerUnreachable)
         );
     }
 
