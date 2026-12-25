@@ -302,7 +302,16 @@ fn wait_for_callback(listener: TcpListener, expected_state: &str) -> Result<Stri
                 let mut buffer = [0u8; 4096];
                 stream.set_nonblocking(false).ok();
                 stream.set_read_timeout(Some(Duration::from_secs(5))).ok();
-                let read = stream.read(&mut buffer).unwrap_or(0);
+                // Une requête peut arriver en morceaux : lue une seule fois, le
+                // vrai retour serait pris pour un étranger et ignoré.
+                let line_deadline = Instant::now() + Duration::from_secs(5);
+                let mut read = 0;
+                while !buffer[..read].contains(&b'\n') && Instant::now() < line_deadline {
+                    match stream.read(&mut buffer[read..]) {
+                        Ok(0) | Err(_) => break,
+                        Ok(count) => read += count,
+                    }
+                }
                 let request = String::from_utf8_lossy(&buffer[..read]);
                 let request_line = request.lines().next().unwrap_or("");
                 let params = parse_callback_request(request_line);
@@ -940,7 +949,10 @@ mod tests {
         let waiting = std::thread::spawn(move || wait_for_callback(listener, "attendu"));
         for request in requests {
             let mut stream = TcpStream::connect(address).unwrap();
-            write!(stream, "GET {request} HTTP/1.1\r\n\r\n").unwrap();
+            for part in ["GET ", request, " HTTP/1.1\r\n\r\n"] {
+                stream.write_all(part.as_bytes()).unwrap();
+                std::thread::sleep(Duration::from_millis(20));
+            }
             let _ = stream.read_to_string(&mut String::new());
         }
         waiting.join().unwrap()
