@@ -16,6 +16,7 @@ mod tauri_impl;
 use log::{error, info, warn};
 use serde::Serialize;
 use specta::Type;
+use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_autostart::ManagerExt;
 
@@ -56,8 +57,12 @@ pub fn init_shortcuts(app: &AppHandle) {
     }
 }
 
+/// La touche d'annulation n'est posée que pendant une dictée.
+static CANCEL_ACTIVE: AtomicBool = AtomicBool::new(false);
+
 /// Register the cancel shortcut (called when recording starts)
 pub fn register_cancel_shortcut(app: &AppHandle) {
+    CANCEL_ACTIVE.store(true, Ordering::SeqCst);
     let settings = get_settings(app);
     match settings.keyboard_implementation {
         KeyboardImplementation::Tauri => tauri_impl::register_cancel_shortcut(app),
@@ -67,6 +72,7 @@ pub fn register_cancel_shortcut(app: &AppHandle) {
 
 /// Unregister the cancel shortcut (called when recording stops)
 pub fn unregister_cancel_shortcut(app: &AppHandle) {
+    CANCEL_ACTIVE.store(false, Ordering::SeqCst);
     let settings = get_settings(app);
     match settings.keyboard_implementation {
         KeyboardImplementation::Tauri => tauri_impl::unregister_cancel_shortcut(app),
@@ -242,9 +248,8 @@ pub fn suspend_binding(app: AppHandle, id: String) -> Result<(), String> {
 #[tauri::command]
 #[specta::specta]
 pub fn resume_binding(app: AppHandle, id: String) -> Result<(), String> {
-    // Posé seulement pendant une dictée : le remettre ici bloquerait Échap dans
-    // tout Windows.
-    if id == "cancel" {
+    // Hors d'une dictée, la remettre bloquerait Échap dans tout Windows.
+    if id == "cancel" && !CANCEL_ACTIVE.load(Ordering::SeqCst) {
         return Ok(());
     }
     if let Some(b) = settings::get_bindings(&app).get(&id).cloned() {
