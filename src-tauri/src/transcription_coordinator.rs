@@ -193,6 +193,11 @@ impl TranscriptionCoordinator {
                             recording_was_active,
                         } => {
                             pending_release = None;
+                            // Demandée avant l'ouverture du micro : l'enregistrement
+                            // a commencé après elle, il faut donc l'arrêter ici.
+                            if matches!(stage, Stage::Recording(_)) && is_recording(&app) {
+                                crate::utils::cancel_current_operation(&app);
+                            }
                             // Don't reset during processing — wait for the pipeline to finish.
                             if !matches!(stage, Stage::Processing)
                                 && (recording_was_active || matches!(stage, Stage::Recording(_)))
@@ -272,19 +277,23 @@ impl TranscriptionCoordinator {
     }
 }
 
+fn is_recording(app: &AppHandle) -> bool {
+    app.try_state::<Arc<AudioRecordingManager>>()
+        .is_some_and(|a| a.is_recording())
+}
+
 fn start(app: &AppHandle, stage: &mut Stage, binding_id: &str, hotkey_string: &str) {
     let Some(action) = ACTION_MAP.get(binding_id) else {
         warn!("No action in ACTION_MAP for '{binding_id}'");
         return;
     };
     action.start(app, binding_id, hotkey_string);
-    if app
-        .try_state::<Arc<AudioRecordingManager>>()
-        .is_some_and(|a| a.is_recording())
-    {
+    if is_recording(app) {
         *stage = Stage::Recording(binding_id.to_string());
     } else {
         debug!("Start for '{binding_id}' did not begin recording; staying idle");
+        // Annulée pendant « Nova se prépare » : `start` a posé Échap après coup.
+        crate::shortcut::unregister_cancel_shortcut(app);
     }
 }
 
