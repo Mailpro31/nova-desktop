@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CalendarDays } from "@/components/icons/iconsax";
-import { open } from "@tauri-apps/plugin-dialog";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -79,15 +78,7 @@ export const TimetableRow: React.FC = () => {
   };
 
   const handleImport = async () => {
-    const path = await open({
-      multiple: false,
-      directory: false,
-      filters: [
-        { name: t("organization.timetable.fileFilter"), extensions: ["ics"] },
-      ],
-    });
-    if (typeof path !== "string") return;
-    if (await importFile(path)) {
+    if (await importFile(t("organization.timetable.fileFilter"))) {
       setOpened(false);
       toast.success(t("organization.timetable.imported"));
     }

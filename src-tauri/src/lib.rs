@@ -925,22 +925,6 @@ mod specta_registration {
         );
     }
 
-    /// Commandes enregistrees que le fichier livre ne nomme pas encore.
-    ///
-    /// `get_deployment_state` a ete ajoutee apres la derniere generation de
-    /// `src/bindings.ts`, et le frontend s'en est passe : il l'appelle par
-    /// `invoke("get_deployment_state")` brut, avec une interface
-    /// `ManagedDeploymentState` ecrite a la main que rien ne confronte au
-    /// `DeploymentState` de Rust.
-    ///
-    /// Ce qui ferme cet ecart : relancer l'application en developpement, ce qui
-    /// regenere le fichier avec la commande et son type, puis remplacer l'appel
-    /// brut par `commands.getDeploymentState()` et supprimer l'interface
-    /// manuelle. Cela demande une machine ou l'application demarre — pas une
-    /// edition a la main d'un fichier genere.
-    #[cfg(not(feature = "lab"))]
-    const KNOWN_GAPS: [&str; 1] = ["get_deployment_state"];
-
     /// Les noms de commande d'un fichier de liaisons TypeScript.
     ///
     /// `tauri-specta` rend chaque appel sous la forme `TAURI_INVOKE("nom")` :
@@ -999,31 +983,81 @@ mod specta_registration {
         // L'autre sens : une commande enregistree que le fichier livre ignore.
         // Sans consequence tant que personne ne l'appelle par ce chemin, mais
         // cela veut dire que l'artefact commite n'est plus celui que le
-        // generateur produirait. Les ecarts connus sont nommes, et seulement
-        // eux.
+        // generateur produirait.
         let absent: Vec<&String> = registered
             .iter()
             .filter(|name| !committed.contains(name))
             .collect();
-        let unexpected: Vec<&&String> = absent
-            .iter()
-            .filter(|name| !KNOWN_GAPS.contains(&name.as_str()))
-            .collect();
         assert!(
-            unexpected.is_empty(),
-            "src/bindings.ts ne nomme pas ces commandes enregistrees : {unexpected:?}. Relancer l'application en developpement regenere le fichier ; il ne s'edite pas a la main."
+            absent.is_empty(),
+            "src/bindings.ts ne nomme pas ces commandes enregistrees : {absent:?}. Relancer l'application en developpement regenere le fichier ; il ne s'edite pas a la main."
         );
+    }
+}
 
-        // Et la liste des ecarts connus ne doit pas pourrir : un nom qui n'y a
-        // plus sa place — parce que le fichier a ete regenere — doit sortir.
-        let stale: Vec<&&str> = KNOWN_GAPS
+/// Qui peut appeler quoi, demandé au contrôle d'accès de Tauri lui-même, avec
+/// les vrais fichiers `capabilities/` et `permissions/`.
+#[cfg(test)]
+mod command_access {
+    use tauri::ipc::Origin;
+
+    /// Les commandes de `names` que la fenêtre `window` peut appeler.
+    fn allowed<'a>(window: &str, names: &[&'a str]) -> Vec<&'a str> {
+        let mut context: tauri::Context<tauri::Wry> = tauri::generate_context!();
+        let authority = context.runtime_authority_mut();
+        names
             .iter()
-            .filter(|name| !absent.iter().any(|missing| missing.as_str() == **name))
+            .copied()
+            .filter(|name| {
+                authority
+                    .resolve_access(name, window, window, &Origin::Local)
+                    .is_some()
+            })
+            .collect()
+    }
+
+    /// Une commande oubliée dans `permissions/windows.toml` serait refusée à
+    /// l'exécution, chez l'utilisateur.
+    #[test]
+    fn the_main_window_can_call_every_registered_command() {
+        let bindings = super::build_specta_builder()
+            .export_str(
+                specta_typescript::Typescript::default()
+                    .bigint(specta_typescript::BigIntExportBehavior::Number),
+            )
+            .expect("les liaisons TypeScript doivent se rendre");
+        let registered: Vec<&str> = bindings
+            .split("TAURI_INVOKE(\"")
+            .skip(1)
+            .filter_map(|rest| rest.split('"').next())
             .collect();
-        assert!(
-            stale.is_empty(),
-            "ces ecarts connus n'existent plus et doivent quitter KNOWN_GAPS : {stale:?}"
-        );
+        assert!(registered.len() > 200, "{}", registered.len());
+        assert_eq!(allowed("main", &registered), registered);
+    }
+
+    #[test]
+    fn the_small_windows_only_call_what_they_use() {
+        const SENSITIVE: [&str; 6] = [
+            "timetable_import",
+            "set_organization_mode",
+            "change_external_script_path_setting",
+            "delete_model",
+            "sign_in_with_organization",
+            "get_history_entries",
+        ];
+        for window in ["recording_overlay", "selection_bubble", "inconnue"] {
+            assert!(allowed(window, &SENSITIVE).is_empty(), "{window}");
+        }
+        let overlay = ["cancel_operation", "finish_recording", "get_app_settings"];
+        assert_eq!(allowed("recording_overlay", &overlay), overlay);
+        let bubble = [
+            "selection_bubble_replace",
+            "execute_organization_command",
+            "get_app_settings",
+        ];
+        assert_eq!(allowed("selection_bubble", &bubble), bubble);
+        assert!(allowed("selection_bubble", &["finish_recording"]).is_empty());
+        assert!(allowed("recording_overlay", &["selection_bubble_replace"]).is_empty());
     }
 }
 

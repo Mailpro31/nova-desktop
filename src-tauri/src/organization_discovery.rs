@@ -20,6 +20,7 @@
 
 use serde::{Deserialize, Serialize};
 use specta::Type;
+use std::net::{IpAddr, Ipv4Addr};
 use std::time::Duration;
 
 /// Version de contrat comprise par ce poste.
@@ -102,24 +103,26 @@ pub fn service_endpoint_is_allowed(
         return Err("not_a_base_url");
     }
 
+    if trimmed.contains(|c: char| c == '\\' || c.is_whitespace() || c.is_control()) {
+        // Un navigateur lit `\` comme `/` : `https://a.test\.ecole.fr` mène à
+        // `a.test`. Aucune base de service n'en a besoin.
+        return Err("not_a_base_url");
+    }
+
     let lowercase = trimmed.to_ascii_lowercase();
-    let rest = if let Some(rest) = lowercase.strip_prefix("https://") {
-        rest
-    } else if let Some(rest) = lowercase.strip_prefix("http://") {
+    if lowercase.starts_with("http://") {
         if !allow_insecure {
             return Err("scheme_not_https");
         }
-        rest
-    } else {
+    } else if !lowercase.starts_with("https://") {
         // `file://`, `ftp://`, `javascript:`, `data:` et tout le reste.
         return Err("scheme_not_allowed");
-    };
-
-    let host = rest.split(['/', ':']).next().unwrap_or("");
-    if host.is_empty() {
-        return Err("missing_host");
     }
-    if !allow_insecure && is_local_host(host) {
+
+    let Some(host) = endpoint_host(trimmed) else {
+        return Err("missing_host");
+    };
+    if !allow_insecure && is_local_host(&host) {
         // En production, une adresse locale signifie que quelque chose s'est
         // substitué au service : le poste ne doit pas y envoyer sa session.
         return Err("local_host");
@@ -127,21 +130,43 @@ pub fn service_endpoint_is_allowed(
     Ok(())
 }
 
+/// L'hôte que la connexion joindra réellement.
+///
+/// Lu par le même analyseur que `reqwest` : un découpage à la main lisait un
+/// autre hôte que celui qui était contacté (`127.1`, `[::1]`, `2130706433`).
+pub(crate) fn endpoint_host(endpoint: &str) -> Option<String> {
+    let url = reqwest::Url::parse(endpoint.trim())
+        .ok()
+        .filter(|url| matches!(url.scheme(), "https" | "http"))?;
+    let host = url.host_str()?.trim_end_matches('.').to_ascii_lowercase();
+    (!host.is_empty()).then_some(host)
+}
+
 /// L'hôte désigne-t-il la machine elle-même ou son voisinage immédiat ?
-fn is_local_host(host: &str) -> bool {
-    let host = host.trim_start_matches('[').trim_end_matches(']');
-    if host == "localhost" || host.ends_with(".localhost") || host == "::1" {
+///
+/// shortcut: un nom public qui se résout vers une adresse locale passe, à
+/// fermer dans le résolveur de `reqwest` si le poste doit un jour s'en garder.
+pub(crate) fn is_local_host(host: &str) -> bool {
+    if host == "localhost" || host.ends_with(".localhost") {
         return true;
     }
-    let octets: Vec<&str> = host.split('.').collect();
-    if octets.len() == 4 && octets.iter().all(|part| part.parse::<u8>().is_ok()) {
-        let values: Vec<u8> = octets.iter().filter_map(|p| p.parse::<u8>().ok()).collect();
-        return matches!(
-            values.as_slice(),
-            [127, ..] | [10, ..] | [192, 168, ..] | [169, 254, ..]
-        ) || matches!(values.as_slice(), [172, second, ..] if (16..=31).contains(second));
+    match host.trim_matches(['[', ']']).parse::<IpAddr>() {
+        Ok(IpAddr::V4(ip)) => is_local_v4(ip),
+        Ok(IpAddr::V6(ip)) => match ip.to_ipv4_mapped() {
+            Some(ip) => is_local_v4(ip),
+            None => {
+                ip.is_loopback()
+                    || ip.is_unspecified()
+                    || ip.is_unique_local()
+                    || ip.is_unicast_link_local()
+            }
+        },
+        Err(_) => false,
     }
-    false
+}
+
+fn is_local_v4(ip: Ipv4Addr) -> bool {
+    ip.is_loopback() || ip.is_private() || ip.is_link_local() || ip.is_unspecified()
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -191,6 +216,15 @@ pub fn parse_discovery_response(
     })
 }
 
+/// Client des appels de découverte. Il ne suit aucune redirection : l'adresse a
+/// été contrôlée, celle où une réponse renverrait ne l'a pas été.
+pub(crate) fn discovery_client(timeout: Duration) -> reqwest::Result<reqwest::Client> {
+    reqwest::Client::builder()
+        .timeout(timeout)
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+}
+
 /// Résout une organisation en adresse de service.
 ///
 /// L'identifiant part dans le corps plutôt que dans l'URL : il n'est pas
@@ -212,9 +246,7 @@ pub async fn discover_organization(
     service_endpoint_is_allowed(base, allow_insecure_endpoint)
         .map_err(|_| DiscoveryError::ServiceEndpointInvalid)?;
 
-    let client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(15))
-        .build()
+    let client = discovery_client(Duration::from_secs(15))
         .map_err(|_| DiscoveryError::DiscoveryUnavailable)?;
 
     let response = client
@@ -313,6 +345,18 @@ mod tests {
             "https://192.168.1.20",
             "https://172.16.4.4",
             "https://169.254.169.254",
+            // Autres écritures des mêmes adresses.
+            "https://localhost.",
+            "https://127.0.0.1.",
+            "https://127.1",
+            "https://2130706433",
+            "https://0x7f000001",
+            "https://0.0.0.0",
+            "https://[::1]:8443",
+            "https://[::]",
+            "https://[::ffff:127.0.0.1]",
+            "https://[fd00::1]",
+            "https://[fe80::1]",
         ] {
             assert_eq!(
                 service_endpoint_is_allowed(endpoint, false),
@@ -323,10 +367,26 @@ mod tests {
     }
 
     #[test]
+    fn an_address_read_differently_by_a_browser_is_refused() {
+        for endpoint in [
+            r"https://ailleurs.test\.ecole.fr",
+            r"https:\\ailleurs.test",
+            "https://nova.exemple.fr/a b",
+            "https://nova.exemple\t.fr",
+        ] {
+            assert!(
+                service_endpoint_is_allowed(endpoint, false).is_err(),
+                "{endpoint}"
+            );
+        }
+    }
+
+    #[test]
     fn a_public_address_that_merely_looks_private_is_accepted() {
         // 172.32 est publique : la plage privée s'arrête à 172.31.
         assert!(service_endpoint_is_allowed("https://172.32.0.1", false).is_ok());
         assert!(service_endpoint_is_allowed("https://11.0.0.1", false).is_ok());
+        assert!(service_endpoint_is_allowed("https://[2606:4700::1111]", false).is_ok());
     }
 
     // ── Lecture d'une réponse ───────────────────────────────────────────
