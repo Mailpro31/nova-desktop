@@ -16,6 +16,12 @@ const MAX_DETECTION_GAIN: f32 = 10.0;
 /// Oubli de la crête par trame de 30 ms : un bip au début ne doit pas faire
 /// passer pour forte la voix faible qui suit.
 const PEAK_DECAY: f32 = 0.95;
+/// Une fois l'élève entendu, son niveau reste la référence : sinon le gain
+/// montait pendant ses pauses et gardait les voix des voisins (simulé le 26/12 :
+/// jusqu'à 13,9 s sur 14 s de pause, contre 4,4 s).
+/// shortcut: des voisins presque aussi forts que l'élève passent encore, comme
+/// avant ; reconnaître le locuteur si les classes s'en plaignent.
+const PEAK_DECAY_AFTER_SPEECH: f32 = 0.999;
 
 /// Écart entre la limite pour entrer dans la parole et celle pour en sortir.
 /// Avec une seule limite, une voix faible ou hachée tombait dessous au milieu
@@ -25,9 +31,14 @@ const EXIT_MARGIN: f32 = 0.15;
 /// Gain appliqué à la seule copie que lit le détecteur. Sur une voix très
 /// faible dans un peu de bruit, Silero manquait jusqu'à 7 s de début de dictée,
 /// et tout était reconnu une fois amplifié (mesuré le 26/12).
-fn detection_gain(peak: &mut f32, frame: &[f32]) -> f32 {
+fn detection_gain(peak: &mut f32, heard: bool, frame: &[f32]) -> f32 {
+    let decay = if heard {
+        PEAK_DECAY_AFTER_SPEECH
+    } else {
+        PEAK_DECAY
+    };
     let loudest = frame.iter().fold(0.0_f32, |max, s| max.max(s.abs()));
-    *peak = loudest.max(*peak * PEAK_DECAY);
+    *peak = loudest.max(*peak * decay);
     (TARGET_PEAK / peak.max(f32::EPSILON)).clamp(1.0, MAX_DETECTION_GAIN)
 }
 
@@ -44,6 +55,8 @@ pub struct SileroVad {
     threshold: f32,
     peak: f32,
     in_speech: bool,
+    /// La parole a déjà été reconnue dans cette dictée.
+    heard: bool,
 }
 
 impl SileroVad {
@@ -58,6 +71,7 @@ impl SileroVad {
             threshold,
             peak: 0.0,
             in_speech: false,
+            heard: false,
         })
     }
 }
@@ -71,7 +85,7 @@ impl VoiceActivityDetector for SileroVad {
             );
         }
 
-        let gain = detection_gain(&mut self.peak, frame);
+        let gain = detection_gain(&mut self.peak, self.heard, frame);
         let heard: Vec<f32> = frame.iter().map(|s| s * gain).collect();
         let result = self
             .engine
@@ -87,6 +101,7 @@ impl VoiceActivityDetector for SileroVad {
 
     fn set_in_speech(&mut self, in_speech: bool) {
         self.in_speech = in_speech;
+        self.heard |= in_speech;
     }
 
     fn reset(&mut self) {
@@ -95,6 +110,7 @@ impl VoiceActivityDetector for SileroVad {
         self.engine.reset();
         self.peak = 0.0;
         self.in_speech = false;
+        self.heard = false;
     }
 }
 
@@ -104,17 +120,32 @@ mod tests {
 
     #[test]
     fn a_faint_voice_is_amplified_and_a_normal_one_is_not() {
-        assert_eq!(detection_gain(&mut 0.0, &[0.005; 480]), MAX_DETECTION_GAIN);
-        assert_eq!(detection_gain(&mut 0.0, &[0.3; 480]), 1.0);
-        assert_eq!(detection_gain(&mut 0.0, &[0.0; 480]), MAX_DETECTION_GAIN);
+        assert_eq!(
+            detection_gain(&mut 0.0, false, &[0.005; 480]),
+            MAX_DETECTION_GAIN
+        );
+        assert_eq!(detection_gain(&mut 0.0, false, &[0.3; 480]), 1.0);
+        assert_eq!(
+            detection_gain(&mut 0.0, false, &[0.0; 480]),
+            MAX_DETECTION_GAIN
+        );
     }
 
     #[test]
     fn a_beep_does_not_hide_the_faint_voice_that_follows() {
         let mut peak = 0.0;
-        assert_eq!(detection_gain(&mut peak, &[0.5; 480]), 1.0);
+        assert_eq!(detection_gain(&mut peak, false, &[0.5; 480]), 1.0);
         // Trois secondes plus tard, la voix faible est amplifiée.
-        let gain = (0..100).fold(1.0, |_, _| detection_gain(&mut peak, &[0.005; 480]));
+        let gain = (0..100).fold(1.0, |_, _| detection_gain(&mut peak, false, &[0.005; 480]));
         assert_eq!(gain, MAX_DETECTION_GAIN);
+    }
+
+    #[test]
+    fn a_pause_does_not_amplify_the_neighbours() {
+        let mut peak = 0.0;
+        detection_gain(&mut peak, true, &[0.3; 480]);
+        // Dix secondes de pause, avec des voisins au loin.
+        let gain = (0..333).fold(1.0, |_, _| detection_gain(&mut peak, true, &[0.005; 480]));
+        assert_eq!(gain, 1.0);
     }
 }
