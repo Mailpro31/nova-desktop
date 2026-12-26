@@ -170,6 +170,17 @@ impl AudioRecorder {
         self
     }
 
+    /// Interroge le micro par défaut sans l'ouvrir (aucun voyant, aucun son
+    /// capté) : Windows charge ses composants audio avant la première dictée.
+    pub fn warm_up(&self) -> Result<(), Box<dyn std::error::Error>> {
+        let device = crate::audio_toolkit::get_cpal_host()
+            .default_input_device()
+            .ok_or_else(|| Error::new(std::io::ErrorKind::NotFound, "No input device found"))?;
+        let config = AudioRecorder::get_preferred_config(&device)?;
+        *self.config_cache.lock().unwrap() = Some((device.name()?, config));
+        Ok(())
+    }
+
     pub fn open(&mut self, device: Option<Device>) -> Result<(), Box<dyn std::error::Error>> {
         if self.worker_handle.is_some() {
             return Ok(()); // already open
