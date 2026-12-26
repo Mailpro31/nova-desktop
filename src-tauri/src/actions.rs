@@ -981,6 +981,31 @@ fn accept_rewrite(
     }
 }
 
+/// Efface l'enregistrement si la dictée se termine sans entrer dans
+/// l'historique : annulée, son audio restait sur le disque pour toujours.
+struct UnsavedRecording(Option<std::path::PathBuf>);
+
+impl UnsavedRecording {
+    /// L'historique prend le fichier en charge.
+    fn keep(&mut self) {
+        self.0 = None;
+    }
+}
+
+impl Drop for UnsavedRecording {
+    fn drop(&mut self) {
+        let Some(path) = self.0.take() else { return };
+        if let Err(e) = std::fs::remove_file(&path) {
+            if e.kind() != std::io::ErrorKind::NotFound {
+                error!(
+                    "Failed to delete the recording of a dropped dictation: {}",
+                    e
+                );
+            }
+        }
+    }
+}
+
 async fn complete_unless_cancelled<F, C>(operation: F, is_cancelled: C) -> Option<F::Output>
 where
     F: Future,
@@ -2462,6 +2487,7 @@ impl ShortcutAction for TranscribeAction {
                     let file_name = format!("nova-{}.wav", chrono::Utc::now().timestamp());
                     let wav_path = hm.recordings_dir().join(&file_name);
                     let wav_path_for_verify = wav_path.clone();
+                    let mut unsaved_recording = UnsavedRecording(Some(wav_path.clone()));
                     let samples_for_wav = samples.clone();
                     let wav_handle = tauri::async_runtime::spawn_blocking(move || {
                         crate::audio_toolkit::save_wav_file(&wav_path, &samples_for_wav)
@@ -2822,6 +2848,7 @@ impl ShortcutAction for TranscribeAction {
 
                             // Save to history if WAV was saved
                             if wav_saved {
+                                unsaved_recording.keep();
                                 if let Err(err) = hm.save_entry(
                                     file_name,
                                     transcription,
@@ -2930,6 +2957,7 @@ impl ShortcutAction for TranscribeAction {
                             let _ = ah.emit("transcription-error", err.to_string());
                             // Save entry with empty text so user can retry
                             if wav_saved {
+                                unsaved_recording.keep();
                                 if let Err(save_err) = hm.save_entry(
                                     file_name,
                                     String::new(),
@@ -3051,7 +3079,7 @@ mod tests {
         is_blank_transcription, local_primary_timeout, local_rewrite_allowed,
         protect_custom_variables, protect_lexicon, replace_keyword_ci, resolve_variable_tokens,
         restore_lexicon, should_use_streaming_overlay, substitute_personal_values,
-        temperature_for_style, validate_rewrite, with_language_hint,
+        temperature_for_style, validate_rewrite, with_language_hint, UnsavedRecording,
     };
     use crate::settings::CustomVariable;
     use crate::settings::OverlayStyle;
@@ -3828,6 +3856,23 @@ mod tests {
         ));
 
         assert_eq!(result, Some("done"));
+    }
+
+    #[test]
+    fn a_dropped_dictation_erases_its_recording_and_a_saved_one_keeps_it() {
+        let dir = tempfile::tempdir().expect("temp dir");
+        let cancelled = dir.path().join("cancelled.wav");
+        let saved = dir.path().join("saved.wav");
+        std::fs::write(&cancelled, b"wav").expect("write wav");
+        std::fs::write(&saved, b"wav").expect("write wav");
+
+        drop(UnsavedRecording(Some(cancelled.clone())));
+        let mut recording = UnsavedRecording(Some(saved.clone()));
+        recording.keep();
+        drop(recording);
+
+        assert!(!cancelled.exists());
+        assert!(saved.exists());
     }
 
     #[test]
