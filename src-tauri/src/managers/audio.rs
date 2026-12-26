@@ -388,6 +388,19 @@ impl AudioRecordingManager {
         Ok(())
     }
 
+    /// Prépare la première dictée au démarrage de l'app, sans ouvrir le micro :
+    /// le filtre de voix mettait jusqu'à 1,2 s à se charger, pendant que l'élève
+    /// parlait déjà.
+    pub fn warm_up(&self) -> Result<(), anyhow::Error> {
+        let started = Instant::now();
+        self.preload_vad()?;
+        if let Some(rec) = self.recorder.lock().unwrap().as_ref() {
+            rec.warm_up().map_err(|e| anyhow::anyhow!("{e}"))?;
+        }
+        debug!("Microphone warmed up in {:?}", started.elapsed());
+        Ok(())
+    }
+
     pub fn start_microphone_stream(&self) -> Result<(), anyhow::Error> {
         let mut open_flag = self.is_open.lock().unwrap();
         if *open_flag {

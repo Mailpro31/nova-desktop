@@ -2219,9 +2219,19 @@ impl ShortcutAction for TranscribeAction {
         // doesn't stream (or whose capability is not known yet) gets the compact
         // pill instead of an oversized transparent live window.
         let overlay_started = Instant::now();
+        // Windows met souvent plus d'une demi-seconde à ouvrir le micro : la
+        // bulle ne dit « j'écoute » qu'une fois la capture commencée.
+        let reveal_once_capturing = !is_always_on
+            && !needs_model_warmup
+            && match settings.overlay_style {
+                OverlayStyle::Live => !live_text,
+                OverlayStyle::Minimal => true,
+                OverlayStyle::None => false,
+            };
         match settings.overlay_style {
             _ if needs_model_warmup => show_preparing_overlay(app),
             OverlayStyle::Live if live_text => utils::show_streaming_overlay(app),
+            _ if reveal_once_capturing => show_preparing_overlay(app),
             OverlayStyle::Live | OverlayStyle::Minimal => show_recording_overlay(app),
             OverlayStyle::None => {} // show_overlay_state no-ops on None anyway
         }
@@ -2261,6 +2271,9 @@ impl ShortcutAction for TranscribeAction {
             match rm.try_start_recording(&binding_id, vad_policy) {
                 Ok(()) => {
                     debug!("Recording started in {:?}", recording_start_time.elapsed());
+                    if reveal_once_capturing {
+                        show_recording_overlay(app);
+                    }
                     // Small delay to ensure microphone stream is active
                     let app_clone = app.clone();
                     let rm_clone = Arc::clone(&rm);
