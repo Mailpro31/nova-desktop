@@ -705,6 +705,10 @@ const AUDIO_KEPT_SECONDS: i64 = 7 * 24 * 60 * 60;
 /// fermeture n'a pas de ligne dans l'historique. Rend le nombre de fichiers supprimés.
 fn delete_audio_before(recordings_dir: &Path, cutoff: i64) -> Result<usize> {
     let mut removed = 0;
+    // Sans dossier, rien à effacer : la suite du nettoyage doit passer.
+    if !recordings_dir.exists() {
+        return Ok(removed);
+    }
     for file in fs::read_dir(recordings_dir)? {
         let path = file?.path();
         let recorded_at = path
@@ -772,6 +776,10 @@ mod tests {
         assert!(!dir.path().join("nova-200.wav").exists());
         assert!(dir.path().join("handy-900.wav").exists());
         assert!(dir.path().join("cours.wav").exists());
+        assert_eq!(
+            delete_audio_before(&dir.path().join("absent"), 500).expect("no folder"),
+            0
+        );
         let texts: i64 = conn
             .query_row("SELECT COUNT(*) FROM transcription_history", [], |row| {
                 row.get(0)

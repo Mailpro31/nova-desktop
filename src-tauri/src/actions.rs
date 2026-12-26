@@ -994,6 +994,11 @@ impl UnsavedRecording {
 
 impl Drop for UnsavedRecording {
     fn drop(&mut self) {
+        // Une panne n'est pas une annulation : l'audio est alors tout ce qu'il
+        // reste de la dictée, et la règle des 7 jours le prendra.
+        if std::thread::panicking() {
+            return;
+        }
         let Some(path) = self.0.take() else { return };
         if let Err(e) = std::fs::remove_file(&path) {
             if e.kind() != std::io::ErrorKind::NotFound {
@@ -3871,8 +3876,18 @@ mod tests {
         recording.keep();
         drop(recording);
 
+        let crashed = dir.path().join("crashed.wav");
+        std::fs::write(&crashed, b"wav").expect("write wav");
+        let recording = UnsavedRecording(Some(crashed.clone()));
+        let crash = std::panic::catch_unwind(move || {
+            let _recording = recording;
+            panic!("panne avant l'historique");
+        });
+
         assert!(!cancelled.exists());
         assert!(saved.exists());
+        assert!(crash.is_err());
+        assert!(crashed.exists());
     }
 
     #[test]
