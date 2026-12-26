@@ -1922,6 +1922,12 @@
       "listen": "Слушане на пример"
     },
     "theme": "Тема",
+    "motion": {
+      "title": "Анимации",
+      "full": "Винаги",
+      "reduced": "Намалени",
+      "windowsOff": "Анимациите в Windows са изключени, затова и в Nova."
+    },
     "bubble": {
       "title": "Балонче на Nova",
       "hidden": "Скрито",

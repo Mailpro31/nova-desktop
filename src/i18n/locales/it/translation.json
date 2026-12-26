@@ -1922,6 +1922,12 @@
       "listen": "Ascolta un esempio"
     },
     "theme": "Tema",
+    "motion": {
+      "title": "Animazioni",
+      "full": "Sempre",
+      "reduced": "Ridotte",
+      "windowsOff": "Windows ha le animazioni disattivate, quindi anche Nova."
+    },
     "bubble": {
       "title": "Bolla di Nova",
       "hidden": "Nascosta",

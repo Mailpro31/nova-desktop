@@ -1922,6 +1922,12 @@
       "listen": "الاستماع إلى مثال"
     },
     "theme": "المظهر",
+    "motion": {
+      "title": "الحركات",
+      "full": "دائمًا",
+      "reduced": "مخفّفة",
+      "windowsOff": "الحركات متوقفة في Windows، لذلك يوقفها Nova أيضًا."
+    },
     "bubble": {
       "title": "فقاعة Nova",
       "hidden": "مخفية",

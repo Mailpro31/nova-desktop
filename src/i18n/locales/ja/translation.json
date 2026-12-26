@@ -1922,6 +1922,12 @@
       "listen": "例文を聴く"
     },
     "theme": "テーマ",
+    "motion": {
+      "title": "アニメーション",
+      "full": "常にオン",
+      "reduced": "控えめ",
+      "windowsOff": "Windows のアニメーションがオフのため、Nova でもオフになっています。"
+    },
     "bubble": {
       "title": "Novaバブル",
       "hidden": "非表示",

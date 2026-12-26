@@ -1922,6 +1922,12 @@
       "listen": "試聽範例"
     },
     "theme": "主題",
+    "motion": {
+      "title": "動畫",
+      "full": "一律開啟",
+      "reduced": "減少",
+      "windowsOff": "Windows 已關閉動畫，因此 Nova 也會關閉。"
+    },
     "bubble": {
       "title": "Nova 氣泡",
       "hidden": "隱藏",

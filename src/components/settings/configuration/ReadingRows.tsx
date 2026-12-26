@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import {
   MessageSquare,
+  Sparkles,
   Palette,
   TextSelect,
   Volume2,
@@ -24,11 +25,13 @@ import { nameOfApp, useAppChoices } from "@/lib/appChoices";
 import { getOrbThemeId, ORB_THEMES, setOrbThemeId } from "@/lib/orbTheme";
 import {
   loadReadingComfort,
+  MOTIONS,
   READING_COMFORT_EVENT,
   READING_FONTS,
   saveReadingComfort,
   SPACINGS,
   SPEECH_RATES,
+  systemReducesMotion,
   TEXT_SIZES,
   type ReadingComfort,
 } from "@/lib/readingComfort";
@@ -160,6 +163,40 @@ export const ThemeRow: React.FC = () => {
         onChange={(theme) => {
           applyTheme(theme);
           void updateSetting("theme", theme);
+        }}
+      />
+    </Row>
+  );
+};
+
+/** Les animations de Nova, même quand Windows a coupé les siennes. */
+export const MotionRow: React.FC = () => {
+  const { t } = useTranslation();
+  const [motion, setMotion] = useState(() => loadReadingComfort().motion);
+  return (
+    <Row
+      icon={Sparkles}
+      title={t("settingsPage.motion.title")}
+      hint={
+        motion === "system" && systemReducesMotion()
+          ? t("settingsPage.motion.windowsOff")
+          : undefined
+      }
+    >
+      <Segment
+        label={t("settingsPage.motion.title")}
+        options={MOTIONS.map((value) => ({
+          value,
+          label: t(
+            value === "system"
+              ? "theme.options.system"
+              : `settingsPage.motion.${value}`,
+          ),
+        }))}
+        value={motion}
+        onChange={(value) => {
+          setMotion(value);
+          saveReadingComfort({ ...loadReadingComfort(), motion: value });
         }}
       />
     </Row>

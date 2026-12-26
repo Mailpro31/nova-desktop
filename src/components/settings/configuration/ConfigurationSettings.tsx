@@ -11,7 +11,7 @@ import { MicrophoneRow } from "../MicrophoneRow";
 import { OrganizationConnectionSettings } from "../organization/OrganizationConnectionSettings";
 import { AboutRow } from "./AboutRow";
 import { ShortcutRow, SoundRow, VoiceRow } from "./DictationRows";
-import { BubbleRow, ReadingRow, ThemeRow } from "./ReadingRows";
+import { BubbleRow, MotionRow, ReadingRow, ThemeRow } from "./ReadingRows";
 
 /**
  * Tous les réglages sur une page : une ligne dit ce qui est réglé, et s'ouvre
@@ -34,6 +34,7 @@ export const ConfigurationSettings: React.FC = () => {
       <Card>
         <ReadingRow />
         <ThemeRow />
+        <MotionRow />
         <BubbleRow />
       </Card>
       <SectionLabel>{t("settingsPage.groups.nova")}</SectionLabel>

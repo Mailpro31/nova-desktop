@@ -1922,6 +1922,12 @@
       "listen": "Poslechnout si příklad"
     },
     "theme": "Motiv",
+    "motion": {
+      "title": "Animace",
+      "full": "Vždy",
+      "reduced": "Omezené",
+      "windowsOff": "Windows má animace vypnuté, proto je vypíná i Nova."
+    },
     "bubble": {
       "title": "Bublina Nova",
       "hidden": "Skrytá",

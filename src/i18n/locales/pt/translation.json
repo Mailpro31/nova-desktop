@@ -1922,6 +1922,12 @@
       "listen": "Ouvir um exemplo"
     },
     "theme": "Tema",
+    "motion": {
+      "title": "Animações",
+      "full": "Sempre",
+      "reduced": "Reduzidas",
+      "windowsOff": "O Windows está com as animações desativadas, por isso o Nova também."
+    },
     "bubble": {
       "title": "Bolha do Nova",
       "hidden": "Oculta",

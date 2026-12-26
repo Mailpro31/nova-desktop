@@ -1922,6 +1922,12 @@
       "listen": "Lyssna på ett exempel"
     },
     "theme": "Tema",
+    "motion": {
+      "title": "Animationer",
+      "full": "Alltid",
+      "reduced": "Minskade",
+      "windowsOff": "Animationer är avstängda i Windows, så även i Nova."
+    },
     "bubble": {
       "title": "Nova-bubbla",
       "hidden": "Dold",

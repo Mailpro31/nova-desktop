@@ -10,7 +10,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     // contrôle fixe. Le texte d'un champ est du corps, pas du gras.
     const baseClasses =
       "text-sm font-normal text-text bg-inset border border-hairline rounded-control text-start text-ellipsis " +
-      "placeholder:text-text-secondary transition-colors duration-[120ms]";
+      "placeholder:text-text-secondary nova-field";
 
     const interactiveClasses = disabled
       ? "opacity-40 cursor-not-allowed"

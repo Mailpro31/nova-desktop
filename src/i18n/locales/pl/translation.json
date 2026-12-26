@@ -1922,6 +1922,12 @@
       "listen": "Posłuchaj przykładu"
     },
     "theme": "Motyw",
+    "motion": {
+      "title": "Animacje",
+      "full": "Zawsze",
+      "reduced": "Ograniczone",
+      "windowsOff": "Animacje w Windows są wyłączone, więc w Nova też."
+    },
     "bubble": {
       "title": "Dymek Nova",
       "hidden": "Ukryty",

@@ -1922,6 +1922,12 @@
       "listen": "उदाहरण सुन्नुहोस्"
     },
     "theme": "थिम",
+    "motion": {
+      "title": "एनिमेसन",
+      "full": "सधैँ",
+      "reduced": "कम",
+      "windowsOff": "Windows मा एनिमेसन बन्द छ, त्यसैले Nova मा पनि बन्द छ।"
+    },
     "bubble": {
       "title": "Nova बबल",
       "hidden": "लुकाइएको",

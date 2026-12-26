@@ -1922,6 +1922,12 @@
       "listen": "Voorbeeld beluisteren"
     },
     "theme": "Thema",
+    "motion": {
+      "title": "Animaties",
+      "full": "Altijd",
+      "reduced": "Beperkt",
+      "windowsOff": "Animaties staan uit in Windows, dus ook in Nova."
+    },
     "bubble": {
       "title": "Nova-bubbel",
       "hidden": "Verborgen",

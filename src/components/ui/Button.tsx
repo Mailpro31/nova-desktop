@@ -21,7 +21,7 @@ export const Button: React.FC<ButtonProps> = ({
   // Pilule de verre ; l'appui enfonce le bouton, le ressort le relâche.
   const baseClasses =
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-[610] rounded-full cursor-pointer " +
-    "nova-press " +
+    "nova-press nova-icons " +
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
     "disabled:pointer-events-none disabled:opacity-40 disabled:cursor-not-allowed";
 
@@ -29,12 +29,12 @@ export const Button: React.FC<ButtonProps> = ({
   // les surfaces et les filets, jamais sur une couleur propre.
   const variantClasses = {
     primary:
-      "text-on-accent bg-accent shadow-[inset_0_1px_0_rgba(255,255,255,.45),0_10px_20px_-10px_var(--color-accent)] hover:bg-accent-hover",
+      "nova-swell nova-sheen text-on-accent bg-accent shadow-[inset_0_1px_0_rgba(255,255,255,.45),0_10px_20px_-10px_var(--color-accent)] hover:bg-accent-hover",
     "primary-soft": "text-accent bg-accent/10 hover:bg-accent/18",
     secondary:
-      "text-text bg-inset shadow-[inset_0_0_0_1px_var(--color-edge),0_6px_14px_-9px_var(--color-shade)] hover:bg-hover",
+      "nova-swell text-text bg-inset shadow-[inset_0_0_0_1px_var(--color-edge),0_6px_14px_-9px_var(--color-shade)] hover:bg-hover",
     danger:
-      "text-on-accent bg-danger hover:bg-danger/85 focus-visible:outline-danger",
+      "nova-swell nova-sheen text-on-accent bg-danger hover:bg-danger/85 focus-visible:outline-danger",
     "danger-ghost":
       "text-danger hover:bg-danger/10 active:bg-danger/15 focus-visible:outline-danger",
     ghost: "text-current hover:bg-hover",

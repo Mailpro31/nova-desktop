@@ -1922,6 +1922,12 @@
       "listen": "Bir örnek dinle"
     },
     "theme": "Tema",
+    "motion": {
+      "title": "Animasyonlar",
+      "full": "Her zaman",
+      "reduced": "Azaltılmış",
+      "windowsOff": "Windows animasyonları kapalı, bu yüzden Nova da kapatıyor."
+    },
     "bubble": {
       "title": "Nova balonu",
       "hidden": "Gizli",
