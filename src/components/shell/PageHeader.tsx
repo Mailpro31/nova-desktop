@@ -26,16 +26,19 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 mb-[24px]">
     <div className="min-w-0 flex-[1_1_220px]">
       <h1 className="text-[32px] font-[640] leading-[1.15] tracking-[-0.03em] text-text">
-        {/* Le titre se pose mot après mot, puis le sous-titre. */}
-        {title.split(/(\s+)/).map((word, index) => (
-          <span
-            key={index}
-            className="nova-rise inline-block whitespace-pre"
-            style={{ "--i": index } as React.CSSProperties}
-          >
-            {word}
-          </span>
-        ))}
+        {/* Le titre se pose mot après mot, puis le sous-titre. `bdi` : un titre
+            en lettres latines garde son ordre dans une interface arabe. */}
+        <bdi>
+          {title.split(/(\s+)/).map((word, index) => (
+            <span
+              key={index}
+              className="nova-rise inline-block whitespace-pre"
+              style={{ "--i": index } as React.CSSProperties}
+            >
+              {word}
+            </span>
+          ))}
+        </bdi>
       </h1>
       {description && (
         <p
