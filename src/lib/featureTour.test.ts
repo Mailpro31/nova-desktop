@@ -106,10 +106,9 @@ describe("visite filtrée par les sections visibles", () => {
     ]);
   });
 
-  it("les capacités fermées retirent leurs cartes (Réunion jamais montrée)", () => {
+  it("les capacités fermées retirent leurs cartes", () => {
     const fermees = {
       learning: false,
-      meeting: false,
       engineeringNotes: false,
       writingStyles: true,
       prompts: false,
@@ -121,7 +120,7 @@ describe("visite filtrée par les sections visibles", () => {
       ...new Set(TOUR_CARDS.map((c) => c.section!).filter(Boolean)),
     ];
     const cartes = ids((s) => sectionOpen(s as never, fermees));
-    for (const absent of ["meeting", "learn", "notes", "prompts", "aiSkills"])
+    for (const absent of ["learn", "notes", "prompts", "aiSkills"])
       expect(cartes).not.toContain(absent);
     expect(toutes.length).toBeGreaterThan(0);
   });

@@ -15,7 +15,6 @@ import {
   Settings,
   Sparkles,
   Palette,
-  Users,
   Wand2,
 } from "@/components/icons/iconsax";
 import HandyHand from "./icons/HandyHand";
@@ -67,11 +66,6 @@ const HistorySettings = lazy(() =>
 const StructuredNotesSettings = lazy(() =>
   import("./settings/notes/StructuredNotesSettings").then((module) => ({
     default: module.StructuredNotesSettings,
-  })),
-);
-const MeetingSettings = lazy(() =>
-  import("./settings/meeting/MeetingSettings").then((module) => ({
-    default: module.MeetingSettings,
   })),
 );
 const OrganizationAiSkills = lazy(() =>
@@ -200,17 +194,6 @@ export const SECTIONS_CONFIG = {
     component: StructuredNotesSettings,
     enabled: always,
   },
-  meeting: {
-    // Mode réunion : capture des autres participants, puis compte rendu.
-    // Débloqué pour toute organisation côté Rust — `organization_unlocks()`
-    // rend `true` avant tout contrôle de palier. L'entrée manquait pourtant
-    // dans la liste ci-dessous, si bien qu'aucun écran ne menait au moteur.
-    labelKey: "sidebar.meeting",
-    campusLabelKey: undefined,
-    icon: Users,
-    component: MeetingSettings,
-    enabled: always,
-  },
   organization: {
     labelKey: "sidebar.organization",
     campusLabelKey: undefined,
@@ -267,7 +250,7 @@ export const SECTIONS_CONFIG = {
 // `enabled`, ce qui retire « Learn » a une organisation qui n'est pas un
 // etablissement sans qu'une seconde liste ait a etre tenue a jour.
 // Cinq pages, une tâche par page (menu choisi par Sash le 23/12). Lecteur,
-// Apprendre, AI Skills, Nova Commands, Prompts, Notes et Réunion restent
+// Apprendre, AI Skills, Nova Commands, Prompts et Notes restent
 // déclarés plus haut, mais ne sont plus proposés : les remettre dans cette
 // liste suffit à les rouvrir.
 const ORGANIZATION_PRIMARY: SidebarSection[] = [

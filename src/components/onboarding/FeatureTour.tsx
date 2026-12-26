@@ -12,7 +12,6 @@ import {
   NotebookPen,
   Pencil,
   Sparkles,
-  Users,
   Wand2,
   type IconType,
 } from "@/components/icons/iconsax";
@@ -36,7 +35,6 @@ const ICONS: Record<string, IconType> = {
   courseNotes: NotebookPen,
   notes: NotebookPen,
   prompts: MessageSquareText,
-  meeting: Users,
   learn: GraduationCap,
   history: History,
   connections: Link2,

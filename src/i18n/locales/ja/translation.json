@@ -10,7 +10,6 @@
     "models": "パフォーマンス",
     "postProcessing": "スタイル",
     "styles": "スタイル",
-    "meeting": "会議",
     "personalization": "パーソナライズ",
     "history": "履歴",
     "prompts": "プロンプト",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "無視",
     "added": "「{{term}}」を辞書に追加しました。"
-  },
-  "meeting": {
-    "title": "会議モード",
-    "description": "会議を文書のレポートにします。Nova はあなたのマイクとほかの参加者の音声を取り込み、あなたの発言と相手の発言を分けた要約を作成します。",
-    "start": "会議を開始",
-    "starting": "開始しています…",
-    "finish": "終了",
-    "finishing": "終了しています…",
-    "capturing": "{{app}} をキャプチャ中",
-    "capturingHint": "Nova がこの会議を記録しています。終了するとレポートが作成されます。",
-    "speakerYou": "You",
-    "speakerOthers": "ほかの参加者",
-    "reportTitle": "会議レポート",
-    "reportMeta": "文字起こし済み {{transcribed}} 件、スキップ {{skipped}} 件",
-    "reportEmpty": "何もキャプチャされませんでした。会議中に誰の声も聞こえませんでした。",
-    "reportNotTranscribed": "Nova は音声をキャプチャしましたが、文字起こしできませんでした。モデルがダウンロード済みで、実際に誰かが話していたことを確認してから、もう一度お試しください。",
-    "showTranscript": "元の文字起こしを表示",
-    "consent": {
-      "title": "開始する前に",
-      "subtitle": "これは会議のほかの参加者に関わることです。",
-      "body": "開始すると、検出された会議アプリが前面にある間、Nova はあなたの声だけでなくほかの参加者の声も録音します。所在地によっては、事前に参加者へ知らせることが法律で求められる場合があります。Nova がこれを代わりに行うことはできません。",
-      "checkbox": "記録する会議の前に、毎回ほかの参加者に知らせます。",
-      "cancel": "キャンセル",
-      "confirm": "キャプチャを開始"
-    },
-    "errors": {
-      "no_meeting_app": "前面に会議アプリがありません。会議を開き、そのウィンドウをアクティブにしたまま、もう一度開始してください。",
-      "already_running": "すでに会議をキャプチャしています。",
-      "no_active_meeting": "現在キャプチャ中の会議はありません。",
-      "unavailable": "この PC では単一アプリの音声をキャプチャできません。Windows 10 バージョン 2004 以降が必要です。",
-      "no_audio": "ストリームは開きましたが、音声がありません。この PC で会議の音声が再生されているか確認してください。",
-      "stream_error": "キャプチャが予期せず停止しました。",
-      "requires_ultra": "会議モードには Nova Ultra が必要です。",
-      "internal": "会議を開始できませんでした。"
-    },
-    "noApp": "会議アプリが検出されません。会議（Zoom、Teams、Google Meet など）を開いてから更新してください。",
-    "pickApp": "キャプチャする会議を選んでください。",
-    "oneApp": "{{app}} をキャプチャする準備ができました。",
-    "refresh": "更新",
-    "newMeeting": "新しい会議"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

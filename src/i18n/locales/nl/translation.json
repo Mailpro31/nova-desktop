@@ -10,7 +10,6 @@
     "models": "Prestaties",
     "postProcessing": "Stijlen",
     "styles": "Stijlen",
-    "meeting": "Vergadering",
     "personalization": "Personalisatie",
     "history": "Geschiedenis",
     "prompts": "Prompts",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Negeren",
     "added": "“{{term}}” is toegevoegd aan uw lexicon."
-  },
-  "meeting": {
-    "title": "Vergadermodus",
-    "description": "Maak van een vergadering een schriftelijk verslag. Nova neemt uw microfoon en het geluid van de andere deelnemers op en maakt daarna een samenvatting die scheidt wat u zei en wat zij zeiden.",
-    "start": "Vergadering starten",
-    "starting": "Bezig met starten…",
-    "finish": "Afronden",
-    "finishing": "Bezig met afronden…",
-    "capturing": "{{app}} wordt opgenomen",
-    "capturingHint": "Nova neemt deze vergadering op. Rond af om het verslag te krijgen.",
-    "speakerYou": "You",
-    "speakerOthers": "Anderen",
-    "reportTitle": "Vergaderverslag",
-    "reportMeta": "{{transcribed}} fragmenten getranscribeerd, {{skipped}} overgeslagen",
-    "reportEmpty": "Er is niets opgenomen — tijdens de vergadering was niemand te horen.",
-    "reportNotTranscribed": "Nova heeft geluid opgenomen maar kon het niet transcriberen. Controleer of uw model is gedownload en of er echt iemand sprak, en probeer het opnieuw.",
-    "showTranscript": "Ruwe transcriptie tonen",
-    "consent": {
-      "title": "Voordat u begint",
-      "subtitle": "Dit gaat over de andere mensen in uw vergadering.",
-      "body": "Na het starten neemt Nova ook de stemmen van de andere deelnemers op — niet alleen die van u — zolang de gedetecteerde vergaderapp op de voorgrond staat. Afhankelijk van waar u bent, kan de wet vereisen dat u hen eerst op de hoogte brengt. Nova kan dit niet voor u doen.",
-      "checkbox": "Ik breng de andere deelnemers vóór elke opgenomen vergadering op de hoogte.",
-      "cancel": "Annuleren",
-      "confirm": "Opname starten"
-    },
-    "errors": {
-      "no_meeting_app": "Geen vergaderapp op de voorgrond. Open uw vergadering, houd het venster actief en start opnieuw.",
-      "already_running": "Er wordt al een vergadering opgenomen.",
-      "no_active_meeting": "Er wordt momenteel geen vergadering opgenomen.",
-      "unavailable": "Deze computer kan het geluid van één app niet opnemen. Windows 10 versie 2004 of nieuwer is vereist.",
-      "no_audio": "De stream is geopend maar geeft geen geluid. Controleer of de vergadering geluid afspeelt op deze computer.",
-      "stream_error": "De opname is onverwacht gestopt.",
-      "requires_ultra": "Vergadermodus vereist Nova Ultra.",
-      "internal": "De vergadering kon niet worden gestart."
-    },
-    "noApp": "Geen vergaderapp gevonden. Open uw vergadering (Zoom, Teams, Google Meet…) en vernieuw daarna.",
-    "pickApp": "Kies welke vergadering u wilt opnemen.",
-    "oneApp": "Klaar om {{app}} op te nemen.",
-    "refresh": "Vernieuwen",
-    "newMeeting": "Nieuwe vergadering"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

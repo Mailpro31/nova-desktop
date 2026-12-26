@@ -82,7 +82,7 @@ describe("navigation", () => {
       sidebar.indexOf("\n  prompts: {"),
     );
     expect(sidebar.indexOf("\n  notes: {")).toBeLessThan(
-      sidebar.indexOf("\n  meeting: {"),
+      sidebar.indexOf("\n  organization: {"),
     );
   });
 

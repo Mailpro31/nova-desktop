@@ -30,7 +30,6 @@ aujourd'hui** — redondance manifeste à trancher dans la refonte.
 | Accueil          | actions rapides, état, accès aux autres sections                     |
 | Configuration    | sous-onglets Général / Modèles / Avancé                              |
 | Styles           | activation, liste des styles, style automatique, lecture de contexte |
-| Réunion          | capture de réunion                                                   |
 | Personnalisation | thème, orbe, variables personnelles                                  |
 | Compte           | palier actif, licence, comparatif des paliers, quotas                |
 | Historique       | transcriptions, lecteur audio, rétention                             |
@@ -40,7 +39,7 @@ aujourd'hui** — redondance manifeste à trancher dans la refonte.
 ## Sections (mode Campus)
 
 Ordre imposé : **Accueil · Styles · Historique · Réglages · Personnalisation**.
-Masquées en Campus : Réunion, Compte, Débogage, À propos (l'à-propos vit dans
+Masquées en Campus : Compte, Débogage, À propos (l'à-propos vit dans
 Réglages).
 
 ### Accueil Campus — état actuel

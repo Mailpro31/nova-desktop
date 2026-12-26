@@ -10,7 +10,6 @@
     "models": "Leistung",
     "postProcessing": "Stile",
     "styles": "Stile",
-    "meeting": "Besprechung",
     "personalization": "Personalisierung",
     "history": "Verlauf",
     "prompts": "Prompts",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Ignorieren",
     "added": "„{{term}}“ wurde Ihrem Lexikon hinzugefügt."
-  },
-  "meeting": {
-    "title": "Besprechungsmodus",
-    "description": "Machen Sie aus einer Besprechung einen schriftlichen Bericht. Nova nimmt Ihr Mikrofon und den Ton der anderen Teilnehmenden auf und erstellt dann eine Zusammenfassung, die trennt, was Sie gesagt haben und was die anderen gesagt haben.",
-    "start": "Besprechung starten",
-    "starting": "Wird gestartet…",
-    "finish": "Beenden",
-    "finishing": "Wird beendet…",
-    "capturing": "{{app}} wird aufgenommen",
-    "capturingHint": "Nova nimmt diese Besprechung auf. Beenden Sie sie, um den Bericht zu erhalten.",
-    "speakerYou": "You",
-    "speakerOthers": "Andere",
-    "reportTitle": "Besprechungsbericht",
-    "reportMeta": "{{transcribed}} Abschnitte transkribiert, {{skipped}} übersprungen",
-    "reportEmpty": "Es wurde nichts aufgenommen — während der Besprechung war niemand zu hören.",
-    "reportNotTranscribed": "Nova hat Ton aufgenommen, konnte ihn aber nicht transkribieren. Stellen Sie sicher, dass Ihr Modell heruntergeladen ist und tatsächlich jemand gesprochen hat, und versuchen Sie es dann erneut.",
-    "showTranscript": "Rohtranskript anzeigen",
-    "consent": {
-      "title": "Bevor Sie beginnen",
-      "subtitle": "Das betrifft die anderen Personen in Ihrer Besprechung.",
-      "body": "Nach dem Start nimmt Nova auch die Stimmen der anderen Teilnehmenden auf — nicht nur Ihre —, solange die erkannte Besprechungs-App im Vordergrund ist. Je nachdem, wo Sie sich befinden, kann das Gesetz verlangen, dass Sie sie vorher informieren. Nova kann das nicht für Sie übernehmen.",
-      "checkbox": "Ich informiere die anderen Teilnehmenden vor jeder aufgenommenen Besprechung.",
-      "cancel": "Abbrechen",
-      "confirm": "Aufnahme starten"
-    },
-    "errors": {
-      "no_meeting_app": "Keine Besprechungs-App im Vordergrund. Öffnen Sie Ihre Besprechung, lassen Sie das Fenster aktiv und starten Sie erneut.",
-      "already_running": "Es wird bereits eine Besprechung aufgenommen.",
-      "no_active_meeting": "Derzeit wird keine Besprechung aufgenommen.",
-      "unavailable": "Dieser Computer kann den Ton einer einzelnen App nicht aufnehmen. Erforderlich ist Windows 10 Version 2004 oder neuer.",
-      "no_audio": "Der Stream wurde geöffnet, liefert aber keinen Ton. Prüfen Sie, ob die Besprechung auf diesem Computer Ton wiedergibt.",
-      "stream_error": "Die Aufnahme wurde unerwartet beendet.",
-      "requires_ultra": "Der Besprechungsmodus erfordert Nova Ultra.",
-      "internal": "Die Besprechung konnte nicht gestartet werden."
-    },
-    "noApp": "Keine Besprechungs-App erkannt. Öffnen Sie Ihre Besprechung (Zoom, Teams, Google Meet…) und aktualisieren Sie dann.",
-    "pickApp": "Wählen Sie, welche Besprechung aufgenommen werden soll.",
-    "oneApp": "Bereit, {{app}} aufzunehmen.",
-    "refresh": "Aktualisieren",
-    "newMeeting": "Neue Besprechung"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

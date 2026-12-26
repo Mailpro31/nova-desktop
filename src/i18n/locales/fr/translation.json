@@ -9,7 +9,6 @@
   "sidebar": {
     "models": "Performance",
     "postProcessing": "Styles",
-    "meeting": "Mode réunion",
     "personalization": "Personnalisation",
     "history": "Historique",
     "prompts": "Prompts",
@@ -522,7 +521,7 @@
       "save": "Ajouter aux favoris",
       "unsave": "Retirer des favoris",
       "deleteError": "Échec de la suppression de l’entrée. Veuillez réessayer.",
-      "retranscribe": "Retranscrire hors ligne",
+      "retranscribe": "Retranscrire",
       "retranscribeError": "Impossible de re-transcrire. Veuillez réessayer.",
       "transcribing": "Transcription en cours…",
       "transcriptionFailed": "La transcription a échoué. Vous pouvez retranscrire avec l’icône de réessai.",
@@ -763,46 +762,6 @@
     "add": "Ajouter",
     "ignore": "Ignorer",
     "added": "« {{term}} » a été ajouté à votre lexique."
-  },
-  "meeting": {
-    "title": "Mode réunion",
-    "description": "Transforme une réunion en compte rendu écrit. Nova capte votre micro et le son des autres participants, puis produit une synthèse qui distingue ce que vous avez dit de ce qu’ils ont dit.",
-    "start": "Démarrer la réunion",
-    "starting": "Démarrage…",
-    "finish": "Terminer",
-    "finishing": "Finalisation…",
-    "capturing": "Capture de {{app}}",
-    "capturingHint": "Nova enregistre cette réunion. Terminez pour obtenir le compte rendu.",
-    "speakerYou": "Vous",
-    "speakerOthers": "Autres",
-    "reportTitle": "Compte rendu",
-    "reportMeta": "{{transcribed}} passages transcrits, {{skipped}} ignorés",
-    "reportEmpty": "Rien n’a été capté — personne n’a été entendu pendant la réunion.",
-    "reportNotTranscribed": "Nova a capté du son mais n’a pas pu le transcrire. Vérifiez que le modèle d’intelligence est bien téléchargé et que quelqu’un parlait, puis réessayez.",
-    "showTranscript": "Afficher la transcription brute",
-    "consent": {
-      "title": "Avant de commencer",
-      "subtitle": "Ceci concerne les autres personnes présentes à votre réunion.",
-      "body": "Une fois démarré, Nova enregistre aussi la voix des autres participants — pas seulement la vôtre — pendant que l’application de réunion détectée est au premier plan. Selon où vous vous trouvez, la loi peut vous demander de les prévenir avant. Nova ne peut pas le faire à votre place.",
-      "checkbox": "Je préviendrai les autres participants avant chaque réunion captée.",
-      "cancel": "Annuler",
-      "confirm": "Démarrer la capture"
-    },
-    "errors": {
-      "no_meeting_app": "Aucune application de réunion au premier plan. Ouvrez votre réunion, laissez sa fenêtre active, puis relancez.",
-      "already_running": "Une réunion est déjà en cours de capture.",
-      "no_active_meeting": "Aucune réunion n’est en cours de capture.",
-      "unavailable": "Cet ordinateur ne sait pas capter le son d’une seule application. Windows 10 version 2004 ou plus récent est nécessaire.",
-      "no_audio": "Le flux s’est ouvert mais n’a produit aucun son. Vérifiez que la réunion joue bien du son sur cet ordinateur.",
-      "stream_error": "La capture s’est interrompue de façon inattendue.",
-      "requires_ultra": "Le mode réunion nécessite Nova Ultra.",
-      "internal": "La réunion n’a pas pu démarrer."
-    },
-    "noApp": "Aucune application de réunion détectée. Ouvrez votre réunion (Zoom, Teams, Google Meet…), puis actualisez.",
-    "pickApp": "Choisissez la réunion à capter.",
-    "oneApp": "Prêt à capter {{app}}.",
-    "refresh": "Actualiser",
-    "newMeeting": "Nouvelle réunion"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova garde les prompts écrits à partir de vos dictées, prêts à réutiliser."
-      },
-      "meeting": {
-        "title": "Mode réunion",
-        "text": "Nova écoute la réunion et écrit un compte rendu à la fin."
       },
       "learn": {
         "title": "Apprendre",

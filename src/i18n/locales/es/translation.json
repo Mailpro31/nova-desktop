@@ -10,7 +10,6 @@
     "models": "Rendimiento",
     "postProcessing": "Estilos",
     "styles": "Estilos",
-    "meeting": "Reunión",
     "personalization": "Personalización",
     "history": "Historial",
     "prompts": "Prompts",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Ignorar",
     "added": "«{{term}}» se ha añadido a tu léxico."
-  },
-  "meeting": {
-    "title": "Modo reunión",
-    "description": "Convierte una reunión en un informe escrito. Nova capta tu micrófono y el sonido de los demás participantes y luego genera un resumen que separa lo que dijiste tú de lo que dijeron ellos.",
-    "start": "Iniciar reunión",
-    "starting": "Iniciando…",
-    "finish": "Finalizar",
-    "finishing": "Finalizando…",
-    "capturing": "Capturando {{app}}",
-    "capturingHint": "Nova está grabando esta reunión. Finaliza para obtener el informe.",
-    "speakerYou": "You",
-    "speakerOthers": "Otros",
-    "reportTitle": "Informe de la reunión",
-    "reportMeta": "{{transcribed}} fragmentos transcritos, {{skipped}} omitidos",
-    "reportEmpty": "No se capturó nada: no se oyó a nadie durante la reunión.",
-    "reportNotTranscribed": "Nova captó sonido pero no pudo transcribirlo. Comprueba que tu modelo esté descargado y que alguien estuviera hablando realmente, y vuelve a intentarlo.",
-    "showTranscript": "Mostrar transcripción sin editar",
-    "consent": {
-      "title": "Antes de empezar",
-      "subtitle": "Esto afecta a las demás personas de tu reunión.",
-      "body": "Una vez iniciada, Nova también graba las voces de los demás participantes —no solo la tuya— mientras la aplicación de reuniones detectada esté en primer plano. Según dónde te encuentres, la ley puede exigir que se lo comuniques antes. Nova no puede hacerlo por ti.",
-      "checkbox": "Avisaré a los demás participantes antes de cada reunión capturada.",
-      "cancel": "Cancelar",
-      "confirm": "Iniciar captura"
-    },
-    "errors": {
-      "no_meeting_app": "No hay ninguna aplicación de reuniones en primer plano. Abre tu reunión, mantén su ventana activa y vuelve a empezar.",
-      "already_running": "Ya se está capturando una reunión.",
-      "no_active_meeting": "No se está capturando ninguna reunión.",
-      "unavailable": "Este ordenador no puede capturar el sonido de una sola aplicación. Se requiere Windows 10 versión 2004 o posterior.",
-      "no_audio": "La transmisión se abrió pero no produjo sonido. Comprueba que la reunión esté reproduciendo sonido en este ordenador.",
-      "stream_error": "La captura se detuvo de forma inesperada.",
-      "requires_ultra": "El modo reunión requiere Nova Ultra.",
-      "internal": "No se pudo iniciar la reunión."
-    },
-    "noApp": "No se ha detectado ninguna aplicación de reuniones. Abre tu reunión (Zoom, Teams, Google Meet…) y actualiza.",
-    "pickApp": "Elige qué reunión capturar.",
-    "oneApp": "Listo para capturar {{app}}.",
-    "refresh": "Actualizar",
-    "newMeeting": "Nueva reunión"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

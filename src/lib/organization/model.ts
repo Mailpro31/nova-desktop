@@ -154,8 +154,7 @@ export type CapabilityId =
   // — Catégories du Core qu'une organisation peut fermer, sur annonce
   //   explicite du serveur (`closed_capabilities`) —
   | "prompts"
-  | "history"
-  | "meeting";
+  | "history";
 
 export type CapabilityMap = Readonly<Record<CapabilityId, boolean>>;
 

@@ -4,7 +4,6 @@ import type { SidebarSection } from "@/components/Sidebar";
 /** Capacité d'organisation qui porte chaque section ; absente = toujours ouverte. */
 const SECTION_CAPABILITY: Partial<Record<SidebarSection, CapabilityId>> = {
   learn: "learning",
-  meeting: "meeting",
   notes: "engineeringNotes",
   postprocessing: "writingStyles",
   prompts: "prompts",

@@ -10,7 +10,6 @@
     "models": "Výkon",
     "postProcessing": "Styly",
     "styles": "Styly",
-    "meeting": "Schůzka",
     "personalization": "Přizpůsobení",
     "history": "Historie",
     "prompts": "Prompty",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Ignorovat",
     "added": "„{{term}}“ bylo přidáno do vašeho slovníku."
-  },
-  "meeting": {
-    "title": "Režim schůzky",
-    "description": "Proměňte schůzku v písemný zápis. Nova zaznamená váš mikrofon i zvuk ostatních účastníků a poté vytvoří shrnutí, které odděluje, co jste řekli vy a co oni.",
-    "start": "Zahájit schůzku",
-    "starting": "Spouštění…",
-    "finish": "Dokončit",
-    "finishing": "Dokončování…",
-    "capturing": "Zaznamenává se {{app}}",
-    "capturingHint": "Nova nahrává tuto schůzku. Pro zápis ji ukončete.",
-    "speakerYou": "You",
-    "speakerOthers": "Ostatní",
-    "reportTitle": "Zápis ze schůzky",
-    "reportMeta": "Přepsané úseky: {{transcribed}}, přeskočené: {{skipped}}",
-    "reportEmpty": "Nic nebylo zaznamenáno — během schůzky nikoho nebylo slyšet.",
-    "reportNotTranscribed": "Zvuk byl zaznamenán, ale nepodařilo se ho přepsat. Ověřte, že je model stažený a že skutečně někdo mluvil, a zkuste to znovu.",
-    "showTranscript": "Zobrazit surový přepis",
-    "consent": {
-      "title": "Než začnete",
-      "subtitle": "Týká se to ostatních lidí na vaší schůzce.",
-      "body": "Po spuštění Nova nahrává i hlasy ostatních účastníků — nejen váš — dokud je rozpoznaná aplikace pro schůzky v popředí. V závislosti na tom, kde se nacházíte, vám zákon může ukládat, abyste je nejprve informovali. Nova to za vás udělat nemůže.",
-      "checkbox": "Před každou nahrávanou schůzkou dám ostatním účastníkům vědět.",
-      "cancel": "Zrušit",
-      "confirm": "Spustit nahrávání"
-    },
-    "errors": {
-      "no_meeting_app": "V popředí není žádná aplikace pro schůzky. Otevřete schůzku, nechte její okno aktivní a začněte znovu.",
-      "already_running": "Již se nahrává jiná schůzka.",
-      "no_active_meeting": "Momentálně se nenahrává žádná schůzka.",
-      "unavailable": "Tento počítač nedokáže zaznamenat zvuk jedné aplikace. Je vyžadován Windows 10 verze 2004 nebo novější.",
-      "no_audio": "Stream se otevřel, ale nevydal žádný zvuk. Zkontrolujte, že schůzka na tomto počítači přehrává zvuk.",
-      "stream_error": "Nahrávání se neočekávaně zastavilo.",
-      "requires_ultra": "Režim schůzky vyžaduje Nova Ultra.",
-      "internal": "Schůzku se nepodařilo spustit."
-    },
-    "noApp": "Nebyla zjištěna žádná aplikace pro schůzky. Otevřete schůzku (Zoom, Teams, Google Meet…) a obnovte.",
-    "pickApp": "Vyberte, kterou schůzku nahrávat.",
-    "oneApp": "Připraveno nahrávat {{app}}.",
-    "refresh": "Obnovit",
-    "newMeeting": "Nová schůzka"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

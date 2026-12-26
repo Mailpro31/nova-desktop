@@ -121,8 +121,8 @@ pub fn set_input_gain(app: AppHandle, gain: f32) -> Result<(), String> {
 
 /// Transcrit comme une dictée : serveur de l'organisation d'abord, modèle
 /// local sinon. Mesurer un autre moteur que celui qui servira ne dirait rien
-/// d'utile sur ce que l'élève obtiendra.
-async fn transcribe(app: &AppHandle, samples: Vec<f32>) -> Result<String, String> {
+/// d'utile sur ce que l'élève obtiendra. Sert aussi à « Retranscrire ».
+pub(crate) async fn transcribe(app: &AppHandle, samples: Vec<f32>) -> Result<String, String> {
     if let Some(session) = organization::should_use_organization(app).await {
         let wav_path = std::env::temp_dir().join(format!(
             "nova-calibration-{}.wav",

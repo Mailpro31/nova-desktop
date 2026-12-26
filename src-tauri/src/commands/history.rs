@@ -1,8 +1,5 @@
 use crate::actions::process_transcription_output;
-use crate::managers::{
-    history::{HistoryManager, PaginatedHistory},
-    transcription::TranscriptionManager,
-};
+use crate::managers::history::{HistoryManager, PaginatedHistory};
 use serde::Serialize;
 use specta::Type;
 use std::sync::Arc;
@@ -166,7 +163,6 @@ pub async fn delete_history_entry(
 pub async fn retry_history_entry_transcription(
     app: AppHandle,
     history_manager: State<'_, Arc<HistoryManager>>,
-    transcription_manager: State<'_, Arc<TranscriptionManager>>,
     id: i64,
 ) -> Result<(), String> {
     let entry = history_manager
@@ -183,20 +179,14 @@ pub async fn retry_history_entry_transcription(
         return Err("Recording has no audio samples".to_string());
     }
 
-    transcription_manager.initiate_model_load();
-
-    let tm = Arc::clone(&transcription_manager);
-    let transcription = tauri::async_runtime::spawn_blocking(move || tm.transcribe(samples))
-        .await
-        .map_err(|e| format!("Transcription task panicked: {}", e))?
-        .map_err(|e| e.to_string())?;
+    let transcription = super::calibration::transcribe(&app, samples).await?;
 
     if transcription.is_empty() {
         return Err("Recording contains no speech".to_string());
     }
 
     // Rejeu d'historique : pas de détection auto (on ne re-lit pas la fenêtre).
-    // Rejouée sur le poste : en édition Organisation, jamais reformulée ici.
+    // En édition Organisation, jamais reformulée ici.
     let post_process = crate::actions::local_rewrite_allowed(
         crate::commands::organization::is_organization_enabled(&app),
         false,

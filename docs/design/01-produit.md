@@ -56,7 +56,6 @@ la consigne textuelle part au serveur, jamais le nom de l'application.
 - **Mode commande** : sélectionner du texte, dicter une instruction
   (« traduis en anglais »), le texte sélectionné est remplacé.
 - **Transcription de fichier** : déposer un WAV/MP3/M4A/OGG, récupérer le texte.
-- **Réunion** : capture de réunion (mode personnel).
 
 ## Confidentialité — argument produit central
 

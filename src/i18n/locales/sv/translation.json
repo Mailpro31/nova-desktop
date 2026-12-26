@@ -10,7 +10,6 @@
     "models": "Prestanda",
     "postProcessing": "Stilar",
     "styles": "Stilar",
-    "meeting": "Möte",
     "personalization": "Anpassning",
     "history": "Historik",
     "prompts": "Promptar",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Ignorera",
     "added": "”{{term}}” har lagts till i ditt lexikon."
-  },
-  "meeting": {
-    "title": "Mötesläge",
-    "description": "Gör om ett möte till en skriftlig rapport. Nova spelar in din mikrofon och ljudet från de andra deltagarna och skapar sedan en sammanfattning som skiljer på vad du sa och vad de sa.",
-    "start": "Starta möte",
-    "starting": "Startar…",
-    "finish": "Avsluta",
-    "finishing": "Avslutar…",
-    "capturing": "Spelar in {{app}}",
-    "capturingHint": "Nova spelar in det här mötet. Avsluta för att få rapporten.",
-    "speakerYou": "You",
-    "speakerOthers": "Övriga",
-    "reportTitle": "Mötesrapport",
-    "reportMeta": "{{transcribed}} avsnitt transkriberade, {{skipped}} överhoppade",
-    "reportEmpty": "Inget spelades in — ingen hördes under mötet.",
-    "reportNotTranscribed": "Nova spelade in ljud men kunde inte transkribera det. Kontrollera att din modell är nedladdad och att någon faktiskt pratade, och försök sedan igen.",
-    "showTranscript": "Visa rå transkription",
-    "consent": {
-      "title": "Innan du börjar",
-      "subtitle": "Det här gäller de andra personerna i ditt möte.",
-      "body": "När inspelningen har startat spelar Nova även in de andra deltagarnas röster — inte bara din — så länge den upptäckta mötesappen ligger i förgrunden. Beroende på var du befinner dig kan lagen kräva att du informerar dem först. Nova kan inte göra det åt dig.",
-      "checkbox": "Jag informerar de andra deltagarna före varje möte som spelas in.",
-      "cancel": "Avbryt",
-      "confirm": "Starta inspelning"
-    },
-    "errors": {
-      "no_meeting_app": "Ingen mötesapp i förgrunden. Öppna ditt möte, håll fönstret aktivt och starta igen.",
-      "already_running": "Ett möte spelas redan in.",
-      "no_active_meeting": "Inget möte spelas in just nu.",
-      "unavailable": "Den här datorn kan inte spela in ljudet från en enskild app. Windows 10 version 2004 eller senare krävs.",
-      "no_audio": "Strömmen öppnades men gav inget ljud. Kontrollera att mötet spelar upp ljud på den här datorn.",
-      "stream_error": "Inspelningen stoppades oväntat.",
-      "requires_ultra": "Mötesläget kräver Nova Ultra.",
-      "internal": "Mötet kunde inte startas."
-    },
-    "noApp": "Ingen mötesapp hittades. Öppna ditt möte (Zoom, Teams, Google Meet…) och uppdatera sedan.",
-    "pickApp": "Välj vilket möte som ska spelas in.",
-    "oneApp": "Redo att spela in {{app}}.",
-    "refresh": "Uppdatera",
-    "newMeeting": "Nytt möte"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

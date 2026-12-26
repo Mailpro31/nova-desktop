@@ -10,7 +10,6 @@
     "models": "Hiệu năng",
     "postProcessing": "Phong cách",
     "styles": "Phong cách",
-    "meeting": "Cuộc họp",
     "personalization": "Cá nhân hóa",
     "history": "Lịch sử",
     "prompts": "Prompt",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Bỏ qua",
     "added": "Đã thêm “{{term}}” vào từ điển của bạn."
-  },
-  "meeting": {
-    "title": "Chế độ cuộc họp",
-    "description": "Biến cuộc họp thành báo cáo bằng văn bản. Nova ghi lại micrô của bạn và âm thanh của những người tham gia khác, rồi tạo bản tóm tắt tách riêng những gì bạn nói và những gì họ nói.",
-    "start": "Bắt đầu cuộc họp",
-    "starting": "Đang bắt đầu…",
-    "finish": "Kết thúc",
-    "finishing": "Đang kết thúc…",
-    "capturing": "Đang ghi {{app}}",
-    "capturingHint": "Nova đang ghi lại cuộc họp này. Kết thúc để nhận báo cáo.",
-    "speakerYou": "You",
-    "speakerOthers": "Người khác",
-    "reportTitle": "Báo cáo cuộc họp",
-    "reportMeta": "Đã chép lời {{transcribed}} đoạn, bỏ qua {{skipped}} đoạn",
-    "reportEmpty": "Không ghi được gì — không nghe thấy ai trong cuộc họp.",
-    "reportNotTranscribed": "Nova đã ghi được âm thanh nhưng không thể chép lời. Hãy đảm bảo mô hình đã được tải xuống và thực sự có người đang nói, rồi thử lại.",
-    "showTranscript": "Hiện bản chép lời thô",
-    "consent": {
-      "title": "Trước khi bắt đầu",
-      "subtitle": "Điều này liên quan đến những người khác trong cuộc họp của bạn.",
-      "body": "Sau khi bắt đầu, Nova cũng ghi lại giọng nói của những người tham gia khác — không chỉ của bạn — khi ứng dụng họp được phát hiện đang ở nền trước. Tùy nơi bạn ở, pháp luật có thể yêu cầu bạn thông báo cho họ trước. Nova không thể làm việc này thay bạn.",
-      "checkbox": "Tôi sẽ thông báo cho những người tham gia khác trước mỗi cuộc họp được ghi lại.",
-      "cancel": "Hủy",
-      "confirm": "Bắt đầu ghi"
-    },
-    "errors": {
-      "no_meeting_app": "Không có ứng dụng họp nào ở nền trước. Hãy mở cuộc họp, giữ cửa sổ của nó hoạt động rồi bắt đầu lại.",
-      "already_running": "Một cuộc họp đang được ghi.",
-      "no_active_meeting": "Hiện không có cuộc họp nào đang được ghi.",
-      "unavailable": "Máy tính này không thể ghi âm thanh của riêng một ứng dụng. Cần Windows 10 phiên bản 2004 trở lên.",
-      "no_audio": "Luồng đã mở nhưng không có âm thanh. Hãy kiểm tra xem cuộc họp có đang phát âm thanh trên máy tính này không.",
-      "stream_error": "Quá trình ghi đã dừng đột ngột.",
-      "requires_ultra": "Chế độ cuộc họp yêu cầu Nova Ultra.",
-      "internal": "Không thể bắt đầu cuộc họp."
-    },
-    "noApp": "Không phát hiện ứng dụng họp. Hãy mở cuộc họp (Zoom, Teams, Google Meet…) rồi làm mới.",
-    "pickApp": "Chọn cuộc họp cần ghi.",
-    "oneApp": "Sẵn sàng ghi {{app}}.",
-    "refresh": "Làm mới",
-    "newMeeting": "Cuộc họp mới"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

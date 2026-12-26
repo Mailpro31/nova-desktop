@@ -55,25 +55,9 @@ describe("Nova Lab reste séparé de Nova", () => {
 describe("Nova Lab ne fait rien de ce qu'il n'a pas à faire", () => {
   const libRs = read("src-tauri/src/lib.rs");
 
-  /** Le bloc `{ ... }` qui suit la première occurrence d'un repère. */
-  const gateAbove = (marker: string): string => {
-    const at = libRs.indexOf(marker);
-    expect(at).toBeGreaterThan(-1);
-    // 400 caractères suffisent à couvrir le commentaire et l'attribut qui
-    // précèdent immédiatement l'ouverture du bloc.
-    return libRs.slice(Math.max(0, at - 400), at);
-  };
-
-  it("ne précharge aucun modèle d'IA local", () => {
-    expect(gateAbove("local_llm::prewarm_if_selected")).toContain(
-      '#[cfg(not(feature = "lab"))]',
-    );
-  });
-
-  it("ne télécharge aucun modèle d'IA local", () => {
-    expect(
-      gateAbove("local_llm::provision_default_model_in_background"),
-    ).toContain('#[cfg(not(feature = "lab"))]');
+  it("ne précharge ni ne télécharge aucun modèle d'IA local", () => {
+    // Plus aucun build ne le fait : le serveur de l'école porte l'IA.
+    expect(libRs).not.toMatch(/local_llm::(prewarm|provision|ensure)/);
   });
 
   it("ne réclame aucun jeton gratuit", () => {
@@ -96,8 +80,8 @@ describe("Nova Lab ne fait rien de ce qu'il n'a pas à faire", () => {
     expect(read("src-tauri/src/actions.rs")).toContain(
       "let turbo_allowed = (paid_turbo || free_turbo) && !crate::licensing::is_organization_enabled();",
     );
-    expect(read("src-tauri/src/structured_notes.rs")).toContain(
-      "if (paid_turbo || free_turbo) && !crate::licensing::is_organization_enabled() {",
+    expect(read("src-tauri/src/structured_notes.rs")).not.toMatch(
+      /llm_client|local_llm/,
     );
   });
 

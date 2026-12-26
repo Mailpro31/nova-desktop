@@ -27,7 +27,6 @@ export const TOUR_CARDS: TourCard[] = [
   { id: "courseNotes", section: "history" },
   { id: "notes", section: "notes" },
   { id: "prompts", section: "prompts" },
-  { id: "meeting", section: "meeting" },
   { id: "learn", section: "learn" },
   { id: "history", section: "history" },
   { id: "connections", section: "connections" },

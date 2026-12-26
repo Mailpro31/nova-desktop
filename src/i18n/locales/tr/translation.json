@@ -10,7 +10,6 @@
     "models": "Performans",
     "postProcessing": "Stiller",
     "styles": "Stiller",
-    "meeting": "Toplantı",
     "personalization": "Kişiselleştirme",
     "history": "Geçmiş",
     "prompts": "Promptlar",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Yoksay",
     "added": "“{{term}}” sözlüğünüze eklendi."
-  },
-  "meeting": {
-    "title": "Toplantı modu",
-    "description": "Bir toplantıyı yazılı bir rapora dönüştürün. Nova mikrofonunuzu ve diğer katılımcıların sesini kaydeder, ardından sizin söylediklerinizi onların söylediklerinden ayıran bir özet hazırlar.",
-    "start": "Toplantıyı başlat",
-    "starting": "Başlatılıyor…",
-    "finish": "Bitir",
-    "finishing": "Bitiriliyor…",
-    "capturing": "{{app}} kaydediliyor",
-    "capturingHint": "Nova bu toplantıyı kaydediyor. Raporu almak için bitirin.",
-    "speakerYou": "You",
-    "speakerOthers": "Diğerleri",
-    "reportTitle": "Toplantı raporu",
-    "reportMeta": "Yazıya dökülen bölüm: {{transcribed}}, atlanan: {{skipped}}",
-    "reportEmpty": "Hiçbir şey kaydedilmedi; toplantı boyunca kimse duyulmadı.",
-    "reportNotTranscribed": "Nova ses kaydetti ancak yazıya dökemedi. Modelinizin indirildiğinden ve gerçekten birinin konuştuğundan emin olup yeniden deneyin.",
-    "showTranscript": "Ham dökümü göster",
-    "consent": {
-      "title": "Başlamadan önce",
-      "subtitle": "Bu, toplantınızdaki diğer kişileri ilgilendirir.",
-      "body": "Başlatıldıktan sonra Nova, algılanan toplantı uygulaması ön plandayken yalnızca sizin değil diğer katılımcıların seslerini de kaydeder. Bulunduğunuz yere bağlı olarak yasa, önce onları bilgilendirmenizi gerektirebilir. Nova bunu sizin yerinize yapamaz.",
-      "checkbox": "Kaydedilen her toplantıdan önce diğer katılımcıları bilgilendireceğim.",
-      "cancel": "İptal",
-      "confirm": "Kaydı başlat"
-    },
-    "errors": {
-      "no_meeting_app": "Ön planda toplantı uygulaması yok. Toplantınızı açın, penceresini etkin tutun ve yeniden başlatın.",
-      "already_running": "Zaten bir toplantı kaydediliyor.",
-      "no_active_meeting": "Şu anda kaydedilen bir toplantı yok.",
-      "unavailable": "Bu bilgisayar tek bir uygulamanın sesini kaydedemiyor. Windows 10 sürüm 2004 veya daha yenisi gerekir.",
-      "no_audio": "Akış açıldı ancak ses gelmedi. Toplantının bu bilgisayarda ses çaldığını denetleyin.",
-      "stream_error": "Kayıt beklenmedik şekilde durdu.",
-      "requires_ultra": "Toplantı modu için Nova Ultra gerekir.",
-      "internal": "Toplantı başlatılamadı."
-    },
-    "noApp": "Toplantı uygulaması algılanmadı. Toplantınızı açın (Zoom, Teams, Google Meet…) ve ardından yenileyin.",
-    "pickApp": "Kaydedilecek toplantıyı seçin.",
-    "oneApp": "{{app}} kaydetmeye hazır.",
-    "refresh": "Yenile",
-    "newMeeting": "Yeni toplantı"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",
