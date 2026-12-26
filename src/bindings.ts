@@ -1184,21 +1184,6 @@ async formatOrganizationStructuredNotes(text: string, noteType: string, instruct
     else return { status: "error", error: e  as any };
 }
 },
-/**
- * Nova Personal : structure les notes avec le moteur de réécriture choisi.
- * 
- * Même choix de moteur que la réécriture des dictées pour « Turbo » : le
- * moteur local d'abord quand il est prêt, puis Turbo si l'offre l'autorise.
- * Un moteur explicitement choisi (local, clé personnelle) est utilisé seul.
- */
-async formatStructuredNotesLocally(text: string, noteType: string, instruction: string) : Promise<Result<string, string>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("format_structured_notes_locally", { text, noteType, instruction }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
 async transcribeOrganizationAudioFile(fileBytes: number[], filename: string) : Promise<Result<string, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("transcribe_organization_audio_file", { fileBytes, filename }) };
@@ -1368,28 +1353,6 @@ async deleteModel(modelId: string) : Promise<Result<null, string>> {
 async cancelDownload(modelId: string) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("cancel_download", { modelId }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-/**
- * Statut des 3 profils pour l'écran de réglages : taille, déjà téléchargé,
- * recommandé selon la RAM détectée.
- */
-async getLocalLlmProfiles() : Promise<LlmProfileStatus[]> {
-    return await TAURI_INVOKE("get_local_llm_profiles");
-},
-/**
- * Active un profil : télécharge le modèle (et le moteur, la première fois)
- * s'ils sont absents, puis démarre `llama-server` avec ce profil. Émet la
- * progression sur `llm-download-progress`. N'écrit pas les réglages
- * eux-mêmes — le frontend appelle ensuite `set_post_process_provider` /
- * `change_post_process_model_setting`, comme pour les autres fournisseurs.
- */
-async activateLocalLlmProfile(profileId: string) : Promise<Result<null, string>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("activate_local_llm_profile", { profileId }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1688,62 +1651,6 @@ async cancelVoiceCalibrationSample() : Promise<void> {
 async setInputGain(gain: number) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("set_input_gain", { gain }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-/**
- * Teste la capture des autres participants sur CETTE machine, contre
- * l'application de réunion actuellement au premier plan.
- * 
- * C'est un diagnostic, pas la fonctionnalité : l'audio capté sert uniquement à
- * calculer un niveau crête, puis il est jeté. Rien n'est enregistré, transcrit,
- * ni envoyé où que ce soit.
- */
-async probeMeetingCapture() : Promise<Result<MeetingCaptureProbe, string>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("probe_meeting_capture") };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-/**
- * Liste les applications de réunion actuellement ouvertes, pour que l'interface
- * propose un choix plutôt que de dépendre de la fenêtre au premier plan.
- * Non gaté : la simple détection ne capte rien (le verrou de palier est sur
- * `start_meeting`).
- */
-async listMeetingApps() : Promise<MeetingApp[]> {
-    return await TAURI_INVOKE("list_meeting_apps");
-},
-/**
- * Démarre une session de réunion sur l'application choisie (`pid`, fourni par
- * [`list_meeting_apps`] via l'interface). Plus aucune dépendance à la fenêtre au
- * premier plan : l'utilisateur a explicitement sélectionné quoi écouter.
- * 
- * Erreurs (codes stables, traduits côté interface) : `already_running` si une
- * session tourne déjà, `requires_ultra` sans le palier, sinon le code de
- * [`crate::meeting_capture::CaptureError`].
- */
-async startMeeting(pid: number) : Promise<Result<null, string>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("start_meeting", { pid }) };
-} catch (e) {
-    if(e instanceof Error) throw e;
-    else return { status: "error", error: e  as any };
-}
-},
-/**
- * Arrête la session en cours et renvoie le compte rendu.
- * 
- * `you_label` / `others_label` viennent de l'interface (i18n) : « Vous » /
- * « Autres » traduits. Erreur `no_active_meeting` si aucune session ne tourne.
- */
-async stopMeeting(youLabel: string, othersLabel: string) : Promise<Result<MeetingReport, string>> {
-    try {
-    return { status: "ok", data: await TAURI_INVOKE("stop_meeting", { youLabel, othersLabel }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -2172,11 +2079,8 @@ lexicon_learning_enabled?: boolean;
  */
 lexicon_candidates?: LexiconCandidate[]; 
 /**
- * Vrai une fois que le modèle d'Intelligence privée recommandé a été
- * téléchargé automatiquement (dès le premier lancement, en arrière-plan).
- * Empêche de re-tenter à chaque démarrage une fois l'installation réussie ;
- * tant que c'est faux, l'app retente en arrière-plan au lancement suivant.
- * Voir `local_llm::provision_default_model_in_background`.
+ * N'est plus lu : Nova n'installe plus le modèle local au premier
+ * lancement. Gardé pour les réglages déjà enregistrés.
  */
 local_model_autoprovision_done?: boolean }
 export type AudioDevice = { index: string; name: string; is_default: boolean }
@@ -2451,88 +2355,7 @@ export type LearningProgressSnapshot = { catalog_version: number; lessons: Learn
  * définitivement (`dismissed`).
  */
 export type LexiconCandidate = { term: string; count: number; dismissed?: boolean }
-export type LlmProfileStatus = { id: string; approx_size_mb: number; required_ram_gb: number; is_downloaded: boolean; is_recommended: boolean; is_supported: boolean }
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error"
-/**
- * Une application de réunion détectée, proposée au choix de l'utilisateur.
- */
-export type MeetingApp = { 
-/**
- * Exécutable (ex. « zoom.exe »).
- */
-process: string; 
-/**
- * Identifiant du processus à capter.
- */
-pid: number; 
-/**
- * Titre de la fenêtre — aide à distinguer plusieurs réunions (ex. l'onglet
- * d'un navigateur).
- */
-title: string }
-/**
- * Résultat du diagnostic. Ne contient JAMAIS d'audio ni de contenu de réunion :
- * seulement de quoi répondre « est-ce que ça marche sur cette machine, et Nova
- * a-t-elle réellement entendu quelque chose ».
- */
-export type MeetingCaptureProbe = { 
-/**
- * La capture a abouti (le flux s'est ouvert et a produit des échantillons).
- */
-supported: boolean; 
-/**
- * Exécutable de l'application de réunion testée (ex. « zoom.exe »). Vide si
- * aucune n'a été détectée au premier plan.
- */
-process: string; 
-/**
- * Une application de réunion était bien au premier plan.
- */
-meeting_app_detected: boolean; 
-/**
- * Durée réellement capturée, en millisecondes.
- */
-captured_ms: number; 
-/**
- * Niveau crête observé (0.0 à 1.0). Calculé, puis l'audio est jeté.
- */
-peak_level: number; 
-/**
- * La capture a fonctionné mais n'a entendu que du silence — cas normal si
- * personne ne parlait ; à distinguer d'un échec.
- */
-silent: boolean; 
-/**
- * Code de raison de l'échec, à traduire côté interface. `None` si succès.
- */
-reason: string | null; 
-/**
- * Détail technique brut (message Windows). Non traduit, non obligatoire.
- */
-detail: string | null }
-/**
- * Compte rendu final rendu à l'arrêt.
- */
-export type MeetingReport = { 
-/**
- * Compte rendu mis en forme par le Style « Réunion » (ou, à défaut de
- * moteur, le dialogue brut « Vous »/« Autres »).
- */
-report: string; 
-/**
- * Dialogue brut « Vous »/« Autres » avant mise en forme — conservé pour
- * que l'historique puisse montrer la transcription telle quelle en plus du
- * compte rendu.
- */
-dialogue: string; 
-/**
- * Prises de parole transcrites avec succès.
- */
-transcribed: number; 
-/**
- * Prises ignorées (transcription en échec ou vide).
- */
-skipped: number }
 /**
  * Un mot lu et ce que le moteur a écrit à sa place.
  */

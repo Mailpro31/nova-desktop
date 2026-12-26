@@ -10,7 +10,6 @@
     "models": "Prestazioni",
     "postProcessing": "Stili",
     "styles": "Stili",
-    "meeting": "Riunione",
     "personalization": "Personalizzazione",
     "history": "Cronologia",
     "prompts": "Prompt",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Ignora",
     "added": "“{{term}}” è stato aggiunto al tuo lessico."
-  },
-  "meeting": {
-    "title": "Modalità riunione",
-    "description": "Trasforma una riunione in un resoconto scritto. Nova registra il tuo microfono e l'audio degli altri partecipanti, poi produce un riepilogo che separa ciò che hai detto tu da ciò che hanno detto loro.",
-    "start": "Avvia riunione",
-    "starting": "Avvio in corso…",
-    "finish": "Termina",
-    "finishing": "Chiusura in corso…",
-    "capturing": "Registrazione di {{app}} in corso",
-    "capturingHint": "Nova sta registrando questa riunione. Termina per ottenere il resoconto.",
-    "speakerYou": "You",
-    "speakerOthers": "Altri",
-    "reportTitle": "Resoconto della riunione",
-    "reportMeta": "Passaggi trascritti: {{transcribed}}, saltati: {{skipped}}",
-    "reportEmpty": "Non è stato registrato nulla: durante la riunione non si è sentito nessuno.",
-    "reportNotTranscribed": "Nova ha registrato l'audio ma non è riuscito a trascriverlo. Verifica che il modello sia scaricato e che qualcuno stesse effettivamente parlando, poi riprova.",
-    "showTranscript": "Mostra trascrizione grezza",
-    "consent": {
-      "title": "Prima di iniziare",
-      "subtitle": "Riguarda le altre persone presenti alla riunione.",
-      "body": "Una volta avviata, Nova registra anche le voci degli altri partecipanti, non solo la tua, finché l'app per riunioni rilevata è in primo piano. A seconda di dove ti trovi, la legge potrebbe richiederti di avvisarli prima. Nova non può farlo al posto tuo.",
-      "checkbox": "Avviserò gli altri partecipanti prima di ogni riunione registrata.",
-      "cancel": "Annulla",
-      "confirm": "Avvia registrazione"
-    },
-    "errors": {
-      "no_meeting_app": "Nessuna app per riunioni in primo piano. Apri la riunione, mantieni attiva la sua finestra e riavvia.",
-      "already_running": "È già in corso la registrazione di una riunione.",
-      "no_active_meeting": "Al momento non è in corso la registrazione di nessuna riunione.",
-      "unavailable": "Questo computer non può registrare l'audio di una singola app. È richiesto Windows 10 versione 2004 o successiva.",
-      "no_audio": "Il flusso si è aperto ma non ha prodotto audio. Verifica che la riunione riproduca l'audio su questo computer.",
-      "stream_error": "La registrazione si è interrotta inaspettatamente.",
-      "requires_ultra": "La modalità riunione richiede Nova Ultra.",
-      "internal": "Impossibile avviare la riunione."
-    },
-    "noApp": "Nessuna app per riunioni rilevata. Apri la riunione (Zoom, Teams, Google Meet…), poi aggiorna.",
-    "pickApp": "Scegli quale riunione registrare.",
-    "oneApp": "Pronto a registrare {{app}}.",
-    "refresh": "Aggiorna",
-    "newMeeting": "Nuova riunione"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

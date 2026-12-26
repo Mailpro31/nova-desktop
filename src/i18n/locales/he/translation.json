@@ -10,7 +10,6 @@
     "models": "ביצועים",
     "postProcessing": "סגנונות",
     "styles": "סגנונות",
-    "meeting": "פגישה",
     "personalization": "התאמה אישית",
     "history": "היסטוריה",
     "prompts": "פרומפטים",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "התעלמות",
     "added": "„{{term}}” נוסף למילון שלכם."
-  },
-  "meeting": {
-    "title": "מצב פגישה",
-    "description": "הפכו פגישה לדוח כתוב. Nova קולט את המיקרופון שלכם ואת הקול של שאר המשתתפים, ואז מפיק סיכום שמפריד בין מה שאמרתם לבין מה שהם אמרו.",
-    "start": "התחלת פגישה",
-    "starting": "מתחיל…",
-    "finish": "סיום",
-    "finishing": "מסיים…",
-    "capturing": "קולט את {{app}}",
-    "capturingHint": "Nova מקליט את הפגישה. סיימו כדי לקבל את הדוח.",
-    "speakerYou": "You",
-    "speakerOthers": "אחרים",
-    "reportTitle": "דוח פגישה",
-    "reportMeta": "קטעים שתומללו: {{transcribed}}, שדולגו: {{skipped}}",
-    "reportEmpty": "לא נקלט דבר — אף אחד לא נשמע במהלך הפגישה.",
-    "reportNotTranscribed": "Nova קלט קול אבל לא הצליח לתמלל אותו. ודאו שהמודל הורד ושמישהו באמת דיבר, ונסו שוב.",
-    "showTranscript": "הצגת התמלול הגולמי",
-    "consent": {
-      "title": "לפני שמתחילים",
-      "subtitle": "זה נוגע לאנשים האחרים בפגישה שלכם.",
-      "body": "לאחר ההתחלה, Nova מקליט גם את הקולות של שאר המשתתפים — לא רק את שלכם — כל עוד אפליקציית הפגישות שזוהתה פתוחה בחזית. בהתאם למקום שבו אתם נמצאים, ייתכן שהחוק מחייב אתכם להודיע להם קודם. Nova לא יכול לעשות זאת במקומכם.",
-      "checkbox": "אודיע לשאר המשתתפים לפני כל פגישה שמוקלטת.",
-      "cancel": "ביטול",
-      "confirm": "התחלת הקלטה"
-    },
-    "errors": {
-      "no_meeting_app": "אין אפליקציית פגישות בחזית. פתחו את הפגישה, השאירו את החלון שלה פעיל והתחילו שוב.",
-      "already_running": "כבר מתבצעת הקלטה של פגישה.",
-      "no_active_meeting": "אין כרגע פגישה בהקלטה.",
-      "unavailable": "המחשב הזה לא יכול לקלוט קול של אפליקציה בודדת. נדרש Windows 10 גרסה 2004 ואילך.",
-      "no_audio": "הזרם נפתח אך לא הפיק קול. בדקו שהפגישה משמיעה קול במחשב הזה.",
-      "stream_error": "ההקלטה נעצרה באופן בלתי צפוי.",
-      "requires_ultra": "מצב פגישה דורש Nova Ultra.",
-      "internal": "לא ניתן היה להתחיל את הפגישה."
-    },
-    "noApp": "לא זוהתה אפליקציית פגישות. פתחו את הפגישה (Zoom, Teams, Google Meet…) ואז רעננו.",
-    "pickApp": "בחרו איזו פגישה להקליט.",
-    "oneApp": "מוכן לקלוט את {{app}}.",
-    "refresh": "רענון",
-    "newMeeting": "פגישה חדשה"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

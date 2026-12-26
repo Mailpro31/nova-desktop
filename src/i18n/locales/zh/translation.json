@@ -10,7 +10,6 @@
     "models": "性能",
     "postProcessing": "风格",
     "styles": "风格",
-    "meeting": "会议",
     "personalization": "个性化",
     "history": "历史记录",
     "prompts": "提示词",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "忽略",
     "added": "已将“{{term}}”添加到你的词库。"
-  },
-  "meeting": {
-    "title": "会议模式",
-    "description": "把会议变成书面报告。Nova 会录下你的麦克风和其他参会者的声音，然后生成一份摘要，把你说的和他们说的分开。",
-    "start": "开始会议",
-    "starting": "正在开始…",
-    "finish": "结束",
-    "finishing": "正在结束…",
-    "capturing": "正在录制 {{app}}",
-    "capturingHint": "Nova 正在录制这场会议。结束后即可获得报告。",
-    "speakerYou": "You",
-    "speakerOthers": "其他人",
-    "reportTitle": "会议报告",
-    "reportMeta": "已转写 {{transcribed}} 段，跳过 {{skipped}} 段",
-    "reportEmpty": "没有录到任何内容——会议期间没有听到任何人说话。",
-    "reportNotTranscribed": "Nova 录到了声音，但无法转写。请确认模型已下载，并且确实有人在说话，然后重试。",
-    "showTranscript": "显示原始转写",
-    "consent": {
-      "title": "开始之前",
-      "subtitle": "这关系到会议中的其他人。",
-      "body": "开始后，只要检测到的会议应用处于前台，Nova 不仅会录下你的声音，也会录下其他参会者的声音。根据你所在的地区，法律可能要求你事先告知他们。Nova 无法替你完成这件事。",
-      "checkbox": "我会在每次录制会议前告知其他参会者。",
-      "cancel": "取消",
-      "confirm": "开始录制"
-    },
-    "errors": {
-      "no_meeting_app": "前台没有会议应用。请打开会议并保持其窗口处于活动状态，然后重新开始。",
-      "already_running": "已有会议正在录制。",
-      "no_active_meeting": "当前没有正在录制的会议。",
-      "unavailable": "这台电脑无法单独录制某个应用的声音。需要 Windows 10 2004 版或更高版本。",
-      "no_audio": "音频流已打开，但没有声音。请检查会议是否在这台电脑上播放声音。",
-      "stream_error": "录制意外停止。",
-      "requires_ultra": "会议模式需要 Nova Ultra。",
-      "internal": "无法开始会议。"
-    },
-    "noApp": "未检测到会议应用。请打开会议（Zoom、Teams、Google Meet…），然后刷新。",
-    "pickApp": "选择要录制的会议。",
-    "oneApp": "已准备好录制 {{app}}。",
-    "refresh": "刷新",
-    "newMeeting": "新会议"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

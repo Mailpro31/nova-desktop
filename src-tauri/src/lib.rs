@@ -33,11 +33,6 @@ mod llm_client;
 mod local_llm;
 mod machine_id;
 mod managers;
-mod meeting_capture;
-mod meeting_live;
-mod meeting_segmenter;
-mod meeting_session;
-mod meeting_transcript;
 mod nova_commands;
 mod orb_icon;
 /// Modèle d'organisation partagé (éditions, membres, groupes). Voir
@@ -253,7 +248,6 @@ fn initialize_core_logic(app_handle: &AppHandle) {
     app_handle.manage(history_manager.clone());
     app_handle.manage(tray::CurrentTrayIconState::new());
     app_handle.manage(local_llm::LocalLlmProcess::default());
-    app_handle.manage(commands::meeting::MeetingSessionState::default());
     app_handle.manage(commands::organization::OrganizationState::default());
 
     // Note: Shortcuts are NOT initialized here.
@@ -747,7 +741,6 @@ fn build_specta_builder() -> Builder<tauri::Wry> {
                 commands::organization::clear_organization_packages,
                 commands::organization::run_organization_skill,
                 commands::organization::format_organization_structured_notes,
-                structured_notes::format_structured_notes_locally,
                 commands::organization::transcribe_organization_audio_file,
                 snippet_images::save_snippet_image,
                 commands::get_lexicon_suggestions,
@@ -767,8 +760,6 @@ fn build_specta_builder() -> Builder<tauri::Wry> {
                 commands::models::download_model,
                 commands::models::delete_model,
                 commands::models::cancel_download,
-                commands::local_llm::get_local_llm_profiles,
-                commands::local_llm::activate_local_llm_profile,
                 quota::get_quota_status,
                 week_stats::get_week_stat,
                 overlay::set_overlay_menu_height,
@@ -805,10 +796,6 @@ fn build_specta_builder() -> Builder<tauri::Wry> {
                 commands::calibration::finish_voice_calibration_sample,
                 commands::calibration::cancel_voice_calibration_sample,
                 commands::calibration::set_input_gain,
-                meeting_capture::probe_meeting_capture,
-                commands::meeting::list_meeting_apps,
-                commands::meeting::start_meeting,
-                commands::meeting::stop_meeting,
                 performance::run_performance_diagnostics,
                 performance::apply_adaptive_performance,
                 performance::change_adaptive_performance_setting,
@@ -1343,40 +1330,6 @@ pub fn run(cli_args: CliArgs) {
             std::thread::spawn(|| {
                 let _ = crate::managers::transcription::get_available_accelerators();
             });
-
-            // Préchauffe l'Intelligence privée (moteur local) en arrière-plan si
-            // c'est le moteur de reformulation actif et que son modèle est déjà
-            // téléchargé : `llama-server` charge alors le modèle pendant que
-            // l'utilisateur s'installe, plutôt qu'au moment de la première
-            // dictée. Best-effort, non bloquant, jamais de téléchargement ici.
-            //
-            // Rien de tout cela dans l'artefact Lab : il ne sert qu'a rejoindre
-            // un serveur de test, dont le GPU porte l'IA. Precharger un modele
-            // local y ferait telecharger 600 Mo sur un poste de demonstration
-            // pour un moteur que ce build n'utilisera jamais.
-            #[cfg(not(feature = "lab"))]
-            {
-                let prewarm_handle = app_handle.clone();
-                let prewarm_settings = settings.clone();
-                tauri::async_runtime::spawn(async move {
-                    crate::local_llm::prewarm_if_selected(&prewarm_handle, &prewarm_settings).await;
-                });
-            }
-
-            // Installe l'Intelligence privée (moteur + modèle recommandé) dès le
-            // premier lancement, en arrière-plan : la première reformulation
-            // locale est ainsi immédiate, sans aucune action de l'utilisateur, et
-            // à l'identique sur tous les paliers. Non bloquant et défensif — un
-            // échec (réseau absent…) laisse le premier lancement se poursuivre et
-            // sera réessayé au lancement suivant.
-            #[cfg(not(feature = "lab"))]
-            {
-                let provision_handle = app_handle.clone();
-                tauri::async_runtime::spawn(async move {
-                    crate::local_llm::provision_default_model_in_background(&provision_handle)
-                        .await;
-                });
-            }
 
             // Un poste deja enrole dans un Lab doit repartir enrole. Sans cette
             // restauration, le certificat epingle et le jeton du peripherique

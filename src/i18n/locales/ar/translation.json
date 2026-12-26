@@ -10,7 +10,6 @@
     "models": "الأداء",
     "postProcessing": "الأساليب",
     "styles": "الأساليب",
-    "meeting": "اجتماع",
     "personalization": "التخصيص",
     "history": "السجل",
     "prompts": "الموجِّهات",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "تجاهل",
     "added": "تمت إضافة «{{term}}» إلى معجمك."
-  },
-  "meeting": {
-    "title": "وضع الاجتماع",
-    "description": "حوّل اجتماعًا إلى تقرير مكتوب. يلتقط Nova صوت الميكروفون الخاص بك وصوت المشاركين الآخرين، ثم يعدّ ملخصًا يميّز ما قلته عمّا قالوه.",
-    "start": "بدء الاجتماع",
-    "starting": "جارٍ البدء…",
-    "finish": "إنهاء",
-    "finishing": "جارٍ الإنهاء…",
-    "capturing": "جارٍ التقاط {{app}}",
-    "capturingHint": "يسجّل Nova هذا الاجتماع. أنهِ الالتقاط للحصول على التقرير.",
-    "speakerYou": "You",
-    "speakerOthers": "الآخرون",
-    "reportTitle": "تقرير الاجتماع",
-    "reportMeta": "المقاطع المنسوخة: {{transcribed}}، المتجاوزة: {{skipped}}",
-    "reportEmpty": "لم يُلتقط أي شيء — لم يُسمع أحد خلال الاجتماع.",
-    "reportNotTranscribed": "التقط Nova الصوت لكنه لم يتمكن من نسخه. تأكد من تنزيل نموذج الذكاء ومن أن أحدًا كان يتحدث فعلًا، ثم أعد المحاولة.",
-    "showTranscript": "عرض النص الخام",
-    "consent": {
-      "title": "قبل أن تبدأ",
-      "subtitle": "يتعلّق هذا بالأشخاص الآخرين في اجتماعك.",
-      "body": "بعد البدء، يسجّل Nova أيضًا أصوات المشاركين الآخرين — وليس صوتك فقط — ما دام تطبيق الاجتماع المكتشف في المقدمة. قد يلزمك القانون، بحسب مكان وجودك، بإبلاغهم أولًا. لا يستطيع Nova فعل ذلك نيابةً عنك.",
-      "checkbox": "سأُبلغ المشاركين الآخرين قبل كل اجتماع يتم التقاطه.",
-      "cancel": "إلغاء",
-      "confirm": "بدء الالتقاط"
-    },
-    "errors": {
-      "no_meeting_app": "لا يوجد تطبيق اجتماعات في المقدمة. افتح اجتماعك وأبقِ نافذته نشطة، ثم ابدأ من جديد.",
-      "already_running": "يتم التقاط اجتماع بالفعل.",
-      "no_active_meeting": "لا يتم التقاط أي اجتماع حاليًا.",
-      "unavailable": "لا يستطيع هذا الكمبيوتر التقاط صوت تطبيق واحد. يلزم Windows 10 الإصدار 2004 أو أحدث.",
-      "no_audio": "فُتح البث لكنه لم ينتج أي صوت. تحقّق من أن الاجتماع يُشغّل الصوت على هذا الكمبيوتر.",
-      "stream_error": "توقف الالتقاط بشكل غير متوقع.",
-      "requires_ultra": "يتطلب وضع الاجتماع Nova Ultra.",
-      "internal": "تعذّر بدء الاجتماع."
-    },
-    "noApp": "لم يُكتشف أي تطبيق اجتماعات. افتح اجتماعك (Zoom أو Teams أو Google Meet…) ثم حدّث.",
-    "pickApp": "اختر الاجتماع الذي تريد التقاطه.",
-    "oneApp": "جاهز لالتقاط {{app}}.",
-    "refresh": "تحديث",
-    "newMeeting": "اجتماع جديد"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

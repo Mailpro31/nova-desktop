@@ -1183,7 +1183,9 @@ impl TranscriptionManager {
             return Ok(String::new());
         }
 
-        // Check if model is loaded, if not try to load it
+        // Check if model is loaded, if not try to load it. When the organization
+        // transcribes, nothing loaded it at the start of the dictation.
+        self.initiate_model_load();
         {
             // If the model is loading, wait for it to complete.
             let mut is_loading = self.is_loading.lock().unwrap();

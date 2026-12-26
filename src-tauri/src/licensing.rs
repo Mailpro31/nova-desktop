@@ -77,6 +77,15 @@ pub fn set_organization_signed_in(signed_in: bool) {
     ORGANIZATION_SIGNED_IN.store(signed_in, Ordering::Relaxed);
 }
 
+/// Le serveur de l'organisation transcrit-il les dictées de ce poste ?
+///
+/// Si oui, aucun modèle local ne démarre pendant la dictée : il ne sert que si
+/// le serveur échoue (`TranscriptionManager::transcribe` le charge alors).
+pub fn organization_transcribes() -> bool {
+    organization_serves(is_organization_enabled(), is_organization_suspended())
+        && ORGANIZATION_SIGNED_IN.load(Ordering::Relaxed)
+}
+
 /// L'édition Organisation lève-t-elle les paliers ? Toujours.
 ///
 /// Il n'y a plus qu'un seul Nova, Nova Organisation (décision du 01/10). Un
@@ -177,10 +186,7 @@ pub fn feature_min_tier(feature: &str) -> Tier {
         | "orb_customization" | "custom_naming" | "priority_updates"
         // Lecture de contexte : Nova lit le contenu de la fenêtre active pour
         // ancrer la reformulation dans la situation. Fonctionnalité phare Ultra.
-        | "context_reading"
-        // Mode réunion : capture des autres participants + compte rendu. Feature
-        // phare de capture, réservée à Nova Ultra.
-        | "meeting_mode" => Tier::Ultra,
+        | "context_reading" => Tier::Ultra,
         _ => Tier::Free,
     }
 }
@@ -380,7 +386,6 @@ pub(crate) const UI_GATED_FEATURES: &[&str] = &[
     "orb_customization",
     "custom_naming",
     "context_reading",
-    "meeting_mode",
 ];
 
 /// Frontière campus / personnel.
@@ -462,6 +467,21 @@ mod organization_boundary_tests {
     }
 
     #[test]
+    fn no_local_model_runs_while_the_organization_transcribes() {
+        let _state = state();
+        assert!(!organization_transcribes());
+        let _organization = OrganizationMode::on();
+        assert!(organization_transcribes());
+        let _session = Session::signed_out_and_suspended();
+        assert!(!organization_transcribes());
+        set_organization_suspended(false);
+        assert!(
+            !organization_transcribes(),
+            "sans session, le poste transcrit"
+        );
+    }
+
+    #[test]
     fn organization_unlocks_every_writing_style() {
         let _state = state();
         let _organization = OrganizationMode::on();
@@ -475,11 +495,11 @@ mod organization_boundary_tests {
         let _state = state();
         {
             let _organization = OrganizationMode::on();
-            assert!(has("meeting_mode", "", 0));
+            assert!(has("custom_styles", "", 0));
         }
         // Sans le rétablissement, un build personnel hériterait des droits
         // campus après un simple basculement de mode.
-        assert!(!has("meeting_mode", "", 0));
+        assert!(!has("custom_styles", "", 0));
     }
 
     #[test]
@@ -490,7 +510,6 @@ mod organization_boundary_tests {
             "Free ne débloque pas tous les Styles"
         );
         assert!(!has("custom_styles", "", 0), "Free ne crée pas de Style");
-        assert!(!has("meeting_mode", "", 0));
         // Ce qui n'est pas listé reste ouvert : la liste est une allowlist de
         // verrous, pas de fonctionnalités.
         assert!(has("dictation", "", 0));
@@ -503,7 +522,6 @@ mod organization_boundary_tests {
         assert_eq!(feature_min_tier("all_styles"), Tier::Pro);
         assert_eq!(feature_min_tier("custom_variables"), Tier::Pro);
         assert_eq!(feature_min_tier("custom_styles"), Tier::Ultra);
-        assert_eq!(feature_min_tier("meeting_mode"), Tier::Ultra);
         assert_eq!(feature_min_tier("dictation"), Tier::Free);
     }
 

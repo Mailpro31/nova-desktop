@@ -10,7 +10,6 @@
     "models": "Wydajność",
     "postProcessing": "Style",
     "styles": "Style",
-    "meeting": "Spotkanie",
     "personalization": "Personalizacja",
     "history": "Historia",
     "prompts": "Prompty",
@@ -763,46 +762,6 @@
     "add": "Add",
     "ignore": "Ignoruj",
     "added": "„{{term}}” dodano do słownika."
-  },
-  "meeting": {
-    "title": "Tryb spotkania",
-    "description": "Zamień spotkanie w pisemny raport. Nova rejestruje Twój mikrofon i dźwięk pozostałych uczestników, a następnie tworzy podsumowanie, które oddziela to, co powiedziałeś, od tego, co powiedzieli inni.",
-    "start": "Rozpocznij spotkanie",
-    "starting": "Uruchamianie…",
-    "finish": "Zakończ",
-    "finishing": "Kończenie…",
-    "capturing": "Rejestrowanie: {{app}}",
-    "capturingHint": "Nova nagrywa to spotkanie. Zakończ, aby otrzymać raport.",
-    "speakerYou": "You",
-    "speakerOthers": "Pozostali",
-    "reportTitle": "Raport ze spotkania",
-    "reportMeta": "Przepisane fragmenty: {{transcribed}}, pominięte: {{skipped}}",
-    "reportEmpty": "Nic nie zostało nagrane — podczas spotkania nikogo nie było słychać.",
-    "reportNotTranscribed": "Dźwięk został nagrany, ale nie udało się go przepisać. Upewnij się, że model jest pobrany i że ktoś faktycznie mówił, a następnie spróbuj ponownie.",
-    "showTranscript": "Pokaż surową transkrypcję",
-    "consent": {
-      "title": "Zanim zaczniesz",
-      "subtitle": "Dotyczy to pozostałych osób na spotkaniu.",
-      "body": "Po uruchomieniu Nova nagrywa również głosy pozostałych uczestników — nie tylko Twój — dopóki wykryta aplikacja do spotkań jest na pierwszym planie. W zależności od miejsca, w którym się znajdujesz, prawo może wymagać, aby najpierw ich o tym poinformować. Nova nie może zrobić tego za Ciebie.",
-      "checkbox": "Przed każdym nagrywanym spotkaniem poinformuję pozostałych uczestników.",
-      "cancel": "Anuluj",
-      "confirm": "Rozpocznij nagrywanie"
-    },
-    "errors": {
-      "no_meeting_app": "Brak aplikacji do spotkań na pierwszym planie. Otwórz spotkanie, pozostaw jego okno aktywne i zacznij ponownie.",
-      "already_running": "Spotkanie jest już nagrywane.",
-      "no_active_meeting": "Obecnie nie jest nagrywane żadne spotkanie.",
-      "unavailable": "Ten komputer nie może rejestrować dźwięku pojedynczej aplikacji. Wymagany jest Windows 10 w wersji 2004 lub nowszej.",
-      "no_audio": "Strumień został otwarty, ale nie ma dźwięku. Sprawdź, czy spotkanie odtwarza dźwięk na tym komputerze.",
-      "stream_error": "Nagrywanie nieoczekiwanie się zatrzymało.",
-      "requires_ultra": "Tryb spotkania wymaga Nova Ultra.",
-      "internal": "Nie udało się rozpocząć spotkania."
-    },
-    "noApp": "Nie wykryto aplikacji do spotkań. Otwórz spotkanie (Zoom, Teams, Google Meet…), a następnie odśwież.",
-    "pickApp": "Wybierz spotkanie do nagrania.",
-    "oneApp": "Gotowe do nagrywania: {{app}}.",
-    "refresh": "Odśwież",
-    "newMeeting": "Nowe spotkanie"
   },
   "organization": {
     "onboarding": {
@@ -1813,10 +1772,6 @@
       "prompts": {
         "title": "Prompts",
         "text": "Nova keeps the prompts written from your dictations, ready to reuse."
-      },
-      "meeting": {
-        "title": "Meeting mode",
-        "text": "Nova listens to the meeting and writes a summary at the end."
       },
       "learn": {
         "title": "Learn",

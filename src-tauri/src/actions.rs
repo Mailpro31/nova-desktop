@@ -2139,9 +2139,13 @@ impl ShortcutAction for TranscribeAction {
 
         // Load ASR model and VAD model in parallel. Read the warm-up hint before
         // kickoff so a real cold start is explained without delaying capture.
-        let needs_model_warmup = tm.needs_model_warmup();
+        // Rien à charger quand le serveur de l'organisation transcrit.
+        let local_model = !crate::licensing::organization_transcribes();
+        let needs_model_warmup = local_model && tm.needs_model_warmup();
         let kickoff_started = Instant::now();
-        tm.initiate_model_load();
+        if local_model {
+            tm.initiate_model_load();
+        }
         let rm_clone = Arc::clone(&rm);
         std::thread::spawn(move || {
             if let Err(e) = rm_clone.preload_vad() {
@@ -2158,13 +2162,6 @@ impl ShortcutAction for TranscribeAction {
         // Get the microphone mode to determine audio feedback timing
         let plan_started = Instant::now();
         let settings = get_settings(app);
-        if settings.post_process_enabled {
-            let prewarm_app = app.clone();
-            let prewarm_settings = settings.clone();
-            tauri::async_runtime::spawn(async move {
-                crate::local_llm::prewarm_if_selected(&prewarm_app, &prewarm_settings).await;
-            });
-        }
         let is_always_on = settings.always_on_microphone;
 
         let selected_model_info = app
@@ -2185,7 +2182,8 @@ impl ShortcutAction for TranscribeAction {
         } else {
             VadPolicy::Offline
         };
-        if model_supports_streaming && !needs_model_warmup {
+        let live_text = local_model && model_supports_streaming;
+        if live_text && !needs_model_warmup {
             tm.start_stream();
         }
         let plan_elapsed = plan_started.elapsed();
@@ -2196,7 +2194,7 @@ impl ShortcutAction for TranscribeAction {
         let overlay_started = Instant::now();
         match settings.overlay_style {
             _ if needs_model_warmup => show_preparing_overlay(app),
-            OverlayStyle::Live if model_supports_streaming => utils::show_streaming_overlay(app),
+            OverlayStyle::Live if live_text => utils::show_streaming_overlay(app),
             OverlayStyle::Live | OverlayStyle::Minimal => show_recording_overlay(app),
             OverlayStyle::None => {} // show_overlay_state no-ops on None anyway
         }
@@ -2271,7 +2269,7 @@ impl ShortcutAction for TranscribeAction {
                 let tm_clone = Arc::clone(&tm);
                 let rm_clone = Arc::clone(&rm);
                 let use_live_after_warmup =
-                    settings.overlay_style == OverlayStyle::Live && model_supports_streaming;
+                    settings.overlay_style == OverlayStyle::Live && live_text;
                 std::thread::spawn(move || {
                     let loaded = tm_clone.wait_for_model_warmup();
                     if !rm_clone.is_recording() {

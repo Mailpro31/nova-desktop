@@ -589,11 +589,8 @@ pub struct AppSettings {
     /// l'utilisateur.
     #[serde(default)]
     pub lexicon_candidates: Vec<LexiconCandidate>,
-    /// Vrai une fois que le modèle d'Intelligence privée recommandé a été
-    /// téléchargé automatiquement (dès le premier lancement, en arrière-plan).
-    /// Empêche de re-tenter à chaque démarrage une fois l'installation réussie ;
-    /// tant que c'est faux, l'app retente en arrière-plan au lancement suivant.
-    /// Voir `local_llm::provision_default_model_in_background`.
+    /// N'est plus lu : Nova n'installe plus le modèle local au premier
+    /// lancement. Gardé pour les réglages déjà enregistrés.
     #[serde(default)]
     pub local_model_autoprovision_done: bool,
 }

@@ -41,23 +41,13 @@ export const StructuredNotesSettings: React.FC = () => {
     if (!text.trim() || loading || engine === "unavailable") return;
     setLoading(true);
     try {
-      if (engine === "organization") {
-        const response = await commands.formatOrganizationStructuredNotes(
-          text,
-          noteType,
-          instruction,
-        );
-        if (response.status === "error") throw new Error(response.error);
-        setResult(response.data.text);
-      } else {
-        const response = await commands.formatStructuredNotesLocally(
-          text,
-          noteType,
-          instruction,
-        );
-        if (response.status === "error") throw new Error(response.error);
-        setResult(response.data);
-      }
+      const response = await commands.formatOrganizationStructuredNotes(
+        text,
+        noteType,
+        instruction,
+      );
+      if (response.status === "error") throw new Error(response.error);
+      setResult(response.data.text);
     } catch (error) {
       toast.error(
         t(
