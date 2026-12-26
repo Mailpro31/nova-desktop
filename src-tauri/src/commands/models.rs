@@ -220,7 +220,6 @@ fn is_model_downloaded(model_manager: &ModelManager, model_id: &str) -> bool {
 pub async fn prepare_local_fallback_model(
     app_handle: AppHandle,
     model_manager: State<'_, Arc<ModelManager>>,
-    transcription_manager: State<'_, Arc<TranscriptionManager>>,
     model_id: String,
     language: Option<String>,
 ) -> Result<(), String> {
@@ -261,9 +260,9 @@ pub async fn prepare_local_fallback_model(
     ) {
         return Ok(());
     }
-    let unload_timeout = settings.model_unload_timeout;
     write_settings(&app_handle, settings);
 
+    // Rien n'est chargé ici : une dictée sans serveur le fera.
     let _ = app_handle.emit(
         "model-state-changed",
         ModelStateEvent {
@@ -273,9 +272,6 @@ pub async fn prepare_local_fallback_model(
             error: None,
         },
     );
-    if unload_timeout != ModelUnloadTimeout::Immediately {
-        transcription_manager.initiate_model_load();
-    }
     Ok(())
 }
 

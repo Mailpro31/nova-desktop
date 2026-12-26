@@ -30,9 +30,7 @@ const DEFAULT_AUTO_STYLE_ID: &str = "default_improve_transcriptions";
 /// jours d'un élève (traitement de texte, ENT, formulaire, app inconnue).
 pub const EVERYDAY_STYLE_ID: &str = "nova_style_everyday";
 
-/// Style « Réunion ». Sert aussi de définition unique de « l'app au premier plan
-/// EST une réunion » pour la capture des autres participants
-/// (voir [`foreground_meeting_target`]).
+/// Style « Réunion », choisi par le Style automatique dans une visioconférence.
 pub const MEETING_STYLE_ID: &str = "nova_style_meeting";
 
 /// Liste noire intégrée : ces exécutables ne sont jamais inspectés (ni titre ni
@@ -618,9 +616,7 @@ pub fn suggestion_context(settings: &AppSettings) -> Option<(String, String)> {
 // ---------------------------------------------------------------------------
 
 /// (titre, nom d'exécutable en minuscules). Chaînes vides si indisponible ou si
-/// l'application est sur liste noire (le titre n'est alors JAMAIS lu). Le PID
-/// n'intéresse que la capture de réunion : les autres appelants passent par
-/// [`current_foreground`].
+/// l'application est sur liste noire (le titre n'est alors JAMAIS lu).
 fn current_foreground(user_blocklist: &[String]) -> (String, String) {
     let (title, process, _pid) = current_foreground_full(user_blocklist);
     (title, process)

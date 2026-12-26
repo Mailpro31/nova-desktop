@@ -521,7 +521,7 @@
       "save": "Ajouter aux favoris",
       "unsave": "Retirer des favoris",
       "deleteError": "Échec de la suppression de l’entrée. Veuillez réessayer.",
-      "retranscribe": "Retranscrire hors ligne",
+      "retranscribe": "Retranscrire",
       "retranscribeError": "Impossible de re-transcrire. Veuillez réessayer.",
       "transcribing": "Transcription en cours…",
       "transcriptionFailed": "La transcription a échoué. Vous pouvez retranscrire avec l’icône de réessai.",

@@ -521,7 +521,7 @@
       "save": "Save transcription",
       "unsave": "Remove from saved",
       "deleteError": "Failed to delete entry. Please try again.",
-      "retranscribe": "Retranscribe offline",
+      "retranscribe": "Retranscribe",
       "retranscribeError": "Failed to re-transcribe. Please try again.",
       "transcribing": "Transcribing...",
       "transcriptionFailed": "Transcription failed. You can re-transcribe using the retry icon.",

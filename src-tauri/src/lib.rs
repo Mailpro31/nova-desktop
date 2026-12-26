@@ -1020,6 +1020,16 @@ mod command_access {
             .collect();
         assert!(registered.len() > 200, "{}", registered.len());
         assert_eq!(allowed("main", &registered), registered);
+
+        // L'autre sens : une commande supprimée ne garde pas sa permission.
+        // Les deux commandes du Lab n'existent que dans son édition.
+        let orphans: Vec<&str> = include_str!("../permissions/windows.toml")
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix('"')?.strip_suffix("\","))
+            .filter(|name| !["enroll_lab_device", "lab_connection_active"].contains(name))
+            .filter(|name| !registered.contains(name))
+            .collect();
+        assert!(orphans.is_empty(), "{orphans:?}");
     }
 
     #[test]
