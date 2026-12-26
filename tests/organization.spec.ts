@@ -431,4 +431,35 @@ test.describe("Nova Campus", () => {
       expect(hasHorizontalOverflow).toBe(false);
     });
   }
+
+  test("a Style card does not flee the pointer on its bottom edge", async ({
+    page,
+  }) => {
+    await mockTauri(page, {
+      session: {
+        server_url: "https://campus.example.edu",
+        email: "student@example.edu",
+      },
+      config: campusConfig,
+      onboardingCompleted: true,
+      prompts: [{ id: "nova_style_email", name: "E-mail", prompt: "x" }],
+    });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Styles" }).click();
+    const card = page.locator("button[aria-haspopup=dialog][aria-pressed]");
+    await card.first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(900);
+    const box = (await card.first().boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 1);
+    // Le bord bas ne doit jamais passer au-dessus de la souris.
+    const lowest = await card.first().evaluate(async (element) => {
+      let bottom = Infinity;
+      for (let frame = 0; frame < 40; frame += 1) {
+        await new Promise(requestAnimationFrame);
+        bottom = Math.min(bottom, element.getBoundingClientRect().bottom);
+      }
+      return bottom;
+    });
+    expect(lowest).toBeGreaterThanOrEqual(box.y + box.height - 1);
+  });
 });

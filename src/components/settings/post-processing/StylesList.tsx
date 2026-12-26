@@ -364,7 +364,7 @@ const StyleCard: React.FC<{
       aria-pressed={active}
       aria-haspopup="dialog"
       onClick={onOpen}
-      className={`nova-glass nova-press flex min-h-[150px] w-full cursor-pointer flex-col rounded-card p-4 text-start [--press:.985] motion-safe:hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+      className={`nova-glass nova-press flex min-h-[150px] w-full cursor-pointer flex-col rounded-card p-4 text-start [--press:.985] motion-safe:hover:scale-[1.012] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         active ? "outline-2 outline-accent" : ""
       }`}
     >
