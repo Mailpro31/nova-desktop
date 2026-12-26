@@ -2522,21 +2522,36 @@ impl ShortcutAction for TranscribeAction {
                     let transcription_result: Result<String, anyhow::Error> = if wav_saved {
                         if let Some(session) = organization::should_use_organization(&ah).await {
                             let dictation_language = get_settings(&ah).selected_language;
+                            let server_limit = organization::dictation_deadline(sample_count);
                             let style = if post_process {
                                 resolve_effective_style(&ah, auto_style_override.as_deref())
                             } else {
                                 None
                             };
-                            match organization::transcribe_organization_detailed(
-                                &wav_path_for_verify,
-                                &session,
-                                Some(&dictation_language),
-                                style
-                                    .as_ref()
-                                    .map(|style| (style.id.as_str(), style.prompt.as_str())),
+                            // Annulée, la dictée n'attend plus le serveur : sinon
+                            // la suivante était ignorée jusqu'à sa réponse.
+                            let Some(answer) = complete_unless_cancelled(
+                                organization::within_deadline(
+                                    server_limit,
+                                    organization::transcribe_organization_detailed(
+                                        &wav_path_for_verify,
+                                        &session,
+                                        Some(&dictation_language),
+                                        style.as_ref().map(|style| {
+                                            (style.id.as_str(), style.prompt.as_str())
+                                        }),
+                                    ),
+                                ),
+                                || rm.was_cancelled_since(cancel_generation),
                             )
                             .await
-                            {
+                            else {
+                                debug!("Transcription operation cancelled while the server worked");
+                                utils::hide_recording_overlay(&ah);
+                                change_tray_icon(&ah, TrayIconState::Idle);
+                                return;
+                            };
+                            match answer {
                                 Ok(transcript) => {
                                     let text = transcript.text;
                                     organization_unclear = transcript.unclear;
@@ -2568,13 +2583,30 @@ impl ShortcutAction for TranscribeAction {
                                                     styled
                                                 }
                                                 _ => {
-                                                    organization::reformulate_organization(
-                                                        &prepared.body,
-                                                        &style.id,
-                                                        &style.prompt,
-                                                        &session,
+                                                    let Some(answer) = complete_unless_cancelled(
+                                                        organization::within_deadline(
+                                                            server_limit,
+                                                            organization::reformulate_organization(
+                                                                &prepared.body,
+                                                                &style.id,
+                                                                &style.prompt,
+                                                                &session,
+                                                            ),
+                                                        ),
+                                                        || {
+                                                            rm.was_cancelled_since(
+                                                                cancel_generation,
+                                                            )
+                                                        },
                                                     )
                                                     .await
+                                                    else {
+                                                        debug!("Transcription operation cancelled while the server rewrote");
+                                                        utils::hide_recording_overlay(&ah);
+                                                        change_tray_icon(&ah, TrayIconState::Idle);
+                                                        return;
+                                                    };
+                                                    answer
                                                 }
                                             };
                                             match reformulated {
@@ -2696,6 +2728,15 @@ impl ShortcutAction for TranscribeAction {
                                 warn!("Campus server request failed: {}", err);
                             }
                         }
+                    }
+
+                    // Avant d'afficher le texte : la bulle, déjà fermée par
+                    // l'annulation, réapparaissait un instant.
+                    if rm.was_cancelled_since(cancel_generation) {
+                        debug!("Transcription operation cancelled before showing the text");
+                        utils::hide_recording_overlay(&ah);
+                        change_tray_icon(&ah, TrayIconState::Idle);
+                        return;
                     }
 
                     match transcription_result {

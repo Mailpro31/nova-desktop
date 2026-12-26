@@ -2394,6 +2394,30 @@ fn file_transcription_url(base_url: &str) -> String {
 /// travail que le serveur menait encore, et annonçait « serveur injoignable ».
 const INFERENCE_TIMEOUT: Duration = Duration::from_secs(120);
 
+/// Ce qu'une dictée attend le serveur avant le transcripteur local : l'élève
+/// est devant une bulle figée, et le secours existe. Un cours long garde plus
+/// de temps.
+///
+/// shortcut: réglé sur quelques mesures (5,6 s au plus pour 12 s de son), à
+/// revoir avec les durées réelles d'un établissement.
+pub(crate) fn dictation_deadline(samples: usize) -> Duration {
+    let audio = samples as f64 / f64::from(crate::audio_toolkit::constants::WHISPER_SAMPLE_RATE);
+    Duration::from_secs_f64(20.0 + audio / 4.0).min(INFERENCE_TIMEOUT)
+}
+
+/// Borne un appel au serveur. Trop lent n'est pas injoignable : l'erreur
+/// n'annonce pas de panne réseau.
+pub(crate) async fn within_deadline<T>(
+    limit: Duration,
+    call: impl std::future::Future<Output = Result<T, OrganizationError>>,
+) -> Result<T, OrganizationError> {
+    tokio::time::timeout(limit, call).await.unwrap_or_else(|_| {
+        Err(OrganizationError::BadGateway(format!(
+            "pas de réponse en {limit:?}"
+        )))
+    })
+}
+
 #[derive(Debug)]
 pub enum OrganizationError {
     Unauthorized,
@@ -3076,6 +3100,21 @@ mod tests {
         // (`/api/dictate`), AI Skill 90 s. Le poste coupait à 30 s.
         assert!(INFERENCE_TIMEOUT >= Duration::from_secs(45 + 12 + 45));
         assert!(INFERENCE_TIMEOUT >= Duration::from_secs(90));
+    }
+
+    #[test]
+    fn a_dictation_does_not_wait_the_whole_server_budget() {
+        assert_eq!(dictation_deadline(16_000 * 20), Duration::from_secs(25));
+        assert_eq!(dictation_deadline(16_000 * 3600), INFERENCE_TIMEOUT);
+    }
+
+    #[test]
+    fn a_server_that_never_answers_leaves_room_for_the_local_fallback() {
+        let result = tauri::async_runtime::block_on(within_deadline(
+            Duration::from_millis(20),
+            std::future::pending::<Result<(), _>>(),
+        ));
+        assert!(matches!(result, Err(OrganizationError::BadGateway(_))));
     }
 
     #[test]
