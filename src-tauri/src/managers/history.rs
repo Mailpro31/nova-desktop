@@ -343,7 +343,7 @@ impl HistoryManager {
 
     pub fn cleanup_old_entries(&self) -> Result<()> {
         let cutoff = Utc::now().timestamp() - AUDIO_KEPT_SECONDS;
-        let removed = delete_audio_before(&self.get_connection()?, &self.recordings_dir, cutoff)?;
+        let removed = delete_audio_before(&self.recordings_dir, cutoff)?;
         if removed > 0 {
             debug!("Deleted {} recordings older than 7 days", removed);
         }
@@ -700,21 +700,30 @@ impl HistoryManager {
 /// 23/10) : le micro capte aussi le professeur et les camarades.
 const AUDIO_KEPT_SECONDS: i64 = 7 * 24 * 60 * 60;
 
-/// Supprime les enregistrements des dictées antérieures à `cutoff`, sans
-/// toucher à leur texte. Rend le nombre de fichiers supprimés.
-fn delete_audio_before(conn: &Connection, recordings_dir: &Path, cutoff: i64) -> Result<usize> {
-    let mut stmt =
-        conn.prepare("SELECT file_name FROM transcription_history WHERE timestamp < ?1")?;
-    let names = stmt
-        .query_map(params![cutoff], |row| row.get::<_, String>(0))?
-        .collect::<rusqlite::Result<Vec<String>>>()?;
+/// Supprime les enregistrements antérieurs à `cutoff`, sans toucher au texte.
+/// La date se lit dans le nom du fichier : une dictée annulée ou coupée par une
+/// fermeture n'a pas de ligne dans l'historique. Rend le nombre de fichiers supprimés.
+fn delete_audio_before(recordings_dir: &Path, cutoff: i64) -> Result<usize> {
     let mut removed = 0;
-    for name in names {
-        let path = recordings_dir.join(&name);
-        if path.exists() {
+    // Sans dossier, rien à effacer : la suite du nettoyage doit passer.
+    if !recordings_dir.exists() {
+        return Ok(removed);
+    }
+    for file in fs::read_dir(recordings_dir)? {
+        let path = file?.path();
+        let recorded_at = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .and_then(|name| {
+                name.strip_prefix("nova-")
+                    .or_else(|| name.strip_prefix("handy-"))
+            })
+            .and_then(|name| name.strip_suffix(".wav"))
+            .and_then(|timestamp| timestamp.parse::<i64>().ok());
+        if recorded_at.is_some_and(|timestamp| timestamp < cutoff) {
             match fs::remove_file(&path) {
                 Ok(()) => removed += 1,
-                Err(e) => error!("Failed to delete recording {}: {}", name, e),
+                Err(e) => error!("Failed to delete recording {}: {}", path.display(), e),
             }
         }
     }
@@ -734,7 +743,7 @@ pub fn set_school_kept_days(days: Option<u32>) {
 /// Supprime les dictées antérieures à `cutoff`, gardées comprises, et leur
 /// enregistrement. Rend le nombre de dictées supprimées.
 fn delete_entries_before(conn: &Connection, recordings_dir: &Path, cutoff: i64) -> Result<usize> {
-    delete_audio_before(conn, recordings_dir, cutoff)?;
+    delete_audio_before(recordings_dir, cutoff)?;
     Ok(conn.execute(
         "DELETE FROM transcription_history WHERE timestamp < ?1",
         params![cutoff],
@@ -756,12 +765,21 @@ mod tests {
             fs::write(dir.path().join(format!("handy-{}.wav", timestamp)), b"wav")
                 .expect("write wav");
         }
+        // Dictée annulée : un fichier sans ligne dans l'historique.
+        fs::write(dir.path().join("nova-200.wav"), b"wav").expect("write wav");
+        fs::write(dir.path().join("cours.wav"), b"wav").expect("write wav");
 
-        let removed = delete_audio_before(&conn, dir.path(), 500).expect("delete audio");
+        let removed = delete_audio_before(dir.path(), 500).expect("delete audio");
 
-        assert_eq!(removed, 1);
+        assert_eq!(removed, 2);
         assert!(!dir.path().join("handy-100.wav").exists());
+        assert!(!dir.path().join("nova-200.wav").exists());
         assert!(dir.path().join("handy-900.wav").exists());
+        assert!(dir.path().join("cours.wav").exists());
+        assert_eq!(
+            delete_audio_before(&dir.path().join("absent"), 500).expect("no folder"),
+            0
+        );
         let texts: i64 = conn
             .query_row("SELECT COUNT(*) FROM transcription_history", [], |row| {
                 row.get(0)
