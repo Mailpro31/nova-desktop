@@ -46,6 +46,7 @@ impl VoiceActivityDetector for SmoothedVad {
         }
 
         // 2. Delegate to the wrapped boolean VAD
+        self.inner_vad.set_in_speech(self.in_speech);
         let is_voice = self.inner_vad.is_voice(frame)?;
 
         match (self.in_speech, is_voice) {
@@ -106,5 +107,43 @@ impl VoiceActivityDetector for SmoothedVad {
         self.onset_counter = 0;
         self.in_speech = false;
         self.temp_out.clear();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Voix si la trame dépasse 0,3 hors parole, ou 0,15 en parole.
+    struct TwoLimits(bool);
+
+    impl VoiceActivityDetector for TwoLimits {
+        fn push_frame<'a>(&'a mut self, frame: &'a [f32]) -> Result<VadFrame<'a>> {
+            Ok(if frame[0] > if self.0 { 0.15 } else { 0.3 } {
+                VadFrame::Speech(frame)
+            } else {
+                VadFrame::Noise
+            })
+        }
+
+        fn set_in_speech(&mut self, in_speech: bool) {
+            self.0 = in_speech;
+        }
+    }
+
+    #[test]
+    fn a_voice_that_weakens_mid_sentence_is_kept_but_never_starts_a_sentence() {
+        let kept = |probs: &[f32]| {
+            let mut vad = SmoothedVad::new(Box::new(TwoLimits(false)), 0, 1, 2);
+            probs
+                .iter()
+                .filter(|p| vad.push_frame(&[**p]).unwrap().is_speech())
+                .count()
+        };
+        // Deux trames nettes ouvrent la parole, les faibles la prolongent.
+        assert_eq!(kept(&[0.5, 0.5, 0.2, 0.2, 0.2, 0.2]), 5);
+        assert_eq!(kept(&[0.2; 6]), 0);
+        // Le silence la ferme, puis les faibles ne la rouvrent pas.
+        assert_eq!(kept(&[0.5, 0.5, 0.0, 0.0, 0.2, 0.2]), 2);
     }
 }

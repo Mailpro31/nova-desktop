@@ -10,6 +10,7 @@
 //! qu'une fois l'élève d'accord. L'audio de calibrage ne va pas dans
 //! l'historique : c'est une lecture d'essai, pas une dictée.
 
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use serde::Serialize;
@@ -83,7 +84,7 @@ pub async fn finish_voice_calibration_sample(
     let profile = voice_calibration::level_profile(&samples)
         .ok_or_else(|| "the recording is too short".to_string())?;
     let current_gain = sanitize_gain(get_settings(&app).input_gain);
-    let heard = transcribe(&app, samples).await?;
+    let heard = transcribe(&app, samples, None).await?;
 
     Ok(CalibrationResult {
         speech_dbfs: profile.speech_dbfs,
@@ -121,21 +122,39 @@ pub fn set_input_gain(app: AppHandle, gain: f32) -> Result<(), String> {
 
 /// Transcrit comme une dictée : serveur de l'organisation d'abord, modèle
 /// local sinon. Mesurer un autre moteur que celui qui servira ne dirait rien
-/// d'utile sur ce que l'élève obtiendra. Sert aussi à « Retranscrire ».
-pub(crate) async fn transcribe(app: &AppHandle, samples: Vec<f32>) -> Result<String, String> {
+/// d'utile sur ce que l'élève obtiendra. Sert aussi à « Retranscrire », qui
+/// donne le fichier déjà enregistré (`saved`).
+pub(crate) async fn transcribe(
+    app: &AppHandle,
+    samples: Vec<f32>,
+    saved: Option<&Path>,
+) -> Result<String, String> {
     if let Some(session) = organization::should_use_organization(app).await {
-        let wav_path = std::env::temp_dir().join(format!(
-            "nova-calibration-{}.wav",
-            chrono::Utc::now().timestamp_millis()
-        ));
-        let written = crate::audio_toolkit::save_wav_file(&wav_path, &samples);
-        if written.is_ok() {
+        let temporary: Option<PathBuf> = saved.is_none().then(|| {
+            std::env::temp_dir().join(format!(
+                "nova-calibration-{}.wav",
+                chrono::Utc::now().timestamp_millis()
+            ))
+        });
+        let written = temporary
+            .as_ref()
+            .is_none_or(|path| crate::audio_toolkit::save_wav_file(path, &samples).is_ok());
+        if let Some(wav_path) = saved.or(temporary.as_deref()).filter(|_| written) {
             let language = get_settings(app).selected_language;
-            let result =
-                organization::transcribe_organization(&wav_path, &session, Some(&language)).await;
-            let _ = std::fs::remove_file(&wav_path);
-            if let Ok(text) = result {
-                return Ok(text);
+            let result = organization::within_deadline(
+                organization::dictation_deadline(samples.len()),
+                organization::transcribe_organization(wav_path, &session, Some(&language)),
+            )
+            .await;
+            if let Some(path) = &temporary {
+                let _ = std::fs::remove_file(path);
+            }
+            match result {
+                Ok(text) => return Ok(text),
+                Err(organization::OrganizationError::Unauthorized) => {
+                    organization::clear_organization_session_and_notify(app);
+                }
+                Err(error) => log::warn!("Campus server request failed: {error}"),
             }
         }
     }

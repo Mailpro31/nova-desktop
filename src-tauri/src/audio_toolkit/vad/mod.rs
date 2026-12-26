@@ -31,6 +31,10 @@ pub trait VoiceActivityDetector: Send + Sync {
     /// subsequent frames. Detectors without a smoothing tail can ignore this.
     fn set_hangover_frames(&mut self, _frames: usize) {}
 
+    /// Told before each frame whether speech is under way, so that a detector
+    /// can be slower to leave speech than to enter it.
+    fn set_in_speech(&mut self, _in_speech: bool) {}
+
     fn reset(&mut self) {}
 }
 

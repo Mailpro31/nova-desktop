@@ -179,7 +179,7 @@ pub async fn retry_history_entry_transcription(
         return Err("Recording has no audio samples".to_string());
     }
 
-    let transcription = super::calibration::transcribe(&app, samples).await?;
+    let transcription = super::calibration::transcribe(&app, samples, Some(&audio_path)).await?;
 
     if transcription.is_empty() {
         return Err("Recording contains no speech".to_string());
