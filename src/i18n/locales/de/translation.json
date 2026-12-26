@@ -1922,6 +1922,12 @@
       "listen": "Beispiel anhören"
     },
     "theme": "Design",
+    "motion": {
+      "title": "Animationen",
+      "full": "Immer",
+      "reduced": "Reduziert",
+      "windowsOff": "In Windows sind Animationen ausgeschaltet, also auch in Nova."
+    },
     "bubble": {
       "title": "Nova-Blase",
       "hidden": "Ausgeblendet",

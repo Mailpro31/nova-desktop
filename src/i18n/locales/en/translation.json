@@ -1922,6 +1922,12 @@
       "listen": "Listen to an example"
     },
     "theme": "Theme",
+    "motion": {
+      "title": "Animations",
+      "full": "Always",
+      "reduced": "Reduced",
+      "windowsOff": "Windows has its animations turned off, so Nova does the same."
+    },
     "bubble": {
       "title": "Nova bubble",
       "hidden": "Hidden",

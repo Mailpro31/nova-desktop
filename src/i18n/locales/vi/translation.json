@@ -1922,6 +1922,12 @@
       "listen": "Nghe ví dụ"
     },
     "theme": "Giao diện",
+    "motion": {
+      "title": "Hiệu ứng động",
+      "full": "Luôn bật",
+      "reduced": "Giảm bớt",
+      "windowsOff": "Windows đã tắt hiệu ứng động nên Nova cũng tắt."
+    },
     "bubble": {
       "title": "Bong bóng Nova",
       "hidden": "Ẩn",

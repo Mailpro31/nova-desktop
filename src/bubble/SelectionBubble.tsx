@@ -920,7 +920,7 @@ const Shell: React.FC<{
     const { offsetWidth, offsetHeight } = element;
     const from = pill ? null : lastSize;
     lastSize = { width: offsetWidth, height: offsetHeight };
-    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!from || document.documentElement.dataset.motion === "reduced") return;
     // Jamais plus grand que la fenêtre : elle couperait le mouvement.
     const x = Math.min(1, from.width / offsetWidth);
     const y = Math.min(1, from.height / offsetHeight);

@@ -82,6 +82,7 @@
       "settingsPage.bubble.color"
     ],
     "fr": [
+      "settingsPage.motion.title",
       "modelSelector.streaming",
       "settings.general.language.auto",
       "settings.advanced.acceleration.gpuDevice.auto",

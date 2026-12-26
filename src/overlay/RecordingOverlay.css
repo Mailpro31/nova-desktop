@@ -648,7 +648,7 @@
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+:root[data-motion="reduced"] {
   .sspinner {
     animation: none;
   }
@@ -870,7 +870,7 @@
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+:root[data-motion="reduced"] {
   .scard,
   .smenu,
   .ssuggest,

@@ -1922,6 +1922,12 @@
       "listen": "예시 듣기"
     },
     "theme": "테마",
+    "motion": {
+      "title": "애니메이션",
+      "full": "항상",
+      "reduced": "줄임",
+      "windowsOff": "Windows 애니메이션이 꺼져 있어 Nova에서도 꺼집니다."
+    },
     "bubble": {
       "title": "Nova 버블",
       "hidden": "숨김",

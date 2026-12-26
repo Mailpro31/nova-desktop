@@ -182,7 +182,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
     aria-pressed={selected}
     disabled={disabled}
     onClick={onClick}
-    className={`flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-[13px] px-2.5 py-1.5 text-start text-sm font-[560] transition-colors duration-[120ms] hover:bg-hover disabled:pointer-events-none disabled:opacity-40 ${
+    className={`nova-icons flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-[13px] px-2.5 py-1.5 text-start text-sm font-[560] transition-colors duration-[120ms] hover:bg-hover disabled:pointer-events-none disabled:opacity-40 ${
       selected ? "bg-hover" : ""
     } ${danger ? "text-danger" : "text-text"}`}
   >
@@ -277,13 +277,13 @@ export const Row: React.FC<RowProps> = ({
       disabled={disabled}
       onClick={onClick}
       {...buttonProps}
-      className={`${layout} cursor-pointer before:absolute before:-inset-x-2.5 before:inset-y-1 before:-z-10 before:rounded-[13px] before:bg-hover before:opacity-0 before:transition-opacity before:duration-[120ms] hover:before:opacity-100 aria-expanded:before:opacity-100 focus-visible:outline-none focus-visible:before:opacity-100 focus-visible:before:outline-2 focus-visible:before:outline-accent disabled:pointer-events-none disabled:opacity-50`}
+      className={`${layout} group/row nova-icons cursor-pointer before:absolute before:-inset-x-2.5 before:inset-y-1 before:-z-10 before:rounded-[13px] before:bg-hover before:opacity-0 before:transition-opacity before:duration-[120ms] hover:before:opacity-100 aria-expanded:before:opacity-100 focus-visible:outline-none focus-visible:before:opacity-100 focus-visible:before:outline-2 focus-visible:before:outline-accent disabled:pointer-events-none disabled:opacity-50`}
     >
       {body}
       <ChevronRight
         size={17}
         aria-hidden="true"
-        className="shrink-0 text-text-secondary rtl:rotate-180"
+        className="shrink-0 text-text-secondary motion-safe:group-hover/row:translate-x-[3px] rtl:rotate-180 rtl:motion-safe:group-hover/row:-translate-x-[3px]"
       />
     </button>
   );
@@ -322,7 +322,7 @@ export const IconButton: React.FC<
     aria-label={label}
     title={label}
     {...props}
-    className={`nova-press flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent aria-expanded:bg-hover disabled:pointer-events-none disabled:opacity-40 ${
+    className={`nova-press nova-icons flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent aria-expanded:bg-hover disabled:pointer-events-none disabled:opacity-40 ${
       active ? "text-accent" : "text-text-secondary"
     } ${danger ? "hover:text-danger" : "hover:text-text"} ${className}`}
   >

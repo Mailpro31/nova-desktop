@@ -1922,6 +1922,12 @@
       "listen": "Écouter un exemple"
     },
     "theme": "Thème",
+    "motion": {
+      "title": "Animations",
+      "full": "Toujours",
+      "reduced": "Réduites",
+      "windowsOff": "Windows a coupé ses animations : Nova fait pareil."
+    },
     "bubble": {
       "title": "Bulle de Nova",
       "hidden": "Masquée",

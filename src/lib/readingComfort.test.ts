@@ -5,6 +5,7 @@ import {
   DEFAULT_READING_COMFORT,
   parseReadingComfort,
   readingComfortStyle,
+  resolveMotion,
   textZoom,
 } from "./readingComfort";
 
@@ -79,6 +80,13 @@ describe("ce que les réglages changent à l'écran", () => {
     expect(style.lineHeight).toBeNull();
   });
 
+  test("les animations suivent Windows, sauf choix de l'élève", () => {
+    expect(resolveMotion("system", true)).toBe("reduced");
+    expect(resolveMotion("system", false)).toBe("full");
+    expect(resolveMotion("full", true)).toBe("full");
+    expect(resolveMotion("reduced", false)).toBe("reduced");
+  });
+
   test("les réglages sont posés sur la racine du document", () => {
     const set = new Map<string, string>();
     const removed: string[] = [];
@@ -99,12 +107,14 @@ describe("ce que les réglages changent à l'écran", () => {
         textSize: "large",
         spacing: "wide",
         font: "readable",
+        motion: "reduced",
       },
       root,
     );
 
     expect(root.dataset.readingSpacing).toBe("wide");
     expect(root.dataset.readingFont).toBe("readable");
+    expect(root.dataset.motion).toBe("reduced");
     expect(set.get("--reading-letter-spacing")).toBe("0.05em");
   });
 });

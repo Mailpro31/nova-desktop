@@ -1922,6 +1922,12 @@
       "listen": "האזנה לדוגמה"
     },
     "theme": "ערכת נושא",
+    "motion": {
+      "title": "אנימציות",
+      "full": "תמיד",
+      "reduced": "מופחתות",
+      "windowsOff": "האנימציות כבויות ב-Windows, ולכן גם ב-Nova."
+    },
     "bubble": {
       "title": "בועת Nova",
       "hidden": "מוסתרת",

@@ -26,11 +26,14 @@
 export type TextSize = "normal" | "large" | "larger";
 export type Spacing = "normal" | "wide" | "wider";
 export type ReadingFont = "system" | "readable";
+/** `system` suit les effets d'animation de Windows. */
+export type Motion = "system" | "full" | "reduced";
 
 export interface ReadingComfort {
   textSize: TextSize;
   spacing: Spacing;
   font: ReadingFont;
+  motion: Motion;
   /** Vitesse de la lecture à voix haute : 1 = normale. */
   speechRate: number;
 }
@@ -39,18 +42,21 @@ export const DEFAULT_READING_COMFORT: ReadingComfort = {
   textSize: "normal",
   spacing: "normal",
   font: "system",
+  motion: "system",
   speechRate: 1,
 };
 
 export const TEXT_SIZES: readonly TextSize[] = ["normal", "large", "larger"];
 export const SPACINGS: readonly Spacing[] = ["normal", "wide", "wider"];
 export const READING_FONTS: readonly ReadingFont[] = ["system", "readable"];
+export const MOTIONS: readonly Motion[] = ["system", "full", "reduced"];
 export const SPEECH_RATES: readonly number[] = [0.75, 1, 1.25];
 
 const MIN_SPEECH_RATE = 0.5;
 const MAX_SPEECH_RATE = 1.5;
 
 export const READING_COMFORT_STORAGE_KEY = "nova.readingComfort";
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 /** Prévient la fenêtre courante : `storage` ne se déclenche que dans les autres. */
 export const READING_COMFORT_EVENT = "nova-reading-comfort";
 
@@ -112,6 +118,7 @@ export function parseReadingComfort(raw: unknown): ReadingComfort {
     ),
     spacing: oneOf(value.spacing, SPACINGS, DEFAULT_READING_COMFORT.spacing),
     font: oneOf(value.font, READING_FONTS, DEFAULT_READING_COMFORT.font),
+    motion: oneOf(value.motion, MOTIONS, DEFAULT_READING_COMFORT.motion),
     speechRate: rate,
   };
 }
@@ -134,6 +141,18 @@ export function readingComfortStyle(
   };
 }
 
+/** Vrai quand Windows a coupé ses effets d'animation. */
+export const systemReducesMotion = (): boolean =>
+  globalThis.matchMedia?.(REDUCED_MOTION).matches ?? false;
+
+export function resolveMotion(
+  motion: Motion,
+  systemReduced: boolean,
+): "full" | "reduced" {
+  if (motion !== "system") return motion;
+  return systemReduced ? "reduced" : "full";
+}
+
 interface StyledRoot {
   dataset: Record<string, string | undefined>;
   style: {
@@ -150,6 +169,7 @@ export function applyReadingComfort(
   const style = readingComfortStyle(comfort);
   root.dataset.readingSpacing = comfort.spacing;
   root.dataset.readingFont = comfort.font;
+  root.dataset.motion = resolveMotion(comfort.motion, systemReducesMotion());
   const optional: Array<[string, string | null]> = [
     ["--reading-letter-spacing", style.letterSpacing],
     ["--reading-word-spacing", style.wordSpacing],
@@ -189,4 +209,7 @@ export function initReadingComfort(): void {
       applyReadingComfort(loadReadingComfort());
     }
   });
+  matchMedia(REDUCED_MOTION).addEventListener("change", () =>
+    applyReadingComfort(loadReadingComfort()),
+  );
 }
